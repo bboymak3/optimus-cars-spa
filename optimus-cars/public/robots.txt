@@ -1,0 +1,13 @@
+# Optimus Cars SPA — https://optimuscars.cl
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://optimuscars.cl/sitemap.xml
+
+# Bot específicos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
