@@ -45,5 +45,57 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
     </main>
     <Footer />
     <BottomNav />
+
+    <!-- Toast para "presionar atrás para salir" -->
+    <div id="exit-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 bg-white/95 text-black font-bold text-sm rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.5),0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md pointer-events-none opacity-0 transition-all duration-300 translate-y-4 whitespace-nowrap border border-[#39FF14]/30">
+      <span class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-[#39FF14] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Pulse nuevamente atrás para salir
+      </span>
+    </div>
+
+    <script>
+      (() => {
+        let lastBackPress = 0;
+        const INTERVAL = 2500;
+        const toast = document.getElementById('exit-toast');
+        let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+        // Empujar 2 estados extra para capturar el primer "atrás"
+        history.pushState(null, '', location.href);
+        history.pushState(null, '', location.href);
+
+        window.addEventListener('popstate', (e) => {
+          const now = Date.now();
+          if (now - lastBackPress < INTERVAL) {
+            // Segundo toque dentro del intervalo: permitir salir
+            if (toast) {
+              toast.classList.remove('opacity-100', 'translate-y-0');
+              toast.classList.add('opacity-0', 'translate-y-4');
+            }
+            return; // Deja que el navegador navegue atrás
+          }
+
+          // Primer toque: mostrar toast y bloquear la salida
+          lastBackPress = now;
+          history.pushState(null, '', location.href);
+
+          if (toast) {
+            // Limpiar timer previo
+            if (toastTimer) clearTimeout(toastTimer);
+            // Mostrar
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            // Ocultar después de 2.5s
+            toastTimer = setTimeout(() => {
+              toast.classList.remove('opacity-100', 'translate-y-0');
+              toast.classList.add('opacity-0', 'translate-y-4');
+            }, INTERVAL);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
