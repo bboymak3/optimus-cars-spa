@@ -87,7 +87,7 @@ const posters = [
             <a href="/detailing" class="text-neon text-sm font-semibold hover:underline">Ver más →</a>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            {autolavadoImgs.slice(0, 2).map((img) => (
+            {autolavadoImgs.slice(9, 11).map((img) => (
               <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
                 <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               </a>
@@ -500,6 +500,56 @@ const posters = [
 
   <Testimonials />
 
+  <!-- ========================================= -->
+  <!-- UBICACIÓN - GOOGLE MAPS                   -->
+  <!-- ========================================= -->
+  <section id="ubicacion" class="py-16 lg:py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Encuéntranos</span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          ¿Dónde <span class="neon-text">estamos</span>?
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">Eduardo Matte 1998, Santiago — Región Metropolitana, Chile</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <a href="https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,870m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9662c5c765cbb25f:0xa0808eea6bcbed3a!8m2!3d-33.4713548!4d-70.6384554!16s%2Fg%2F11wqyr0925?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block neon-glow-card rounded-2xl overflow-hidden group" aria-label="Abrir Optimus Cars SPA en Google Maps">
+          <div class="relative">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8!2d-70.6406449!3d-33.4713548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c5c765cbb25f%3A0xa0808eea6bcbed3a!2sOptimus%20Cars%20SPA!5e0!3m2!1ses!2scl!4v1752734400000!5m2!1ses!2scl"
+              width="100%"
+              height="400"
+              style="border:0; display:block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación de Optimus Cars SPA en Google Maps"
+              class="w-full pointer-events-none"
+            ></iframe>
+            <!-- Overlay con ícono para indicar que es clickeable -->
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center pointer-events-none">
+              <div class="bg-[#39FF14] text-black font-black px-6 py-3 rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.5)] opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Ver en Google Maps
+              </div>
+            </div>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-neutral-300">
+              <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="text-sm">Eduardo Matte 1998, Santiago, Chile</span>
+            </div>
+            <div class="flex items-center gap-3 text-neutral-300">
+              <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="text-sm">L-V 9:30–19:00 · Sáb 9:30–16:00 · Dom 10:00–16:00</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Preguntas Frecuentes -->
   <section id="preguntas" class="py-16 lg:py-24 bg-neutral-950">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -510,38 +560,154 @@ const posters = [
       <div class="space-y-3">
         <details class="neon-glow-card rounded-xl overflow-hidden group">
           <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-            <span class="text-sm font-semibold text-white pr-4">¿Dónde están ubicados y a qué horas abren?</span>
+            <span class="text-sm font-semibold text-white pr-4">¿Dónde están ubicados y cuáles son sus horarios de atención?</span>
             <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Estamos en <strong class="text-neutral-200">Eduardo Matte 1998, Santiago, Región Metropolitana</strong>. Nuestros horarios son: lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00 horas.</div>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Optimus Cars SPA se encuentra ubicado en <strong class="text-neutral-200">Eduardo Matte 1998, comuna de Santiago, Región Metropolitana, Chile</strong>. Nuestra ubicación es de fácil acceso tanto en vehículo particular como en transporte público, lo que facilita el traslado de tu auto a nuestro centro de estética automotriz.</p>
+            <p>Nuestros horarios de atención son los siguientes: de <strong class="text-neutral-200">lunes a viernes de 9:30 a 19:00 horas</strong>, lo que te permite traer tu vehículo antes o después de tu jornada laboral. Los <strong class="text-neutral-200">sábados atendemos de 9:30 a 16:00 horas</strong> y los <strong class="text-neutral-200">domingos de 10:00 a 16:00 horas</strong>, para que puedas aprovechar el fin de semana para dejar tu auto impecable.</p>
+            <p>Te recomendamos agendar tu cita previamente por WhatsApp para garantizar disponibilidad, especialmente los días sábados que suelen tener alta demanda. Sin embargo, también aceptamos llegadas sin reserva sujetas a disponibilidad del taller.</p>
+            <p>Puedes encontrarnos directamente en Google Maps buscando "Optimus Cars SPA" y activando la navegación GPS hasta nuestra dirección. También puedes copiar nuestro enlace de Google Maps disponible en la sección de ubicación de esta misma página para abrir la aplicación con nuestra ubicación precargada.</p>
+            <p>Contamos con estacionamiento disponible para nuestros clientes dentro del recinto, para que puedas dejar tu vehículo con total tranquilidad mientras realizamos el servicio solicitado.</p>
+          </div>
         </details>
         <details class="neon-glow-card rounded-xl overflow-hidden group">
           <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-            <span class="text-sm font-semibold text-white pr-4">¿Cómo puedo agendar una cita?</span>
+            <span class="text-sm font-semibold text-white pr-4">¿Cómo puedo agendar una cita y cuánto tiempo toma cada servicio?</span>
             <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Puedes agendar por <strong class="text-neutral-200">WhatsApp al +56 9 4539 8710</strong>. Envía el servicio que necesitas, la marca y modelo de tu vehículo, y tu día y horario preferido.</div>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Agendar una cita en Optimus Cars SPA es muy sencillo y rápido. Puedes hacerlo directamente a través de <strong class="text-neutral-200">WhatsApp al número +56 9 4539 8710</strong>, donde nuestro equipo te responderá en minutos. Solo necesitas indicarnos el servicio que requieres, la marca y modelo de tu vehículo, y tu día y horario preferido para visitarnos.</p>
+            <p>En cuanto a la duración de los servicios, esta varía según la complejidad del trabajo solicitado. Un <strong class="text-neutral-200">lavado premium a mano</strong> tiene una duración aproximada de 45 a 90 minutos, dependiendo del tamaño del vehículo y el nivel de detalle requerido. El <strong class="text-neutral-200">pulido profesional con sellado cerámico</strong> puede tomar entre 3 y 6 horas, ya que implica un proceso minucioso de corrección de pintura, abrillantado y aplicación de la capa protectora cerámica.</p>
+            <p>La <strong class="text-neutral-200">instalación de láminas de seguridad o polarizado</strong> generalmente toma entre 2 y 4 horas, dependiendo de la cantidad de vidrios a trabajar y el tipo de lámina seleccionada. El <strong class="text-neutral-200">wrapping completo</strong> es uno de los servicios más extensos y puede requerir de 2 a 4 días hábiles, ya que implica la preparación minuciosa de cada superficie y la aplicación del vinilo con precisión milimétrica.</p>
+            <p>Para servicios como la <strong class="text-neutral-200">pintura de llantas y calipers</strong> o el <strong class="text-neutral-200">pulido de focos</strong>, el tiempo estimado es de 2 a 4 horas. La <strong class="text-neutral-200">pintura de piezas automotrices</strong> depende de la cantidad de piezas y la complejidad del color a igualar, pudiendo tomar desde unas horas hasta un par de días si se requiere trabajo de chapa.</p>
+            <p>Nuestro equipo siempre te informará el tiempo estimado al momento de confirmar tu cita, para que puedas planificar tu día con anticipación. También ofrecemos el servicio de coordinación para que puedas retirar tu auto en el horario que más te convenga una vez que el trabajo esté terminado.</p>
+            <p>Recuerda que todos nuestros servicios se realizan 100% en nuestro taller ubicado en Eduardo Matte 1998, Santiago. No trabajamos a domicilio, lo que nos permite mantener el control de calidad y contar con todos los equipos profesionales necesarios para un resultado de primer nivel.</p>
+          </div>
         </details>
         <details class="neon-glow-card rounded-xl overflow-hidden group">
           <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-            <span class="text-sm font-semibold text-white pr-4">¿Qué métodos de pago aceptan?</span>
+            <span class="text-sm font-semibold text-white pr-4">¿Qué métodos de pago aceptan y hay alguna forma de financiamiento?</span>
             <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Aceptamos <strong class="text-neutral-200">efectivo, transferencia bancaria y tarjeta</strong>.</div>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>En Optimus Cars SPA entendemos que la comodidad al momento de pagar es fundamental por eso ofrecemos múltiples opciones para que puedas elegir la que mejor se adapte a tus necesidades. Aceptamos <strong class="text-neutral-200">efectivo</strong> como forma de pago tradicional, ideal para quienes prefieren transacciones en dinero en efectivo.</p>
+            <p>También aceptamos <strong class="text-neutral-200">transferencia bancaria</strong>, lo que te permite realizar el pago de forma rápida y segura desde la aplicación de tu banco. Para transferencias, te proporcionaremos nuestros datos bancarios al momento de confirmar el servicio y podrás realizar el pago antes o al momento de retirar tu vehículo.</p>
+            <p>Adicionalmente, aceptamos <strong class="text-neutral-200">tarjetas de débito y crédito</strong> (Visa, Mastercard, American Express y otras), lo que te da la flexibilidad de pagar con tu plástico preferido. Las transacciones con tarjeta se procesan de forma segura en nuestro punto de venta físico dentro del taller.</p>
+            <p>Si el servicio que requieres tiene un valor elevado, como un wrapping completo o un detailing integral con sellado cerámico, podemos coordinar una forma de <strong class="text-neutral-200">pago parcial o abono anticipado</strong> para que puedas dividir el monto total. Esto se acuerda directamente con nuestro equipo por WhatsApp al momento de agendar tu cita, y siempre buscamos la mejor alternativa para que puedas acceder a todos nuestros servicios sin inconvenientes.</p>
+            <p>Te entregamos siempre un comprobante de pago o boleta por cada servicio realizado, para tu respaldo y tranquilidad. Nuestros precios son transparentes y sin costos ocultos; la cotización que te entregamos por WhatsApp es el precio final que pagarás por el servicio acordado.</p>
+          </div>
         </details>
         <details class="neon-glow-card rounded-xl overflow-hidden group">
           <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-            <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad tienen garantía?</span>
+            <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad tienen garantía y qué cubre exactamente?</span>
             <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Sí, nuestras láminas de seguridad cuentan con <strong class="text-neutral-200">hasta 10 años de garantía</strong> que cubre defectos de fabricación, decoloración, burbujas y desprendimiento.</div>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Sí, nuestras láminas de seguridad cuentan con una de las mejores garantías del mercado. Ofrecemos <strong class="text-neutral-200">hasta 10 años de garantía</strong> en nuestras láminas de seguridad de alto micraje, lo que respalda la calidad del producto y la experticia de nuestra instalación profesional.</p>
+            <p>La garantía cubre específicamente <strong class="text-neutral-200">defectos de fabricación</strong> como burbujas, decoloración prematura, desprendimiento del film y alteraciones en la adhesión del material al vidrio. Estos son problemas que pueden presentarse con láminas de baja calidad o instalaciones deficientes, pero con nuestro producto premium y equipo certificado, las probabilidades son mínimas.</p>
+            <p>Es importante tener en cuenta que la garantía <strong class="text-neutral-200">no cubre daños causados por impactos fuertes</strong> tales como golpes directos con objetos contundentes, accidentes de tránsito o actos vandálicos que superen la capacidad de retención de la lámina. La función de la lámina de seguridad es retardar el ingreso y contener los cristales en caso de rotura, protegiendo a los ocupantes del vehículo.</p>
+            <p>Nuestras láminas cumplen con las normativas chilenas vigentes para polarizado vehicular, lo que significa que el nivel de oscurecimiento se encuentra dentro de los porcentajes legales permitidos. Esto te evita problemas con controles de Carabineros y garantiza que tu vehículo cumple con la regulación de tránsito.</p>
+            <p>Trabajamos con láminas de marcas reconocidas a nivel mundial que cuentan con certificaciones internacionales de calidad, resistencia al impacto y filtrado UV. Al instalar nuestras láminas, no solo proteges el interior de tu vehículo de los rayos ultravioleta (protegiendo tapicería, tablero y piel de los asientos), sino que también reduces la temperatura interior y aumentas la privacidad de los ocupantes.</p>
+            <p>Al momento de la instalación te entregamos un <strong class="text-neutral-200">certificado de garantía</strong> físico con la fecha de instalación, el tipo de lámina utilizada y el plazo de cobertura. Este documento es tu respaldo oficial ante cualquier eventualidad y debes conservarlo junto con la documentación de tu vehículo.</p>
+          </div>
         </details>
         <details class="neon-glow-card rounded-xl overflow-hidden group">
           <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-            <span class="text-sm font-semibold text-white pr-4">¿Atienden mi comuna dentro de Santiago?</span>
+            <span class="text-sm font-semibold text-white pr-4">¿Atienden mi comuna y cómo funciona el servicio de recogida o entrega?</span>
             <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Recibimos vehículos de las <strong class="text-neutral-200">52 comunas de la Región Metropolitana</strong>. Visita nuestra sección de comunas para encontrar información específica de tu zona.</div>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>En Optimus Cars SPA <strong class="text-neutral-200">recibimos vehículos de las 52 comunas de la Región Metropolitana</strong>. Nuestro taller está ubicado en una ubicación céntrica de Santiago, en Eduardo Matte 1998, lo que facilita el acceso desde cualquier punto de la capital ya sea en vehículo propio, en transporte público (metro y buses) o a través de aplicaciones de movilidad.</p>
+            <p>Para los servicios de <strong class="text-neutral-200">autolavado, detailing, pulido, polarizado, láminas de seguridad, wrapping y pintura de piezas</strong>, el vehículo debe ser traído a nuestro taller. No ofrecemos servicio a domicilio para estos trabajos, ya que requieren de equipos especializados, productos profesionales y condiciones controladas de temperatura e iluminación que solo podemos garantizar en nuestras instalaciones.</p>
+            <p>El proceso es muy sencillo: agendamos tu cita por WhatsApp, llegas con tu vehículo al horario acordado, lo dejas en nuestro taller y te coordinamos para que lo retires una vez que el servicio esté terminado. Si el servicio toma varias horas o más de un día, te iremos informando del avance por WhatsApp para que estés siempre al tanto.</p>
+            <p>Para clientes de comunas lejanas como <strong class="text-neutral-200">Puente Alto, San Bernardo, Maipú, Quilicura o Colina</strong>, recomendamos coordinar el traslado del vehículo en la mañana y retirarlo al finalizar el día, o dejarlo un día completo para servicios extensos como wrapping o sellado cerámico completo. Nuestro horario extendido de lunes a viernes hasta las 19:00 horas facilita el retiro para quienes trabajan.</p>
+            <p>Si necesitas que alguien más traiga o retire tu vehículo, no hay problema. Solo necesitamos que nos confirmen por WhatsApp el nombre de la persona autorizada. De igual forma, si vienes en aplicación de transporte (Uber, Cabify, DiDi), puedes pedir que te dejen directamente en nuestro taller y coordinamos tu regreso de la misma manera.</p>
+            <p>Para cada comuna de la Región Metropolitana tenemos una página dedicada en nuestro sitio web con información específica sobre los servicios disponibles, rutas de acceso sugeridas y datos de contacto personalizados. Puedes buscar tu comuna en la sección de cobertura disponible en el menú de navegación de esta página.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿Qué diferencia hay entre pulido, sellado cerámico y cuándo conviene cada uno?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Es una consulta muy frecuente y es importante entender las diferencias para elegir el servicio adecuado para tu vehículo. El <strong class="text-neutral-200">pulido</strong> es un proceso de corrección de la pintura que consiste en eliminar imperfecciones superficiales como micro-rayas (swirls), marcas de lavado incorrecto, rayones leves y opacidad causada por la exposición solar.</p>
+            <p>El pulido se realiza con máquinas pulidoras profesionales y compuestos abrasivos de diferentes grados, desde cortes más agresivos para rayones profundos hasta pulidos de acabado fino para un brillo espejo. El resultado es una pintura libre de defectos visibles, restaurando el color y la profundidad originales de la fábrica. Es el servicio ideal si tu pintura se ve opaca, rayada o sin vida.</p>
+            <p>El <strong class="text-neutral-200">sellado cerámico</strong>, por su parte, no corrige imperfecciones sino que crea una capa protectora transparente sobre la pintura. Está compuesto por nanopartículas de dióxido de silicio (SiO2) que se adhieren químicamente a la superficie, formando un escudo hidrofóbico y oleofóbico extremadamente duradero. Esto significa que el agua y la suciedad resbalan fácilmente, facilitando el lavado y protegiendo contra rayos UV, contaminación ambiental y ácidos.</p>
+            <p>Lo ideal es combinar ambos servicios: <strong class="text-neutral-200">primero un pulido para corregir la pintura</strong> y dejarla perfecta, y luego <strong class="text-neutral-200">aplicar el sellado cerámico</strong> sobre esa superficie corregida para protegerla y mantener el brillo por mucho más tiempo. En Optimus Cars SPA ofrecemos paquetes combinados de pulido + cerámico con un precio especial.</p>
+            <p>El sellado cerámico tiene una duración de entre 6 meses y 2 años, dependiendo del tipo de cerámica aplicada (cuarzo, nano-cerámica o cerámica de alto rendimiento) y del mantenimiento que se le dé al vehículo. Nosotros recomendamos reaplicaciones anuales para mantener la máxima protección.</p>
+            <p>Si tu vehículo es nuevo o tiene la pintura en excelente estado, puedes aplicar directamente el sellado cerámico sin necesidad de pulido previo. En cambio, si la pintura presenta rayones, marcas o desgaste visible, te recomendamos el pulido primero para obtener el mejor resultado posible. Contáctanos por WhatsApp con fotos de tu vehículo y te asesoramos sin compromiso sobre qué servicio es el más indicado.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿Qué es el wrapping y cuánto dura? ¿Daña la pintura original?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>El <strong class="text-neutral-200">wrapping</strong> es la técnica de recubrir total o parcialmente la carrocería de un vehículo con láminas de vinilo de alta calidad. Permite cambiar completamente el color del auto, proteger la pintura original o crear diseños personalizados sin necesidad de repintar, lo que es mucho más económico y reversible que una pintura completa.</p>
+            <p>En Optimus Cars SPA trabajamos con vinilos de marcas premium como 3M, Avery Dennison y Oracal, que ofrecen acabados en mate, satinado, brillante, fibra de carbono, texturizados y efectos especiales. La duración del wrapping depende del tipo de vinilo y el cuidado, pero en general puede durar entre <strong class="text-neutral-200">3 y 7 años</strong> sin decolorarse ni perder adherencia.</p>
+            <p>Respecto a si daña la pintura original, la respuesta es <strong class="text-neutral-200">no, si se realiza correctamente</strong>. El vinilo actúa como una capa protectora que resiste rayones menores, piedras, radiación UV y contaminación ambiental. Cuando se retira el wrapping, la pintura original se encuentra en el mismo estado que el día en que se instaló, siempre y cuando la pintura base esté en buen condición al momento de la aplicación.</p>
+            <p>Es importante destacar que si la pintura original ya tiene daños previos como chipping, pintura reseca, retoques mal hechos o láminas de pintura que se están descascarando, al retirar el vinilo estos problemas podrían hacerse más evidentes. Por eso, en Optimus Cars evaluamos el estado de la pintura antes de instalar el wrapping y te informamos de cualquier condición que debas considerar.</p>
+            <p>El proceso de instalación incluye una limpieza profunda de la superficie, desengrase, preparación de los bordes y aplicación del vinilo con técnicas de estiramiento térmico y encapsulado para un acabado invisible. Un wrapping completo de un sedan toma aproximadamente 2 a 3 días, mientras que un SUV puede requerir 3 a 4 días.</p>
+            <p>Además del wrapping completo, ofrecemos opciones de <strong class="text-neutral-200">wrapping parcial</strong> para zonas específicas como el techo, capó, espejos, aletas o la parte inferior del parachoques. Estos permiten personalizar tu vehículo con un toque distinto a un costo menor y con una instalación más rápida.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿Qué incluye el lavado premium a mano y por qué es mejor que un lavado automático?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Nuestro <strong class="text-neutral-200">lavado premium a mano</strong> es un servicio integral que va mucho más allá de un simple lavado de autos. A diferencia de los lavados automáticos que usan cepillos giratorios abrasivos y detergentes genéricos, nuestro proceso es 100% manual utilizando productos de grado profesional, microfibras de alta calidad y técnicas especializadas para cada superficie del vehículo.</p>
+            <p>El servicio incluye: lavado exterior con <strong class="text-neutral-200">shampoo pH neutro</strong> que limpia sin alterar la protección de la pintura ni los sellantes aplicados; limpieza detallada de llantas con cepillos específicos para cada perfil y productos desengrasantes; aspirado profundo de habitáculo y maletera con equipos de alta succión; limpieza de tablero, consola, puertas y paneles con productos antimicrobianos; y acondicionamiento de plásticos exteriores e interiores para devolverles el color y la flexibilidad original.</p>
+            <p>La diferencia principal con un lavado automático es el <strong class="text-neutral-200">cuidado y la atención al detalle</strong>. Los cepillos de los túneles de lavado causan micro-rayas (swirls) en la pintura que con el tiempo opacan el color y generan un aspecto desgastado. Además, los detergentes usados en los lavados automáticos suelen ser muy agresivos, retirando cualquier protección previa como cera o sellado cerámico que tengas aplicado.</p>
+            <p>En nuestro lavado premium, cada zona del vehículo se trata con el producto y la técnica adecuados: las llantas se cepillan individualmente por dentro y por fuera, los intersticios de las molduras se limpian con pinceles de cerdas suaves, los vidrios se limpian con limpiacristales profesionales que no dejan residuos, y los tapizados se tratan según su material (cuero, tela, alcántara) con productos específicos que nutren y protegen la fibra.</p>
+            <p>Para vehículos de alta gama como BMW, Mercedes-Benz, Porsche, Audi, Lexus, entre otros, este nivel de cuidado es especialmente importante. Un lavado inadecuado puede depreciar la apariencia y el valor del vehículo, mientras que un mantenimiento regular con lavado profesional preserva la pintura, los materiales interiores y el valor de reventa del auto a largo plazo.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿Trabajan con todas las marcas de autos y modelos?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Sí, en Optimus Cars SPA <strong class="text-neutral-200">trabajamos con todas las marcas y modelos de vehículos</strong> disponibles en el mercado chileno. Nuestro equipo tiene experiencia trabajando con marcas de lujo como BMW, Mercedes-Benz, Audi, Porsche, Lexus, Volvo, Jaguar, Land Rover y Tesla, así como con marcas populares como Toyota, Hyundai, Kia, Chevrolet, Nissan, Peugeot, Renault y muchas más.</p>
+            <p>Cada marca y modelo puede tener particularidades específicas en sus materiales, pinturas, sistemas electrónicos y componentes que requieren un conocimiento técnico especializado. Por ejemplo, los vehículos Tesla requieren precauciones adicionales con los sistemas eléctricos al realizar lavados, los BMW negros necesitan productos específicos para mantener el brillo profundo del pintura, y los vehículos con pintura cerámica de fábrica requieren técnicas de pulido diferentes a los de pintura metalizada convencional.</p>
+            <p>En nuestro sitio web tenemos <strong class="text-neutral-200">páginas dedicadas para 20 marcas principales</strong> donde puedes encontrar información específica sobre los servicios que ofrecemos para tu marca, fotos de trabajos realizados en vehículos similares al tuyo, y recomendaciones de mantenimiento personalizadas. Puedes acceder a estas páginas desde la sección de marcas disponible en el menú de navegación.</p>
+            <p>Para modelos específicos como SUVs, camionetas, vans, vehículos deportivos o autos compactos, ajustamos nuestra metodología de trabajo para adaptarnos a las dimensiones, formas y características de cada tipo de vehículo. Nuestro taller está equipado para manejar desde autos compactos hasta SUVs de gran tamaño sin inconvenientes.</p>
+            <p>Si tienes un vehículo importado, clásico o de una marca menos común, no dudes en consultarnos. Nuestro equipo tiene experiencia con una amplia variedad de vehículos y siempre investigamos las particularidades de cada modelo antes de realizar cualquier servicio para garantizar el mejor resultado posible.</p>
+            <p>Te invitamos a enviarnos fotos de tu vehículo por WhatsApp junto con el servicio que necesitas, y te entregaremos una cotización personalizada y precisa basada en las características específicas de tu auto.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿Qué servicios de seguridad vehicular ofrecen y cuáles son los más recomendados?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>En Optimus Cars SPA ofrecemos una línea completa de servicios de seguridad vehicular para proteger tu inversión y la tranquilidad de tu familia. Contamos con instalación profesional de <strong class="text-neutral-200">alarmas premium con corte de corriente</strong>, que son el primer nivel de protección activa contra robos y cuentan con sensores de impacto, apertura de puertas, movimiento interior y sirena de alta potencia.</p>
+            <p>Uno de los servicios más demandados es la instalación de <strong class="text-neutral-200">sistemas GPS de rastreo en tiempo real</strong>. Estos dispositivos te permiten monitorear la ubicación de tu vehículo las 24 horas del día desde una aplicación en tu celular, configurar geocercas (alertas cuando el auto sale o entra de una zona definida), revisar el historial de recorridos, y recibir notificaciones inmediatas en caso de movimiento no autorizado o desconexión del sistema.</p>
+            <p>El <strong class="text-neutral-200">inmovilizador</strong> es otro sistema de seguridad altamente efectivo que impide el arranque del motor sin la autorización correspondiente. Funciona mediante un chip o tarjeta que debe estar presente para que el vehículo pueda encenderse, lo que dificulta significativamente el robo del auto incluso si el delincuente logra acceder al interior del habitáculo.</p>
+            <p>Complementariamente, instalamos <strong class="text-neutral-200">cámaras de tablero (dashcams)</strong> que graban en video lo que ocurre dentro y fuera del vehículo mientras circulas o cuando está estacionado. Estas cámaras son fundamentales como evidencia en caso de accidentes, robos o vandalismo, y algunos modelos incluyen modo de estacionamiento con detección de movimiento que activa la grabación automáticamente.</p>
+            <p>También ofrecemos <strong class="text-neutral-200">sensores de retroceso</strong> que emiten señales auditivas y visuales para facilitar el estacionamiento y evitar colisiones al retroceder, y <strong class="text-neutral-200">láminas de seguridad</strong> que protegen los vidrios contra impactos, roturas y robos, además de brindar protección UV y mayor privacidad para los ocupantes.</p>
+            <p>La combinación más recomendada por nuestro equipo es <strong class="text-neutral-200">alarma + GPS + inmovilizador + láminas de seguridad</strong>, ya que crea múltiples capas de protección que disuaden y dificultan el robo del vehículo. Contáctanos por WhatsApp y te asesoramos sobre la mejor combinación de seguridad para tu vehículo y presupuesto.</p>
+          </div>
+        </details>
+        <details class="neon-glow-card rounded-xl overflow-hidden group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-white pr-4">¿El pulido de focos realmente funciona y cuánto tiempo dura el resultado?</span>
+            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+            <p>Sí, el <strong class="text-neutral-200">pulido de focos y restauración óptica</strong> es uno de los servicios con mayor impacto visual y funcional que ofrecemos. Con el tiempo, los focos y ópticas de los vehículos se amarillean y se opacan debido a la exposición constante a los rayos UV del sol, la lluvia ácida, el smog y los cambios de temperatura. Esto no solo afecta la estética del auto, sino que <strong class="text-neutral-200">reduce significativamente la potencia lumínica</strong> de los faros, comprometiendo la seguridad al conducir de noche.</p>
+            <p>Nuestro proceso de restauración comienza con un diagnóstico del estado de los focos para determinar el nivel de opacidad. Luego aplicamos un desengrase profundo para eliminar residuos de cera, grasa y contaminantes superficiales. A continuación realizamos un lijado progresivo con abrasivos de grano decreciente (desde grano grueso hasta grano ultrafino) para retirar la capa de policarbonato degradado y dejar una superficie lisa y uniforme.</p>
+            <p>Después del lijado, aplicamos un <strong class="text-neutral-200">pulido de acabado fino</strong> que devuelve la transparencia original del policarbonato, eliminando las micro-rayas dejadas por el lijado. Finalmente, protegemos la superficie restaurada con una <strong class="text-neutral-200">capa de sellador UV transparente</strong> que actúa como escudo contra los rayos solares y retrasa significativamente el proceso de amarillamiento futuro.</p>
+            <p>El resultado es inmediato y dramático: los focos recuperan su claridad original, la potencia lumínica se incrementa notablemente (puedes notar la diferencia al conducir de noche), y el aspecto frontal del vehículo se renova por completo. Es un servicio especialmente recomendado para vehículos con más de 3 años de antigüedad que no han tenido mantenimiento de sus ópticas.</p>
+            <p>La duración del resultado depende de las condiciones de exposición del vehículo, pero en general el efecto dura entre <strong class="text-neutral-200">6 meses y 2 años</strong>. Los vehículos que permanecen más tiempo a la intemperie o estacionados al sol directo pueden requerir una reaplicación más temprana. Para maximizar la duración, recomendamos estacionar bajo techo cuando sea posible y aplicar un limpiador de focos con protección UV cada pocos meses.</p>
+            <p>Es importante destacar que el pulido de focos se puede realizar múltiples veces a lo largo de la vida útil del vehículo, ya que siempre estamos retirando una capa microscópica de material. Solo en casos extremadamente avanzados donde el policarbonato está muy delgado o presenta fisuras internas, podría ser necesario reemplazar el foco completo, pero esto es excepcional y lo evaluamos antes de comenzar el servicio.</p>
+          </div>
         </details>
       </div>
     </div>
