@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Testimonials from '../components/Testimonials.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import { comunas } from '../data/comunas';
+
+const seoTitle = 'Detailing Premium, Polarizado & Autolavado en Santiago';
+const seoDescription = 'Optimus Cars SPA - El mejor centro de estética automotriz de Santiago. Detailing profesional, láminas de seguridad con 10 años de garantía, polarizado certificado y autolavado premium. Ubicados en Eduardo Matte, Santiago.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonical="/">
+  <Hero />
+  <Services />
+
+  <!-- Cobertura Section -->
+  <section class="py-20 lg:py-28 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
+          Cobertura
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Atendemos en toda la <span class="neon-text">Región Metropolitana</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Nuestro centro de estética automotriz en Eduardo Matte recibe vehículos de todas las comunas de Santiago. Busca la tuya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {comunas.map((c) => (
+          <a
+            href={`/comunas/${c.slug}`}
+            class="neon-border neon-border-hover rounded-xl px-4 py-3 text-sm font-medium text-neutral-300 hover:text-neon text-center transition-all duration-300 hover:bg-neon/5"
+          >
+            {c.nombre}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Marcas Section -->
+  <section class="py-20 lg:py-28 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
+          Marcas
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Especialistas en <span class="neon-text">todas las marcas</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Conocemos cada modelo y cada superficie. Tratamos tu vehículo con el protocolo específico que merece según su marca y tipo de pintura.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {[
+          { nombre: 'Chevrolet', slug: 'chevrolet' },
+          { nombre: 'Toyota', slug: 'toyota' },
+          { nombre: 'Suzuki', slug: 'suzuki' },
+          { nombre: 'Hyundai', slug: 'hyundai' },
+          { nombre: 'Kia', slug: 'kia' },
+          { nombre: 'Nissan', slug: 'nissan' },
+          { nombre: 'Mazda', slug: 'mazda' },
+          { nombre: 'Honda', slug: 'honda' },
+          { nombre: 'Volkswagen', slug: 'volkswagen' },
+          { nombre: 'BMW', slug: 'bmw' },
+          { nombre: 'Mercedes-Benz', slug: 'mercedes-benz' },
+          { nombre: 'Audi', slug: 'audi' },
+          { nombre: 'Ford', slug: 'ford' },
+          { nombre: 'Peugeot', slug: 'peugeot' },
+          { nombre: 'Renault', slug: 'renault' },
+          { nombre: 'Subaru', slug: 'subaru' },
+          { nombre: 'Mitsubishi', slug: 'mitsubishi' },
+          { nombre: 'Jeep', slug: 'jeep' },
+          { nombre: 'Lexus', slug: 'lexus' },
+          { nombre: 'Porsche', slug: 'porsche' },
+        ].map((marca) => (
+          <a
+            href={`/vehiculos/${marca.slug}`}
+            class="neon-glow-card rounded-xl px-5 py-4 text-center group"
+          >
+            <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">
+              {marca.nombre}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+  <WhatsAppCTA />
+</BaseLayout>

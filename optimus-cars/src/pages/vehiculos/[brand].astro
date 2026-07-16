@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { marcas } from '../../data/marcas';
+
+export function getStaticPaths() {
+  return marcas.map((m) => ({
+    params: { brand: m.slug },
+    props: { marca: m },
+  }));
+}
+
+const { marca } = Astro.props;
+const brandSlug = marca.slug;
+
+const title = `Detailing y Protección para ${marca.nombre} en Santiago`;
+const description = `Especialistas en estética y protección para tu ${marca.nombre}. Detailing profesional, polarizado con 10 años de garantía y lavado premium en Santiago.`;
+
+const marcaSchema = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": `Optimus Cars SPA - Detailing ${marca.nombre}`,
+  "image": "https://optimuscars.cl/imagen/logo.jpeg",
+  "url": `https://optimuscars.cl/vehiculos/${brandSlug}`,
+  "telephone": import.meta.env.PUBLIC_PHONE || "+56912345678",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Eduardo Matte",
+    "addressLocality": "Santiago",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "387"
+  }
+};
+
+const otherMarcas = marcas.filter(m => m.slug !== marca.slug).slice(0, 8);
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56912345678';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/vehiculos/${brandSlug}`}
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+  schema={marcaSchema}
+>
+  <!-- Hero Marca -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden carbon-texture">
+    <div class="absolute top-20 left-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">{marca.nombre}</li>
+        </ol>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+          <svg class="w-3.5 h-3.5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+          </svg>
+          <span class="text-xs font-semibold tracking-wider text-neon uppercase">{marca.nombre} Specialists</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-6">
+          Detailing Premium para <span class="neon-text">{marca.nombre}</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-neutral-400 max-w-xl leading-relaxed mb-8">
+          En <strong class="text-white">Optimus Cars SPA</strong> somos especialistas en estética automotriz para vehículos
+          <strong class="text-white">{marca.nombre}</strong>. Conocemos cada modelo, cada tipo de pintura y cada superficie para
+          entregar el tratamiento perfecto. Detailing profesional, polarizado certificado y láminas de seguridad con garantía de 10 años.
+        </p>
+
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} y quiero información sobre detailing y protección.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-neon text-sm inline-flex"
+        >
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Cotizar mi {marca.nombre}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modelos -->
+  <section class="py-20 lg:py-28 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Modelos <span class="neon-text">{marca.nombre}</span> que tratamos
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Nuestro equipo domina las particularidades de cada modelo {marca.nombre}. Desde autos compactos hasta SUV premium, cada vehículo recibe un protocolo de trabajo personalizado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        {marca.modelos.map((modelo: string) => (
+          <div class="neon-glow-card rounded-xl px-5 py-4 text-center group">
+            <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">
+              {marca.nombre} {modelo}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios para la marca -->
+  <section class="py-20 lg:py-28 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Servicios de detailing para <span class="neon-text">{marca.nombre}</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Cada servicio está adaptado a las necesidades específicas de tu vehículo {marca.nombre}, utilizando productos y técnicas que respetan los materiales de fábrica.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            title: 'Detailing Completo',
+            description: `Corrección de pintura específica para la cabina de ${marca.nombre}. Eliminamos marcas de remolino, rayaduras superficiales y hologramas utilizando abrasivos de última generación, respetando el espesor de pintura original de fábrica.`,
+          },
+          {
+            title: 'Polarizado Certificado',
+            description: `Instalamos láminas de polarizado de grado automotriz adaptadas a las curvas de los vidrios de tu ${marca.nombre}. Rechazo de calor superior, protección UV del 99% y acabado invisible que mantiene la estética original del vehículo.`,
+          },
+          {
+            title: 'Láminas de Seguridad',
+            description: `Protección anti-impacto para tu ${marca.nombre} con láminas de seguridad de alta resistencia. En caso de rotura, los fragmentos de vidrio permanecen adheridos a la lámina, protegiendo a los ocupantes. Garantía de 10 años.`,
+          },
+          {
+            title: 'Ceramic Coating',
+            description: `Recubrimiento cerámico nanotecnológico para ${marca.nombre} que crea una barrera de protección semi-permanente. Repela agua, polvo y contaminantes, manteniendo el brillo y la profundidad de color de la pintura por años.`,
+          },
+          {
+            title: 'Tratamiento Interior',
+            description: `Limpieza profunda y protección de los materiales interiores de tu ${marca.nombre}. Tratamiento específico para tapicería de tela, cuero, alcántara o vinilo según el equipamiento de fábrica de tu modelo.`,
+          },
+          {
+            title: 'Pulido de Faros',
+            description: `Restauración de faros empañados o amarillentos en vehículos ${marca.nombre}. Devolvemos la transparencia y luminosidad original a los faros delanteros y traseros, mejorando tanto la estética como la seguridad nocturna.`,
+          },
+        ].map((service: { title: string; description: string }) => (
+          <article class="neon-glow-card rounded-2xl p-8">
+            <h3 class="text-lg font-bold text-white mb-3">{service.title}</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">{service.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 lg:py-28 bg-neutral-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-black tracking-tight text-white mb-12 text-center">
+        Preguntas frecuentes sobre <span class="neon-text">{marca.nombre}</span>
+      </h2>
+
+      <div class="space-y-4">
+        {[
+          {
+            q: `¿Cuánto cuesta el detailing para un ${marca.nombre}?`,
+            a: `El valor del detailing para tu ${marca.nombre} depende del modelo, el estado de la pintura y los servicios que necesites. Te invitamos a enviarnos fotos de tu vehículo por WhatsApp para recibir una cotización personalizada y sin compromiso.`,
+          },
+          {
+            q: `¿Trabajan con todos los modelos ${marca.nombre}?`,
+            a: `Sí, nuestro equipo tiene experiencia con todos los modelos ${marca.nombre}: ${marca.modelos.slice(0, 4).join(', ')} y más. Cada vehículo recibe un protocolo adaptado a su tipo de pintura y materiales interiores.`,
+          },
+          {
+            q: `¿Cuánto demora un polarizado en un ${marca.nombre}?`,
+            a: `La instalación del polarizado para un ${marca.nombre} toma entre 2 y 4 horas dependiendo del modelo y la cantidad de vidrios. Trabajamos con láminas de primera calidad con 10 años de garantía.`,
+          },
+          {
+            q: `¿El ceramic coating daña la pintura de mi ${marca.nombre}?`,
+            a: `No. El ceramic coating que utilizamos en Optimus Cars SPA es completamente seguro para todas las pinturas ${marca.nombre}. De hecho, protege la pintura original creando una barrera contra contaminantes, rayos UV y rayaduras menores.`,
+          },
+        ].map((faq: { q: string; a: string }) => (
+          <details class="neon-glow-card rounded-xl overflow-hidden group">
+            <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+              <span class="text-sm font-semibold text-white pr-4">{faq.q}</span>
+              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-6 pb-6 text-sm text-neutral-400 leading-relaxed">
+              {faq.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links - Otras marcas -->
+  <section class="py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-white mb-6">También somos especialistas en</h2>
+      <div class="flex flex-wrap gap-3">
+        {otherMarcas.map((m: typeof marcas[0]) => (
+          <a href={`/vehiculos/${m.slug}`} class="px-4 py-2 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/30 hover:text-neon hover:bg-neon/5 transition-all duration-200">
+            {m.nombre}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>

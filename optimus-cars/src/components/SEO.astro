@@ -1,0 +1,104 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  geoPlacename?: string;
+  geoLat?: string;
+  geoLng?: string;
+  noindex?: boolean;
+  schema?: object;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/imagen/banner.jpeg',
+  geoPlacename,
+  geoLat,
+  geoLng,
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const siteUrl = 'https://optimuscars.cl';
+const canonicalURL = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
+const fullTitle = `${title} | Optimus Cars SPA`;
+---
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/jpeg" href="/imagen/icon.jpeg" />
+<link rel="apple-touch-icon" href="/imagen/icon.jpeg" />
+<meta name="theme-color" content="#000000" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={`${siteUrl}${ogImage}`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="es_CL" />
+<meta property="og:site_name" content="Optimus Cars SPA" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
+
+<!-- GEO Meta Tags -->
+{geoPlacename && <meta name="geo.region" content="CL-RM" />}
+{geoPlacename && <meta name="geo.placename" content={geoPlacename} />}
+{geoLat && <meta name="geo.position" content={`${geoLat};${geoLng}`} />}
+{geoLat && <meta name="ICBM" content={`${geoLat}, ${geoLng}`} />}
+
+<!-- LocalBusiness Schema -->
+{!schema && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Optimus Cars SPA",
+    "image": "https://optimuscars.cl/imagen/logo.jpeg",
+    "url": "https://optimuscars.cl",
+    "telephone": import.meta.env.PUBLIC_PHONE || "+56912345678",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Eduardo Matte",
+      "addressLocality": "Santiago",
+      "addressRegion": "Región Metropolitana",
+      "postalCode": "8320000",
+      "addressCountry": "CL"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -33.4489,
+      "longitude": -70.6693
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    },
+    "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "387"
+    }
+  })} />
+)}
+
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

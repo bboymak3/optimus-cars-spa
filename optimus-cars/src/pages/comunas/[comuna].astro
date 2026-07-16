@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { comunas } from '../../data/comunas';
+
+export function getStaticPaths() {
+  return comunas.map((c) => ({
+    params: { comuna: c.slug },
+    props: { comuna: c },
+  }));
+}
+
+const { comuna } = Astro.props;
+
+const title = `Detailing, Autolavado y Polarizado en ${comuna.nombre}`;
+const description = `¡El mejor detailing, autolavado premium y láminas de seguridad en ${comuna.nombre}! Visítanos en Santiago o agenda tu cita en Optimus Cars SPA.`;
+
+const comunaSchema = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": `Optimus Cars SPA - Detailing en ${comuna.nombre}`,
+  "image": "https://optimuscars.cl/imagen/logo.jpeg",
+  "url": `https://optimuscars.cl/comunas/${comuna.slug}`,
+  "telephone": import.meta.env.PUBLIC_PHONE || "+56912345678",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Eduardo Matte",
+    "addressLocality": "Santiago",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": `${comuna.nombre}, Santiago`,
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": parseFloat(comuna.lat),
+      "longitude": parseFloat(comuna.lng),
+    },
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "387"
+  }
+};
+
+// Other comunas for internal linking
+const nearbyComunas = comunas.filter(c => c.slug !== comuna.slug).slice(0, 12);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/comunas/${comuna.slug}`}
+  geoPlacename={`${comuna.nombre}, Santiago`}
+  geoLat={comuna.lat}
+  geoLng={comuna.lng}
+  schema={comunaSchema}
+>
+  <!-- Hero Comuna -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li><a href="/#servicios" class="hover:text-neon transition-colors">Servicios</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">{comuna.nombre}</li>
+        </ol>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+          <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+          <span class="text-xs font-semibold tracking-wider text-neon uppercase">Serving {comuna.nombre}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-6">
+          ¿Buscas el mejor <span class="neon-text">detailing en {comuna.nombre}</span>?
+        </h1>
+
+        <p class="text-lg sm:text-xl text-neutral-400 max-w-xl leading-relaxed mb-8">
+          En <strong class="text-white">Optimus Cars SPA</strong> recibimos vehículos de toda la Región Metropolitana.
+          Si estás en <strong class="text-white">{comuna.nombre}</strong>, tienes acceso al mejor centro de
+          estética automotriz de Santiago: detailing premium, autolavado profesional, polarizado certificado y láminas de seguridad con 10 años de garantía.
+        </p>
+
+        <a
+          href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56912345678'}?text=${encodeURIComponent(`Hola! Soy de ${comuna.nombre} y quiero agendar una hora para mi auto.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-neon text-sm inline-flex"
+        >
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Cita desde {comuna.nombre}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios Section for Comuna -->
+  <section class="py-20 lg:py-28 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Nuestros servicios disponibles para <span class="neon-text">{comuna.nombre}</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Clientes de {comuna.nombre} confían en nosotros para mantener sus vehículos impecables. Estos son nuestros servicios más solicitados.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="neon-glow-card rounded-2xl p-8">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 mb-5">
+            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Detailing Premium en {comuna.nombre}</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+            El detailing profesional más completo de la Región Metropolitana. Nuestro equipo especializado realiza corrección de pintura, pulido multi-etapa y aplicación de ceramic coating nanotecnológico. Clientes de {comuna.nombre} nos eligen por nuestros resultados excepcionales y atención personalizada que respalda cada servicio con garantía escrita.
+          </p>
+          <p class="text-neutral-500 text-xs">
+            <strong class="text-neutral-400">Palabras clave:</strong> detailing auto {comuna.nombre}, car wash premium, estética automotriz Santiago
+          </p>
+        </article>
+
+        <article class="neon-glow-card rounded-2xl p-8">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 mb-5">
+            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Polarizado y Láminas de Seguridad en {comuna.nombre}</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+            Protege tu vehículo y a tu familia con nuestras láminas de seguridad de grado automotriz. Ofrecemos rechazo de calor superior, protección UV del 99% y 10 años de garantía en toda la línea. Instalación certificada por técnicos con experiencia comprobada en todo tipo de vehículos, desde autos compactos hasta SUV y camionetas.
+          </p>
+          <p class="text-neutral-500 text-xs">
+            <strong class="text-neutral-400">Palabras clave:</strong> polarizado {comuna.nombre}, láminas de seguridad, protección UV automotriz
+          </p>
+        </article>
+
+        <article class="neon-glow-card rounded-2xl p-8">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 mb-5">
+            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-6.75 7.5-6.75 11.25a6.75 6.75 0 0013.5 0C18.75 9.75 12 2.25 12 2.25z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Autolavado Premium en {comuna.nombre}</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+            Mucho más que un car wash. Nuestro autolavado premium incluye lavado exterior con espuma activa, limpieza de llantas, encerado con cera de carnaúba y tratamiento de plásticos. En el interior realizamos aspirado profundo, limpieza de tablero, vidrios cristalinos y aromatización. Tu auto saldrá reluciente desde {comuna.nombre}.
+          </p>
+          <p class="text-neutral-500 text-xs">
+            <strong class="text-neutral-400">Palabras clave:</strong> autolavado {comuna.nombre}, car wash Santiago, lavado de autos premium
+          </p>
+        </article>
+
+        <article class="neon-glow-card rounded-2xl p-8">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 mb-5">
+            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Ceramic Coating para clientes de {comuna.nombre}</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+            El recubrimiento cerámico más avanzado del mercado chileno. Nuestra fórmula nanotecnológica crea una capa de protección semi-permanente que repela agua, polvo y contaminantes. Ideal para mantener el brillo y la pintura de tu vehículo protegida durante años, incluso bajo las condiciones climáticas de Santiago.
+          </p>
+          <p class="text-neutral-500 text-xs">
+            <strong class="text-neutral-400">Palabras clave:</strong> ceramic coating Santiago, protección cerámica {comuna.nombre}, recubrimiento nano
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué elegirnos -->
+  <section class="py-20 lg:py-28 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-12 text-center">
+        ¿Por qué los de <span class="neon-text">{comuna.nombre}</span> nos eligen?
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { number: '4.9', label: 'Rating Google', desc: 'Más de 387 reseñas verificadas de 5 estrellas' },
+          { number: '10', label: 'Años Garantía', desc: 'Garantía escrita en láminas de seguridad y ceramic coating' },
+          { number: '52', label: 'Comunas RM', desc: 'Recibimos vehículos de toda la Región Metropolitana' },
+          { number: '+5K', label: 'Autos Procesados', desc: 'Experiencia comprobada en todo tipo de vehículos' },
+        ].map((stat) => (
+          <div class="neon-glow-card rounded-2xl p-6 text-center">
+            <div class="text-4xl font-black neon-text mb-2">{stat.number}</div>
+            <div class="text-sm font-bold text-white mb-1">{stat.label}</div>
+            <p class="text-xs text-neutral-500">{stat.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="py-16 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="neon-glow-card rounded-2xl p-8 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl lg:text-3xl font-black text-white mb-4">
+              Visítanos desde <span class="neon-text">{comuna.nombre}</span>
+            </h2>
+            <p class="text-neutral-400 mb-6 leading-relaxed">
+              Nuestro centro se ubica en <strong class="text-white">Eduardo Matte, Santiago</strong>, con fácil acceso desde cualquier punto de la Región Metropolitana.
+              Si resides en {comuna.nombre}, llegar a Optimus Cars SPA es rápido y directo. Agenda por WhatsApp y te indicamos la mejor ruta.
+            </p>
+            <div class="flex items-center gap-3 text-sm text-neutral-500">
+              <svg class="w-5 h-5 text-neon/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <span>Eduardo Matte, Santiago - Región Metropolitana, Chile</span>
+            </div>
+          </div>
+          <div class="aspect-video rounded-xl bg-neutral-900 flex items-center justify-center border border-neutral-800">
+            <div class="text-center">
+              <svg class="w-12 h-12 text-neon/30 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              <p class="text-sm text-neutral-600">Agenda por WhatsApp para recibir indicaciones exactas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links - Otras comunas -->
+  <section class="py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-white mb-6">También atendemos en otras comunas</h2>
+      <div class="flex flex-wrap gap-3">
+        {nearbyComunas.map((c) => (
+          <a href={`/comunas/${c.slug}`} class="px-4 py-2 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/30 hover:text-neon hover:bg-neon/5 transition-all duration-200">
+            {c.nombre}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>

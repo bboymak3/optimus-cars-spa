@@ -1,0 +1,89 @@
+---
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56912345678';
+const whatsappMessage = encodeURIComponent('Hola! Quiero información sobre los servicios de detailing para mi auto.');
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+  <!-- Background Image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/imagen/banner.jpeg"
+      alt="Optimus Cars SPA - Estética automotriz premium en Santiago"
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      width="1920"
+      height="1080"
+    />
+    <div class="hero-gradient absolute inset-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+  </div>
+
+  <!-- Floating Neon Orbs -->
+  <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-neon/5 rounded-full blur-3xl animate-float pointer-events-none"></div>
+  <div class="absolute bottom-1/4 left-1/6 w-64 h-64 bg-neon/8 rounded-full blur-3xl animate-float pointer-events-none" style="animation-delay: -3s;"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+    <div class="max-w-3xl">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5 backdrop-blur-sm">
+        <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+        <span class="text-xs font-semibold tracking-wider text-neon uppercase">Santiago de Chile</span>
+      </div>
+
+      <!-- H1 -->
+      <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.05] tracking-tight text-balance mb-6">
+        Detailing & Protección
+        <span class="block neon-text">Premium</span>
+        <span class="block text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-300 mt-2">
+          para tu Vehículo
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-neutral-400 max-w-xl leading-relaxed mb-8">
+        Autolavado profesional, <strong class="text-white">láminas de seguridad con 10 años de garantía</strong>,
+        polarizado certificado y ceramic coating. En <strong class="text-white">Optimus Cars SPA</strong> transformamos tu auto.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-12">
+        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Cita Ahora
+        </a>
+        <a href="#servicios" class="btn-neon-outline text-sm">
+          Ver Servicios
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+        </a>
+      </div>
+
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap gap-6 text-sm text-neutral-500">
+        <div class="flex items-center gap-2">
+          <div class="flex text-neon text-sm">
+            {'★★★★★'.split('').map(() => (<span>★</span>))}
+          </div>
+          <span>4.9/5 en Google</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-neon/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          <span>10 años garantía</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-neon/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span>52 comunas RM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+    <svg class="w-6 h-6 text-neon/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </div>
+</section>

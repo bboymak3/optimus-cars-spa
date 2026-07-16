@@ -1,0 +1,6 @@
+name = "optimus-cars-spa"
+compatibility_date = "2024-09-01"
+
+# Cloudflare Pages no requiere wrangler para sitios estáticos.
+# Este archivo es un placeholder para futura configuración SSR si se necesita.
+# El deploy estático se hace directamente desde el repo de GitHub.
