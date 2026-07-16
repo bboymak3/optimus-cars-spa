@@ -20,7 +20,7 @@ const comunaSchema = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   "name": `Optimus Cars SPA - Detailing en ${comuna.nombre}`,
-  "image": "https://optimuscars.cl/imagen/banner/logo.jpeg",
+  "image": "https://optimuscars.cl/imagen/banner/logo.webp",
   "url": `https://optimuscars.cl/comunas/${comuna.slug}`,
   "telephone": import.meta.env.PUBLIC_PHONE || "+56912345678",
   "address": {
@@ -121,7 +121,7 @@ const galeriaServicios = galeriaCategorias.map(cat => ({
   <section class="relative h-64 sm:h-80 lg:h-96 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <img
-        src="/imagen/banner/bannerprincipal.jpeg"
+        src="/imagen/banner/bannerprincipal.webp"
         alt={`Optimus Cars SPA - Detailing en ${comuna.nombre}`}
         class="w-full h-full object-cover"
         loading="eager"

@@ -28,12 +28,12 @@ const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${servic
 
 // Banner/poster mapping per service
 const bannerMap: Record<string, string> = {
-  'autolavado': '/imagen/banner/bannercarwash.jpeg',
-  'laminas-de-seguridad': '/imagen/banner/bannerlaminasdeseguridad.jpeg',
-  'pintura-de-llantas': '/imagen/banner/bannerllantas.jpeg',
-  'pulido-de-autos': '/imagen/banner/bannerpulido.jpeg',
-  'wrapping': '/imagen/banner/bannervinilos.jpeg',
-  'carroceria': '/imagen/banner/pinturadepiezas.jpeg',
+  'autolavado': '/imagen/banner/bannercarwash.webp',
+  'laminas-de-seguridad': '/imagen/banner/bannerlaminasdeseguridad.webp',
+  'pintura-de-llantas': '/imagen/banner/bannerllantas.webp',
+  'pulido-de-autos': '/imagen/banner/bannerpulido.webp',
+  'wrapping': '/imagen/banner/bannervinilos.webp',
+  'carroceria': '/imagen/banner/pinturadepiezas.webp',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
 ---

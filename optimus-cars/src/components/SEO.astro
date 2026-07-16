@@ -15,7 +15,7 @@ const {
   title,
   description,
   canonical,
-  ogImage = '/imagen/banner/og-image.jpg',
+  ogImage = '/imagen/banner/og-image.webp',
   geoPlacename,
   geoLat,
   geoLng,
@@ -39,8 +39,8 @@ const fullTitle = `${title} | Optimus Cars SPA`;
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Favicon -->
-<link rel="icon" type="image/jpeg" href="/imagen/banner/logo.jpeg" />
-<link rel="apple-touch-icon" href="/imagen/banner/logo.jpeg" />
+<link rel="icon" type="image/webp" href="/imagen/banner/logo.webp" />
+<link rel="apple-touch-icon" href="/imagen/banner/logo.webp" />
 <meta name="theme-color" content="#000000" />
 
 <!-- Open Graph / Facebook -->
@@ -73,7 +73,7 @@ const fullTitle = `${title} | Optimus Cars SPA`;
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": "Optimus Cars SPA",
-    "image": "https://optimuscars.cl/imagen/banner/logo.jpeg",
+    "image": "https://optimuscars.cl/imagen/banner/logo.webp",
     "url": "https://optimuscars.cl",
     "telephone": import.meta.env.PUBLIC_PHONE || "+56945398710",
     "address": {
