@@ -20,23 +20,25 @@ const navLinks = [
 <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b-2 border-white/60">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-24 lg:h-20">
-      <!-- Logo + Nombre (mobile: siempre visible) -->
-      <a href="/" class="flex items-center gap-2.5 group" aria-label="Optimus Cars SPA - Inicio">
-        <img
-          src="/imagen/banner/logo.jpeg"
-          alt="Optimus Cars SPA - Isologo"
-          width="44"
-          height="44"
-          class="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full object-cover ring-1 ring-neon/30 group-hover:ring-neon/60 transition-all duration-300"
-          loading="eager"
-        />
-        <div>
-          <span class="block text-sm sm:text-lg font-extrabold tracking-tight leading-tight">
-            <span class="text-white">Optimus</span> <span class="neon-text">Cars</span>
-          </span>
-          <span class="hidden sm:block text-[10px] font-medium tracking-[0.25em] text-neutral-500 uppercase -mt-0.5">Estética Automotriz Premium</span>
-        </div>
-      </a>
+      <!-- Logo + Nombre centrado y prominente -->
+      <div class="flex-1 flex items-center justify-center">
+        <a href="/" class="flex items-center gap-3 sm:gap-4 group" aria-label="Optimus Cars SPA - Inicio">
+          <img
+            src="/imagen/banner/logo.jpeg"
+            alt="Optimus Cars SPA - Isologo"
+            width="44"
+            height="44"
+            class="w-10 h-10 sm:w-12 sm:h-12 lg:w-11 lg:h-11 rounded-full object-cover ring-1 ring-neon/30 group-hover:ring-neon/60 transition-all duration-300"
+            loading="eager"
+          />
+          <div>
+            <span class="block text-lg sm:text-2xl lg:text-xl font-extrabold tracking-tight leading-tight">
+              <span class="text-white">Optimus</span> <span class="neon-text">Cars</span>
+            </span>
+            <span class="hidden sm:block text-[10px] sm:text-xs font-medium tracking-[0.25em] text-neutral-500 uppercase -mt-0.5">Estética Automotriz Premium</span>
+          </div>
+        </a>
+      </div>
 
       <!-- Desktop Nav -->
       <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
