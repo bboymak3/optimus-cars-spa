@@ -28,3 +28,27 @@ Stage Summary:
 - All SEO requirements met: dynamic meta descriptions, GEO tags per comuna, OG global banner, Schema.org LocalBusiness + areaServed
 - Note: File named [brand].astro instead of [marca].astro due to filesystem filter stripping [m prefix. URLs remain unchanged (/vehiculos/chevrolet, etc.)
 - Placeholder images created in public/imagen/ - user must replace with real assets
+
+---
+Task ID: 2
+Agent: main
+Task: Phase 2 - Update service descriptions with explicit business info, fix WhatsApp, add payment methods
+
+Work Log:
+- Verified project state: 112 pages already building (20 categories, 18 subcategories, 52 comunas, 20 brands, 1 home, 1 agendamiento)
+- Updated 13 service taglines and prepended explicit descriptions to first paragraph in servicios.ts
+- Services updated: autolavado, limpieza-de-tapiz, detailing, sellado-ceramico, laminas-de-seguridad, wrapping, pulido-de-focos, pintura-de-llantas, aire-acondicionado, cambio-de-parabrisas, paneles-led, carroceria
+- Added alarmas/GPS/dashcams paragraph to laminas-de-seguridad service page
+- Fixed accented characters in all prepended descriptions
+- Fixed typo "ceramicoo" -> "cerámico" in sellado-ceramico tagline
+- Updated WhatsApp fallback in Hero.astro from 56912345678 to 56945398710
+- Added payment methods (Efectivo, Transferencia, Tarjeta) to Footer.astro
+- Verified 40+ real Google reviews already present in testimonios.ts
+- Build verified: 112 pages in 2.16s, all SEO checks pass
+
+Stage Summary:
+- 13 services updated with explicit business descriptions from owner
+- Services #9 (Mecánica ligera) and #10 (Cambio de pastillas) excluded per user request
+- All 112 pages build successfully with correct WhatsApp number on all pages
+- Payment methods visible in footer across all pages
+- 8/8 SEO checks pass: GEO tags (111 pages), Schema.org (112), OG (112), Canonical (112), WhatsApp (112), Payment methods (112), Explicit descriptions verified, Testimonials verified

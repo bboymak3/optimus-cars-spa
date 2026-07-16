@@ -16,13 +16,13 @@ export const servicios: Servicio[] = [
   {
     slug: "autolavado",
     nombre: "Autolavado",
-    tagline: "Servicio de lavado general y tradicional",
+    tagline: "Lavado de autos premium 100% a mano",
     h1: "Autolavado Profesional en Santiago – Optimus Cars SPA",
     metaTitle: "Autolavado Profesional en Santiago | Optimus Cars SPA",
     metaDescription:
       "Autolavado profesional en Santiago. Lavado general y tradicional con productos premium. Eduardo Matte 1998, Región Metropolitana. ¡Agenda por WhatsApp!",
     paragraphs: [
-      "En Optimus Cars SPA ofrecemos un servicio de autolavado tradicional diseñado para mantener tu vehículo impecable en todo momento. Nuestro equipo de profesionales cuenta con la experiencia y el equipamiento necesario para realizar un lavado completo que elimina el polvo, la suciedad acumulada y los residuos de calle que afectan la apariencia de tu auto día a día. Ubicados en Eduardo Matte 1998, en pleno corazón de Santiago, somos la opción más confiable para el cuidado automotriz en la Región Metropolitana, atendiendo todo tipo de marcas y modelos.",
+      "Servicio de autolavado detallado 100% a mano para vehículos de alta gama. Incluye lavado exterior con shampoo pH neutro, limpieza técnica de llantas, aspirado profundo de habitáculo y maletera, y aplicación de acondicionador de plásticos con terminación premium. En Optimus Cars SPA ofrecemos un servicio de autolavado tradicional diseñado para mantener tu vehículo impecable en todo momento. Nuestro equipo de profesionales cuenta con la experiencia y el equipamiento necesario para realizar un lavado completo que elimina el polvo, la suciedad acumulada y los residuos de calle que afectan la apariencia de tu auto día a día. Ubicados en Eduardo Matte 1998, en pleno corazón de Santiago, somos la opción más confiable para el cuidado automotriz en la Región Metropolitana, atendiendo todo tipo de marcas y modelos.",
       "Nuestro autolavado utiliza productos de primera calidad que cuidan la pintura y los materiales de tu vehículo mientras garantizan una limpieza profunda y segura. Cada servicio incluye lavado de carrocería, enjuague a presión, secado con microfibra y limpieza de rines. Sabemos que un auto limpio no solo se ve mejor, sino que también preserva su valor comercial a largo plazo y protege los materiales del desgaste. Por eso, miles de clientes en Santiago confían en nosotros para el mantenimiento regular de sus vehículos.",
       "El servicio de autolavado en Optimus Cars SPA es ideal para quienes buscan una solución rápida y efectiva sin comprometer la calidad del resultado. Funcionamos de lunes a viernes de 9:30 a 19:00 horas, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00, para que siempre encuentres un horario conveniente para el cuidado de tu vehículo. Agenda tu cita por WhatsApp al 56945398710 y evita filas. Tu auto merece el mejor cuidado profesional en Santiago y la Región Metropolitana.",
     ],
@@ -116,13 +116,13 @@ export const servicios: Servicio[] = [
   {
     slug: "detailing",
     nombre: "Detailing",
-    tagline: "Estética detallada avanzada y corrección de pintura",
+    tagline: "Detailing auto y acondicionado de motor",
     h1: "Detailing Profesional en Santiago – Optimus Cars SPA",
     metaTitle: "Detailing Auto Profesional en Santiago | Corrección de Pintura",
     metaDescription:
       "Detailing auto profesional en Santiago. Corrección de pintura, pulido avanzado y protección cerámica. Optimus Cars SPA en Eduardo Matte 1998. ¡Agenda ahora!",
     paragraphs: [
-      "El detailing auto es el servicio más completo y sofisticado que ofrecemos en Optimus Cars SPA. Se trata de un proceso minucioso de restauración y protección de cada superficie de tu vehículo, desde la carrocería hasta el habitáculo. Nuestros técnicos certificados realizan una evaluación detallada de la pintura, identifican imperfecciones como rayaduras, swirl marks, hologramas y manchas de óxido, y aplican técnicas de corrección que devuelven el brillo de fábrica. En Santiago, somos referentes en detailing automotriz de alta gama.",
+      "Estética automotriz detallada. Limpieza técnica del vano motor (remoción de grasa y suciedad acumulada de forma segura) y detallado minucioso de juntas, emblemas y contornos exteriores. El detailing auto es el servicio más completo y sofisticado que ofrecemos en Optimus Cars SPA. Se trata de un proceso minucioso de restauración y protección de cada superficie de tu vehículo, desde la carrocería hasta el habitáculo. Nuestros técnicos certificados realizan una evaluación detallada de la pintura, identifican imperfecciones como rayaduras, swirl marks, hologramas y manchas de óxido, y aplican técnicas de corrección que devuelven el brillo de fábrica. En Santiago, somos referentes en detailing automotriz de alta gama.",
       "El proceso de detailing incluye múltiples etapas especializadas que cubren cada aspecto del cuidado automotriz de tu vehículo: lavado de descontaminación con desengrase y barro de clay, corrección de pintura con maquinaria pulidora de doble acción, aplicación de sellantes y protecciones de larga duración, y un acabado interior que abarca cueros, plásticos, alfombras y cristales. Cada etapa utiliza productos premium de marcas reconocidas internacionalmente, garantizando resultados que superan las expectativas de los clientes más exigentes de la Región Metropolitana y del mercado automotriz chileno en su totalidad.",
       "Optimus Cars SPA abrió sus puertas el 30 de octubre de 2024 con la misión de elevar el estándar del cuidado automotriz en Chile. Nuestro servicio de detailing refleja esa visión: combinamos tecnología de punta, productos importados y un equipo apasionado por los autos. Visítanos en Eduardo Matte 1998 o agenda tu detailing por WhatsApp al 56945398710. Tu vehículo merece el tratamiento premium que solo Optimus Cars puede ofrecer en Santiago y a lo largo de toda la Región Metropolitana.",
     ],
@@ -217,15 +217,16 @@ export const servicios: Servicio[] = [
   {
     slug: "laminas-de-seguridad",
     nombre: "Láminas de Seguridad",
-    tagline: "Protección contra impactos y robos con certificación",
+    tagline: "Polarizado y laminas de seguridad certificadas",
     h1: "Láminas de Seguridad para Autos en Santiago – Optimus Cars SPA",
     metaTitle: "Láminas de Seguridad Certificadas en Santiago | 10 Años Garantía",
     metaDescription:
       "Láminas de seguridad certificadas con 10 años de garantía en Santiago. Protección anti-robo e impactos. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda ahora!",
     paragraphs: [
-      "Las láminas de seguridad que instalamos en Optimus Cars SPA representan la máxima protección para tu vehículo y tus ocupantes ante situaciones de riesgo. Se trata de películas de alta resistencia que se adhieren al interior de los vidrios, creando una barrera invisible pero extremadamente fuerte contra intentos de robo, vandalismo y accidentes. En un contexto de seguridad creciente en Santiago, estas láminas son una inversión inteligente que dificulta enormemente el acceso forzado al habitáculo del vehículo y disuade a los delincuentes de la Región Metropolitana.",
+      "Instalación de láminas de seguridad de alto micraje para protección contra impactos y robos, con filtrado UV. Servicio certificado con hasta 10 años de garantía conforme a las normativas vigentes. Las láminas de seguridad que instalamos en Optimus Cars SPA representan la máxima protección para tu vehículo y tus ocupantes ante situaciones de riesgo. Se trata de películas de alta resistencia que se adhieren al interior de los vidrios, creando una barrera invisible pero extremadamente fuerte contra intentos de robo, vandalismo y accidentes. En un contexto de seguridad creciente en Santiago, estas láminas son una inversión inteligente que dificulta enormemente el acceso forzado al habitáculo del vehículo y disuade a los delincuentes de la Región Metropolitana.",
       "Nuestras láminas de seguridad cuentan con certificación internacional y una garantía extendida de 10 años que respalda su calidad y durabilidad comprobada. La tecnología de estas películas permite que, en caso de impacto, el vidrio se fracture pero no se desplace, manteniendo la integridad del cristal y protegiendo a los pasajeros de lesiones por fragmentos. Además, ofrecen un adicional de protección UV y control solar que complementa su función principal de seguridad vehicular en la Región Metropolitana y a lo largo de todo Chile.",
       "La instalación de láminas de seguridad en Optimus Cars SPA se realiza en nuestro taller de Eduardo Matte 1998 por técnicos especializados con años de experiencia comprobada. El proceso es meticuloso y garantiza un acabado invisible que no altera la apariencia original de los vidrios de tu automóvil. Funcionamos de lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00. Llámanos al 56945398710 o escríbenos por WhatsApp para consultar opciones y agendar tu instalación de seguridad vehicular en Santiago.",
+      "Además de las láminas de seguridad, en Optimus Cars SPA ofrecemos montaje y configuración de alarmas premium, corta-corrientes, sensores de retroceso, cámaras de tablero (dashcams) y dispositivos de rastreo GPS para la máxima protección de tu vehículo. Todo en un mismo lugar, con instalación profesional y garantía en cada sistema de seguridad que instalamos en nuestro taller de Eduardo Matte 1998, Santiago.",
     ],
     beneficios: [
       { title: "10 años de garantía", desc: "Respaldo total en la durabilidad y rendimiento de nuestras láminas certificadas." },
@@ -268,13 +269,13 @@ export const servicios: Servicio[] = [
   {
     slug: "wrapping",
     nombre: "Wrapping",
-    tagline: "Cambio de color y personalización con vinil",
+    tagline: "Wrapping y personalizacion con vinil",
     h1: "Wrapping de Autos en Santiago – Optimus Cars SPA",
     metaTitle: "Wrapping de Autos en Santiago | Vinil Personalizado | Optimus Cars",
     metaDescription:
       "Wrapping de autos en Santiago. Cambio de color y personalización con vinil de alta calidad. Optimus Cars SPA en Eduardo Matte 1998. ¡Consulta por WhatsApp!",
     paragraphs: [
-      "El wrapping o vinilado de vehículos es la forma más moderna y versátil de transformar la apariencia de tu auto sin necesidad de pintarlo profesionalmente. En Optimus Cars SPA, nuestro servicio de wrapping utiliza vinilos de primer nivel con acabados que van desde el mate y satinado hasta el carbono, cromo y texturas especiales. Cada proyecto es completamente personalizable, permitiéndote expresar tu estilo personal mientras proteges la pintura original con una capa adicional de protección contra rayaduras y factores climáticos adversos de Santiago.",
+      "Instalación premium de vinilo de alta calidad (revestimiento completo o parcial) para cambiar el color del vehículo o proteger la pintura original, con acabados mate, satinado o brillante. El wrapping o vinilado de vehículos es la forma más moderna y versátil de transformar la apariencia de tu auto sin necesidad de pintarlo profesionalmente. En Optimus Cars SPA, nuestro servicio de wrapping utiliza vinilos de primer nivel con acabados que van desde el mate y satinado hasta el carbono, cromo y texturas especiales. Cada proyecto es completamente personalizable, permitiéndote expresar tu estilo personal mientras proteges la pintura original con una capa adicional de protección contra rayaduras y factores climáticos adversos de Santiago.",
       "La ventaja principal del wrapping frente a la pintura tradicional es su reversibilidad. Si deseas cambiar el color de tu vehículo o volver a su aspecto original, el vinilo se retira sin dañar la pintura de fábrica, preservando el valor de reventa del auto. En Santiago, donde las tendencias automotrices evolucionan constantemente, el wrapping se ha convertido en la opción preferida de quienes quieren renovar la imagen de su vehículo sin compromisos permanentes. Nuestro equipo en la Región Metropolitana maneja las mejores marcas de vinilo del mercado.",
       "El proceso de wrapping en Optimus Cars SPA incluye una preparación minuciosa de la superficie del vehículo, instalación profesional con técnicas de calor controlado y un acabado que garantiza adherencia duradera por años. Nuestro taller está ubicado en Eduardo Matte 1998, Santiago, y atendemos de lunes a viernes de 9:30 a 19:00. Escríbenos al WhatsApp 56945398710 con tu idea de personalización y te entregaremos una cotización personalizada sin compromiso. Transforma tu auto con el mejor wrapping de Chile y la Región Metropolitana.",
     ],
@@ -318,13 +319,13 @@ export const servicios: Servicio[] = [
   {
     slug: "sellado-ceramico",
     nombre: "Sellado Cerámico",
-    tagline: "Protección de pintura a largo plazo de alta gama",
+    tagline: "Pulido de autos y sello cerámico",
     h1: "Sellado Cerámico de Autos en Santiago – Optimus Cars SPA",
     metaTitle: "Sellado Cerámico de Autos en Santiago | Protección Premium",
     metaDescription:
       "Sellado cerámico profesional en Santiago. Protección de pintura de larga duración y brillo espectacular. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda hoy!",
     paragraphs: [
-      "El sellado cerámico es el nivel más alto de protección que puedes aplicar a la pintura de tu vehículo. En Optimus Cars SPA, utilizamos recubrimientos cerámicos de última generación que forman una capa nanométrica sobre la superficie, creando un escudo invisible con propiedades hidrofóbicas y oleofóbicas excepcionales. Esto significa que el agua, la suciedad, el polvo y los contaminantes ambientales resbalan literalmente sobre la pintura, facilitando el lavado y manteniendo tu auto impecable por mucho más tiempo en las condiciones climáticas de Santiago.",
+      "Corrección de pintura profesional para eliminar micro-rayas (swirls) y restaurar el brillo original. Aplicación de sellado cerámico de alta gama para una protección hidrofóbica prolongada contra rayos UV y agentes químicos. El sellado cerámico es el nivel más alto de protección que puedes aplicar a la pintura de tu vehículo. En Optimus Cars SPA, utilizamos recubrimientos cerámicos de última generación que forman una capa nanométrica sobre la superficie, creando un escudo invisible con propiedades hidrofóbicas y oleofóbicas excepcionales. Esto significa que el agua, la suciedad, el polvo y los contaminantes ambientales resbalan literalmente sobre la pintura, facilitando el lavado y manteniendo tu auto impecable por mucho más tiempo en las condiciones climáticas de Santiago.",
       "A diferencia de las ceras tradicionales que duran semanas o meses, el sellado cerámico que instalamos en Optimus Cars SPA ofrece protección por entre 1 y 3 años, dependiendo del producto elegido y el mantenimiento. La dureza de la capa cerámica protege contra rayaduras leves, contaminantes ácidos, rayos UV y cambios de temperatura, preservando el color y el brillo original de la pintura. Es la inversión ideal para vehículos nuevos, autos de lujo y cualquier conductor que exija el máximo cuidado para su automóvil en la Región Metropolitana.",
       "El proceso de aplicación del sellado cerámico requiere una preparación exhaustiva que incluye corrección de pintura y descontaminación profunda de cada centímetro de la superficie. Nuestros técnicos en Eduardo Matte 1998, Santiago, realizan cada etapa con precisión quirúrgica para asegurar la adherencia perfecta y uniforme del cerámico sobre la pintura de tu vehículo. El servicio tiene una duración de 4 a 8 horas dependiendo del tamaño del auto. Agenda por WhatsApp al 56945398710 y dale a tu auto la protección que merece con el mejor sellado cerámico de Chile.",
     ],
@@ -419,13 +420,13 @@ export const servicios: Servicio[] = [
   {
     slug: "limpieza-de-tapiz",
     nombre: "Limpieza de Tapiz",
-    tagline: "Lavado profundo interior de asientos, alfombras y techos",
+    tagline: "Car wash y limpieza de tapiz profunda",
     h1: "Limpieza de Tapiz en Santiago – Optimus Cars SPA",
     metaTitle: "Limpieza de Tapiz de Autos en Santiago | Profunda | Optimus Cars",
     metaDescription:
       "Limpieza profunda de tapiz de autos en Santiago. Asientos, alfombras y techos impecables. Optimus Cars SPA, Eduardo Matte 1998, RM. ¡Agenda por WhatsApp!",
     paragraphs: [
-      "La limpieza de tapiz en Optimus Cars SPA es un servicio de lavado profundo que devuelve la frescura e higiene al interior de tu vehículo. Con el tiempo, los asientos, alfombras y techos de tela acumulan polvo, manchas, ácaros, bacterias y olores que un aspirado superficial no puede eliminar. Nuestro proceso utiliza inyectores y extractores de agua caliente junto con detergentes específicos para cada tipo de material, logrando una limpieza profunda que sana y rejuvenece cada fibra del tapiz de tu auto.",
+      "Sanitizado y lavado profundo interior de asientos (tela o cuero), alfombras, techos y paneles de puertas. Eliminación de manchas difíciles, olores y reacondicionamiento completo del habitáculo con productos de grado profesional. La limpieza de tapiz en Optimus Cars SPA es un servicio de lavado profundo que devuelve la frescura e higiene al interior de tu vehículo. Con el tiempo, los asientos, alfombras y techos de tela acumulan polvo, manchas, ácaros, bacterias y olores que un aspirado superficial no puede eliminar. Nuestro proceso utiliza inyectores y extractores de agua caliente junto con detergentes específicos para cada tipo de material, logrando una limpieza profunda que sana y rejuvenece cada fibra del tapiz de tu auto.",
       "Trabajamos con todo tipo de materiales textiles automotrices: tela, pana, velour, alcántara y materiales sintéticos de diversas composiciones. Antes de iniciar la limpieza, realizamos una inspección visual para identificar manchas difíciles, zonas de alta suciedad y posibles áreas sensibles que requieren cuidado especial. Aplicamos pretratamientos específicos para manchas de grasa, café, tintas y otros derrames comunes en el uso diario. Luego, el sistema de inyección-extracción penetra profundamente en las fibras, arrastrando la suciedad disuelta y dejando el tapiz limpio, desinfectado con un aroma fresco y agradable en todo el habitáculo del vehículo.",
       "Un interior limpio no solo se ve mejor, sino que es significativamente más saludable para ti y tu familia en el día a día. Los ácaros y alérgenos que se acumulan en los asientos pueden causar reacciones alérgicas y problemas respiratorios especialmente en niños y personas sensibles. Con nuestra limpieza de tapiz profesional en Eduardo Matte 1998, Santiago, eliminas estos riesgos y mejoras la calidad del aire dentro de tu vehículo de forma comprobada. Agenda por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00.",
     ],
@@ -520,13 +521,13 @@ export const servicios: Servicio[] = [
   {
     slug: "pulido-de-focos",
     nombre: "Pulido de Focos",
-    tagline: "Restauración de ópticas y focos amarillentos",
+    tagline: "Pulido de focos y restauracion optica",
     h1: "Pulido de Focos y Ópticas en Santiago – Optimus Cars SPA",
     metaTitle: "Pulido de Focos de Autos en Santiago | Restauración | Optimus Cars",
     metaDescription:
       "Pulido de focos profesional en Santiago. Restauración de ópticas amarillentas y mejoras de iluminación. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda!",
     paragraphs: [
-      "El pulido de focos es un servicio esencial que muchos conductores subestiman. Con el tiempo y la exposición a los rayos UV, los policarbonatos de las ópticas delanteras y traseras de tu vehículo se amarillean, opacan y pierden transparencia. Esto no solo afecta negativamente la estética del auto, sino que reduce drásticamente la capacidad de iluminación, comprometiendo la seguridad nocturna. En Optimus Cars SPA, nuestro servicio de pulido de focos restaura la claridad original de las ópticas, devolviendo tanto el aspecto impecable como la funcionalidad lumínica completa de tu vehículo en Santiago.",
+      "Tratamiento de restauración para focos y ópticas amarillentas u opacas debido al sol. Devuelve la transparencia original del policarbonato, mejorando radicalmente la estética y la potencia lumínica nocturna. El pulido de focos es un servicio esencial que muchos conductores subestiman. Con el tiempo y la exposición a los rayos UV, los policarbonatos de las ópticas delanteras y traseras de tu vehículo se amarillean, opacan y pierden transparencia. Esto no solo afecta negativamente la estética del auto, sino que reduce drásticamente la capacidad de iluminación, comprometiendo la seguridad nocturna. En Optimus Cars SPA, nuestro servicio de pulido de focos restaura la claridad original de las ópticas, devolviendo tanto el aspecto impecable como la funcionalidad lumínica completa de tu vehículo en Santiago.",
       "Nuestro proceso de pulido de focos utiliza lijas de granulometría progresiva, compuestos de pulido especializados y selladores protectores UV que previenen el amarillamiento futuro. Cada óptica se trabaja de forma individual, comenzando con un lijado fino que elimina la capa oxidada superficial, seguido de pulidos sucesivos que restauran la transparencia, y finalizando con la aplicación de un protector que actúa como pantalla solar para el policarbonato. El resultado son focos claros y brillantes que mejoran la visibilidad nocturna y el valor estético de tu automóvil en la Región Metropolitana.",
       "Unos focos opacos pueden reducir la iluminación hasta en un 50%, lo cual es un riesgo innecesario para ti y los demás conductores. En Optimus Cars SPA, ubicados en Eduardo Matte 1998, Santiago, realizamos el pulido de focos con un tiempo estimado de 1 a 2 horas por vehículo. Es un servicio rápido con un impacto enorme en la seguridad y apariencia de tu auto. Agenda por WhatsApp al 56945398710 de lunes a domingo. No circules con focos opacos, tu seguridad vale más.",
     ],
@@ -570,13 +571,13 @@ export const servicios: Servicio[] = [
   {
     slug: "pintura-de-llantas",
     nombre: "Pintura de Llantas",
-    tagline: "Personalización y restauración estética de rines",
+    tagline: "Pintura de llantas y calipers",
     h1: "Pintura de Llantas en Santiago – Optimus Cars SPA",
     metaTitle: "Pintura de Llantas en Santiago | Personalización de Rines | Optimus Cars",
     metaDescription:
       "Pintura de llantas profesional en Santiago. Personalización y restauración estética de rines. Optimus Cars SPA, Eduardo Matte 1998. ¡Consulta por WhatsApp!",
     paragraphs: [
-      "La pintura de llantas es un servicio de personalización que puede transformar completamente la apariencia de tu vehículo. En Optimus Cars SPA, ofrecemos restauración estética y personalización de rines con pinturas de alta resistencia al calor, a los impactos de piedras y a los químicos de la carretera. Ya sea que quieras devolver el color original a tus llantas desgastadas o crear un look completamente nuevo, nuestro equipo en Santiago tiene la experiencia y los materiales para lograr un acabado de calidad profesional.",
+      "Personalización y restauración estética de llantas de aleación y calipers de freno. Remoción de imperfecciones, aplicación de pintura automotriz de alta resistencia y acabados personalizados. La pintura de llantas es un servicio de personalización que puede transformar completamente la apariencia de tu vehículo. En Optimus Cars SPA, ofrecemos restauración estética y personalización de rines con pinturas de alta resistencia al calor, a los impactos de piedras y a los químicos de la carretera. Ya sea que quieras devolver el color original a tus llantas desgastadas o crear un look completamente nuevo, nuestro equipo en Santiago tiene la experiencia y los materiales para lograr un acabado de calidad profesional.",
       "El proceso de pintura de llantas en nuestro taller comienza con un desmontaje completo, limpieza a presión para eliminar polvo de freno y contaminantes, lijado de superficies, aplicación de primer anticorrosivo y finalmente la pintura con el color y acabado elegido. Ofrecemos opciones en colores sólidos, metalizados, perlados y acabados especiales como el mate o el texturizado. Cada capa se aplica con técnicas de cabina que garantizan uniformidad, adherencia y un brillo duradero que resiste las condiciones de uso diario en la Región Metropolitana.",
       "Unas llantas bien cuidadas son el detalle que marca la diferencia entre un auto común y un vehículo con personalidad. En Optimus Cars SPA, ubicados en Eduardo Matte 1998, Santiago, realizamos la pintura de llantas con estándares de calidad que rivalizan con los mejores talleres especializados. Nuestro horario de atención va de lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00. Escríbenos al WhatsApp 56945398710 y cotiza la transformación de tus rines hoy mismo.",
     ],
@@ -620,13 +621,13 @@ export const servicios: Servicio[] = [
   {
     slug: "cambio-de-parabrisas",
     nombre: "Cambio de Parabrisas",
-    tagline: "Servicio de vidrios y cristales automotrices",
+    tagline: "Cambio de parabrisas y vidrios automotrices",
     h1: "Cambio de Parabrisas y Vidrios en Santiago – Optimus Cars SPA",
     metaTitle: "Cambio de Parabrisas en Santiago | Vidrios Automotrices | Optimus Cars",
     metaDescription:
       "Cambio de parabrisas y vidrios automotrices en Santiago. Servicio profesional con garantía. Optimus Cars SPA, Eduardo Matte 1998. ¡Llámanos al WhatsApp!",
     paragraphs: [
-      "El servicio de cambio de parabrisas y vidrios automotrices de Optimus Cars SPA es una solución integral para cualquier necesidad relacionada con los cristales de tu vehículo. Ya sea que tengas un parabrisas astillado, una ventana lateral rota, un vidrio trasero dañado o necesites reemplazar los espejos, nuestro equipo cuenta con la experiencia y los proveedores para ofrecer vidrios de calidad original o equivalente para todas las marcas y modelos. La seguridad de los vidrios no es negociable, y en Santiago nosotros garantizamos una instalación que cumple con los más altos estándares.",
+      "Instalación y sustitución de parabrisas, lunetas y vidrios laterales dañados o trizados. Trabajamos con sellantes de alta resistencia que garantizan la hermeticidad y seguridad estructural del automóvil. El servicio de cambio de parabrisas y vidrios automotrices de Optimus Cars SPA es una solución integral para cualquier necesidad relacionada con los cristales de tu vehículo. Ya sea que tengas un parabrisas astillado, una ventana lateral rota, un vidrio trasero dañado o necesites reemplazar los espejos, nuestro equipo cuenta con la experiencia y los proveedores para ofrecer vidrios de calidad original o equivalente para todas las marcas y modelos. La seguridad de los vidrios no es negociable, y en Santiago nosotros garantizamos una instalación que cumple con los más altos estándares.",
       "Un parabrisas dañado no es solo un problema estético, es un riesgo de seguridad activo. Las astillas y grietas pueden comprometer la integridad estructural del vidrio en caso de accidente, afectar la visibilidad del conductor y expandirse con los cambios de temperatura tan comunes en Santiago. En Optimus Cars SPA recomendamos no esperar a que el daño sea mayor: un cambio oportuno del parabrisas es más económico y rápido que lidiar con las consecuencias de un vidrio que falla en el momento más inoportuno mientras conduces por la Región Metropolitana.",
       "Nuestra ubicación en Eduardo Matte 1998, Santiago, nos permite atender de forma eficiente y rápida a clientes de toda la ciudad y alrededores. El proceso de cambio de parabrisas incluye la remoción cuidadosa del vidrio dañado, preparación del marco con selladores de grado automotriz, instalación precisa del nuevo vidrio y un tiempo de curado que garantiza la adherencia perfecta al chasis. Agenda tu servicio por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00. Tu seguridad y la de tu familia es nuestra máxima prioridad.",
     ],
@@ -670,13 +671,13 @@ export const servicios: Servicio[] = [
   {
     slug: "aire-acondicionado",
     nombre: "Aire Acondicionado",
-    tagline: "Carga de gas, reparación y mantenimiento de climatización",
+    tagline: "Reparacion de aire acondicionado y calefaccion",
     h1: "Reparación de Aire Acondicionado de Autos en Santiago – Optimus Cars SPA",
     metaTitle: "Aire Acondicionado Auto Santiago | Carga de Gas | Optimus Cars",
     metaDescription:
       "Reparación de aire acondicionado de autos en Santiago. Carga de gas, mantención y diagnóstico. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda por WhatsApp!",
     paragraphs: [
-      "El sistema de aire acondicionado y calefacción de tu vehículo es fundamental para tu confort y bienestar, especialmente durante los meses de calor intenso en Santiago y la Región Metropolitana. En Optimus Cars SPA ofrecemos un servicio completo de diagnóstico, reparación, carga de gas y mantenimiento de climatización automotriz. Nuestros técnicos cuentan con el equipamiento necesario para detectar fugas, verificar presiones, limpiar el sistema y restaurar el funcionamiento óptimo del aire acondicionado, garantizando un habitáculo fresco y agradable en cada trayecto por la ciudad.",
+      "Diagnóstico de fugas, reparación de compresores, mantenimiento del sistema de climatización automotriz y recarga de gas refrigerante para mantener la temperatura ideal del habitáculo. El sistema de aire acondicionado y calefacción de tu vehículo es fundamental para tu confort y bienestar, especialmente durante los meses de calor intenso en Santiago y la Región Metropolitana. En Optimus Cars SPA ofrecemos un servicio completo de diagnóstico, reparación, carga de gas y mantenimiento de climatización automotriz. Nuestros técnicos cuentan con el equipamiento necesario para detectar fugas, verificar presiones, limpiar el sistema y restaurar el funcionamiento óptimo del aire acondicionado, garantizando un habitáculo fresco y agradable en cada trayecto por la ciudad.",
       "Los síntomas de un sistema de aire acondicionado que necesita atención incluyen enfriamiento insuficiente, olores desagradables al encenderlo, ruidos inusuales del compresor, fugas de agua en el interior del vehículo y ventilación débil. Ignorar estos signos puede llevar a daños más costosos en el compresor o el evaporador. En Optimus Cars SPA realizamos un diagnóstico completo que incluye revisión de presiones, inspección visual de mangueras y conexiones, verificación del compresor y evaluación del filtro de polen para identificar y resolver cualquier problema del sistema de climatización.",
       "Nuestro servicio de aire acondicionado en Eduardo Matte 1998, Santiago, utiliza refrigerante de calidad comprobada y sigue los protocolos de recuperación y recarga establecidos por las normativas ambientales vigentes en Chile. El mantenimiento preventivo del aire acondicionado debería realizarse al menos una vez al año, preferentemente antes de la temporada de verano para asegurar el máximo rendimiento y confort. Agenda tu revisión por WhatsApp al 56945398710. Horarios de atención: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00 en la Región Metropolitana.",
     ],
@@ -771,13 +772,13 @@ export const servicios: Servicio[] = [
   {
     slug: "paneles-led",
     nombre: "Paneles LED",
-    tagline: "Instalación de paneles publicitarios LED en vehículos",
+    tagline: "Instalacion de paneles LED publicitarios",
     h1: "Instalación de Paneles LED Publicitarios en Santiago – Optimus Cars SPA",
     metaTitle: "Paneles LED Publicitarios para Vehículos | Instalación | Optimus Cars",
     metaDescription:
       "Paneles LED publicitarios para vehículos en Santiago. Displays luminosos para taxis y empresas. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda por WhatsApp!",
     paragraphs: [
-      "La instalación de paneles LED publicitarios es un servicio especializado que Optimus Cars SPA ofrece para empresas, taxis, servicios de transporte y comercios que desean maximizar su visibilidad en las calles de Santiago. Los paneles LED son una herramienta de marketing móvil extremadamente efectiva: mientras tu vehículo recorre la ciudad, tu mensaje publicitario se muestra de forma luminosa y llamativa, captando la atención de peatones y conductores las 24 horas del día. Es publicidad en movimiento con un impacto visual que supera a muchos formatos tradicionales de la Región Metropolitana.",
+      "Integración técnica de pantallas y paneles LED informáticos o publicitarios en vehículos comerciales y de transporte, optimizando el cableado y la sujeción estética. La instalación de paneles LED publicitarios es un servicio especializado que Optimus Cars SPA ofrece para empresas, taxis, servicios de transporte y comercios que desean maximizar su visibilidad en las calles de Santiago. Los paneles LED son una herramienta de marketing móvil extremadamente efectiva: mientras tu vehículo recorre la ciudad, tu mensaje publicitario se muestra de forma luminosa y llamativa, captando la atención de peatones y conductores las 24 horas del día. Es publicidad en movimiento con un impacto visual que supera a muchos formatos tradicionales de la Región Metropolitana.",
       "Nuestro equipo de instalación de paneles LED cuenta con experiencia en todo tipo de vehículos, desde taxis y Uber hasta camionetas de reparto, furgones comerciales y vehículos corporativos. Instalamos displays en el techo, en las ventanas laterales, en la luneta trasera y en cualquier ubicación que se ajuste a tus necesidades de visibilidad. Los paneles que trabajamos son de alta luminosidad, bajo consumo energético, resistentes a la intemperie y programables con múltiples efectos de texto, animaciones y secuencias que hacen tu mensaje verdaderamente atractivo para el público en Santiago.",
       "La instalación de paneles LED en Optimus Cars se realiza con un cableado profesional que no compromete los sistemas eléctricos del vehículo. Cada conexión está protegida y agrupada de forma ordenada, manteniendo la estética del interior. Nuestro taller está en Eduardo Matte 1998, Santiago, y atendemos de lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00. Si buscas convertir tu vehículo en una herramienta de publicidad efectiva, escríbenos al WhatsApp 56945398710 y te asesoramos en la mejor solución LED para tu negocio.",
     ],
@@ -821,13 +822,13 @@ export const servicios: Servicio[] = [
   {
     slug: "carroceria",
     nombre: "Carrocería",
-    tagline: "Desabolladura, retoques de pintura y reparación estética",
+    tagline: "Taller de reparacion de autos y desabolladura ligera",
     h1: "Reparación de Carrocería en Santiago – Optimus Cars SPA",
     metaTitle: "Carrocería de Autos en Santiago | Desabolladura y Pintura | Optimus Cars",
     metaDescription:
       "Reparación de carrocería profesional en Santiago. Desabolladura, retoques de pintura y más. Optimus Cars SPA, Eduardo Matte 1998. ¡Reserva por WhatsApp ya!",
     paragraphs: [
-      "El servicio de carrocería de Optimus Cars SPA abarca desde pequeñas abolladuras y golpes de estacionamiento hasta retoques de pintura más complejos que devuelven la integridad estética de tu vehículo. En Santiago, donde el tráfico y los estacionamientos reducidos son una realidad diaria, los daños de carrocería son comunes y pueden afectar tanto la apariencia como el valor de tu auto. Nuestros técnicos especializados evalúan cada daño y proponen la solución más eficiente, ya sea mediante técnicas de desabolladura sin pintura, masillado y pintura tradicional, o retoques localizados que ahorran tiempo y dinero.",
+      "Servicio técnico integral para la corrección de abolladuras menores, cuadratura de piezas exteriores y retoques de pintura localizada (carrocería) para devolverle al auto su aspecto impecable de concesionario. El servicio de carrocería de Optimus Cars SPA abarca desde pequeñas abolladuras y golpes de estacionamiento hasta retoques de pintura más complejos que devuelven la integridad estética de tu vehículo. En Santiago, donde el tráfico y los estacionamientos reducidos son una realidad diaria, los daños de carrocería son comunes y pueden afectar tanto la apariencia como el valor de tu auto. Nuestros técnicos especializados evalúan cada daño y proponen la solución más eficiente, ya sea mediante técnicas de desabolladura sin pintura, masillado y pintura tradicional, o retoques localizados que ahorran tiempo y dinero.",
       "La desabolladura sin pintura es una de nuestras técnicas más valoradas. Permite eliminar abolladuras menores causadas por granizo, puertas de otros autos o impactos suaves sin necesidad de repintar la zona afectada. Mediante herramientas especializadas y técnicas de acceso trasero, nuestros técnicos moldean el metal de vuelta a su forma original preservando la pintura de fábrica. Para daños más profundos que requieren repintura, utilizamos sistemas de pintura de última generación con mezcla computarizada de colores que garantizan una coincidencia perfecta con el tono original del vehículo.",
       "Optimus Cars SPA se posiciona como un centro automotriz integral completo en la Región Metropolitana, y el servicio de carrocería es una pieza fundamental de nuestra amplia oferta de servicios. Ubicados en Eduardo Matte 1998, Santiago, contamos con el espacio, las herramientas especializadas y la experiencia necesaria para manejar proyectos de reparación estética de cualquier envergadura y complejidad. Agenda tu evaluación por WhatsApp al 56945398710. Nuestros horarios son de lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00 para tu mayor conveniencia.",
     ],
