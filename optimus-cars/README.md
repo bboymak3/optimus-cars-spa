@@ -42,10 +42,16 @@ src/
     └── sitemap.xml.ts      # Sitemap dinámico generado en build
 public/
 ├── robots.txt              # Reglas de crawleo
-├── imagen/                 # Imágenes estáticas
-│   └── banner/
-│       ├── logo.jpeg       # Logo principal
-│       └── og-image.jpg    # Imagen Open Graph 1200x630
+├── imagen/                 # 133 imágenes en formato WebP
+│   ├── banner/             # Banners, logo, OG image (.webp)
+│   ├── autolavado/         # 14 fotos de autolavado (.webp)
+│   ├── laminas/            # 18 fotos de láminas/polarizado (.webp)
+│   ├── pulidos/            # 22 fotos de pulido/detailing (.webp)
+│   ├── vinilos/            # 33 fotos de wrapping/vinilos (.webp)
+│   ├── pintura/            # 14 fotos de pintura/carrocería (.webp)
+│   ├── scaliper/           # 15 fotos de calipers/llantas (.webp)
+│   ├── logo.webp           # Logo principal (header, footer, favicon)
+│   └── icon.webp           # Favicon
 └── ...
 ```
 
@@ -55,9 +61,10 @@ public/
 - **Google Analytics:** gtag.js (G-ZRBD102289) en todas las páginas
 - **Schema.org:** AutoRepair JSON-LD con horarios, servicios, rating
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
-- **Sitemap:** `/sitemap.xml` generado dinámicamente desde los datos
+- **Sitemap:** `/sitemap.xml` dinámico — 119 URLs (6 estáticas + 20 servicios + 27 subcategorías + 20 marcas + 52 comunas)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
+- **Imágenes:** 133 fotos en WebP (26% más livianas que JPEG original)
 
 ## Desarrollo
 
@@ -89,3 +96,4 @@ npm run preview    # Previsualiza el build local
 - **Estilos custom:** `neon-glow-card`, `neon-border`, `btn-neon`, `wa-pulse`, `hero-gradient`
 - **Mobile-first:** navegación inferior fija con 3 botones (Llamar, Galería, WhatsApp)
 - **Bordes de fotos:** 6px con efecto neón verde
+- **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
