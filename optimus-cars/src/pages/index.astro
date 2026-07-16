@@ -1,92 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
 import Testimonials from '../components/Testimonials.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { comunas } from '../data/comunas';
+import { servicios } from '../data/servicios';
+import { marcas } from '../data/marcas';
 
-const seoTitle = 'Detailing Premium, Polarizado & Autolavado en Santiago';
-const seoDescription = 'Optimus Cars SPA - El mejor centro de estética automotriz de Santiago. Detailing profesional, láminas de seguridad con 10 años de garantía, polarizado certificado y autolavado premium. Ubicados en Eduardo Matte, Santiago.';
+const seoTitle = 'Detailing Premium, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
+const seoDescription = 'Optimus Cars SPA - Centro Automotriz Integral en Santiago. Autolavado, detailing profesional, polarizado, láminas de seguridad con 10 años de garantía, wrapping, sellado cerámico, pulido, aire acondicionado, mecánica ligera y más. Eduardo Matte 1998, Santiago.';
 ---
 
 <BaseLayout title={seoTitle} description={seoDescription} canonical="/">
   <Hero />
-  <Services />
 
-  <!-- Cobertura Section -->
-  <section class="py-20 lg:py-28 bg-black carbon-texture">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
+  <!-- 20 Categorías - Silos SEO -->
+  <section id="servicios" class="relative py-20 lg:py-28 carbon-texture">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
         <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
-          Cobertura
+          20 Servicios
         </span>
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
-          Atendemos en toda la <span class="neon-text">Región Metropolitana</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
+          Todo lo que tu auto <span class="neon-text">necesita</span> en un solo lugar
         </h2>
         <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
-          Nuestro centro de estética automotriz en Eduardo Matte recibe vehículos de todas las comunas de Santiago. Busca la tuya.
+          Centro automotriz integral: desde el autolavado hasta la mecánica ligera. En Optimus Cars SPA lo resolvemos todo en Eduardo Matte 1998, Santiago.
         </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-        {comunas.map((c) => (
-          <a
-            href={`/comunas/${c.slug}`}
-            class="neon-border neon-border-hover rounded-xl px-4 py-3 text-sm font-medium text-neutral-300 hover:text-neon text-center transition-all duration-300 hover:bg-neon/5"
-          >
-            {c.nombre}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {servicios.filter(s => !['optimus-cars-spa', 'resenas', 'agendamiento', 'comunas', 'vehiculos'].includes(s.slug)).map((s) => (
+          <a href={`/${s.slug}`} class="neon-glow-card rounded-xl p-5 group">
+            <span class="text-sm font-bold text-neutral-200 group-hover:text-neon transition-colors duration-300 block mb-1">{s.nombre}</span>
+            <span class="text-xs text-neutral-500 line-clamp-2">{s.tagline}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Marcas Section -->
+  <section class="divider"></section>
+
+  <!-- Cobertura por Comunas -->
+  <section class="py-20 lg:py-28 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
+          52 Comunas
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+          Atendemos en toda la <span class="neon-text">Región Metropolitana</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Recibimos vehículos de todas las comunas de Santiago. Encuentra tu comuna y agenda tu cita.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {comunas.map((c) => (
+          <a href={`/comunas/${c.slug}`} class="neon-border neon-border-hover rounded-xl px-4 py-3 text-sm font-medium text-neutral-300 hover:text-neon text-center transition-all duration-300 hover:bg-neon/5">{c.nombre}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Marcas -->
   <section class="py-20 lg:py-28 bg-neutral-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
-          Marcas
+          20 Marcas
         </span>
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
           Especialistas en <span class="neon-text">todas las marcas</span>
         </h2>
         <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
-          Conocemos cada modelo y cada superficie. Tratamos tu vehículo con el protocolo específico que merece según su marca y tipo de pintura.
+          BMW 320i, Chevrolet Nova, Ford Mustang 5.0, Tesla Model 3, Volvo C30 y más. Detailing específico por marca y modelo.
         </p>
       </div>
-
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {[
-          { nombre: 'Chevrolet', slug: 'chevrolet' },
-          { nombre: 'Toyota', slug: 'toyota' },
-          { nombre: 'Suzuki', slug: 'suzuki' },
-          { nombre: 'Hyundai', slug: 'hyundai' },
-          { nombre: 'Kia', slug: 'kia' },
-          { nombre: 'Nissan', slug: 'nissan' },
-          { nombre: 'Mazda', slug: 'mazda' },
-          { nombre: 'Honda', slug: 'honda' },
-          { nombre: 'Volkswagen', slug: 'volkswagen' },
-          { nombre: 'BMW', slug: 'bmw' },
-          { nombre: 'Mercedes-Benz', slug: 'mercedes-benz' },
-          { nombre: 'Audi', slug: 'audi' },
-          { nombre: 'Ford', slug: 'ford' },
-          { nombre: 'Peugeot', slug: 'peugeot' },
-          { nombre: 'Renault', slug: 'renault' },
-          { nombre: 'Subaru', slug: 'subaru' },
-          { nombre: 'Mitsubishi', slug: 'mitsubishi' },
-          { nombre: 'Jeep', slug: 'jeep' },
-          { nombre: 'Lexus', slug: 'lexus' },
-          { nombre: 'Porsche', slug: 'porsche' },
-        ].map((marca) => (
-          <a
-            href={`/vehiculos/${marca.slug}`}
-            class="neon-glow-card rounded-xl px-5 py-4 text-center group"
-          >
-            <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">
-              {marca.nombre}
-            </span>
+        {marcas.map((m) => (
+          <a href={`/vehiculos/${m.slug}`} class="neon-glow-card rounded-xl px-5 py-4 text-center group">
+            <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">{m.nombre}</span>
           </a>
         ))}
       </div>

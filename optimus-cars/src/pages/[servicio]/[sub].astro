@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { servicios } from '../../data/servicios';
+import { subcategorias } from '../../data/subcategorias';
+import { getTestimoniosByService } from '../../data/testimonios';
+
+const syntheticParents: Record<string, { slug: string; nombre: string }> = {
+  vehiculos: { slug: 'vehiculos', nombre: 'Vehiculos' },
+  comunas: { slug: 'comunas', nombre: 'Comunas' },
+};
+
+export function getStaticPaths() {
+  return subcategorias
+    .filter((s) => !['marcas', 'modelos'].includes(s.slug))
+    .map((s) => {
+      const found = servicios.find((sv) => sv.slug === s.parentSlug);
+      const parent = found || syntheticParents[s.parentSlug] || { slug: s.parentSlug, nombre: s.parentSlug };
+      return {
+        params: { servicio: s.parentSlug, sub: s.slug },
+        props: { subcategoria: s, parent },
+      };
+    });
+}
+
+const { subcategoria, parent } = Astro.props;
+const parentNombre = parent.nombre || parent.slug;
+const siblingSubs = subcategorias.filter((s) => s.parentSlug === parent.slug && s.slug !== subcategoria.slug);
+const serviceTestimonios = getTestimoniosByService(parent.slug).slice(0, 3);
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${subcategoria.nombre} (${parent.nombre}) en Optimus Cars SPA.`);
+---
+
+<BaseLayout
+  title={subcategoria.metaTitle}
+  description={subcategoria.metaDescription}
+  canonical={`/${parent.slug}/${subcategoria.slug}`}
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+>
+  <!-- Hero -->
+  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
+    <div class="absolute top-20 left-0 w-[400px] h-[400px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500 flex-wrap">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li><a href={`/${parent.slug}`} class="hover:text-neon transition-colors">{parent.nombre}</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">{subcategoria.nombre}</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-6">
+          {parent.nombre} → {subcategoria.nombre}
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.08] tracking-tight mb-6">{subcategoria.h1}</h1>
+        <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex mt-4">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Cotizar {subcategoria.nombre}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 lg:py-24 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {subcategoria.paragraphs.map((p: string) => (
+        <p class="text-neutral-300 text-base leading-relaxed mb-6">{p}</p>
+      ))}
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="py-16 lg:py-20 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black text-white mb-10 text-center">Beneficios de {subcategoria.nombre}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {subcategoria.beneficios.map((b: { title: string; desc: string }) => (
+          <div class="neon-glow-card rounded-xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">{b.title}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  {serviceTestimonios.length > 0 && (
+    <section class="py-16 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-black text-white mb-8 text-center">Opiniones de clientes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {serviceTestimonios.map((t) => (
+            <article class="neon-glow-card rounded-xl p-6">
+              <div class="flex gap-0.5 mb-3">
+                {Array.from({ length: t.rating }).map(() => (
+                  <svg class="w-3.5 h-3.5 text-neon" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                ))}
+              </div>
+              <p class="text-sm text-neutral-300 leading-relaxed mb-3">"{t.text}"</p>
+              <p class="text-xs text-neutral-500 font-medium">{t.name} {t.vehicle ? `· ${t.vehicle}` : ''}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="py-16 lg:py-20 bg-black">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black text-white mb-8 text-center">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {subcategoria.faq.map((item: { q: string; a: string }) => (
+          <details class="neon-glow-card rounded-xl overflow-hidden group">
+            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+              <span class="text-sm font-semibold text-white pr-4">{item.q}</span>
+              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sibling Subcategorias -->
+  {siblingSubs.length > 0 && (
+    <section class="py-12 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl font-bold text-white mb-6">Más opciones de {parent.nombre}</h2>
+        <div class="flex flex-wrap gap-3">
+          {siblingSubs.map((s) => (
+            <a href={`/${parent.slug}/${s.slug}`} class="px-4 py-2 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/30 hover:text-neon hover:bg-neon/5 transition-all">{s.nombre}</a>
+          ))}
+          <a href={`/${parent.slug}`} class="px-4 py-2 text-xs font-medium text-neon border border-neon/30 rounded-lg hover:bg-neon/5 transition-all">← Ver todo {parent.nombre}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <WhatsAppCTA />
+</BaseLayout>

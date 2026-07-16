@@ -1,70 +1,26 @@
 ---
-const testimonials = [
-  {
-    name: 'Carlos Muñoz',
-    location: 'Las Condes',
-    rating: 5,
-    text: 'Increíble el trabajo de detailing que le hicieron a mi BMW X5. Quedó impecable, parecía recién salido de la concesionaria. El polarizado es de primera calidad, se nota la diferencia desde el primer día.',
-    vehicle: 'BMW X5',
-  },
-  {
-    name: 'María José Rojas',
-    location: 'Providencia',
-    rating: 5,
-    text: 'Llevo mi Toyota Corolla desde hace 2 años y siempre quedo encantada. El ceramic coating que le pusieron sigue brillando como el primer día. Servicio profesional y confiable al 100%.',
-    vehicle: 'Toyota Corolla',
-  },
-  {
-    name: 'Andrés Soto',
-    location: 'Vitacura',
-    rating: 5,
-    text: 'Las láminas de seguridad que instalaron en mi Suzuki Vitara son brutales. Se siente mucho más seguro y el interior está mucho más fresco. La garantía de 10 años habla por sí sola.',
-    vehicle: 'Suzuki Vitara',
-  },
-  {
-    name: 'Valentina Pérez',
-    location: 'La Reina',
-    rating: 5,
-    text: 'El mejor autolavado premium de Santiago, sin duda. Mi Hyundai Tucson siempre sale reluciente. El equipo es súper amable y el resultado siempre supera mis expectativas.',
-    vehicle: 'Hyundai Tucson',
-  },
-  {
-    name: 'Roberto Fernández',
-    location: 'Ñuñoa',
-    rating: 5,
-    text: 'Me hicieron un pulido completo y ceramic coating a mi Chevrolet Silverado. Las rayaduras desaparecieron por completo y el brillo es espectacular. Totalmente recomendados.',
-    vehicle: 'Chevrolet Silverado',
-  },
-  {
-    name: 'Daniela Contreras',
-    location: 'Maipú',
-    rating: 5,
-    text: 'Agendé por WhatsApp y fue todo súper rápido. Me atendieron a la hora exacta, el trabajo fue impecable y el precio justo. Mi Kia Sportage quedó como nuevo. Volveré siempre.',
-    vehicle: 'Kia Sportage',
-  },
-];
+import { getTestimoniosRandom } from '../data/testimonios';
+
+const testimonials = getTestimoniosRandom(12);
 ---
 
 <section id="testimonios" class="relative py-20 lg:py-32 bg-neutral-950">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
     <div class="text-center mb-16">
       <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">
-        Testimonios
+        Testimonios Reales
       </span>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
         Lo que dicen <span class="neon-text">nuestros clientes</span>
       </h2>
       <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
-        Más de 387 reseñas de 5 estrellas en Google. La mejor validación de nuestro compromiso con la excelencia.
+        Opiniones reales de 5 estrellas verificadas en Google. La mejor validación de nuestro compromiso con la excelencia en cada servicio.
       </p>
     </div>
 
-    <!-- Testimonials Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {testimonials.map((t) => (
         <article class="neon-glow-card rounded-2xl p-6 lg:p-8">
-          <!-- Stars -->
           <div class="flex gap-0.5 mb-4">
             {Array.from({ length: t.rating }).map(() => (
               <svg class="w-4 h-4 text-neon" fill="currentColor" viewBox="0 0 20 20">
@@ -72,27 +28,26 @@ const testimonials = [
               </svg>
             ))}
           </div>
-
-          <!-- Quote -->
           <blockquote class="text-neutral-300 text-sm leading-relaxed mb-6">
             "{t.text}"
           </blockquote>
-
-          <!-- Author -->
           <div class="flex items-center gap-3 pt-4 border-t border-neutral-800/50">
             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon/20 to-neutral-800 flex items-center justify-center text-neon font-bold text-sm">
-              {t.name.split(' ').map(n => n[0]).join('')}
+              {t.name.split(' ').map((n: string) => n[0]).join('')}
             </div>
             <div class="flex-1 min-w-0">
               <p class="text-sm font-semibold text-white truncate">{t.name}</p>
-              <p class="text-xs text-neutral-500">{t.vehicle} · {t.location}</p>
+              <p class="text-xs text-neutral-500">
+                {t.vehicle || t.service}
+                {t.isLocalGuide ? ' · Local Guide' : ''}
+                {t.location ? ` · ${t.location}` : ''}
+              </p>
             </div>
           </div>
         </article>
       ))}
     </div>
 
-    <!-- Google Badge -->
     <div class="flex justify-center mt-12">
       <div class="inline-flex items-center gap-3 px-6 py-3 bg-neutral-900 border border-neutral-800 rounded-xl">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
@@ -106,9 +61,12 @@ const testimonials = [
             <span class="text-yellow-400 text-sm">★★★★★</span>
             <span class="text-white font-bold text-sm">4.9</span>
           </div>
-          <p class="text-xs text-neutral-500">387+ reseñas en Google</p>
+          <p class="text-xs text-neutral-500">40+ reseñas reales en Google</p>
         </div>
       </div>
+      <a href="/resenas" class="ml-4 px-6 py-3 text-sm font-semibold text-neon border border-neon/30 rounded-xl hover:bg-neon/5 transition-all">
+        Ver todas las reseñas →
+      </a>
     </div>
   </div>
 </section>
