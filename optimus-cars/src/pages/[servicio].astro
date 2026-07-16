@@ -25,6 +25,17 @@ const relatedServices = servicios.filter((s) =>
 ).slice(0, 6);
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${servicio.nombre} en Optimus Cars SPA.`);
+
+// Banner/poster mapping per service
+const bannerMap: Record<string, string> = {
+  'autolavado': '/imagen/banner/bannercarwash.jpeg',
+  'laminas-de-seguridad': '/imagen/banner/bannerlaminasdeseguridad.jpeg',
+  'pintura-de-llantas': '/imagen/banner/bannerllantas.jpeg',
+  'pulido-de-autos': '/imagen/banner/bannerpulido.jpeg',
+  'wrapping': '/imagen/banner/bannervinilos.jpeg',
+  'carroceria': '/imagen/banner/pinturadepiezas.jpeg',
+};
+const servicioPoster = bannerMap[servicio.slug] || null;
 ---
 
 <BaseLayout
@@ -59,6 +70,17 @@ const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${servic
       </div>
     </div>
   </section>
+
+  <!-- Poster del servicio -->
+  {servicioPoster && (
+    <section class="py-8 bg-black">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="neon-glow-card rounded-2xl overflow-hidden p-2">
+          <img src={servicioPoster} alt={servicio.nombre + ' - Optimus Cars SPA'} class="w-full object-contain" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Content -->
   <section class="py-16 lg:py-24 bg-neutral-950">
