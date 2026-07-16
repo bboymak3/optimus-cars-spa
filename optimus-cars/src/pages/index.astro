@@ -44,12 +44,29 @@ const posters = [
   <!-- ============================================ -->
   <!-- BLOQUE 1: AUTOLAVADO Y CAR WASH PREMIUM (H1) -->
   <!-- ============================================ -->
-  <section id="servicios" class="py-16 lg:py-24 bg-black">
+  <section id="servicios" class="relative py-20 lg:py-28 overflow-hidden">
+    <!-- Banner de fondo a todo lo ancho -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/imagen/banner/bannercarwash.webp"
+        alt="Autolavado premium en Santiago - Optimus Cars SPA"
+        class="w-full h-full object-cover"
+        loading="lazy"
+        width="1920"
+        height="800"
+      />
+      <div class="hero-gradient absolute inset-0"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+    </div>
+
+    <!-- Contenido sobre el banner -->
+    <div class="relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
         <span class="neon-text">🧽 Autolavado y Car Wash Premium</span>
       </h1>
-      <p class="text-neutral-400 max-w-3xl mx-auto text-center mb-12">Servicios de lavado y limpieza profesional 100% a mano para vehículos de <span style="color:#c084fc">alta gama</span> en Santiago, Chile.</p>
+      <p class="text-neutral-300 max-w-3xl mx-auto text-center mb-12">Servicios de lavado y limpieza profesional 100% a mano para vehículos de <span style="color:#c084fc">alta gama</span> en Santiago, Chile.</p>
 
       <!-- Servicio 1 -->
       <div class="mb-16">
@@ -104,6 +121,7 @@ const posters = [
           </div>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
