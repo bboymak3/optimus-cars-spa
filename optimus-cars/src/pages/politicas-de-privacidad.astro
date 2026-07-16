@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const seoTitle = 'Políticas de Privacidad | Optimus Cars SPA';
+const seoDescription = 'Políticas de privacidad de Optimus Cars SPA. Información sobre el manejo de datos personales, cookies y derechos de los usuarios. Eduardo Matte 1998, Santiago, Chile.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonical="/politicas-de-privacidad" noindex={true}>
+  <!-- Hero -->
+  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">Políticas de Privacidad</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.08] tracking-tight mb-4">
+          Políticas de <span class="neon-text">Privacidad</span>
+        </h1>
+        <p class="text-neutral-400 text-base">Última actualización: julio 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 lg:py-24 bg-neutral-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose-invert">
+      <div class="space-y-8">
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">1. Información que recopilamos</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-4">En Optimus Cars SPA, ubicados en Eduardo Matte 1998, Santiago, Región Metropolitana, Chile (RUT: pendiente de inscripción), podemos recopilar la siguiente información cuando interactúas con nuestro sitio web optimuscars.cl o nos contactas directamente:</p>
+          <ul class="list-disc list-inside text-sm text-neutral-400 space-y-2">
+            <li>Datos de contacto proporcionados voluntariamente a través de WhatsApp, formulario de contacto o teléfono, incluyendo nombre, número telefónico y mensajes enviados.</li>
+            <li>Información sobre tu vehículo (marca, modelo, año) cuando nos consultas por un servicio específico.</li>
+            <li>Datos de navegación anónimos recopilados automáticamente mediante cookies y tecnologías similares, como dirección IP, tipo de navegador, páginas visitadas y tiempo de permanencia.</li>
+            <li>Información de geolocalización aproximada si accedes desde un dispositivo móvil con GPS activado.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">2. Finalidad del tratamiento de datos</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-4">Los datos personales que recopilamos son utilizados exclusivamente para las siguientes finalidades:</p>
+          <ul class="list-disc list-inside text-sm text-neutral-400 space-y-2">
+            <li>Atender consultas, cotizaciones y solicitudes de agendamiento de servicios automotrices.</li>
+            <li>Mejorar la experiencia de navegación en nuestro sitio web y optimizar la prestación de nuestros servicios.</li>
+            <li>Enviar comunicaciones relacionadas con nuestros servicios, solo cuando el usuario haya manifestado su interés explícito.</li>
+            <li>Cumplir con obligaciones legales y regulaciones aplicables en Chile.</li>
+            <li>Generar estadísticas anónimas de uso del sitio web para mejorar nuestro contenido y servicios.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">3. Uso de Cookies</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-4">Nuestro sitio web optimuscars.cl utiliza cookies técnicas necesarias para el funcionamiento del sitio. Estas cookies no recopilan información personal identificable y son esenciales para proporcionar nuestros servicios en línea. No utilizamos cookies de publicidad ni de rastreo de terceros. Puedes configurar tu navegador para bloquear o eliminar cookies, aunque esto podría afectar la funcionalidad del sitio.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">4. Google Analytics y herramientas de terceros</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed">Podemos utilizar Google Analytics para comprender cómo los usuarios interactúan con nuestro sitio web. Esta herramienta recopila información de forma anónima y agrupada, sin identificar individualmente a los visitantes. Los datos procesados por Google Analytics se rigen por la política de privacidad de Google LLC. No compartimos datos personales con terceros con fines comerciales.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">5. Almacenamiento y seguridad de datos</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-4">Implementamos medidas de seguridad técnicas y organizativas apropiadas para proteger tus datos personales contra acceso no autorizado, alteración, divulgación o destrucción. Los datos se almacenan en servidores seguros y solo son accesibles para el personal autorizado de Optimus Cars SPA que necesita esta información para cumplir con las finalidades descritas en esta política.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">6. Derechos del titular de datos</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed mb-4">De acuerdo con la Ley N° 19.628 sobre Protección de la Vida Privada de Chile, tienes derecho a:</p>
+          <ul class="list-disc list-inside text-sm text-neutral-400 space-y-2">
+            <li>Acceder a los datos personales que tenemos sobre ti.</li>
+            <li>Solicitar la corrección de datos inexactos o incompletos.</li>
+            <li>Solicitar la eliminación de tus datos personales, salvo que exista una obligación legal de conservarlos.</li>
+            <li>Revocar el consentimiento para el tratamiento de tus datos en cualquier momento.</li>
+            <li>Presentar reclamos ante la autoridad competente si consideras que tus derechos han sido vulnerados.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">7. Transferencia internacional de datos</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed">Algunas de las herramientas que utilizamos (como Google Analytics y Cloudflare) pueden procesar datos fuera de Chile. En estos casos, nos aseguramos de que los proveedores cumplan con estándares adecuados de protección de datos conforme a la legislación chilena vigente.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">8. Menores de edad</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed">Nuestros servicios no están dirigidos a menores de 18 años. No recopilamos intencionalmente datos personales de menores. Si detectamos que un menor nos ha proporcionado datos personales, procederemos a eliminarlos de forma inmediata.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">9. Modificaciones a esta política</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed">Nos reservamos el derecho de modificar esta política de privacidad en cualquier momento. Cualquier cambio será publicado en esta página con la fecha de actualización correspondiente. Te recomendamos revisar esta política periódicamente para estar informado sobre cómo protegemos tus datos.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-white mb-3">10. Contacto</h2>
+          <p class="text-neutral-300 text-sm leading-relaxed">Si tienes preguntas sobre esta política de privacidad o deseas ejercer tus derechos como titular de datos, puedes contactarnos a través de:</p>
+          <ul class="list-disc list-inside text-sm text-neutral-400 space-y-2 mt-3">
+            <li>WhatsApp: +56 9 4539 8710</li>
+            <li>Teléfono: 9 4539 8710</li>
+            <li>Dirección: Eduardo Matte 1998, Santiago, Región Metropolitana, Chile</li>
+            <li>Instagram: <a href="https://www.instagram.com/optimuscars/" target="_blank" rel="noopener noreferrer" class="text-neon hover:underline">@optimuscars</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
