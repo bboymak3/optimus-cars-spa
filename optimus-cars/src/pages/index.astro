@@ -581,7 +581,7 @@ const posters = [
     </div>
   </section>
 
-  <!-- Vehículos - Modal Trigger -->
+  <!-- Vehículos -->
   <section class="py-16 lg:py-24 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
@@ -589,49 +589,26 @@ const posters = [
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
           Trabajamos con <span class="neon-text">tu vehículo</span>
         </h2>
-        <p class="text-neutral-400 max-w-2xl mx-auto mb-8">
+        <p class="text-neutral-400 max-w-2xl mx-auto">
           Láminas de seguridad, polarizado, detailing y más para las principales marcas del mercado chileno.
         </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <button id="btn-open-vehiculos-modal" class="btn-neon text-sm inline-flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
-            Ver todos los vehículos
-          </button>
-          <a href="/auto" class="btn-neon-outline text-sm inline-flex items-center gap-2">
-            Ir a vehículos
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-          </a>
-        </div>
+      </div>
+
+      <div id="index-vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="index-vehicles-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <button id="index-vermas-btn" class="btn-neon-outline text-sm px-6 py-3 inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Ver más vehículos
+        </button>
+        <a href="/auto" class="btn-neon text-sm px-6 py-3 inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+          Ver Todos los Vehículos (32)
+        </a>
       </div>
     </div>
   </section>
-
-  <!-- Modal de Vehículos -->
-  <div id="vehiculos-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-0 sm:p-4" style="background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);">
-    <div class="relative w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-5xl sm:rounded-2xl bg-neutral-950 sm:border sm:border-neutral-800 overflow-hidden flex flex-col">
-      <!-- Header -->
-      <div class="flex items-center justify-between p-4 sm:p-6 border-b border-neutral-800 shrink-0">
-        <div>
-          <h3 class="text-xl sm:text-2xl font-black text-white">Selecciona tu <span class="neon-text">Vehículo</span></h3>
-          <p class="text-xs text-neutral-500 mt-1">32 vehículos con servicios especializados</p>
-        </div>
-        <button id="btn-close-vehiculos-modal" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <!-- Grid (scrollable) -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
-        <div id="modal-vehicles-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-        <div id="modal-vehicles-extra" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-3 sm:mt-4"></div>
-        <div id="modal-vermas-wrap" class="text-center mt-6">
-          <button id="modal-vermas-btn" class="btn-neon-outline text-xs px-6 py-2.5 inline-flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Ver más vehículos
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <Testimonials />
 
@@ -989,26 +966,27 @@ const posters = [
     { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' }
   ];
 
-  var modal = document.getElementById('vehiculos-modal');
-  var grid = document.getElementById('modal-vehicles-grid');
-  var gridExtra = document.getElementById('modal-vehicles-extra');
-  var verMasWrap = document.getElementById('modal-vermas-wrap');
-  var verMasBtn = document.getElementById('modal-vermas-btn');
-  var openBtn = document.getElementById('btn-open-vehiculos-modal');
-  var closeBtn = document.getElementById('btn-close-vehiculos-modal');
-  var INITIAL = 12;
+  var grid = document.getElementById('index-vehicles-grid');
+  var gridExtra = document.getElementById('index-vehicles-extra');
+  var verMasBtn = document.getElementById('index-vermas-btn');
+  var INITIAL = 9;
 
   function createCard(v) {
     var a = document.createElement('a');
     a.href = '/vehiculos/' + v.slug;
-    a.className = 'neon-glow-card rounded-xl overflow-hidden group block';
-    a.innerHTML = '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
-      '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
-      '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>' +
-      '<div class="absolute top-2 left-2"><span class="inline-block px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-[#39FF14]/90 text-black rounded">' + v.tipo + '</span></div>' +
-      '</div>' +
-      '<div class="p-3"><h4 class="text-sm font-bold text-white mb-0.5 group-hover:text-[#39FF14] transition-colors">' + v.marca + ' ' + v.modelo + '</h4>' +
-      '<span class="text-[11px] text-neutral-500">' + v.cilindraje + '</span></div>';
+    a.className = 'neon-glow-card rounded-2xl overflow-hidden group block';
+    a.innerHTML =
+      '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
+        '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + ' - Optimus Cars SPA Santiago" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
+        '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>' +
+        '<div class="absolute top-3 left-3"><span class="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#39FF14]/90 text-black rounded-md">' + v.tipo + '</span></div>' +
+        '<div class="absolute bottom-0 left-0 right-0 p-4">' +
+          '<h3 class="text-base font-bold text-white"><span class="text-[#39FF14]">' + v.marca + '</span> ' + v.modelo + '</h3>' +
+          '<div class="flex items-center gap-3 mt-1">' +
+            '<span class="inline-flex items-center gap-1 text-xs text-neutral-300"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' + v.cilindraje + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     return a;
   }
 
@@ -1020,27 +998,8 @@ const posters = [
   }
 
   if (vehiculos.length <= INITIAL) {
-    verMasWrap.style.display = 'none';
+    verMasBtn.style.display = 'none';
   }
-
-  function openModal() {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModalFn() {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  openBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModalFn);
-  modal.addEventListener('click', function(e) { if (e.target === modal) closeModalFn(); });
-  document.addEventListener('keydown', function(e) {
-    if (modal.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeModalFn();
-  });
 
   verMasBtn.addEventListener('click', function() {
     var isHidden = gridExtra.classList.contains('hidden');
