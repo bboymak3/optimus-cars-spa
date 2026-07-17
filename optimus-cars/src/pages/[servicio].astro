@@ -4,6 +4,9 @@ import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { servicios } from '../data/servicios';
 import { subcategorias } from '../data/subcategorias';
 import { testimonios, getTestimoniosByService } from '../data/testimonios';
+import { galeriaCategorias } from '../data/galeria';
+import { comunas } from '../data/comunas';
+import { marcas } from '../data/marcas';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -13,11 +16,19 @@ export function getStaticPaths() {
 }
 
 const { servicio } = Astro.props;
+const isLaminas = servicio.slug === 'laminas-de-seguridad';
 const relatedSubs = subcategorias.filter((s) => s.parentSlug === servicio.slug);
-const serviceTestimonios = servicio.slug === 'resenas'
+
+// Testimonios: más para láminas
+const laminasTestimonios = getTestimoniosByService('laminas-de-seguridad');
+const polarizadoTestimonios = getTestimoniosByService('polarizado');
+const allLaminasReviews = [...laminasTestimonios, ...polarizadoTestimonios];
+const serviceTestimonios = isLaminas
+  ? allLaminasReviews.slice(0, 9)
+  : servicio.slug === 'resenas'
   ? testimonios
   : getTestimoniosByService(servicio.slug).slice(0, 4);
-const fallbackTestimonios = serviceTestimonios.length < 3
+const fallbackTestimonios = !isLaminas && serviceTestimonios.length < 3
   ? [...serviceTestimonios, ...testimonios.filter(t => !serviceTestimonios.includes(t)).slice(0, 3 - serviceTestimonios.length)]
   : serviceTestimonios;
 const relatedServices = servicios.filter((s) =>
@@ -25,6 +36,18 @@ const relatedServices = servicios.filter((s) =>
 ).slice(0, 6);
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${servicio.nombre} en Optimus Cars SPA.`);
+
+// Galería de fotos por servicio
+const galeriaSlugMap: Record<string, string> = {
+  'laminas-de-seguridad': 'laminas',
+  'autolavado': 'autolavado',
+  'pintura-de-llantas': 'scaliper',
+  'pulido-de-autos': 'pulidos',
+  'wrapping': 'vinilos',
+  'carroceria': 'pintura',
+};
+const galCat = galeriaCategorias.find(c => c.slug === galeriaSlugMap[servicio.slug]);
+const servicioImagenes = galCat ? galCat.imagenes : [];
 
 // Banner/poster mapping per service
 const bannerMap: Record<string, string> = {
@@ -36,6 +59,17 @@ const bannerMap: Record<string, string> = {
   'carroceria': '/imagen/banner/pinturadepiezas.webp',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
+
+// FAQ extra para láminas
+const laminasExtraFaq = [
+  { q: "¿Qué diferencia hay entre los espesores de láminas de seguridad?", a: "Los espesores se miden en MIL (milésimas de pulgada). Nuestro plan base ofrece 7 MIL con 38 kg/cm de resistencia, ideal para protección diaria. Los niveles superiores van hasta 300 kg/cm de resistencia al rasgado, recomendados para vehículos de alta gama o zonas con alto índice de robos. Cuanto mayor el espesor, mayor la protección contra impactos y vandalismo." },
+  { q: "¿Las láminas de seguridad son legales en Chile?", a: "Sí, las láminas de seguridad 100% transparentes que instalamos en Optimus Cars SPA cumplen con la legislación chilena vigente y están autorizadas por las Plantas de Revisión Técnica (PRT). Entregamos la certificación correspondiente para que circules sin problemas. Para láminas tinteadas, también cumplimos la normativa de luminosidad permitida." },
+  { q: "¿Cuánto demora la instalación de láminas de seguridad?", a: "La instalación completa de láminas de seguridad en un vehículo estándar toma entre 2 y 4 horas, dependiendo del tamaño del auto y la cantidad de vidrios a cubrir. Nuestros técnicos trabajan con precisión para garantizar un acabado invisible sin burbujas ni imperfecciones. Puedes esperar en nuestras instalaciones o dejamos el auto y lo retiras cuando esté listo." },
+  { q: "¿Las láminas afectan la visibilidad nocturna?", a: "Las láminas de seguridad transparentes no afectan la visibilidad en absoluto, ya que su función es absorber impactos sin alterar la transparencia óptica. Las láminas con tono oscuro (polarizado) cumplen con los porcentajes de luminosidad que exige la ley, manteniendo una visibilidad segura tanto de día como de noche." },
+  { q: "¿Se pueden instalar láminas de seguridad en camionetas y SUV?", a: "Sí, instalamos láminas de seguridad en todo tipo de vehículos: autos, camionetas, SUV, vans y vehículos comerciales. Contamos con láminas de dimensiones especiales para vidrios panorámicos y lunetas de gran tamaño. Cada vehículo recibe un corte a medida para garantizar cobertura total." },
+  { q: "¿Qué es la tecnología Solar Gard – Saint Gobain?", a: "Solar Gard es una marca mundial de protección de vidrios, respaldada por Saint Gobain, líder global en materiales de construcción. Sus láminas están compuestas por hasta 11 capas de poliéster de alta resistencia, testeadas bajo estándares internacionales. En Optimus Cars SPA somos instaladores certificados de esta tecnología premium." },
+];
+const allFaq = isLaminas ? [...servicio.faq, ...laminasExtraFaq] : servicio.faq;
 ---
 
 <BaseLayout
@@ -46,43 +80,74 @@ const servicioPoster = bannerMap[servicio.slug] || null;
   geoLat="-33.4489"
   geoLng="-70.6693"
 >
-  <!-- Hero -->
-  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
-    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <nav class="mb-8" aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 text-sm text-neutral-500">
-          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
-          <li class="text-neutral-700">/</li>
-          <li class="text-neon font-medium">{servicio.nombre}</li>
-        </ol>
-      </nav>
-      <div class="max-w-3xl">
-        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-6">{servicio.tagline}</span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
-          <Fragment set:html={servicio.h1.replace(/(detailing|polarizado|láminas de seguridad|autolavado|car wash|wrapping|sellado cerámico|pulido de autos|ceramic coating|optimus cars spa)/gi, '<span class="neon-text">$1</span>')} />
-        </h1>
-        <p class="text-lg text-neutral-400 max-w-xl leading-relaxed mb-8">{servicio.tagline}. En <strong class="text-white">Optimus Cars SPA</strong>, Eduardo Matte 1998, Santiago.</p>
-        <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex">
-          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Cotizar {servicio.nombre}
-        </a>
+  <!-- Hero con banner de fondo para láminas -->
+  {isLaminas ? (
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/imagen/banner/bannerlaminasdeseguridad.webp"
+          alt="Láminas de seguridad certificadas en Santiago - Optimus Cars SPA"
+          class="w-full h-full object-cover"
+          loading="eager"
+          width="1920" height="900"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Poster del servicio -->
-  {servicioPoster && (
-    <section class="py-8 bg-black">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="neon-glow-card rounded-2xl overflow-hidden p-2">
-          <img src={servicioPoster} alt={servicio.nombre + ' - Optimus Cars SPA'} class="w-full object-contain" loading="lazy" />
+      <div class="relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav class="mb-6" aria-label="Breadcrumb">
+            <ol class="flex items-center gap-2 text-sm text-neutral-400">
+              <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+              <li class="text-neutral-600">/</li>
+              <li class="text-neon font-medium">{servicio.nombre}</li>
+            </ol>
+          </nav>
+          <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 backdrop-blur-sm mb-6">{servicio.tagline}</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight text-white mb-6">
+            <span class="neon-text">Láminas de Seguridad</span> para Autos en Santiago
+          </h1>
+          <p class="text-lg text-neutral-200 max-w-2xl leading-relaxed mb-8">Instalación certificada de láminas de seguridad Solar Gard – Saint Gobain con <strong class="text-white">10 años de garantía</strong>. Protección anti-impactos, anti-robos y filtro UV 99% en Optimus Cars SPA, Eduardo Matte 1998.</p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex items-center justify-center">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Cotizar Láminas de Seguridad
+            </a>
+            <a href="tel:945398710" class="btn-neon-outline text-sm inline-flex items-center justify-center">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              Llamar Ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
+      <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <nav class="mb-8" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-neutral-500">
+            <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+            <li class="text-neutral-700">/</li>
+            <li class="text-neon font-medium">{servicio.nombre}</li>
+          </ol>
+        </nav>
+        <div class="max-w-3xl">
+          <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-6">{servicio.tagline}</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
+            <Fragment set:html={servicio.h1.replace(/(detailing|polarizado|láminas de seguridad|autolavado|car wash|wrapping|sellado cerámico|pulido de autos|ceramic coating|optimus cars spa)/gi, '<span class="neon-text">$1</span>')} />
+          </h1>
+          <p class="text-lg text-neutral-400 max-w-xl leading-relaxed mb-8">{servicio.tagline}. En <strong class="text-white">Optimus Cars SPA</strong>, Eduardo Matte 1998, Santiago.</p>
+          <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Cotizar {servicio.nombre}
+          </a>
         </div>
       </div>
     </section>
   )}
 
-  <!-- Content -->
+  <!-- Contenido descriptivo -->
   <section class="py-16 lg:py-24 bg-neutral-950">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       {servicio.paragraphs.map((p: string) => (
@@ -91,8 +156,85 @@ const servicioPoster = bannerMap[servicio.slug] || null;
     </div>
   </section>
 
+  <!-- ===== GALERÍA DE FOTOS ===== -->
+  {servicioImagenes.length > 0 && (
+    <section class="py-16 lg:py-24 bg-black">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
+          Galería de <span class="neon-text">{servicio.nombre}</span>
+        </h2>
+        <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Trabajos reales realizados en nuestro taller de Eduardo Matte 1998, Santiago. Cada instalación refleja nuestro compromiso con la excelencia y el detalle profesional.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {servicioImagenes.map((img: { src: string; alt: string }, i: number) => (
+            <div class={`neon-glow-card rounded-xl overflow-hidden group ${i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}`}>
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading={i < 6 ? 'eager' : 'lazy'}
+                  width="600" height="450"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <p class="absolute bottom-3 left-3 right-3 text-xs text-white font-medium line-clamp-2">{img.alt}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {galCat && (
+          <div class="text-center mt-10">
+            <a href="/galeria" class="btn-neon-outline text-xs">Ver Toda la Galería →</a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- ===== COMUNAS (solo láminas) ===== -->
+  {isLaminas && (
+    <section class="py-16 lg:py-24 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
+          Instalación de Láminas en <span class="neon-text">toda la Región Metropolitana</span>
+        </h2>
+        <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Servicio de instalación de láminas de seguridad y polarizado para clientes de todas las comunas de Santiago y alrededores. Visítanos en nuestro taller o consulta por retiro a domicilio.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+          {comunas.slice(0, 30).map((c) => (
+            <a href={`/comunas/${c.slug}`} class="neon-glow-card rounded-lg px-3 py-2.5 text-center group">
+              <span class="text-xs font-semibold text-neutral-400 group-hover:text-neon transition-colors">{c.nombre}</span>
+            </a>
+          ))}
+        </div>
+        <div class="text-center mt-6">
+          <a href="/comunas/santiago" class="text-xs text-neon hover:underline">Ver las 52 comunas que cubrimos →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ===== MARCAS / AUTOS (solo láminas) ===== -->
+  {isLaminas && (
+    <section class="py-16 lg:py-24 bg-black">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
+          Láminas de Seguridad para <span class="neon-text">todas las marcas</span>
+        </h2>
+        <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Instalamos láminas de seguridad y polarizado certificadas en cualquier marca y modelo de vehículo. Desde autos compactos hasta camionetas de lujo y SUV premium.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+          {marcas.map((m) => (
+            <a href={`/vehiculos/${m.slug}`} class="neon-glow-card rounded-xl p-4 text-center group">
+              <h3 class="text-sm font-bold text-neutral-300 group-hover:text-neon transition-colors">{m.nombre}</h3>
+              <p class="text-[10px] text-neutral-600 mt-1">{m.modelos.length} modelos</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Beneficios -->
-  <section class="py-16 lg:py-24 bg-black carbon-texture">
+  <section class="py-16 lg:py-24 bg-neutral-950 carbon-texture">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl sm:text-3xl font-black text-white mb-10 text-center">
         ¿Por qué elegir <span class="neon-text">{servicio.nombre}</span> en Optimus Cars?
@@ -126,13 +268,16 @@ const servicioPoster = bannerMap[servicio.slug] || null;
   )}
 
   <!-- Testimonios -->
-  {fallbackTestimonios.length > 0 && (
+  {(isLaminas ? fallbackTestimonios : fallbackTestimonios).length > 0 && (
     <section class="py-16 lg:py-24 bg-black">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-black text-white mb-10 text-center">
+        <h2 class="text-2xl font-black text-white mb-4 text-center">
           Lo que dicen nuestros clientes sobre <span class="neon-text">{servicio.nombre}</span>
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {isLaminas && (
+          <p class="text-neutral-500 text-sm text-center mb-10">Reseñas reales de Google de clientes que instalaron láminas de seguridad y polarizado en Optimus Cars SPA. Calificación promedio: <strong class="text-neon">4.9/5 estrellas</strong> con más de 40 reseñas.</p>
+        )}
+        <div class={`grid grid-cols-1 ${isLaminas ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-3'} gap-5`}>
           {fallbackTestimonios.map((t) => (
             <article class="neon-glow-card rounded-xl p-6">
               <div class="flex gap-0.5 mb-3">
@@ -164,7 +309,7 @@ const servicioPoster = bannerMap[servicio.slug] || null;
         Preguntas frecuentes sobre <span class="neon-text">{servicio.nombre}</span>
       </h2>
       <div class="space-y-3">
-        {servicio.faq.map((item: { q: string; a: string }) => (
+        {allFaq.map((item: { q: string; a: string }) => (
           <details class="neon-glow-card rounded-xl overflow-hidden group">
             <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
               <span class="text-sm font-semibold text-white pr-4">{item.q}</span>
