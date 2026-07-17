@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+
+const title = 'Vehículos - Láminas de Seguridad, Polarizado y Detailing | Optimus Cars SPA';
+const description = 'Encuentra servicio especializado para tu vehículo en Santiago. Láminas de seguridad, polarizado, detailing, ceramic coating, wrapping y más para Chevrolet, Toyota, Hyundai, Honda, Nissan, Kia, Mazda, Ford, Peugeot, Renault, Subaru, Suzuki, Volkswagen y más.';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Vehículos - Optimus Cars SPA",
+  "description": description,
+  "url": "https://autolavadopremiun.pages.dev/auto",
+  "image": "https://autolavadopremiun.pages.dev/imagen/banner/logo.webp",
+  "numberOfItems": 32,
+  "provider": {
+    "@type": "AutoRepair",
+    "name": "Optimus Cars SPA",
+    "telephone": "+56945398710",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Eduardo Matte 1998",
+      "addressLocality": "Santiago",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    }
+  }
+};
+
+// All vehicles with specs from Globalpro repo
+const vehiculos = [
+  { marca: 'Chevrolet', modelo: 'Sail', slug: 'chevrolet', cilindraje: '1.3L - 1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sail-detailing-profesional.webp' },
+  { marca: 'Chevrolet', modelo: 'Spark', slug: 'chevrolet', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-chevrolet-spark-laminas-seguridad-auto.webp' },
+  { marca: 'Chevrolet', modelo: 'Sonic', slug: 'chevrolet', cilindraje: '1.4L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sonic-polarizado-vidrios-uv.webp' },
+  { marca: 'Toyota', modelo: 'Yaris', slug: 'toyota', cilindraje: '1.3L - 1.5L', tipo: 'Compacto/Hatchback', imagen: '/imagen/vehiculos/optimuscars-toyota-yaris-detailing-santiago.webp' },
+  { marca: 'Toyota', modelo: 'Corolla', slug: 'toyota', cilindraje: '1.6L - 2.0L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-toyota-corolla-polarizado-proteccion.webp' },
+  { marca: 'Suzuki', modelo: 'Baleno', slug: 'suzuki', cilindraje: '1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+  { marca: 'Suzuki', modelo: 'Celerio', slug: 'suzuki', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-suzuki-celerio-autolavado-premium-optimus.webp' },
+  { marca: 'Suzuki', modelo: 'Swift', slug: 'suzuki', cilindraje: '1.2L - 1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+  { marca: 'Hyundai', modelo: 'Accent', slug: 'hyundai', cilindraje: '1.4L - 1.6L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-hyundai-accent-ceramic-coating-santiago.webp' },
+  { marca: 'Hyundai', modelo: 'Tucson', slug: 'hyundai', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-hyundai-tucson-laminas-proteccion-uv.webp' },
+  { marca: 'Hyundai', modelo: 'Grand i10', slug: 'hyundai', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-hyundai-grand-i10-pulido-brillo-auto.webp' },
+  { marca: 'Kia', modelo: 'Picanto', slug: 'kia', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-kia-morning-polarizado-certificado.webp' },
+  { marca: 'Kia', modelo: 'Rio', slug: 'kia', cilindraje: '1.2L - 1.4L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-kia-rio-wrapping-vinilo-santiago-chile.webp' },
+  { marca: 'Nissan', modelo: 'Versa', slug: 'nissan', cilindraje: '1.6L - 1.8L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-nissan-versa-autolavado-detallado.webp' },
+  { marca: 'Nissan', modelo: 'Kicks', slug: 'nissan', cilindraje: '1.5L - 1.6L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+  { marca: 'Mazda', modelo: '3', slug: 'mazda', cilindraje: '1.6L - 2.5L', tipo: 'Sedan/Hatchback', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+  { marca: 'Mazda', modelo: 'CX-5', slug: 'mazda', cilindraje: '2.0L - 2.5L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-mazda-cx5-laminas-seguridad-optimus.webp' },
+  { marca: 'Honda', modelo: 'City', slug: 'honda', cilindraje: '1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-honda-city-autolavado-premium-chile.webp' },
+  { marca: 'Honda', modelo: 'Civic', slug: 'honda', cilindraje: '1.6L - 2.0L', tipo: 'Sedan deportivo', imagen: '/imagen/vehiculos/optimuscars-honda-civic-laminas-seguridad-santiago.webp' },
+  { marca: 'Honda', modelo: 'CR-V', slug: 'honda', cilindraje: '2.0L - 2.4L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-honda-cr-v-polarizado-detailing-optimus.webp' },
+  { marca: 'Volkswagen', modelo: 'Gol', slug: 'volkswagen', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-volkswagen-gol-pulido-focos-restauracion.webp' },
+  { marca: 'Ford', modelo: 'EcoSport', slug: 'ford', cilindraje: '1.4L - 2.0L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+  { marca: 'Ford', modelo: 'Fiesta', slug: 'ford', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-ford-fiesta-laminas-polarizado-chile.webp' },
+  { marca: 'Peugeot', modelo: '208', slug: 'peugeot', cilindraje: '1.2L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-peugeot-208-ceramic-coating-proteccion.webp' },
+  { marca: 'Peugeot', modelo: '3008', slug: 'peugeot', cilindraje: '1.5L - 2.0L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-peugeot-3008-laminas-antivandalismo.webp' },
+  { marca: 'Renault', modelo: 'Duster', slug: 'renault', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-renault-duster-pintura-llantas-calipers.webp' },
+  { marca: 'Renault', modelo: 'Logan', slug: 'renault', cilindraje: '1.0L - 1.6L', tipo: 'Sedan compacto', imagen: '/imagen/vehiculos/optimuscars-renault-logan-detailing-interior-limpieza.webp' },
+  { marca: 'Subaru', modelo: 'Forester', slug: 'subaru', cilindraje: '2.0L - 2.5L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-subaru-forester-polarizado-proteccion.webp' },
+  { marca: 'Subaru', modelo: 'XV', slug: 'subaru', cilindraje: '1.6L - 2.0L', tipo: 'Crossover', imagen: '/imagen/vehiculos/optimuscars-subaru-xv-laminas-seguridad-santiago.webp' },
+  { marca: 'Fiat', modelo: 'Bravo TJet', slug: 'fiat', cilindraje: '1.4L', tipo: 'Hatchback turbo', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+  { marca: 'MG', modelo: '3', slug: 'mg', cilindraje: '1.5L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+  { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+];
+
+const whatsappNumber = '56945398710';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/auto"
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-neon/3 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center justify-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">Vehículos</li>
+        </ol>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+        <svg class="w-3.5 h-3.5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+        </svg>
+        <span class="text-xs font-semibold tracking-wider text-neon uppercase">32 Vehículos</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight mb-6">
+        Selecciona tu <span class="neon-text">Vehículo</span>
+      </h1>
+
+      <p class="text-lg text-neutral-400 max-w-3xl mx-auto leading-relaxed mb-8">
+        Encuentra información especializada para tu vehículo. Láminas de seguridad, polarizado, detailing, ceramic coating, wrapping y más para cada marca y modelo.
+      </p>
+
+      <a
+        href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Necesito servicio para mi vehículo, ¿me pueden ayudar?')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-neon text-sm inline-flex"
+      >
+        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar por mi Vehículo
+      </a>
+    </div>
+  </section>
+
+  <!-- Vehicle Grid -->
+  <section class="py-16 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {vehiculos.map((v) => (
+          <a href={`/vehiculos/${v.slug}`} class="neon-glow-card rounded-2xl overflow-hidden group block">
+            <div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
+              <img
+                src={v.imagen}
+                alt={`${v.marca} ${v.modelo} - Láminas de seguridad, polarizado y detailing en Santiago`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3">
+                <span class="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-neon/90 text-black rounded-md">
+                  {v.tipo}
+                </span>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-neon transition-colors duration-200">
+                {v.marca} {v.modelo}
+              </h3>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1 text-xs text-neutral-500">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  {v.cilindraje}
+                </span>
+                <span class="text-xs text-neon font-semibold group-hover:underline">Ver servicios →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 lg:py-20 bg-black carbon-texture">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+        ¿No encuentras tu <span class="neon-text">vehículo</span>?
+      </h2>
+      <p class="text-neutral-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+        Trabajamos con todas las marcas y modelos disponibles en Chile. Escríbenos por WhatsApp con la marca y modelo de tu vehículo y te entregamos una cotización personalizada al instante.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Tengo un vehículo y quiero información sobre servicios de estética automotriz.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-neon text-sm inline-flex"
+        >
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultar por WhatsApp
+        </a>
+        <a href="/galeria" class="btn-neon-outline text-sm inline-flex">
+          Ver Galería de Trabajos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>

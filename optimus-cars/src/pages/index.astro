@@ -5,7 +5,7 @@ import Testimonials from '../components/Testimonials.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
-import { marcas } from '../data/marcas';
+
 import { galeriaCategorias } from '../data/galeria';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
@@ -581,24 +581,57 @@ const posters = [
     </div>
   </section>
 
-  <!-- Marcas -->
+  <!-- Vehículos - Modal Trigger -->
   <section class="py-16 lg:py-24 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">20 Marcas</span>
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">32 Vehículos</span>
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
-          Especialistas en <span class="neon-text">todas las marcas</span>
+          Trabajamos con <span class="neon-text">tu vehículo</span>
         </h2>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {marcas.map((m) => (
-          <a href={`/vehiculos/${m.slug}`} class="neon-glow-card rounded-xl px-5 py-4 text-center group">
-            <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">{m.nombre}</span>
+        <p class="text-neutral-400 max-w-2xl mx-auto mb-8">
+          Láminas de seguridad, polarizado, detailing y más para las principales marcas del mercado chileno.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button id="btn-open-vehiculos-modal" class="btn-neon text-sm inline-flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            Ver todos los vehículos
+          </button>
+          <a href="/auto" class="btn-neon-outline text-sm inline-flex items-center gap-2">
+            Ir a vehículos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </a>
-        ))}
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Modal de Vehículos -->
+  <div id="vehiculos-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-0 sm:p-4" style="background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);">
+    <div class="relative w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-5xl sm:rounded-2xl bg-neutral-950 sm:border sm:border-neutral-800 overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between p-4 sm:p-6 border-b border-neutral-800 shrink-0">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-white">Selecciona tu <span class="neon-text">Vehículo</span></h3>
+          <p class="text-xs text-neutral-500 mt-1">32 vehículos con servicios especializados</p>
+        </div>
+        <button id="btn-close-vehiculos-modal" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Grid (scrollable) -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div id="modal-vehicles-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        <div id="modal-vehicles-extra" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-3 sm:mt-4"></div>
+        <div id="modal-vermas-wrap" class="text-center mt-6">
+          <button id="modal-vermas-btn" class="btn-neon-outline text-xs px-6 py-2.5 inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Ver más vehículos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <Testimonials />
 
@@ -915,6 +948,106 @@ const posters = [
     e.stopPropagation();
     currentIdx = (currentIdx + 1) % fotos.length;
     modalImg.src = fotos[currentIdx];
+  });
+})();
+</script>
+
+<script is:inline>
+(function() {
+  var vehiculos = [
+    { marca: 'Chevrolet', modelo: 'Sail', slug: 'chevrolet', cilindraje: '1.3L - 1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sail-detailing-profesional.webp' },
+    { marca: 'Chevrolet', modelo: 'Spark', slug: 'chevrolet', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-chevrolet-spark-laminas-seguridad-auto.webp' },
+    { marca: 'Chevrolet', modelo: 'Sonic', slug: 'chevrolet', cilindraje: '1.4L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sonic-polarizado-vidrios-uv.webp' },
+    { marca: 'Toyota', modelo: 'Yaris', slug: 'toyota', cilindraje: '1.3L - 1.5L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-toyota-yaris-detailing-santiago.webp' },
+    { marca: 'Toyota', modelo: 'Corolla', slug: 'toyota', cilindraje: '1.6L - 2.0L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-toyota-corolla-polarizado-proteccion.webp' },
+    { marca: 'Suzuki', modelo: 'Baleno', slug: 'suzuki', cilindraje: '1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+    { marca: 'Suzuki', modelo: 'Celerio', slug: 'suzuki', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-suzuki-celerio-autolavado-premium-optimus.webp' },
+    { marca: 'Suzuki', modelo: 'Swift', slug: 'suzuki', cilindraje: '1.2L - 1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+    { marca: 'Hyundai', modelo: 'Accent', slug: 'hyundai', cilindraje: '1.4L - 1.6L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-hyundai-accent-ceramic-coating-santiago.webp' },
+    { marca: 'Hyundai', modelo: 'Tucson', slug: 'hyundai', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-hyundai-tucson-laminas-proteccion-uv.webp' },
+    { marca: 'Hyundai', modelo: 'Grand i10', slug: 'hyundai', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-hyundai-grand-i10-pulido-brillo-auto.webp' },
+    { marca: 'Kia', modelo: 'Picanto', slug: 'kia', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-kia-morning-polarizado-certificado.webp' },
+    { marca: 'Kia', modelo: 'Rio', slug: 'kia', cilindraje: '1.2L - 1.4L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-kia-rio-wrapping-vinilo-santiago-chile.webp' },
+    { marca: 'Nissan', modelo: 'Versa', slug: 'nissan', cilindraje: '1.6L - 1.8L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-nissan-versa-autolavado-detallado.webp' },
+    { marca: 'Nissan', modelo: 'Kicks', slug: 'nissan', cilindraje: '1.5L - 1.6L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+    { marca: 'Mazda', modelo: '3', slug: 'mazda', cilindraje: '1.6L - 2.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+    { marca: 'Mazda', modelo: 'CX-5', slug: 'mazda', cilindraje: '2.0L - 2.5L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-mazda-cx5-laminas-seguridad-optimus.webp' },
+    { marca: 'Honda', modelo: 'City', slug: 'honda', cilindraje: '1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-honda-city-autolavado-premium-chile.webp' },
+    { marca: 'Honda', modelo: 'Civic', slug: 'honda', cilindraje: '1.6L - 2.0L', tipo: 'Sedan deportivo', imagen: '/imagen/vehiculos/optimuscars-honda-civic-laminas-seguridad-santiago.webp' },
+    { marca: 'Honda', modelo: 'CR-V', slug: 'honda', cilindraje: '2.0L - 2.4L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-honda-cr-v-polarizado-detailing-optimus.webp' },
+    { marca: 'Volkswagen', modelo: 'Gol', slug: 'volkswagen', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-volkswagen-gol-pulido-focos-restauracion.webp' },
+    { marca: 'Ford', modelo: 'EcoSport', slug: 'ford', cilindraje: '1.4L - 2.0L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+    { marca: 'Ford', modelo: 'Fiesta', slug: 'ford', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-ford-fiesta-laminas-polarizado-chile.webp' },
+    { marca: 'Peugeot', modelo: '208', slug: 'peugeot', cilindraje: '1.2L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-peugeot-208-ceramic-coating-proteccion.webp' },
+    { marca: 'Peugeot', modelo: '3008', slug: 'peugeot', cilindraje: '1.5L - 2.0L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-peugeot-3008-laminas-antivandalismo.webp' },
+    { marca: 'Renault', modelo: 'Duster', slug: 'renault', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-renault-duster-pintura-llantas-calipers.webp' },
+    { marca: 'Renault', modelo: 'Logan', slug: 'renault', cilindraje: '1.0L - 1.6L', tipo: 'Sedan compacto', imagen: '/imagen/vehiculos/optimuscars-renault-logan-detailing-interior-limpieza.webp' },
+    { marca: 'Subaru', modelo: 'Forester', slug: 'subaru', cilindraje: '2.0L - 2.5L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-subaru-forester-polarizado-proteccion.webp' },
+    { marca: 'Subaru', modelo: 'XV', slug: 'subaru', cilindraje: '1.6L - 2.0L', tipo: 'Crossover', imagen: '/imagen/vehiculos/optimuscars-subaru-xv-laminas-seguridad-santiago.webp' },
+    { marca: 'Fiat', modelo: 'Bravo TJet', slug: 'fiat', cilindraje: '1.4L', tipo: 'Hatchback turbo', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+    { marca: 'MG', modelo: '3', slug: 'mg', cilindraje: '1.5L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+    { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' }
+  ];
+
+  var modal = document.getElementById('vehiculos-modal');
+  var grid = document.getElementById('modal-vehicles-grid');
+  var gridExtra = document.getElementById('modal-vehicles-extra');
+  var verMasWrap = document.getElementById('modal-vermas-wrap');
+  var verMasBtn = document.getElementById('modal-vermas-btn');
+  var openBtn = document.getElementById('btn-open-vehiculos-modal');
+  var closeBtn = document.getElementById('btn-close-vehiculos-modal');
+  var INITIAL = 12;
+
+  function createCard(v) {
+    var a = document.createElement('a');
+    a.href = '/vehiculos/' + v.slug;
+    a.className = 'neon-glow-card rounded-xl overflow-hidden group block';
+    a.innerHTML = '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
+      '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
+      '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>' +
+      '<div class="absolute top-2 left-2"><span class="inline-block px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-[#39FF14]/90 text-black rounded">' + v.tipo + '</span></div>' +
+      '</div>' +
+      '<div class="p-3"><h4 class="text-sm font-bold text-white mb-0.5 group-hover:text-[#39FF14] transition-colors">' + v.marca + ' ' + v.modelo + '</h4>' +
+      '<span class="text-[11px] text-neutral-500">' + v.cilindraje + '</span></div>';
+    return a;
+  }
+
+  for (var i = 0; i < INITIAL && i < vehiculos.length; i++) {
+    grid.appendChild(createCard(vehiculos[i]));
+  }
+  for (var j = INITIAL; j < vehiculos.length; j++) {
+    gridExtra.appendChild(createCard(vehiculos[j]));
+  }
+
+  if (vehiculos.length <= INITIAL) {
+    verMasWrap.style.display = 'none';
+  }
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModalFn() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModalFn);
+  modal.addEventListener('click', function(e) { if (e.target === modal) closeModalFn(); });
+  document.addEventListener('keydown', function(e) {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeModalFn();
+  });
+
+  verMasBtn.addEventListener('click', function() {
+    var isHidden = gridExtra.classList.contains('hidden');
+    gridExtra.classList.toggle('hidden');
+    verMasBtn.innerHTML = isHidden
+      ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más vehículos';
   });
 })();
 </script>
