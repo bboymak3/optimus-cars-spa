@@ -12,7 +12,7 @@ const seoTitle = 'Detailing Premium, Polarizado & Autolavado en Santiago | Optim
 const seoDescription = 'Optimus Cars SPA - Centro Automotriz Integral en Santiago. Autolavado, detailing profesional, polarizado, láminas de seguridad con 10 años de garantía, wrapping, sellado cerámico, pulido, aire acondicionado, mecánica ligera y más. Eduardo Matte 1998, Santiago.';
 
 const autolavadoImgs = galeriaCategorias.find(c => c.slug === 'autolavado')!.imagenes.slice(0, 4);
-const laminasImgs = galeriaCategorias.find(c => c.slug === 'laminas')!.imagenes.slice(0, 4);
+const laminasImgs = galeriaCategorias.find(c => c.slug === 'laminas')!.imagenes.slice(0, 10);
 const pulidosImgs = galeriaCategorias.find(c => c.slug === 'pulidos')!.imagenes.slice(0, 4);
 const vinilosImgs = galeriaCategorias.find(c => c.slug === 'vinilos')!.imagenes.slice(0, 4);
 const scaliperImgs = galeriaCategorias.find(c => c.slug === 'scaliper')!.imagenes.slice(0, 4);
@@ -42,9 +42,88 @@ const posters = [
   <Hero />
 
   <!-- ============================================ -->
-  <!-- BLOQUE 1: AUTOLAVADO Y CAR WASH PREMIUM (H1) -->
+  <!-- BLOQUE 1: POLARIZADO Y LÁMINAS DE SEGURIDAD (H1) -->
   <!-- ============================================ -->
-  <section id="servicios" class="relative py-20 lg:py-28 overflow-hidden">
+  <section id="servicios" class="relative py-24 lg:py-36 overflow-hidden">
+    <!-- Banner de fondo a todo lo ancho - más visible -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/imagen/banner/bannerlaminasdeseguridad.webp"
+        alt="Láminas de seguridad certificadas en Santiago - Optimus Cars SPA"
+        class="w-full h-full object-cover"
+        loading="eager"
+        width="1920"
+        height="900"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+    </div>
+
+    <!-- Contenido sobre el banner -->
+    <div class="relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
+        <span class="neon-text">🛡️ Polarizado y Láminas de Seguridad Certificadas</span>
+      </h1>
+      <p class="text-neutral-200 max-w-4xl mx-auto text-center mb-10 text-sm sm:text-base leading-relaxed">
+        Instalación de láminas de seguridad de alto micraje para protección contra impactos y robos, con filtrado UV. Servicio certificado con hasta <strong class="text-white">10 años de garantía</strong> conforme a las normativas vigentes.
+      </p>
+
+      <!-- Contexto enriquecido -->
+      <div class="max-w-5xl mx-auto mb-12">
+        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 bg-black/60 backdrop-blur-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Tecnología Solar Gard – Saint Gobain</h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">Nuestras láminas premium están compuestas por hasta <strong class="text-white">11 capas de poliéster translúcido de alta resistencia</strong> y adhesivos de última generación, diseñados para absorber impactos extremos e intentos de vandalismo, evitando que los fragmentos de vidrio se desprendan hacia el interior del habitáculo.</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Resistencia y Protección Solar</h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">Resistencia al rasgado desde <strong class="text-neon">22 kg/cm hasta 300 kg/cm</strong>. Filtro del <strong class="text-white">99% contra rayos UV</strong> (A & B) y factor de protección solar superior a <strong class="text-white">+285</strong>, protegiendo tu piel y evitando el desgaste del tapiz de tu auto.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Certificación PRT y Cumplimiento Legal</h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">Nuestras láminas 100% transparentes cumplen estrictamente con la legislación vigente en Chile y están completamente autorizadas por las <strong class="text-white">Plantas de Revisión Técnica (PRT)</strong>. Todas las instalaciones se ejecutan bajo normativa legal, entregándote el sello y la certificación correspondiente para que circules con total tranquilidad.</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Garantía Certificada de 10 Años</h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">Desde espesores de <strong class="text-white">7 MIL (38 kg/cm)</strong> en planes base hasta un nivel extremo de protección. Nos destacamos por la precisión en la instalación y, para tu máxima tranquilidad, respaldamos nuestro trabajo con una <strong class="text-neon">garantía certificada de hasta 10 años</strong>.</p>
+            </div>
+          </div>
+          <div class="text-center">
+            <a href="/laminas-de-seguridad" class="btn-neon text-xs px-6 py-3">Conoce más sobre Láminas de Seguridad →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galería de 10 fotos -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+        {laminasImgs.map((img) => (
+          <a href="/galeria#laminas" class="neon-glow-card rounded-xl overflow-hidden group aspect-[4/3]">
+            <img src={img.src} alt={img.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </a>
+        ))}
+      </div>
+
+      <!-- Botón ver más fotos -->
+      <div class="text-center">
+        <a href="/galeria#laminas" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neon/40 text-neon text-sm font-bold hover:bg-neon/10 transition-all duration-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Ver más fotos de Láminas
+        </a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="divider"></section>
+
+  <!-- ============================================ -->
+  <!-- BLOQUE 2: AUTOLAVADO Y CAR WASH PREMIUM (H1) -->
+  <!-- ============================================ -->
+  <section class="relative py-20 lg:py-28 overflow-hidden">
     <!-- Banner de fondo a todo lo ancho -->
     <div class="absolute inset-0 z-0">
       <img
