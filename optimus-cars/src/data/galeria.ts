@@ -31,7 +31,7 @@ export const galeriaCategorias: GaleriaCategoria[] = [
   },
   {
     slug: 'laminas',
-    nombre: 'Polarizado y Láminas de Seguridad',
+    nombre: 'Láminas de Seguridad - Polarizado y Autolavado Premium',
     banner: '/imagen/banner/bannerlaminasdeseguridad.webp',
     folder: 'laminas',
     imagenes: [

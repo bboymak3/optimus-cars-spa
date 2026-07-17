@@ -1,13 +1,19 @@
 ---
 import { comunas } from '../data/comunas';
 
+interface Props {
+  servicioNombre?: string;
+}
+
+const { servicioNombre = 'nuestros servicios' } = Astro.props;
+
 const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c.slug, lat: parseFloat(c.lat), lng: parseFloat(c.lng) })));
 ---
 
 <section id="buscador-comunas" class="py-16 lg:py-24 bg-neutral-950">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
-      Instalación de Láminas en <span class="neon-text">toda la Región Metropolitana</span>
+      {servicioNombre} en <span class="neon-text">toda la Región Metropolitana</span>
     </h2>
     <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Busca tu comuna y accede directamente a información de nuestros servicios en tu zona. También puedes explorar el mapa interactivo.</p>
 
@@ -105,7 +111,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
   }
 </style>
 
-<script define:vars={{ comunasData: JSON.parse(comunasJSON) }}>
+<script define:vars={{ comunasData: JSON.parse(comunasJSON), servicioNombre }}>
 (function() {
   const searchInput = document.getElementById('comuna-search-input');
   const searchResults = document.getElementById('comuna-search-results');
@@ -337,7 +343,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
         .bindPopup(
           '<div style="text-align:center;">' +
             '<p style="font-weight:700;font-size:13px;color:#fff;margin:0 0 4px;">' + c.nombre + '</p>' +
-            '<p style="font-size:10px;color:#888;margin:0 0 8px;">Servicio de láminas disponible</p>' +
+            '<p style="font-size:10px;color:#888;margin:0 0 8px;">' + servicioNombre + ' disponible</p>' +
             '<a href="/comunas/' + c.slug + '" style="display:inline-block;padding:6px 16px;background:#39FF14;color:#000;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">Ir a ' + c.nombre + ' →</a>' +
           '</div>',
           { className: 'custom-popup' }
