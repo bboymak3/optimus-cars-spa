@@ -22,36 +22,36 @@
 
 @layer components {
   .neon-text {
-    color: #39FF14;
-    text-shadow: 0 0 7px rgba(57, 255, 20, 0.6), 0 0 30px rgba(57, 255, 20, 0.3), 0 0 60px rgba(57, 255, 20, 0.15);
+    color: #CCFF00;
+    text-shadow: 0 0 7px rgba(204, 255, 0, 0.6), 0 0 30px rgba(204, 255, 0, 0.3), 0 0 60px rgba(204, 255, 0, 0.15);
   }
 
   .neon-text-subtle {
-    color: #39FF14;
-    text-shadow: 0 0 5px rgba(57, 255, 20, 0.4), 0 0 20px rgba(57, 255, 20, 0.15);
+    color: #CCFF00;
+    text-shadow: 0 0 5px rgba(204, 255, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.15);
   }
 
   .neon-border {
-    border: 6px solid rgba(57, 255, 20, 0.3);
-    box-shadow: 0 0 10px rgba(57, 255, 20, 0.05), inset 0 0 10px rgba(57, 255, 20, 0.02);
+    border: 6px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.05), inset 0 0 10px rgba(204, 255, 0, 0.02);
   }
 
   .neon-border-hover:hover {
-    border-color: rgba(57, 255, 20, 0.7);
-    box-shadow: 0 0 20px rgba(57, 255, 20, 0.15), 0 0 40px rgba(57, 255, 20, 0.05), inset 0 0 20px rgba(57, 255, 20, 0.03);
+    border-color: rgba(204, 255, 0, 0.7);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.15), 0 0 40px rgba(204, 255, 0, 0.05), inset 0 0 20px rgba(204, 255, 0, 0.03);
   }
 
   .neon-glow-card {
     @apply relative overflow-hidden;
-    background: linear-gradient(145deg, rgba(57, 255, 20, 0.03) 0%, rgba(0, 0, 0, 0.8) 100%);
-    border: 6px solid rgba(57, 255, 20, 0.2);
+    background: linear-gradient(145deg, rgba(204, 255, 0, 0.03) 0%, rgba(0, 0, 0, 0.8) 100%);
+    border: 6px solid rgba(204, 255, 0, 0.2);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .neon-glow-card:hover {
-    border-color: rgba(57, 255, 20, 0.6);
-    box-shadow: 0 0 30px rgba(57, 255, 20, 0.12), 0 0 60px rgba(57, 255, 20, 0.06);
-    background: linear-gradient(145deg, rgba(57, 255, 20, 0.06) 0%, rgba(0, 0, 0, 0.9) 100%);
+    border-color: rgba(204, 255, 0, 0.6);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.12), 0 0 60px rgba(204, 255, 0, 0.06);
+    background: linear-gradient(145deg, rgba(204, 255, 0, 0.06) 0%, rgba(0, 0, 0, 0.9) 100%);
   }
 
   .neon-glow-card::before {
@@ -61,7 +61,7 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.05), transparent);
+    background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.05), transparent);
     transition: left 0.6s ease;
   }
 
@@ -71,38 +71,38 @@
 
   .btn-neon {
     @apply relative inline-flex items-center justify-center px-8 py-4 font-bold uppercase tracking-wider text-sm overflow-hidden transition-all duration-300;
-    background: #39FF14;
+    background: #CCFF00;
     color: #000;
-    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
   }
 
   .btn-neon:hover {
-    box-shadow: 0 0 30px rgba(57, 255, 20, 0.5), 0 0 60px rgba(57, 255, 20, 0.2);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.5), 0 0 60px rgba(204, 255, 0, 0.2);
     transform: translateY(-2px);
   }
 
   .btn-neon-outline {
     @apply relative inline-flex items-center justify-center px-8 py-4 font-bold uppercase tracking-wider text-sm overflow-hidden transition-all duration-300;
-    border: 2px solid #39FF14;
-    color: #39FF14;
+    border: 2px solid #CCFF00;
+    color: #CCFF00;
     background: transparent;
   }
 
   .btn-neon-outline:hover {
-    background: rgba(57, 255, 20, 0.1);
-    box-shadow: 0 0 20px rgba(57, 255, 20, 0.2), inset 0 0 20px rgba(57, 255, 20, 0.05);
+    background: rgba(204, 255, 0, 0.1);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.2), inset 0 0 20px rgba(204, 255, 0, 0.05);
     transform: translateY(-2px);
   }
 
   .carbon-texture {
     background-image:
-      radial-gradient(ellipse at 20% 50%, rgba(57, 255, 20, 0.03) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 50%, rgba(57, 255, 20, 0.02) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(204, 255, 0, 0.02) 0%, transparent 50%);
   }
 
   .section-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.3), transparent);
   }
 
   .hero-gradient {

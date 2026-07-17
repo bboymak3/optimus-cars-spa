@@ -5,17 +5,17 @@ export default {
     extend: {
       colors: {
         neon: {
-          DEFAULT: '#39FF14',
-          50: '#e6ffe6',
-          100: '#b3ffb3',
-          200: '#80ff80',
-          300: '#4dff4d',
-          400: '#39FF14',
-          500: '#39FF14',
-          600: '#1f990c',
-          700: '#166608',
-          800: '#0c3304',
-          900: '#061902',
+          DEFAULT: '#CCFF00',
+          50: '#f5ffcc',
+          100: '#e6ffb3',
+          200: '#ccff66',
+          300: '#b3ff1a',
+          400: '#CCFF00',
+          500: '#CCFF00',
+          600: '#99cc00',
+          700: '#669900',
+          800: '#336600',
+          900: '#1a3300',
         },
         carbon: {
           DEFAULT: '#0a0a0a',
@@ -43,12 +43,12 @@ export default {
       },
       keyframes: {
         'glow-pulse': {
-          '0%': { boxShadow: '0 0 5px rgba(57, 255, 20, 0.2), 0 0 20px rgba(57, 255, 20, 0.1)' },
-          '100%': { boxShadow: '0 0 20px rgba(57, 255, 20, 0.4), 0 0 60px rgba(57, 255, 20, 0.2)' },
+          '0%': { boxShadow: '0 0 5px rgba(204, 255, 0, 0.2), 0 0 20px rgba(204, 255, 0, 0.1)' },
+          '100%': { boxShadow: '0 0 20px rgba(204, 255, 0, 0.4), 0 0 60px rgba(204, 255, 0, 0.2)' },
         },
         'glow-border': {
-          '0%, 100%': { borderColor: 'rgba(57, 255, 20, 0.3)' },
-          '50%': { borderColor: 'rgba(57, 255, 20, 0.8)' },
+          '0%, 100%': { borderColor: 'rgba(204, 255, 0, 0.3)' },
+          '50%': { borderColor: 'rgba(204, 255, 0, 0.8)' },
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0px)' },
@@ -64,8 +64,8 @@ export default {
         },
       },
       backgroundImage: {
-        'neon-gradient': 'linear-gradient(135deg, rgba(57, 255, 20, 0.15) 0%, transparent 50%)',
-        'neon-gradient-strong': 'linear-gradient(135deg, rgba(57, 255, 20, 0.3) 0%, rgba(57, 255, 20, 0.05) 100%)',
+        'neon-gradient': 'linear-gradient(135deg, rgba(204, 255, 0, 0.15) 0%, transparent 50%)',
+        'neon-gradient-strong': 'linear-gradient(135deg, rgba(204, 255, 0, 0.3) 0%, rgba(204, 255, 0, 0.05) 100%)',
       },
     },
   },

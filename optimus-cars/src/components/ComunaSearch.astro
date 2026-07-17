@@ -64,7 +64,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
 
       <!-- Mapa interactivo -->
       <div class="order-1 lg:order-2">
-        <div class="relative rounded-xl overflow-hidden border-2 border-neutral-800" style="border-color: rgba(57,255,20,0.15);">
+        <div class="relative rounded-xl overflow-hidden border-2 border-neutral-800" style="border-color: rgba(204,255,0,0.15);">
           <div id="comuna-map" class="w-full" style="height: 520px; background: #0a0a0a;"></div>
           <div class="absolute bottom-4 left-4 z-[1000] bg-black/80 backdrop-blur-sm border border-neutral-800 rounded-lg px-3 py-2">
             <p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-1">Optimus Cars SPA</p>
@@ -87,27 +87,27 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
 <style>
   .custom-scrollbar::-webkit-scrollbar { width: 4px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(57,255,20,0.2); border-radius: 4px; }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(57,255,20,0.4); }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(204,255,0,0.2); border-radius: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(204,255,0,0.4); }
   .leaflet-container { background: #0a0a0a !important; font-family: 'Inter', sans-serif !important; }
-  .leaflet-control-zoom a { background: #171717 !important; color: #39FF14 !important; border-color: #333 !important; }
+  .leaflet-control-zoom a { background: #171717 !important; color: #CCFF00 !important; border-color: #333 !important; }
   .leaflet-control-zoom a:hover { background: #222 !important; }
   .leaflet-control-attribution { background: rgba(0,0,0,0.7) !important; color: #555 !important; font-size: 9px !important; }
-  .leaflet-control-attribution a { color: #39FF14 !important; }
+  .leaflet-control-attribution a { color: #CCFF00 !important; }
   .custom-popup .leaflet-popup-content-wrapper {
-    background: #171717; color: #fff; border: 1px solid rgba(57,255,20,0.3);
-    border-radius: 12px; box-shadow: 0 0 20px rgba(57,255,20,0.1);
+    background: #171717; color: #fff; border: 1px solid rgba(204,255,0,0.3);
+    border-radius: 12px; box-shadow: 0 0 20px rgba(204,255,0,0.1);
   }
   .custom-popup .leaflet-popup-tip { background: #171717; }
   .custom-popup .leaflet-popup-content { margin: 12px 16px; font-family: 'Inter', sans-serif; }
   .search-result-item { transition: all 0.15s ease; }
   .search-result-item:hover, .search-result-item.active {
-    background: rgba(57,255,20,0.08) !important; border-left: 3px solid #39FF14;
+    background: rgba(204,255,0,0.08) !important; border-left: 3px solid #CCFF00;
   }
-  .highlight-match { color: #39FF14; font-weight: 700; }
+  .highlight-match { color: #CCFF00; font-weight: 700; }
   @keyframes pulse-marker {
-    0%,100% { box-shadow: 0 0 12px rgba(57,255,20,0.8),0 0 30px rgba(57,255,20,0.3); }
-    50% { box-shadow: 0 0 20px rgba(57,255,20,1),0 0 50px rgba(57,255,20,0.5); }
+    0%,100% { box-shadow: 0 0 12px rgba(204,255,0,0.8),0 0 30px rgba(204,255,0,0.3); }
+    50% { box-shadow: 0 0 20px rgba(204,255,0,1),0 0 50px rgba(204,255,0,0.5); }
   }
 </style>
 
@@ -208,8 +208,8 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
       item.dataset.index = i;
       item.innerHTML =
         '<a href="/comunas/' + c.slug + '" class="flex items-center gap-3 p-3 px-4 no-underline text-inherit">' +
-          '<div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(57,255,20,0.08);border:1px solid rgba(57,255,20,0.15);">' +
-            '<svg class="w-4 h-4" style="color:rgba(57,255,20,0.6)" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+          '<div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(204,255,0,0.08);border:1px solid rgba(204,255,0,0.15);">' +
+            '<svg class="w-4 h-4" style="color:rgba(204,255,0,0.6)" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
               '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>' +
               '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>' +
             '</svg>' +
@@ -312,7 +312,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
 
     // Main workshop marker with pulsing animation
     var mainIcon = L.divIcon({
-      html: '<div style="width:18px;height:18px;background:#39FF14;border-radius:50%;box-shadow:0 0 12px rgba(57,255,20,0.8),0 0 30px rgba(57,255,20,0.3);border:3px solid #fff;animation:pulse-marker 2s infinite;"></div>',
+      html: '<div style="width:18px;height:18px;background:#CCFF00;border-radius:50%;box-shadow:0 0 12px rgba(204,255,0,0.8),0 0 30px rgba(204,255,0,0.3);border:3px solid #fff;animation:pulse-marker 2s infinite;"></div>',
       className: '',
       iconSize: [18, 18],
       iconAnchor: [9, 9]
@@ -322,7 +322,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
       .addTo(map)
       .bindPopup(
         '<div style="text-align:center;">' +
-          '<p style="font-weight:800;font-size:14px;color:#39FF14;margin:0 0 4px;">Optimus Cars SPA</p>' +
+          '<p style="font-weight:800;font-size:14px;color:#CCFF00;margin:0 0 4px;">Optimus Cars SPA</p>' +
           '<p style="font-size:11px;color:#aaa;margin:0;">Eduardo Matte 1998, Santiago</p>' +
           '<p style="font-size:10px;color:#666;margin:4px 0 0;">Taller principal</p>' +
         '</div>',
@@ -332,7 +332,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
     // Comuna markers
     comunasData.forEach(function(c) {
       var icon = L.divIcon({
-        html: '<div style="width:10px;height:10px;background:rgba(57,255,20,0.6);border-radius:50%;border:1.5px solid rgba(57,255,20,0.9);transition:all 0.3s;cursor:pointer;"></div>',
+        html: '<div style="width:10px;height:10px;background:rgba(204,255,0,0.6);border-radius:50%;border:1.5px solid rgba(204,255,0,0.9);transition:all 0.3s;cursor:pointer;"></div>',
         className: '',
         iconSize: [10, 10],
         iconAnchor: [5, 5]
@@ -344,7 +344,7 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
           '<div style="text-align:center;">' +
             '<p style="font-weight:700;font-size:13px;color:#fff;margin:0 0 4px;">' + c.nombre + '</p>' +
             '<p style="font-size:10px;color:#888;margin:0 0 8px;">' + servicioNombre + ' disponible</p>' +
-            '<a href="/comunas/' + c.slug + '" style="display:inline-block;padding:6px 16px;background:#39FF14;color:#000;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">Ir a ' + c.nombre + ' →</a>' +
+            '<a href="/comunas/' + c.slug + '" style="display:inline-block;padding:6px 16px;background:#CCFF00;color:#000;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">Ir a ' + c.nombre + ' →</a>' +
           '</div>',
           { className: 'custom-popup' }
         );
@@ -355,15 +355,15 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
       marker.on('mouseover', function() {
         var el = this.getElement();
         if (el) {
-          el.querySelector('div').style.background = '#39FF14';
-          el.querySelector('div').style.boxShadow = '0 0 10px rgba(57,255,20,0.8)';
+          el.querySelector('div').style.background = '#CCFF00';
+          el.querySelector('div').style.boxShadow = '0 0 10px rgba(204,255,0,0.8)';
           el.querySelector('div').style.transform = 'scale(1.5)';
         }
       });
       marker.on('mouseout', function() {
         var el = this.getElement();
         if (el) {
-          el.querySelector('div').style.background = 'rgba(57,255,20,0.6)';
+          el.querySelector('div').style.background = 'rgba(204,255,0,0.6)';
           el.querySelector('div').style.boxShadow = 'none';
           el.querySelector('div').style.transform = 'scale(1)';
         }
