@@ -2,6 +2,13 @@
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 
+// Láminas de Seguridad primero en el menú
+const sortedServicios = [...servicios].sort((a, b) => {
+  if (a.slug === 'laminas-de-seguridad') return -1;
+  if (b.slug === 'laminas-de-seguridad') return 1;
+  return 0;
+});
+
 const currentPath = Astro.url.pathname;
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMessage = encodeURIComponent('Hola! Quiero agendar una hora para mi auto en Optimus Cars SPA.');
@@ -61,15 +68,15 @@ const navLinks = [
               <div class="absolute top-full left-0 pt-2 hidden group-hover:block z-[60]">
                 {link.label === 'Servicios' ? (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
-                    {servicios.map((s) => (
+                    {sortedServicios.map((s) => (
                       s.slug === 'laminas-de-seguridad' ? (
                         <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8 hover:bg-neon/15'}`}>
-                          <div class="w-7 h-7 rounded-lg bg-neon/20 border border-neon/40 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                          <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                           </div>
                           <div class="flex-1 min-w-0">
-                            <span class="text-sm font-bold text-neon block">{s.nombre}</span>
-                            <span class="text-[9px] text-neon/60 font-medium">Certificadas · 10 años garantía</span>
+                            <span class="text-base font-bold text-neon block">{s.nombre}</span>
+                            <span class="text-[10px] text-neon/70 font-medium">Certificadas · 10 años garantía</span>
                           </div>
                           <svg class="w-3.5 h-3.5 text-neon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
@@ -148,15 +155,15 @@ const navLinks = [
               <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="mobile-servicios-dropdown" class="hidden pl-4 pb-2 space-y-0.5">
-              {servicios.map((s) => (
+              {sortedServicios.map((s) => (
                 s.slug === 'laminas-de-seguridad' ? (
                   <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors border border-neon/20 ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8'}`}>
-                    <div class="w-7 h-7 rounded-lg bg-neon/20 border border-neon/40 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                    <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                      <span class="text-sm font-bold text-neon block">{s.nombre}</span>
-                      <span class="text-[9px] text-neon/60 font-medium">Certificadas · 10 años garantía</span>
+                      <span class="text-base font-bold text-neon block">{s.nombre}</span>
+                      <span class="text-[10px] text-neon/70 font-medium">Certificadas · 10 años garantía</span>
                     </div>
                   </a>
                 ) : (

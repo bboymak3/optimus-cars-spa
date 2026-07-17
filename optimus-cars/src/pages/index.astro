@@ -7,6 +7,7 @@ import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 import { marcas } from '../data/marcas';
 import { galeriaCategorias } from '../data/galeria';
+import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
 const seoDescription = 'Optimus Cars SPA - Centro Automotriz Integral en Santiago. Autolavado, detailing profesional, polarizado, láminas de seguridad con 10 años de garantía, wrapping, sellado cerámico, pulido, aire acondicionado, mecánica ligera y más. Eduardo Matte 1998, Santiago.';
@@ -818,6 +819,9 @@ const posters = [
       </div>
     </div>
   </section>
+
+  <!-- ===== Buscador inteligente de comunas + Mapa ===== -->
+  <ComunaSearch servicioNombre="Láminas de Seguridad - Polarizado y Autolavado Premium" />
 
   <WhatsAppCTA />
 </BaseLayout>
