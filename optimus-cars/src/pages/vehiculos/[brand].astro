@@ -216,9 +216,9 @@ const servicios = [
         </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {marca.modelos.map((modelo) => (
-          modelo.imagen ? (
+      {marca.modelos.filter(m => m.imagen).length > 0 && (
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-8">
+          {marca.modelos.filter(m => m.imagen).map((modelo) => (
             <div class="neon-glow-card rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3]" onclick={`openMarcaModal('${modelo.imagen}', '${(modelo.alt || marca.nombre + ' ' + modelo.nombre).replace(/'/g, "\\'")}')`}>
               <img src={modelo.imagen} alt={modelo.alt || `${marca.nombre} ${modelo.nombre} - Optimus Cars SPA`} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3 sm:p-4">
@@ -226,15 +226,30 @@ const servicios = [
               </div>
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
             </div>
-          ) : (
-            <div class="neon-glow-card rounded-xl px-5 py-4 text-center group flex items-center justify-center min-h-[100px]">
-              <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">
-                {marca.nombre} {modelo.nombre}
-              </span>
-            </div>
-          )
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
+
+      {marca.modelos.filter(m => !m.imagen).length > 0 && (
+        <div class="mt-4">
+          <p class="text-xs font-semibold tracking-wider uppercase text-neutral-500 mb-3">Otros modelos que trabajamos</p>
+          <ul class="flex flex-wrap gap-x-1 gap-y-0">
+            {marca.modelos.filter(m => !m.imagen).map((modelo, i, arr) => (
+              <li class="flex items-center">
+                <a
+                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} ${modelo.nombre} y quiero información sobre servicios.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm text-neutral-400 hover:text-neon transition-colors duration-200"
+                >
+                  {marca.nombre} {modelo.nombre}
+                </a>
+                {i < arr.length - 1 && <span class="mx-2 text-neutral-700">·</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 

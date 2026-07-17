@@ -1,0 +1,1564 @@
+     1→<!DOCTYPE html>
+     2→<html lang="es-CL">
+     3→<head>
+     4→<!-- Google tag (gtag.js) -->
+     5→<script async src="https://www.googletagmanager.com/gtag/js?id=G-G3PYMQQNC2"></script>
+     6→<script>
+     7→  window.dataLayer = window.dataLayer || [];
+     8→  function gtag(){dataLayer.push(arguments);}
+     9→  gtag('js', new Date());
+    10→
+    11→  gtag('config', 'G-G3PYMQQNC2');
+    12→</script>
+    13→
+    14→  <meta charset="UTF-8" />
+    15→  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    16→  <link rel="icon" type="image/png" href="/images/mecanico-a-domicilio-en-santiago.png"/>
+    17→  <link rel="apple-touch-icon" href="/images/mecanico-a-domicilio-en-santiago.png"/>
+    18→  <title>Servicio Mecanico Toyota Corolla Santiago - GlobalPro Automotriz</title>
+    19→  <meta name="description" content="Mecanico a domicilio para Toyota Corolla en Santiago. Scanner automotriz, frenos, aceite, embrague, suspension, electricidad, bujias, emergencias 24/7. Cotiza por WhatsApp +569 39026185."/>
+    20→  <link rel="canonical" href="https://mecanico247.com/vehiculos/toyota-corolla"/>
+    21→  <meta property="og:title" content="Servicio Mecanico Toyota Corolla Santiago - GlobalPro Automotriz"/>
+    22→  <meta property="og:description" content="Mecanico a domicilio para Toyota Corolla en Santiago. Scanner automotriz, frenos, aceite, embrague, suspension, electricidad, bujias, emergencias 24/7. Cotiza por WhatsApp +569 39026185."/>
+    23→  <meta property="og:image" content="https://mecanico247.com/images/wp-content/uploads/2024/10/toyota-corolla-300x225.png"/>
+    24→  <meta property="og:url" content="https://mecanico247.com/vehiculos/toyota-corolla"/>
+    25→  <meta property="og:type" content="article"/>
+    26→  <meta property="og:locale" content="es_CL"/>
+    27→  <meta property="og:site_name" content="GlobalPro Automotriz"/>
+    28→  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    29→  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    30→  <!-- Google Tag Manager -->
+    31→  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-NK35S8FG');</script>
+    32→  <!-- End Google Tag Manager -->
+    33→  <script type="application/ld+json">
+    34→{
+    35→  "@context": "https://schema.org",
+    36→  "@type": "FAQPage",
+    37→  "mainEntity": [
+    38→    {
+    39→      "@type": "Question",
+    40→      "name": "¿Cuanto cuesta la mantencion de un Toyota Corolla en Santiago?",
+    41→      "acceptedAnswer": {
+    42→        "@type": "Answer",
+    43→        "text": "El costo de mantencion del Toyota Corolla depende del servicio requerido. Un cambio de aceite y filtros parte desde valores accesibles, mientras que reparaciones mayores como embrague o correa de distribucion tienen costos variables. Cotiza sin compromiso por WhatsApp con GlobalPro y recibe un presupuesto transparente a domicilio en Santiago."
+    44→      }
+    45→    },
+    46→    {
+    47→      "@type": "Question",
+    48→      "name": "¿Cada cuanto debo cambiar las pastillas de freno de mi Toyota Corolla?",
+    49→      "acceptedAnswer": {
+    50→        "@type": "Answer",
+    51→        "text": "Las pastillas de freno del Toyota Corolla deben revisarse cada 10.000 km y reemplazarse generalmente entre los 25.000 y 40.000 km, dependiendo del tipo de conduccion. Conduccion urbana con trafico acelera el desgaste. GlobalPro realiza medicion gratuita del espesor de pastillas a domicilio en tu Toyota Corolla."
+    52→      }
+    53→    },
+    54→    {
+    55→      "@type": "Question",
+    56→      "name": "¿Cual es la falla mas comun del Toyota Corolla?",
+    57→      "acceptedAnswer": {
+    58→        "@type": "Answer",
+    59→        "text": "La falla mas recurrente reportada por propietarios del Toyota Corolla es: consumo de aceite en motores de alta cilindrada y fallas en el sensor de oxigeno lambda. En GlobalPro Automotriz contamos con experiencia directa reparando esta y otras fallas comunes del Toyota Corolla, con diagnostico computarizado y repuestos de calidad a domicilio en Santiago."
+    60→      }
+    61→    },
+    62→    {
+    63→      "@type": "Question",
+    64→      "name": "¿Que tipo de aceite usa el Toyota Corolla?",
+    65→      "acceptedAnswer": {
+    66→        "@type": "Answer",
+    67→        "text": "El Toyota Corolla con motor 1.6L y 2.0L requiere aceite de especificacion segun el manual del fabricante. GlobalPro utiliza aceites sinteticos y semi-sinteticos premium que cumplen con las normas API y ACECE recomendadas por Toyota. Consultanos por WhatsApp para conocer la viscosidad exacta para tu motor y ano de fabricacion."
+    68→      }
+    69→    },
+    70→    {
+    71→      "@type": "Question",
+    72→      "name": "¿Atienden emergencias mecanicas para Toyota Corolla en Santiago?",
+    73→      "acceptedAnswer": {
+    74→        "@type": "Answer",
+    75→        "text": "Si, GlobalPro ofrece servicio de emergencias mecanicas 24/7 para Toyota Corolla en toda la Region Metropolitana. Si tu auto no arranca, tiene una falla en carretera o necesita auxilio inmediato, llamamos o escribe por WhatsApp y un tecnico especializado estara contigo en minutos. Somos el mecanico a domicilio mas cercano."
+    76→      }
+    77→    }
+    78→  ]
+    79→}
+    80→</script>
+    81→<script type="application/ld+json">
+    82→{
+    83→  "@context": "https://schema.org",
+    84→  "@type": "Service",
+    85→  "serviceType": "Mecanico a Domicilio",
+    86→  "name": "Servicio Mecanico para Toyota Corolla",
+    87→  "description": "Servicio mecanico especializado a domicilio para Toyota Corolla (sedan mediano, motor 1.6L y 2.0L). Scanner automotriz, frenos, aceite, embrague, suspension, electricidad, emergencias 24/7 en Santiago.",
+    88→  "provider": {
+    89→    "@type": "LocalBusiness",
+    90→    "name": "GlobalPro Automotriz",
+    91→    "telephone": "+569 39026185",
+    92→    "address": {
+    93→      "@type": "PostalAddress",
+    94→      "addressLocality": "Santiago",
+    95→      "addressRegion": "Region Metropolitana",
+    96→      "addressCountry": "CL"
+    97→    }
+    98→  },
+    99→  "areaServed": {
+   100→    "@type": "City",
+   101→    "name": "Santiago"
+   102→  },
+   103→  "url": "https://mecanico247.com/vehiculos/toyota-corolla"
+   104→}
+   105→</script>
+   106→<script type="application/ld+json">
+   107→{
+   108→  "@context": "https://schema.org",
+   109→  "@type": "BreadcrumbList",
+   110→  "itemListElement": [
+   111→    {
+   112→      "@type": "ListItem",
+   113→      "position": 1,
+   114→      "name": "Inicio",
+   115→      "item": "https://mecanico247.com/"
+   116→    },
+   117→    {
+   118→      "@type": "ListItem",
+   119→      "position": 2,
+   120→      "name": "Vehiculos",
+   121→      "item": "https://mecanico247.com/vehiculos/"
+   122→    },
+   123→    {
+   124→      "@type": "ListItem",
+   125→      "position": 3,
+   126→      "name": "Toyota Corolla",
+   127→      "item": "https://mecanico247.com/vehiculos/toyota-corolla"
+   128→    }
+   129→  ]
+   130→}
+   131→</script>
+   132→<script type="application/ld+json">
+   133→{
+   134→  "@context": "https://schema.org",
+   135→  "@type": "HowTo",
+   136→  "name": "Como realizar el cambio de aceite en un Toyota Corolla",
+   137→  "description": "Guia paso a paso para el cambio de aceite del motor 1.6L y 2.0L del Toyota Corolla por un mecanico profesional a domicilio.",
+   138→  "totalTime": "PT45M",
+   139→  "estimatedCost": {
+   140→    "@type": "MonetaryAmount",
+   141→    "currency": "CLP"
+   142→  },
+   143→  "tool": [
+   144→    {
+   145→      "@type": "HowToTool",
+   146→      "name": "Llave de tuercas de aceite"
+   147→    },
+   148→    {
+   149→      "@type": "HowToTool",
+   150→      "name": "Embudo de aceite"
+   151→    },
+   152→    {
+   153→      "@type": "HowToTool",
+   154→      "name": "Recipiente para aceite usado"
+   155→    }
+   156→  ],
+   157→  "step": [
+   158→    {
+   159→      "@type": "HowToStep",
+   160→      "name": "Preparacion",
+   161→      "text": "Estacionar el Toyota Corolla en superficie plana y dejar enfriar el motor 15 minutos."
+   162→    },
+   163→    {
+   164→      "@type": "HowToStep",
+   165→      "name": "Drenaje",
+   166→      "text": "Retirar el tapon de drenaje del carter y dejar salir el aceite usado del motor 1.6L y 2.0L."
+   167→    },
+   168→    {
+   169→      "@type": "HowToStep",
+   170→      "name": "Filtro nuevo",
+   171→      "text": "Reemplazar el filtro de aceite por uno nuevo compatible con Toyota y limpiar la superficie de contacto."
+   172→    },
+   173→    {
+   174→      "@type": "HowToStep",
+   175→      "name": "Llenado",
+   176→      "text": "Verter aceite nuevo con la viscosidad y cantidad recomendada por Toyota para el motor 1.6L y 2.0L."
+   177→    },
+   178→    {
+   179→      "@type": "HowToStep",
+   180→      "name": "Verificacion",
+   181→      "text": "Encender el motor, verificar nivel con la varilla medidora y revisar que no haya fugas en el tapon de drenaje."
+   182→    }
+   183→  ]
+   184→}
+   185→</script>
+   186→  <style>
+   187→    :root { --gp-blood-red: #a80000; --gp-black: #121212; }
+   188→    html { scroll-behavior: smooth; scroll-padding-bottom: 120px; }
+   189→    body { background: #fff; }
+   190→    .text-primary { color: var(--gp-blood-red) !important; }
+   191→    .btn-primary { background-color: var(--gp-blood-red) !important; border-color: var(--gp-blood-red) !important; color: white !important; }
+   192→    .btn-primary:hover { background-color: #800000 !important; border-color: #800000 !important; }
+   193→    .bg-primary { background-color: var(--gp-blood-red) !important; }
+   194→    .navbar { background-color: var(--gp-black) !important; }
+   195→    .nav-link { color: #ccc !important; transition: 0.3s; }
+   196→    .nav-link:hover, .nav-link.active { color: var(--gp-blood-red) !important; }
+   197→    .logo-img { background-color: var(--gp-blood-red); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-right: 15px; color: white; font-weight: bold; font-size: 1.2rem; }
+   198→    .logo-text { font-size: 1.4rem; font-weight: 800; color: white; line-height: 1; }
+   199→    .logo-subtext { font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+   200→    .main-footer { background-color: #000; color: #bbb; padding: 60px 0 20px 0; font-size: 0.9rem; border-top: 4px solid var(--gp-blood-red); }
+   201→    .footer-logo-box { background-color: var(--gp-blood-red); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-bottom: 20px; }
+   202→    .footer-logo-box i { font-size: 1.8rem; color: white; }
+   203→    .footer-title { color: white; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; font-size: 1.1rem; border-bottom: 2px solid var(--gp-blood-red); display: inline-block; padding-bottom: 5px; }
+   204→    .footer-links ul { list-style: none; padding: 0; margin: 0; }
+   205→    .footer-links li { margin-bottom: 10px; }
+   206→    .footer-links a { color: #bbb; text-decoration: none; transition: color 0.3s; }
+   207→    .footer-links a:hover { color: var(--gp-blood-red); padding-left: 5px; }
+   208→    .contact-info-item { display: flex; align-items: flex-start; margin-bottom: 15px; }
+   209→    .contact-info-item i { color: var(--gp-blood-red); margin-right: 10px; margin-top: 5px; }
+   210→    .social-icons a { display: inline-flex; width: 35px; height: 35px; background-color: #333; color: white; border-radius: 50%; align-items: center; justify-content: center; margin-right: 10px; transition: 0.3s; text-decoration: none; }
+   211→    .social-icons a:hover { background-color: var(--gp-blood-red); transform: translateY(-3px); }
+   212→    .copyright-bar { background-color: #0a0a0a; padding: 15px 0; margin-top: 40px; border-top: 1px solid #333; text-align: center; font-size: 0.85rem; }
+   213→    .sticky-bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; height: 90px; background-color: var(--gp-black); color: white; display: flex; justify-content: center; align-items: center; padding: 0 15px; z-index: 9999; box-shadow: 0 -4px 15px rgba(0,0,0,0.6); border-top: 3px solid var(--gp-blood-red); }
+   214→    .big-buttons-container { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 100%; gap: 10px; height: 100%; }
+   215→    .btn-massive-call { flex: 1; height: 70px; background-color: #D32F2F; color: white; border: none; border-radius: 10px; font-size: 1.5rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 15px; text-transform: uppercase; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); animation: pulse-red 2s infinite; }
+   216→    @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(211,47,47,0.7); } 70% { box-shadow: 0 0 0 10px rgba(211,47,47,0); } 100% { box-shadow: 0 0 0 0 rgba(211,47,47,0); } }
+   217→    .btn-massive-call:hover { transform: scale(1.02); background-color: #b71c1c; color: white; }
+   218→    .btn-massive-wa { flex: 1; height: 70px; background-color: #25D366; color: white; border: none; border-radius: 10px; font-size: 1.2rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+   219→    .btn-massive-wa:hover { transform: scale(1.02); background-color: #1ebc57; color: white; }
+   220→    .btn-small-chat { width: 50px; height: 50px; background-color: #FFC107; color: black; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); border: 2px solid white; z-index: 10; }
+   221→    .btn-small-chat:hover { background-color: #ffca2c; transform: scale(1.1); }
+   222→    @media (min-width: 992px) { .sticky-bottom-bar { height: 100px; padding: 0 50px; } .big-buttons-container { max-width: 1200px; } .btn-massive-call, .btn-massive-wa { font-size: 1.8rem; height: 80px; } }
+   223→
+   224→    .vehicle-hero { background: linear-gradient(135deg, var(--gp-black) 0%, #1a1a2e 100%); padding: 120px 0 60px 0; color: white; }
+   225→    .vehicle-hero img { max-height: 300px; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(168,0,0,0.3)); }
+   226→    .info-box { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 4px solid var(--gp-blood-red); }
+   227→    .info-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+   228→    .info-item:last-child { border-bottom: none; }
+   229→    .info-item i { color: var(--gp-blood-red); font-size: 1.2rem; width: 25px; text-align: center; }
+   230→    .info-item strong { color: #333; }
+   231→    .info-item span { color: #666; }
+   232→</style>
+   233→<link rel="alternate" hreflang="es" href="https://mecanico247.com/vehiculos/toyota-corolla" />
+   234→<link rel="alternate" hreflang="en" href="https://mecanico247.com/en/vehiculos/toyota-corolla" />
+   235→<link rel="alternate" hreflang="x-default" href="https://mecanico247.com/vehiculos/toyota-corolla" />
+   236→<style>
+   237→/* Language Switcher Styles */
+   238→#lang-switcher a, #lang-switcher span {
+   239→  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+   240→  position: relative;
+   241→  overflow: hidden;
+   242→}
+   243→#lang-switcher a:hover {
+   244→  transform: translateY(-2px) scale(1.05);
+   245→  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+   246→}
+   247→#lang-switcher a::after {
+   248→  content: '';
+   249→  position: absolute;
+   250→  top: 50%;
+   251→  left: 50%;
+   252→  width: 0;
+   253→  height: 0;
+   254→  border-radius: 50%;
+   255→  background: rgba(255,255,255,0.2);
+   256→  transition: width 0.4s, height 0.4s, top 0.4s, left 0.4s;
+   257→}
+   258→#lang-switcher a:hover::after {
+   259→  width: 200%;
+   260→  height: 200%;
+   261→  top: -50%;
+   262→  left: -50%;
+   263→}
+   264→@keyframes langPulse {
+   265→  0% { box-shadow: 0 0 0 0 rgba(168, 0, 0, 0.4); }
+   266→  70% { box-shadow: 0 0 0 8px rgba(168, 0, 0, 0); }
+   267→  100% { box-shadow: 0 0 0 0 rgba(168, 0, 0, 0); }
+   268→}
+   269→@keyframes langPulseEN {
+   270→  0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+   271→  70% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+   272→  100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+   273→}
+   274→#lang-switcher .lang-active-es {
+   275→  background: linear-gradient(135deg, #a80000 0%, #d32f2f 100%) !important;
+   276→  animation: langPulse 2s infinite;
+   277→  color: #fff !important;
+   278→}
+   279→#lang-switcher .lang-active-en {
+   280→  background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5e 100%) !important;
+   281→  animation: langPulseEN 2s infinite;
+   282→  color: #FFC107 !important;
+   283→}
+   284→</style>
+   285→</head>
+   286→<body>
+   287→  <!-- Google Tag Manager (noscript) -->
+   288→  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NK35S8FG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+   289→  <!-- End Google Tag Manager (noscript) -->
+   290→<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+   291→  <div class="container">
+   292→    <a href="/" class="logo d-flex align-items-center text-decoration-none text-white">
+   293→      <div class="logo-img"><i class="fas fa-wrench"></i></div>
+   294→      <div>
+   295→        <div class="logo-text">GLOBALPRO</div>
+   296→        <div class="logo-subtext">Taller Mecanico</div>
+   297→      </div>
+   298→    </a>
+   299→    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+   300→      <span class="navbar-toggler-icon"></span>
+   301→    </button>
+   302→    <div class="collapse navbar-collapse" id="navbarNav">
+   303→      <ul class="navbar-nav ms-auto">
+   304→        <li class="nav-item"><a class="nav-link" href="/#mecanico-domicilio-seo">Mecanico a Domicilio</a></li>
+   305→        <li class="nav-item"><a class="nav-link" href="/#servicios">Servicios</a></li>
+   306→        <li class="nav-item"><a class="nav-link" href="/quienes-somos">Quienes Somos</a></li>
+   307→        <li class="nav-item"><a class="nav-link" href="/contacto">Contacto</a></li>
+   308→        <li class="nav-item"><a class="nav-link" href="/blog/">Blog</a></li>
+   309→        <li class="nav-item"><a class="nav-link" href="/#faq">FAQ</a></li>
+   310→        <li class="nav-item active"><a class="nav-link" href="/vehiculos/">Vehiculos</a></li>
+   311→        <li class="nav-item"><a class="nav-link" href="/politica-privacidad">Privacidad</a></li>
+   312→        <li class="nav-item"><a class="nav-link" href="https://wa.me/56939026185" target="_blank"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a></li>
+   313→      </ul>
+   314→    </div>
+   315→  </div>
+   316→</nav>
+   317→<section class="vehicle-hero">
+   318→  <div class="container">
+   319→    <div class="row align-items-center">
+   320→      <div class="col-lg-6 text-center mb-4 mb-lg-0">
+   321→        <img src="/images/wp-content/uploads/2024/10/toyota-corolla-300x225.png" alt="Toyota Corolla" class="img-fluid">
+   322→      </div>
+   323→      <div class="col-lg-6">
+   324→        <nav aria-label="breadcrumb">
+   325→          <ol class="breadcrumb" style="background: transparent;">
+   326→            <li class="breadcrumb-item"><a href="/" style="color: #999;">Inicio</a></li>
+   327→            <li class="breadcrumb-item"><a href="/vehiculos/" style="color: #999;">Vehiculos</a></li>
+   328→            <li class="breadcrumb-item active" style="color: var(--gp-blood-red);">Toyota Corolla</li>
+   329→          </ol>
+   330→        </nav>
+   331→        <h1 class="fw-bold mb-3">Toyota Corolla</h1>
+   332→        <p class="lead mb-4" style="color: #ccc;">Servicio mecanico especializado para tu Toyota Corolla a domicilio en Santiago y Region Metropolitana.</p>
+   333→        <div class="d-flex flex-wrap gap-3">
+   334→          <a href="https://wa.me/56939026185?text=Hola%20necesito%20servicio%20para%20mi%20Toyota%20Corolla" class="btn btn-lg fw-bold text-white" style="background: #25D366;" target="_blank"><i class="fab fa-whatsapp me-2"></i> WhatsApp</a>
+   335→          <a href="tel:+56939026185" class="btn btn-lg fw-bold text-white" style="background: #D32F2F;"><i class="fas fa-phone-alt me-2"></i> Llamar</a>
+   336→        </div>
+   337→      </div>
+   338→    </div>
+   339→  </div>
+   340→</section>
+   341→
+   342→<section class="py-5 bg-light">
+   343→  <div class="container">
+   344→    <div class="row justify-content-center">
+   345→      <div class="col-lg-8">
+   346→        <div class="info-box">
+   347→          <h4 class="fw-bold mb-3" style="color: var(--gp-blood-red);"><i class="fas fa-info-circle me-2"></i>Informacion del Vehiculo</h4>
+   348→          <div class="info-item"><i class="fas fa-car"></i><div><strong>Marca:</strong> <span>Toyota</span></div></div>
+   349→          <div class="info-item"><i class="fas fa-car-side"></i><div><strong>Modelo:</strong> <span>Corolla</span></div></div>
+   350→          <div class="info-item"><i class="fas fa-tachometer-alt"></i><div><strong>Cilindraje:</strong> <span>1.6L - 2.0L</span></div></div>
+   351→          <div class="info-item"><i class="fas fa-calendar-alt"></i><div><strong>Ano:</strong> <span>2005 - 2022</span></div></div>
+   352→          <div class="info-item"><i class="fas fa-tag"></i><div><strong>Tipo:</strong> <span>Sedan</span></div></div>
+   353→        </div>
+   354→      </div>
+   355→    </div>
+   356→  </div>
+   357→</section>
+   358→<section class="py-5">
+   359→  <div class="container">
+   360→    <div class="row justify-content-center">
+   361→      <div class="col-lg-10">
+   362→        <h2 class="fw-bold mb-4" style="color: var(--gp-blood-red);"><i class="fas fa-wrench me-2"></i>Servicio Mecanico Especializado para Toyota Corolla en Santiago</h2>
+   363→        <div style="font-size: 1.05rem; color: #444; line-height: 1.9; text-align: justify;">
+   364→          <p>El <strong>Toyota Corolla</strong> es el sedan mas vendido del mundo, confiable y durable muy popular en Chile, destacando por su rendimiento y confiabilidad. En <strong>GlobalPro Automotriz</strong>, contamos con mecanicos especializados que conocen a fondo cada componente del Corolla, desde su motor con cilindraje 1.6L - 2.0L hasta sus sistemas electricos y de suspension. Nuestro servicio de mecanico a domicilio en Santiago te permite mantener tu Toyota Corolla en optimas condiciones sin tener que trasladarte a un taller.</p>
+   365→          <p>Ya sea que necesites un cambio de aceite, revision de frenos, diagnostico computarizado o una reparacion mayor del motor, nuestro equipo esta preparado para atender todas las versiones del Toyota Corolla fabricadas entre 2005 - 2022. Trabajamos en toda la Region Metropolitana, desde Santiago Centro hasta las comunas perifericas, llevando herramientas de diagnostico de ultima generacion directamente a tu ubicacion.</p>
+   366→          <p>En GlobalPro entendemos que el Toyota Corolla es el vehiculo de muchas familias chilenas. Por eso, ofrecemos un servicio transparente, con presupuestos claros sin costos ocultos y garantia en todos nuestros trabajos. Confia en nosotros para la mantencion preventiva y correctiva de tu Corolla, y evita problemas mecanicos costosos con revisiones periodicas que mantendran tu vehiculo en perfecto estado.</p>
+   367→        </div>
+   368→      </div>
+   369→    </div>
+   370→  </div>
+   371→</section>
+   372→<section class="py-5 bg-light">
+   373→  <div class="container">
+   374→    <div class="text-center mb-5">
+   375→      <h2 class="fw-bold" style="color: var(--gp-blood-red);"><i class="fas fa-tools me-2"></i>Servicios Disponibles para tu Toyota Corolla</h2>
+   376→      <p class="text-muted">Todos los servicios que necesitas para mantener tu vehiculo en perfecto estado</p>
+   377→    </div>
+   378→    <div class="row g-4">
+   379→        <div class="col-md-6 col-lg-3 mb-3">
+   380→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   381→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-oil-can"></i></div>
+   382→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Cambio de aceite y filtros</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Aceite sintetico de alta calidad para proteger tu motor</p></div>
+   383→          </div>
+   384→        </div>
+   385→        <div class="col-md-6 col-lg-3 mb-3">
+   386→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   387→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-compact-disc"></i></div>
+   388→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Revision de frenos</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Inspeccion completa de pastillas, discos y fluido hidraulico</p></div>
+   389→          </div>
+   390→        </div>
+   391→        <div class="col-md-6 col-lg-3 mb-3">
+   392→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   393→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-laptop-medical"></i></div>
+   394→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Diagnostico computarizado</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Escaneo electronico de todos los sistemas del vehiculo</p></div>
+   395→          </div>
+   396→        </div>
+   397→        <div class="col-md-6 col-lg-3 mb-3">
+   398→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   399→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-clipboard-check"></i></div>
+   400→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Mantencion preventiva</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Planes personalizados para maximizar la vida util de tu auto</p></div>
+   401→          </div>
+   402→        </div>
+   403→        <div class="col-md-6 col-lg-3 mb-3">
+   404→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   405→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-cogs"></i></div>
+   406→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Reparacion de motor</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Solucion de fallas mecanicas y electronicas del motor</p></div>
+   407→          </div>
+   408→        </div>
+   409→        <div class="col-md-6 col-lg-3 mb-3">
+   410→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   411→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-barcode"></i></div>
+   412→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Scanner automotriz</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Lectura y eliminacion de codigos de falla en tiempo real</p></div>
+   413→          </div>
+   414→        </div>
+   415→        <div class="col-md-6 col-lg-3 mb-3">
+   416→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   417→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-bolt"></i></div>
+   418→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Sistema electrico</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Baterias, alternadores, motores de arranque y cableado</p></div>
+   419→          </div>
+   420→        </div>
+   421→        <div class="col-md-6 col-lg-3 mb-3">
+   422→          <div class="d-flex align-items-start gap-3 p-3 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red);">
+   423→            <div style="min-width: 45px; height: 45px; border-radius: 10px; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0;"><i class="fas fa-road"></i></div>
+   424→            <div><h6 class="fw-bold text-dark mb-1" style="font-size: .9rem;">Suspension y direccion</h6><p class="small text-muted mb-0" style="font-size: .8rem;">Amortiguadores, rotulas, terminales y alineacion</p></div>
+   425→          </div>
+   426→        </div>
+   427→
+   428→    </div>
+   429→    <div class="text-center mt-5">
+   430→      <a href="https://wa.me/56939026185?text=Hola%20necesito%20servicio%20para%20mi%20Toyota%20Corolla" class="btn btn-primary btn-lg fw-bold" target="_blank"><i class="fab fa-whatsapp me-2"></i> Solicitar Servicio</a>
+   431→    </div>
+   432→  </div>
+   433→</section>
+   434→<section class="py-5" style="background: linear-gradient(135deg, var(--gp-blood-red) 0%, #800000 100%); color: white;">
+   435→  <div class="container text-center">
+   436→    <h2 class="fw-bold mb-3">Mecanico a Domicilio para tu Toyota Corolla</h2>
+   437→    <p class="lead mb-4">No esperes mas. Agenda tu mantencion o reparacion hoy mismo con un click.</p>
+   438→    <div class="d-flex flex-wrap justify-content-center gap-3">
+   439→      <a href="https://wa.me/56939026185?text=Hola%20necesito%20servicio%20para%20mi%20Toyota%20Corolla" class="btn btn-lg text-white fw-bold" style="background: #25D366;" target="_blank"><i class="fab fa-whatsapp me-2"></i> Escribir por WhatsApp</a>
+   440→      <a href="tel:+56939026185" class="btn btn-lg text-white fw-bold" style="background: #fff; color: var(--gp-blood-red);"><i class="fas fa-phone-alt me-2"></i> +569 39026185</a>
+   441→    </div>
+   442→  </div>
+   443→</section>
+   444→
+   445→<!-- ======================================================================= -->
+   446→<!-- SEO VITAMINIZED CONTENT - 10 SERVICE BLOCKS -->
+   447→<!-- ======================================================================= -->
+   448→<section class="py-5 bg-light" id="servicios-detallados">
+   449→  <div class="container">
+   450→    <div class="text-center mb-5">
+   451→      <h2 class="fw-bold" style="color: var(--gp-blood-red); font-size: 2rem;">
+   452→        <i class="fas fa-star me-2"></i>Servicios Especializados para tu Toyota Corolla en Santiago
+   453→      </h2>
+   454→      <p class="text-muted">Mecanico a domicilio con diagnostico avanzado, repuestos de calidad y garantia en cada trabajo</p>
+   455→    </div>
+   456→    <div class="row g-4 justify-content-center">
+   457→
+   458→      <div class="col-lg-6">
+   459→        <div class="p-4 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red); min-height: 220px;">
+   460→          <div class="d-flex align-items-center gap-3 mb-3">
+   461→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   462→              <i class="fas fa-house-chimney-medical"></i>
+   463→            </div>
+   464→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Mecanico a Domicilio para tu Toyota Corolla</h3>
+   465→          </div>
+   466→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">El servicio de mecanico a domicilio de GlobalPro Automotriz llega hasta tu puerta en Santiago y Region Metropolitana para atender tu Toyota Corolla. No necesitas moverte de tu hogar u oficina: nuestros tecnicos especializados en Toyota se desplazan con herramientas de diagnostico de ultima generacion para resolver cualquier falla mecanica, desde una revision rapida hasta reparaciones complejas del motor 1.6L y 2.0L. Agendar es facil por WhatsApp y atendemos de lunes a domingo.</p>
+   467→        </div>
+   468→      </div>
+   469→
+   470→      <div class="col-lg-6">
+   471→        <div class="p-4 rounded shadow-sm" style="background: #f9fafb; border-right: 4px solid var(--gp-blood-red); min-height: 220px;">
+   472→          <div class="d-flex align-items-center gap-3 mb-3">
+   473→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   474→              <i class="fas fa-barcode"></i>
+   475→            </div>
+   476→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Scanner Automotriz para Toyota Corolla</h3>
+   477→          </div>
+   478→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">Nuestro scanner automotriz de diagnostico avanzado permite detectar fallas electronicas en tu Toyota Corolla de forma precisa y rapida. Los vehiculos Toyota con motor 1.6L y 2.0L tienen multiples sensores y modulos electronicos que requieren equipos de escaneo profesionales. Con GlobalPro, identificamos codigos de error en tiempo real: desde fallas en el sensor de oxigeno hasta problemas con el modulo de control del motor (ECU), garantizando un diagnostico exacto sin adivinanzas.</p>
+   479→        </div>
+   480→      </div>
+   481→
+   482→      <div class="col-lg-6">
+   483→        <div class="p-4 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red); min-height: 220px;">
+   484→          <div class="d-flex align-items-center gap-3 mb-3">
+   485→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   486→              <i class="fas fa-compact-disc"></i>
+   487→            </div>
+   488→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Frenos y Pastillas para Toyota Corolla</h3>
+   489→          </div>
+   490→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">La seguridad de tu Toyota Corolla depende directamente del estado de sus frenos. En GlobalPro revisamos pastillas, discos, latiguillos y fluido hidraulico del sistema de frenado de tu Toyota Corolla. Sabemos que consumo de aceite en motores de alta cilindrada y fallas en el sensor de oxigeno lambda es una falla recurrente en este modelo, por eso ourservicio incluye medicion de espesor de pastillas con calibrador digital, rectificacion de discos y purga del sistema hidraulico con fluido DOT 4 de alta especificacion.</p>
+   491→        </div>
+   492→      </div>
+   493→
+   494→      <div class="col-lg-6">
+   495→        <div class="p-4 rounded shadow-sm" style="background: #f9fafb; border-right: 4px solid var(--gp-blood-red); min-height: 220px;">
+   496→          <div class="d-flex align-items-center gap-3 mb-3">
+   497→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   498→              <i class="fas fa-oil-can"></i>
+   499→            </div>
+   500→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Cambio de Aceite Toyota Corolla en Santiago</h3>
+   501→          </div>
+   502→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">El cambio de aceite periodico es fundamental para la vida util del motor 1.6L y 2.0L de tu Toyota Corolla. En GlobalPro utilizamos aceites sinteticos y semi-sinteticos de marcas reconocidas como Castrol, Mobil y Shell, ajustados a las especificaciones tecnicas de Toyota. Nuestro servicio incluye cambio de filtro de aceite, revision del filtro de aire y checkeo del nivel de liquido refrigerante, todo a domicilio en Santiago sin que tengas que esperar en un taller.</p>
+   503→        </div>
+   504→      </div>
+   505→
+   506→      <div class="col-lg-6">
+   507→        <div class="p-4 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red); min-height: 220px;">
+   508→          <div class="d-flex align-items-center gap-3 mb-3">
+   509→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   510→              <i class="fas fa-road"></i>
+   511→            </div>
+   512→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Alineamiento y Suspension para Toyota Corolla</h3>
+   513→          </div>
+   514→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">El Toyota Corolla es un sedan mediano que requiere alineacion y balanceo periodico para un manejo seguro. Nuestro mecanico a domicilio realiza alineacion computarizada y revision completa de suspension: amortiguadores, rotulas, terminales de direccion, bujes y resortes. Una suspension en mal estado genera desgaste irregular de neumaticos, vibraciones en el volante y perdida de adherencia. Con GlobalPro, tu Toyota Corolla recupera la estabilidad optima en ruta.</p>
+   515→        </div>
+   516→      </div>
+   517→
+   518→      <div class="col-lg-6">
+   519→        <div class="p-4 rounded shadow-sm" style="background: #f9fafb; border-right: 4px solid var(--gp-blood-red); min-height: 220px;">
+   520→          <div class="d-flex align-items-center gap-3 mb-3">
+   521→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   522→              <i class="fas fa-gears"></i>
+   523→            </div>
+   524→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Reparacion de Motor Toyota Corolla</h3>
+   525→          </div>
+   526→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">Los motores 1.6L y 2.0L del Toyota Corolla son robustos pero requieren atencion especializada ante sintomas como perdida de potencia, consumo excesivo de aceite o ruidos metalicos. En GlobalPro realizamos prueba de compresion y pre-compresion para evaluar el estado interno de cilindros, pistones y anillos del motor de tu Toyota. Nuestros mecanicos cuentan con experiencia directa en fallas por alto kilometraje, diagnosticando fallas con consumo de aceite en motores de alta cilindrada y fallas en el sensor de oxigeno lambda, diagnosticando fallas con precision antes de intervenir.</p>
+   527→        </div>
+   528→      </div>
+   529→
+   530→      <div class="col-lg-6">
+   531→        <div class="p-4 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red); min-height: 220px;">
+   532→          <div class="d-flex align-items-center gap-3 mb-3">
+   533→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   534→              <i class="fas fa-sync-alt"></i>
+   535→            </div>
+   536→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Embrague y Correa de Distribucion Toyota Corolla</h3>
+   537→          </div>
+   538→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">El sistema de embrague y la correa de distribucion son componentes criticos en tu Toyota Corolla. Un embrague desgastado dificulta los cambios de marcha y genera trepidaciones al arrancar. La correa de distribucion, por su parte, sincroniza el motor y su rotura puede causar danos catastróficos. GlobalPro reemplaza ambos componentes con repuestos de calidad OEM para Toyota, incluyendo kit completo: correa, tensor, rodillos y bomba de agua.</p>
+   539→        </div>
+   540→      </div>
+   541→
+   542→      <div class="col-lg-6">
+   543→        <div class="p-4 rounded shadow-sm" style="background: #f9fafb; border-right: 4px solid var(--gp-blood-red); min-height: 220px;">
+   544→          <div class="d-flex align-items-center gap-3 mb-3">
+   545→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   546→              <i class="fas fa-car-battery"></i>
+   547→            </div>
+   548→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Servicio de Bateria y Electricidad Toyota Corolla</h3>
+   549→          </div>
+   550→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">Los sistemas electricos del Toyota Corolla son complejos: baterias, alternadores, motores de arranque, sensores y cableado deben funcionar en perfecta armonia. Si tu Toyota no arranca, presenta fallas intermitentes en el tablero o luces debiles, GlobalPro realiza un diagnostico de electricidad automotriz completo. Medimos la carga de la bateria con tester profesional, verificamos el alternador y revisamos el sistema de inyeccion electronica del motor 1.6L y 2.0L.</p>
+   551→        </div>
+   552→      </div>
+   553→
+   554→      <div class="col-lg-6">
+   555→        <div class="p-4 rounded shadow-sm" style="background: white; border-left: 4px solid var(--gp-blood-red); min-height: 220px;">
+   556→          <div class="d-flex align-items-center gap-3 mb-3">
+   557→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   558→              <i class="fas fa-clipboard-check"></i>
+   559→            </div>
+   560→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Cambio de Bujias y Mantencion Toyota Corolla</h3>
+   561→          </div>
+   562→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">Las bujias son fundamentales para la combustion eficiente del motor 1.6L y 2.0L de tu Toyota Corolla. Unas bujias desgastadas aumentan el consumo de combustible, reducen la potencia y generan fallas de encendido. GlobalPro reemplaza bujias con las especificaciones exactas de Toyota, realizando la apertura de la bujia adecuada para optimizar la chispa. Complementamos con un plan de mantencion a domicilio y preventiva que incluye filtros, aceites y liquidos.</p>
+   563→        </div>
+   564→      </div>
+   565→
+   566→      <div class="col-lg-6">
+   567→        <div class="p-4 rounded shadow-sm" style="background: #f9fafb; border-right: 4px solid var(--gp-blood-red); min-height: 220px;">
+   568→          <div class="d-flex align-items-center gap-3 mb-3">
+   569→            <div style="min-width: 50px; height: 50px; border-radius: 50%; background: var(--gp-blood-red); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; flex-shrink: 0;">
+   570→              <i class="fas fa-truck-medical"></i>
+   571→            </div>
+   572→            <h3 class="fw-bold mb-0" style="color: #333; font-size: 1.15rem;">Emergencias 24/7 y Taller Mecanico Cerca de Mi</h3>
+   573→          </div>
+   574→          <p style="font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; margin-bottom: 0;">Si tu Toyota Corolla te deja varado en la via publica o sufres una emergencia mecanica, GlobalPro ofrece servicio de auxilio las 24 horas en Santiago y Region Metropolitana. Somos el taller mecanico a domicilio mas cercano a ti, tu taller mecanico cerca de mi: respondemos en menos de 60 minutos para emergencias. Nuestros tecnicos atienden desde baterias descargadas hasta fallas del motor, ofreciendo soluciones inmediatas para que vuelvas a circular con tu Toyota Corolla lo antes posible.</p>
+   575→        </div>
+   576→      </div>
+   577→
+   578→    </div>
+   579→    <div class="text-center mt-5">
+   580→      <a href="https://wa.me/56939026185?text=Hola%20necesito%20servicio%20para%20mi%20Toyota%20Corolla" class="btn btn-primary btn-lg fw-bold" target="_blank">
+   581→        <i class="fab fa-whatsapp me-2"></i> Cotizar Servicio para tu Toyota Corolla
+   582→      </a>
+   583→    </div>
+   584→  </div>
+   585→</section>
+   586→
+   587→<!-- ======================================================================= -->
+   588→<!-- CAMBIO DE ACEITE - SECCIÓN DESTACADA MODAL -->
+   589→<!-- ======================================================================= -->
+   590→<section class="py-5" id="cambio-aceite-modal">
+   591→  <div class="container">
+   592→    <div class="row justify-content-center">
+   593→      <div class="col-lg-10">
+   594→        <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 15px 50px rgba(168,0,0,0.4), 0 0 0 3px #a80000; position: relative; background: linear-gradient(135deg, #1a0000 0%, #121212 40%, #2a0000 100%);">
+   595→          <!-- Barra superior roja animada -->
+   596→          <div style="background: linear-gradient(90deg, #a80000, #ff1a1a, #a80000); padding: 6px 0; text-align: center; animation: shimmerBar 3s ease-in-out infinite;">
+   597→            <span style="color: #fff; font-weight: 800; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;"><i class="fas fa-fire"></i> Servicio Más Buscado <i class="fas fa-fire"></i></span>
+   598→          </div>
+   599→          <!-- Contenido principal -->
+   600→          <div style="padding: 40px 30px; text-align: center; position: relative;">
+   601→            <!-- Iconos decorativos flotantes -->
+   602→            <div style="position: absolute; top: 15px; left: 25px; opacity: 0.15; font-size: 3rem; color: #a80000;"><i class="fas fa-oil-can"></i></div>
+   603→            <div style="position: absolute; top: 15px; right: 25px; opacity: 0.15; font-size: 3rem; color: #a80000;"><i class="fas fa-tools"></i></div>
+   604→            <div style="position: absolute; bottom: 15px; left: 25px; opacity: 0.1; font-size: 2.5rem; color: #ff1a1a;"><i class="fas fa-car"></i></div>
+   605→            <div style="position: absolute; bottom: 15px; right: 25px; opacity: 0.1; font-size: 2.5rem; color: #ff1a1a;"><i class="fas fa-cog"></i></div>
+   606→
+   607→            <!-- Icono central grande -->
+   608→            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #a80000, #ff1a1a); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; box-shadow: 0 0 40px rgba(168,0,0,0.6), 0 0 80px rgba(168,0,0,0.2); animation: pulseIcon 2.5s ease-in-out infinite;">
+   609→              <i class="fas fa-oil-can" style="font-size: 2.8rem; color: #fff;"></i>
+   610→            </div>
+   611→
+   612→            <!-- H2 enorme estilo H1 -->
+   613→            <h2 style="font-size: 3rem; font-weight: 900; text-transform: uppercase; color: #fff; letter-spacing: 2px; margin-bottom: 8px; line-height: 1.15; text-shadow: 0 0 30px rgba(168,0,0,0.5), 2px 2px 4px rgba(0,0,0,0.8);">
+   614→              <i class="fas fa-oil-can" style="color: #ff1a1a; font-size: 2.5rem; margin-right: 10px;"></i>
+   615→              Cambio de Aceite
+   616→              <i class="fas fa-oil-can" style="color: #ff1a1a; font-size: 2.5rem; margin-left: 10px;"></i>
+   617→            </h2>
+   618→            <h2 style="font-size: 2.2rem; font-weight: 800; text-transform: uppercase; color: #ff1a1a; letter-spacing: 4px; margin-bottom: 25px; text-shadow: 0 0 20px rgba(255,26,26,0.4);">
+   619→              Toyota Corolla
+   620→            </h2>
+   621→
+   622→            <!-- Separador decorativo -->
+   623→            <div style="width: 120px; height: 4px; background: linear-gradient(90deg, transparent, #a80000, transparent); margin: 0 auto 25px; border-radius: 2px;"></div>
+   624→
+   625→            <!-- Texto descriptivo con estilo -->
+   626→            <p style="font-size: 1.25rem; line-height: 1.9; color: #e0e0e0; max-width: 800px; margin: 0 auto 30px; font-weight: 500;">
+   627→              Si buscas <strong style="color: #ff1a1a; font-size: 1.35rem; text-shadow: 0 0 10px rgba(255,26,26,0.3);">cambio de aceite cerca mio</strong> para tu Toyota Corolla, <strong style="color: #fff;">GlobalPro</strong> es tu mejor opción. Nuestro servicio a domicilio incluye aceite sintético y semi-sintético de primera calidad, reemplazo de filtro y revisión completa de niveles. Sin filas, sin taller: vamos a tu casa u oficina con todo el equipamiento. Agenda en minutos por WhatsApp y mantiene tu motor protegido.
+   628→            </p>
+   629→
+   630→            <!-- Badges de beneficios -->
+   631→            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px;">
+   632→              <span style="background: rgba(168,0,0,0.25); border: 1px solid #a80000; color: #ff6666; padding: 8px 18px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;"><i class="fas fa-home"></i> A Domicilio</span>
+   633→              <span style="background: rgba(168,0,0,0.25); border: 1px solid #a80000; color: #ff6666; padding: 8px 18px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;"><i class="fas fa-tint"></i> Sintético Premium</span>
+   634→              <span style="background: rgba(168,0,0,0.25); border: 1px solid #a80000; color: #ff6666; padding: 8px 18px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;"><i class="fas fa-filter"></i> Filtro Incluido</span>
+   635→              <span style="background: rgba(168,0,0,0.25); border: 1px solid #a80000; color: #ff6666; padding: 8px 18px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;"><i class="fas fa-clock"></i> Agenda Rápido</span>
+   636→            </div>
+   637→
+   638→            <!-- Botón CTA grande -->
+   639→            <a href="https://wa.me/56939026185?text=Hola%20necesito%20un%20cambio%20de%20aceite%20para%20mi%20Toyota%20Corolla" target="_blank" style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #25D366, #128c7e); color: #fff; font-size: 1.3rem; font-weight: 800; padding: 18px 45px; border-radius: 60px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 30px rgba(37,211,102,0.4); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px) scale(1.03)';this.style.boxShadow='0 12px 40px rgba(37,211,102,0.5)'" onmouseout="this.style.transform='translateY(0) scale(1)';this.style.boxShadow='0 8px 30px rgba(37,211,102,0.4)'">
+   640→              <i class="fab fa-whatsapp" style="font-size: 1.6rem;"></i>
+   641→              Agenda Tu Cambio de Aceite Ya
+   642→            </a>
+   643→          </div>
+   644→        </div>
+   645→      </div>
+   646→    </div>
+   647→  </div>
+   648→</section>
+   649→
+   650→
+   651→
+   652→<!-- ======================================================================= -->
+   653→<!-- COMUNAS QUE ATENDEMOS -->
+   654→<!-- ======================================================================= -->
+   655→<section class="py-5" id="comunas-atencion" style="background: linear-gradient(135deg, #121212 0%, #1a1a2e 50%, #121212 100%);">
+   656→  <div class="container">
+   657→    <div class="text-center mb-4">
+   658→      <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #a80000, #ff1a1a); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 0 30px rgba(168,0,0,0.5);">
+   659→        <i class="fas fa-map-marked-alt" style="font-size: 1.8rem; color: #fff;"></i>
+   660→      </div>
+   661→      <h2 style="font-weight: 900; font-size: 2.2rem; text-transform: uppercase; color: #fff; letter-spacing: 2px; text-shadow: 0 0 20px rgba(168,0,0,0.4);">
+   662→        Comunas que Atendemos
+   663→      </h2>
+   664→      <p style="color: #aaa; font-size: 1.05rem; max-width: 700px; margin: 10px auto 0;">
+   665→        Servicio de mecánico a domicilio para tu <strong style="color: #ff1a1a;">Toyota Corolla</strong> en toda la Región Metropolitana. Selecciona tu comuna:
+   666→      </p>
+   667→      <div style="width: 80px; height: 3px; background: linear-gradient(90deg, transparent, #a80000, transparent); margin: 15px auto 0;"></div>
+   668→    </div>
+   669→    <div class="row g-4" style="margin-top: 30px;">
+   670→      <div class="col-lg-3 col-md-4 col-6">
+   671→<ul class="list-unstyled mb-0">
+   672→<li><a href="/comunas/alhue" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Alhué</a></li>
+   673→<li><a href="/comunas/buin" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Buín</a></li>
+   674→<li><a href="/comunas/calera-de-tango" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Calera de Tango</a></li>
+   675→<li><a href="/comunas/cerrillos" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Cerrillos</a></li>
+   676→<li><a href="/comunas/cerro-navia" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Cerro Navia</a></li>
+   677→<li><a href="/comunas/colina" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Colina</a></li>
+   678→<li><a href="/comunas/conchali" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Conchalí</a></li>
+   679→<li><a href="/comunas/curacavi" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Curacaví</a></li>
+   680→<li><a href="/comunas/el-bosque" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>El Bosque</a></li>
+   681→<li><a href="/comunas/el-monte" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>El Monte</a></li>
+   682→<li><a href="/comunas/estacion-central" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Estación Central</a></li>
+   683→<li><a href="/comunas/huechuraba" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Huechuraba</a></li>
+   684→<li><a href="/comunas/independencia" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Independencia</a></li>
+   685→</ul>
+   686→</div>
+   687→<div class="col-lg-3 col-md-4 col-6">
+   688→<ul class="list-unstyled mb-0">
+   689→<li><a href="/comunas/isla-de-maipo" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Isla de Maipo</a></li>
+   690→<li><a href="/comunas/la-cisterna" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>La Cisterna</a></li>
+   691→<li><a href="/comunas/la-florida" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>La Florida</a></li>
+   692→<li><a href="/comunas/la-granja" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>La Granja</a></li>
+   693→<li><a href="/comunas/la-pintana" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>La Pintana</a></li>
+   694→<li><a href="/comunas/la-reina" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>La Reina</a></li>
+   695→<li><a href="/comunas/lampa" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Lampa</a></li>
+   696→<li><a href="/comunas/las-condes" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Las Condes</a></li>
+   697→<li><a href="/comunas/lo-barnechea" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Lo Barnechea</a></li>
+   698→<li><a href="/comunas/lo-espejo" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Lo Espejo</a></li>
+   699→<li><a href="/comunas/lo-prado" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Lo Prado</a></li>
+   700→<li><a href="/comunas/macul" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Macul</a></li>
+   701→<li><a href="/comunas/maipu" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Maipú</a></li>
+   702→</ul>
+   703→</div>
+   704→<div class="col-lg-3 col-md-4 col-6">
+   705→<ul class="list-unstyled mb-0">
+   706→<li><a href="/comunas/maria-pinto" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>María Pinto</a></li>
+   707→<li><a href="/comunas/melipilla" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Melipilla</a></li>
+   708→<li><a href="/comunas/nunoa" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Ñuñoa</a></li>
+   709→<li><a href="/comunas/padre-hurtado" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Padre Hurtado</a></li>
+   710→<li><a href="/comunas/paine" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Paine</a></li>
+   711→<li><a href="/comunas/pedro-aguirre-cerda" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Pedro Aguirre Cerda</a></li>
+   712→<li><a href="/comunas/penaflor" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Peñaflor</a></li>
+   713→<li><a href="/comunas/penalolen" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Peñalolén</a></li>
+   714→<li><a href="/comunas/pirque" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Pirque</a></li>
+   715→<li><a href="/comunas/providencia" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Providencia</a></li>
+   716→<li><a href="/comunas/pudahuel" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Pudahuel</a></li>
+   717→<li><a href="/comunas/puente-alto" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Puente Alto</a></li>
+   718→<li><a href="/comunas/quilicura" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Quilicura</a></li>
+   719→</ul>
+   720→</div>
+   721→<div class="col-lg-3 col-md-4 col-6">
+   722→<ul class="list-unstyled mb-0">
+   723→<li><a href="/comunas/quinta-normal" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Quinta Normal</a></li>
+   724→<li><a href="/comunas/recoleta" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Recoleta</a></li>
+   725→<li><a href="/comunas/renca" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Renca</a></li>
+   726→<li><a href="/comunas/san-bernardo" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San Bernardo</a></li>
+   727→<li><a href="/comunas/san-joaquin" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San Joaquín</a></li>
+   728→<li><a href="/comunas/san-jose-de-maipo" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San José de Maipo</a></li>
+   729→<li><a href="/comunas/san-miguel" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San Miguel</a></li>
+   730→<li><a href="/comunas/san-pedro" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San Pedro</a></li>
+   731→<li><a href="/comunas/san-ramon" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>San Ramón</a></li>
+   732→<li><a href="/comunas/santiago" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Santiago</a></li>
+   733→<li><a href="/comunas/talagante" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Talagante</a></li>
+   734→<li><a href="/comunas/tiltil" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Tiltil</a></li>
+   735→<li><a href="/comunas/vitacura" style="color: #e0e0e0; text-decoration: none; padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-size: 0.88rem;" onmouseover="this.style.color='#ff1a1a';this.style.paddingLeft='8px'" onmouseout="this.style.color='#e0e0e0';this.style.paddingLeft='0'"><i class="fas fa-map-marker-alt" style="color: #a80000; font-size: 0.7rem;"></i>Vitacura</a></li>
+   736→</ul>
+   737→</div>
+   738→
+   739→    </div>
+   740→    <div class="text-center mt-4">
+   741→      <a href="https://wa.me/56939026185?text=Hola%20necesito%20un%20mecanico%20para%20mi%20Toyota%20Corolla%20a%20domicilio" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #25D366, #128c7e); color: #fff; font-size: 1.1rem; font-weight: 700; padding: 14px 35px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,0.3); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+   742→        <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i>
+   743→        No ves tu comuna? Cotiza por WhatsApp
+   744→      </a>
+   745→    </div>
+   746→  </div>
+   747→</section>
+   748→
+   749→<section class="py-5">
+   750→  <div class="container">
+   751→    <div class="text-center mb-5">
+   752→      <h2 class="fw-bold" style="color: var(--gp-blood-red);">Otros Vehiculos que Atendemos</h2>
+   753→      <p class="text-muted">Explora nuestros servicios para otras marcas y modelos</p>
+   754→    </div>
+   755→    <div class="row">
+   756→      <div class="col-lg-4 col-md-6">
+   757→        <ul class="list-unstyled">
+   758→          <li><a href="/vehiculos/nissan-versa" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Nissan Versa</a></li>
+   759→          <li><a href="/vehiculos/chevrolet-spark" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Chevrolet Spark</a></li>
+   760→          <li><a href="/vehiculos/volkswagen-gol" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Volkswagen Gol</a></li>
+   761→          <li><a href="/vehiculos/peugeot-208" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Peugeot 208</a></li>
+   762→          <li><a href="/vehiculos/suzuki-swift" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Suzuki Swift</a></li>
+   763→          <li><a href="/vehiculos/chevrolet-sonic" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Chevrolet Sonic</a></li>
+   764→          <li><a href="/vehiculos/suzuki-celerio" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Suzuki Celerio</a></li>
+   765→          <li><a href="/vehiculos/honda-city" style="color: var(--gp-blood-red); text-decoration: none;"><i class="fas fa-chevron-right me-2" style="font-size: .7rem;"></i>Honda City</a></li>
+   766→        </ul>
+   767→      </div>
+   768→    </div>
+   769→    <div class="text-center mt-4">
+   770→      <a href="/vehiculos/" class="btn btn-outline-primary btn-lg fw-bold"><i class="fas fa-arrow-left me-2"></i> Ver Todos los Vehiculos</a>
+   771→    </div>
+   772→  </div>
+   773→</section>
+   774→<!-- LISTADO DE MARCAS -->
+   775→<div class="py-4" style="background:#f9fafb;">
+   776→  <div class="container text-center">
+   777→    <p class="fw-bold text-uppercase" style="color:#a80000; font-size:1.1rem; margin-bottom:15px;">Trabajamos con todas las marcas</p>
+   778→    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; font-size:0.9rem; color:#555;">
+   779→      <span>Toyota</span><span>Hyundai</span><span>Kia</span><span>Chevrolet</span><span>Nissan</span>
+   780→      <span>Renault</span><span>Peugeot</span><span>Ford</span><span>Volkswagen</span><span>Honda</span>
+   781→      <span>Mazda</span><span>Mitsubishi</span><span>Suzuki</span><span>Subaru</span><span>Fiat</span>
+   782→      <span>MG</span><span>Chery</span><span>Geely</span><span>BYD</span><span>JAC</span>
+   783→    </div>
+   784→  </div>
+   785→</div>
+   786→
+   787→
+   788→<!-- ======================================================================= -->
+   789→<!-- SERVICIOS DESTACADOS - ACEITE, FRENOS, ELECTRICIDAD, SCANNER -->
+   790→<!-- ======================================================================= -->
+   791→<section class="py-5" id="servicios-destacados" style="background: linear-gradient(135deg, #1a1a2e 0%, #121212 100%); color: white;">
+   792→  <div class="container">
+   793→    <div class="text-center mb-5">
+   794→      <h2 class="fw-bold" style="font-size: 2.2rem; color: #FFC107;">
+   795→        <i class="fas fa-star me-2"></i>Servicios Mas Solicitados para Toyota Corolla
+   796→      </h2>
+   797→      <p style="color: #ccc; max-width: 700px; margin: 0 auto;">Los servicios que mas necesitan los propietarios de Toyota Corolla. Agenda rapido por WhatsApp.</p>
+   798→    </div>
+   799→    <div class="row g-4 justify-content-center">
+   800→      <div class="col-lg-3 col-md-6">
+   801→        <div class="p-4 rounded text-center h-100" style="background: rgba(255,255,255,0.07); border: 2px solid #FFC107; border-radius: 16px !important; transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 10px 30px rgba(255,193,7,0.3)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+   802→          <div style="width:80px; height:80px; background:linear-gradient(135deg,#FFC107,#FF9800); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; box-shadow:0 4px 15px rgba(255,193,7,0.4);">
+   803→            <i class="fas fa-oil-can" style="font-size:2rem; color:#000;"></i>
+   804→          </div>
+   805→          <h3 style="font-weight:700; font-size:1.2rem; color:#FFC107; margin-bottom:10px;">Cambio de Aceite</h3>
+   806→          <p style="font-size:0.9rem; color:#ccc; line-height:1.7;">Aceites sinteticos y semi-sinteticos premium. Incluye filtro y revision de niveles para tu Toyota Corolla.</p>
+   807→          <a href="https://wa.me/56939026185?text=Hola%20necesito%20un%20cambio%20de%20aceite%20para%20mi%20Toyota%20Corolla" class="btn btn-sm fw-bold mt-2" target="_blank" style="background:#FFC107; color:#000; border-radius:50px; padding:8px 20px;">
+   808→            <i class="fab fa-whatsapp me-1"></i> Cotizar
+   809→          </a>
+   810→        </div>
+   811→      </div>
+   812→      <div class="col-lg-3 col-md-6">
+   813→        <div class="p-4 rounded text-center h-100" style="background: rgba(255,255,255,0.07); border: 2px solid #D32F2F; border-radius: 16px !important; transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 10px 30px rgba(211,47,47,0.3)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+   814→          <div style="width:80px; height:80px; background:linear-gradient(135deg,#D32F2F,#a80000); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; box-shadow:0 4px 15px rgba(211,47,47,0.4);">
+   815→            <i class="fas fa-compact-disc" style="font-size:2rem; color:#fff;"></i>
+   816→          </div>
+   817→          <h3 style="font-weight:700; font-size:1.2rem; color:#D32F2F; margin-bottom:10px;">Frenos</h3>
+   818→          <p style="font-size:0.9rem; color:#ccc; line-height:1.7;">Pastillas, discos, liquido y ABS. Medicion digital del espesor. Tu seguridad es primero en tu Toyota Corolla.</p>
+   819→          <a href="https://wa.me/56939026185?text=Hola%20necesito%20reparacion%20de%20frenos%20para%20mi%20Toyota%20Corolla" class="btn btn-sm fw-bold mt-2" target="_blank" style="background:#D32F2F; color:#fff; border-radius:50px; padding:8px 20px;">
+   820→            <i class="fab fa-whatsapp me-1"></i> Cotizar
+   821→          </a>
+   822→        </div>
+   823→      </div>
+   824→      <div class="col-lg-3 col-md-6">
+   825→        <div class="p-4 rounded text-center h-100" style="background: rgba(255,255,255,0.07); border: 2px solid #2196F3; border-radius: 16px !important; transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 10px 30px rgba(33,150,243,0.3)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+   826→          <div style="width:80px; height:80px; background:linear-gradient(135deg,#2196F3,#1565C0); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; box-shadow:0 4px 15px rgba(33,150,243,0.4);">
+   827→            <i class="fas fa-bolt" style="font-size:2rem; color:#fff;"></i>
+   828→          </div>
+   829→          <h3 style="font-weight:700; font-size:1.2rem; color:#2196F3; margin-bottom:10px;">Electricidad</h3>
+   830→          <p style="font-size:0.9rem; color:#ccc; line-height:1.7;">Diagnostico electrico completo. Bateria, alternador, motor de arranque y cableado para tu Toyota Corolla.</p>
+   831→          <a href="https://wa.me/56939026185?text=Hola%20necesito%20electricidad%20automotriz%20para%20mi%20Toyota%20Corolla" class="btn btn-sm fw-bold mt-2" target="_blank" style="background:#2196F3; color:#fff; border-radius:50px; padding:8px 20px;">
+   832→            <i class="fab fa-whatsapp me-1"></i> Cotizar
+   833→          </a>
+   834→        </div>
+   835→      </div>
+   836→      <div class="col-lg-3 col-md-6">
+   837→        <div class="p-4 rounded text-center h-100" style="background: rgba(255,255,255,0.07); border: 2px solid #4CAF50; border-radius: 16px !important; transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 10px 30px rgba(76,175,80,0.3)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+   838→          <div style="width:80px; height:80px; background:linear-gradient(135deg,#4CAF50,#2E7D32); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; box-shadow:0 4px 15px rgba(76,175,80,0.4);">
+   839→            <i class="fas fa-barcode" style="font-size:2rem; color:#fff;"></i>
+   840→          </div>
+   841→          <h3 style="font-weight:700; font-size:1.2rem; color:#4CAF50; margin-bottom:10px;">Escanner</h3>
+   842→          <p style="font-size:0.9rem; color:#ccc; line-height:1.7;">Diagnostico computarizado sin adivinanzas. Interpretacion de codigos y soluciones reales para tu Toyota Corolla.</p>
+   843→          <a href="https://wa.me/56939026185?text=Hola%20necesito%20scanner%20automotriz%20para%20mi%20Toyota%20Corolla" class="btn btn-sm fw-bold mt-2" target="_blank" style="background:#4CAF50; color:#fff; border-radius:50px; padding:8px 20px;">
+   844→            <i class="fab fa-whatsapp me-1"></i> Cotizar
+   845→          </a>
+   846→        </div>
+   847→      </div>
+   848→    </div>
+   849→  </div>
+   850→</section>
+   851→
+   852→
+   853→<!-- ======================================================================= -->
+   854→<!-- VEHICULOS QUE ATENDEMOS -->
+   855→<!-- ======================================================================= -->
+   856→<section class="py-5" id="vehiculos-comuna" style="background:#f8f9fa; border-top:3px solid var(--gp-blood-red);">
+   857→  <div class="container">
+   858→    <div class="text-center mb-4">
+   859→      <h2 class="fw-bold" style="color:#a80000; font-size:2rem;">
+   860→        <i class="fas fa-car me-2"></i>Vehiculos que Atendemos
+   861→      </h2>
+   862→      <p style="color:#666; max-width:600px; margin:0 auto;">Selecciona tu vehiculo para ver los servicios disponibles. Haz clic en la foto para ampliarla.</p>
+   863→    </div>
+   864→    <div class="row g-3 justify-content-center">
+   865→      
+   866→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   867→          <div class="veh-thumb" onclick="openVehicleLightbox(0)">
+   868→            <img src="/images/wp-content/uploads/2024/10/Renault-logan-300x225.png" alt="Renault Logan - Mecanico a Domicilio" loading="lazy">
+   869→            <p class="veh-thumb-name">Renault Logan</p>
+   870→          </div>
+   871→        </div>
+   872→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   873→          <div class="veh-thumb" onclick="openVehicleLightbox(1)">
+   874→            <img src="/images/wp-content/uploads/2024/10/hyundai-grandi10-300x137.png" alt="Hyundai Grand i10 - Mecanico a Domicilio" loading="lazy">
+   875→            <p class="veh-thumb-name">Hyundai Grand i10</p>
+   876→          </div>
+   877→        </div>
+   878→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   879→          <div class="veh-thumb" onclick="openVehicleLightbox(2)">
+   880→            <img src="/images/wp-content/uploads/2024/10/honda-city-300x225.png" alt="Honda City - Mecanico a Domicilio" loading="lazy">
+   881→            <p class="veh-thumb-name">Honda City</p>
+   882→          </div>
+   883→        </div>
+   884→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   885→          <div class="veh-thumb" onclick="openVehicleLightbox(3)">
+   886→            <img src="/images/wp-content/uploads/2024/10/chevrolet-sonic-300x198.png" alt="Chevrolet Sonic - Mecanico a Domicilio" loading="lazy">
+   887→            <p class="veh-thumb-name">Chevrolet Sonic</p>
+   888→          </div>
+   889→        </div>
+   890→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   891→          <div class="veh-thumb" onclick="openVehicleLightbox(4)">
+   892→            <img src="/images/wp-content/uploads/2024/10/ford-fiesta-300x199.png" alt="Ford Fiesta - Mecanico a Domicilio" loading="lazy">
+   893→            <p class="veh-thumb-name">Ford Fiesta</p>
+   894→          </div>
+   895→        </div>
+   896→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   897→          <div class="veh-thumb" onclick="openVehicleLightbox(5)">
+   898→            <img src="/images/wp-content/uploads/2024/10/suzuki-celerio-300x225.png" alt="Suzuki Celerio - Mecanico a Domicilio" loading="lazy">
+   899→            <p class="veh-thumb-name">Suzuki Celerio</p>
+   900→          </div>
+   901→        </div>
+   902→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   903→          <div class="veh-thumb" onclick="openVehicleLightbox(6)">
+   904→            <img src="/images/wp-content/uploads/2024/10/subaru-xv-300x225.png" alt="Subaru XV - Mecanico a Domicilio" loading="lazy">
+   905→            <p class="veh-thumb-name">Subaru XV</p>
+   906→          </div>
+   907→        </div>
+   908→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   909→          <div class="veh-thumb" onclick="openVehicleLightbox(7)">
+   910→            <img src="/images/wp-content/uploads/2024/10/subaru-forester-300x172.png" alt="Subaru Forester - Mecanico a Domicilio" loading="lazy">
+   911→            <p class="veh-thumb-name">Subaru Forester</p>
+   912→          </div>
+   913→        </div>
+   914→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:block;">
+   915→          <div class="veh-thumb" onclick="openVehicleLightbox(8)">
+   916→            <img src="/images/wp-content/uploads/2024/10/renault-duster-300x158.png" alt="Renault Duster - Mecanico a Domicilio" loading="lazy">
+   917→            <p class="veh-thumb-name">Renault Duster</p>
+   918→          </div>
+   919→        </div>
+   920→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   921→          <div class="veh-thumb" onclick="openVehicleLightbox(9)">
+   922→            <img src="/images/wp-content/uploads/2024/10/honda-crv-300x225.png" alt="Honda CR-V - Mecanico a Domicilio" loading="lazy">
+   923→            <p class="veh-thumb-name">Honda CR-V</p>
+   924→          </div>
+   925→        </div>
+   926→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   927→          <div class="veh-thumb" onclick="openVehicleLightbox(10)">
+   928→            <img src="/images/wp-content/uploads/2024/10/honda-civic-300x300.png" alt="Honda Civic - Mecanico a Domicilio" loading="lazy">
+   929→            <p class="veh-thumb-name">Honda Civic</p>
+   930→          </div>
+   931→        </div>
+   932→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   933→          <div class="veh-thumb" onclick="openVehicleLightbox(11)">
+   934→            <img src="/images/wp-content/uploads/2024/10/mazda-cx-5-300x199.png" alt="Mazda CX-5 - Mecanico a Domicilio" loading="lazy">
+   935→            <p class="veh-thumb-name">Mazda CX-5</p>
+   936→          </div>
+   937→        </div>
+   938→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   939→          <div class="veh-thumb" onclick="openVehicleLightbox(12)">
+   940→            <img src="/images/wp-content/uploads/2024/10/mazda-3-300x158.png" alt="Mazda 3 - Mecanico a Domicilio" loading="lazy">
+   941→            <p class="veh-thumb-name">Mazda 3</p>
+   942→          </div>
+   943→        </div>
+   944→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   945→          <div class="veh-thumb" onclick="openVehicleLightbox(13)">
+   946→            <img src="/images/wp-content/uploads/2024/10/volkswagen-gol-300x177.png" alt="Volkswagen Gol - Mecanico a Domicilio" loading="lazy">
+   947→            <p class="veh-thumb-name">Volkswagen Gol</p>
+   948→          </div>
+   949→        </div>
+   950→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   951→          <div class="veh-thumb" onclick="openVehicleLightbox(14)">
+   952→            <img src="/images/wp-content/uploads/2024/10/ford-ecosport-300x184.png" alt="Ford EcoSport - Mecanico a Domicilio" loading="lazy">
+   953→            <p class="veh-thumb-name">Ford EcoSport</p>
+   954→          </div>
+   955→        </div>
+   956→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   957→          <div class="veh-thumb" onclick="openVehicleLightbox(15)">
+   958→            <img src="/images/wp-content/uploads/2024/10/mg-3-300x216.png" alt="MG 3 - Mecanico a Domicilio" loading="lazy">
+   959→            <p class="veh-thumb-name">MG 3</p>
+   960→          </div>
+   961→        </div>
+   962→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   963→          <div class="veh-thumb" onclick="openVehicleLightbox(16)">
+   964→            <img src="/images/wp-content/uploads/2024/10/mg-zs-300x106.png" alt="MG ZS - Mecanico a Domicilio" loading="lazy">
+   965→            <p class="veh-thumb-name">MG ZS</p>
+   966→          </div>
+   967→        </div>
+   968→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   969→          <div class="veh-thumb" onclick="openVehicleLightbox(17)">
+   970→            <img src="/images/wp-content/uploads/2024/10/suzuki-baleno-300x196.png" alt="Suzuki Baleno - Mecanico a Domicilio" loading="lazy">
+   971→            <p class="veh-thumb-name">Suzuki Baleno</p>
+   972→          </div>
+   973→        </div>
+   974→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   975→          <div class="veh-thumb" onclick="openVehicleLightbox(18)">
+   976→            <img src="/images/wp-content/uploads/2024/10/hyundai-tucson-300x184.png" alt="Hyundai Tucson - Mecanico a Domicilio" loading="lazy">
+   977→            <p class="veh-thumb-name">Hyundai Tucson</p>
+   978→          </div>
+   979→        </div>
+   980→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   981→          <div class="veh-thumb" onclick="openVehicleLightbox(19)">
+   982→            <img src="/images/wp-content/uploads/2024/10/hyundai-accent-300x199.png" alt="Hyundai Accent - Mecanico a Domicilio" loading="lazy">
+   983→            <p class="veh-thumb-name">Hyundai Accent</p>
+   984→          </div>
+   985→        </div>
+   986→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   987→          <div class="veh-thumb" onclick="openVehicleLightbox(20)">
+   988→            <img src="/images/wp-content/uploads/2024/10/peugeot-3008-300x199.png" alt="Peugeot 3008 - Mecanico a Domicilio" loading="lazy">
+   989→            <p class="veh-thumb-name">Peugeot 3008</p>
+   990→          </div>
+   991→        </div>
+   992→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   993→          <div class="veh-thumb" onclick="openVehicleLightbox(21)">
+   994→            <img src="/images/wp-content/uploads/2024/10/peugeot-208-300x197.png" alt="Peugeot 208 - Mecanico a Domicilio" loading="lazy">
+   995→            <p class="veh-thumb-name">Peugeot 208</p>
+   996→          </div>
+   997→        </div>
+   998→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+   999→          <div class="veh-thumb" onclick="openVehicleLightbox(22)">
+  1000→            <img src="/images/wp-content/uploads/2024/10/nissan-kicks-300x147.png" alt="Nissan Kicks - Mecanico a Domicilio" loading="lazy">
+  1001→            <p class="veh-thumb-name">Nissan Kicks</p>
+  1002→          </div>
+  1003→        </div>
+  1004→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1005→          <div class="veh-thumb" onclick="openVehicleLightbox(23)">
+  1006→            <img src="/images/wp-content/uploads/2024/10/nissan-versa-300x200.png" alt="Nissan Versa - Mecanico a Domicilio" loading="lazy">
+  1007→            <p class="veh-thumb-name">Nissan Versa</p>
+  1008→          </div>
+  1009→        </div>
+  1010→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1011→          <div class="veh-thumb" onclick="openVehicleLightbox(24)">
+  1012→            <img src="/images/wp-content/uploads/2024/10/kia-rio-300x180.png" alt="Kia Rio - Mecanico a Domicilio" loading="lazy">
+  1013→            <p class="veh-thumb-name">Kia Rio</p>
+  1014→          </div>
+  1015→        </div>
+  1016→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1017→          <div class="veh-thumb" onclick="openVehicleLightbox(25)">
+  1018→            <img src="/images/wp-content/uploads/2024/10/toyota-corolla-300x225.png" alt="Toyota Corolla - Mecanico a Domicilio" loading="lazy">
+  1019→            <p class="veh-thumb-name">Toyota Corolla</p>
+  1020→          </div>
+  1021→        </div>
+  1022→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1023→          <div class="veh-thumb" onclick="openVehicleLightbox(26)">
+  1024→            <img src="/images/wp-content/uploads/2024/10/toyota-yaris-300x200.png" alt="Toyota Yaris - Mecanico a Domicilio" loading="lazy">
+  1025→            <p class="veh-thumb-name">Toyota Yaris</p>
+  1026→          </div>
+  1027→        </div>
+  1028→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1029→          <div class="veh-thumb" onclick="openVehicleLightbox(27)">
+  1030→            <img src="/images/wp-content/uploads/2024/10/chevrolet-spark-300x225.png" alt="Chevrolet Spark - Mecanico a Domicilio" loading="lazy">
+  1031→            <p class="veh-thumb-name">Chevrolet Spark</p>
+  1032→          </div>
+  1033→        </div>
+  1034→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1035→          <div class="veh-thumb" onclick="openVehicleLightbox(28)">
+  1036→            <img src="/images/wp-content/uploads/2024/10/chevrolet-sail.png" alt="Chevrolet Sail - Mecanico a Domicilio" loading="lazy">
+  1037→            <p class="veh-thumb-name">Chevrolet Sail</p>
+  1038→          </div>
+  1039→        </div>
+  1040→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1041→          <div class="veh-thumb" onclick="openVehicleLightbox(29)">
+  1042→            <img src="/images/wp-content/uploads/2024/10/33678-MORNING-300x225.jpg" alt="Kia Morning - Mecanico a Domicilio" loading="lazy">
+  1043→            <p class="veh-thumb-name">Kia Morning</p>
+  1044→          </div>
+  1045→        </div>
+  1046→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1047→          <div class="veh-thumb" onclick="openVehicleLightbox(30)">
+  1048→            <img src="/images/wp-content/uploads/2024/08/Fiat-Bravo-2016-300x173.jpg" alt="Fiat Bravo tjet - Mecanico a Domicilio" loading="lazy">
+  1049→            <p class="veh-thumb-name">Fiat Bravo tjet</p>
+  1050→          </div>
+  1051→        </div>
+  1052→        <div class="col-4 col-md-3 col-lg-2 veh-thumb-col" style="display:none;">
+  1053→          <div class="veh-thumb" onclick="openVehicleLightbox(31)">
+  1054→            <img src="/images/wp-content/uploads/2024/08/pngegg-1-300x200.png" alt="Suzuki Swift - Mecanico a Domicilio" loading="lazy">
+  1055→            <p class="veh-thumb-name">Suzuki Swift</p>
+  1056→          </div>
+  1057→        </div>
+  1058→    </div>
+  1059→    <div class="text-center mt-4" id="veh-load-more-container-toyota-corolla">
+  1060→      <button class="btn btn-outline-primary fw-bold" onclick="loadMoreVehicles('toyota-corolla')">
+  1061→        <i class="fas fa-plus-circle me-1"></i> Ver Mas Vehiculos
+  1062→      </button>
+  1063→    </div>
+  1064→    <div class="text-center mt-4">
+  1065→      <a href="https://wa.me/56939026185?text=Hola%20necesito%20servicio%20para%20mi%20Toyota%20Corolla" class="btn btn-primary btn-lg fw-bold" target="_blank">
+  1066→        <i class="fab fa-whatsapp me-2"></i> Cotizar para mi Vehiculo
+  1067→      </a>
+  1068→    </div>
+  1069→  </div>
+  1070→</section>
+  1071→
+  1072→<!-- LIGHTBOX MODAL VEHICULOS -->
+  1073→<div id="vehicleLightbox" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.92); z-index:10001; align-items:center; justify-content:center; padding:15px;" onclick="if(event.target===this)closeVehicleLightbox()">
+  1074→  <button onclick="closeVehicleLightbox()" style="position:absolute; top:15px; right:20px; background:none; border:none; color:#fff; font-size:2.5rem; cursor:pointer; z-index:10002; line-height:1;">&times;</button>
+  1075→  <button onclick="prevVehicle()" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); background:rgba(168,0,0,0.8); border:none; color:#fff; font-size:2rem; cursor:pointer; width:50px; height:50px; border-radius:50%; z-index:10002;">&#10094;</button>
+  1076→  <button onclick="nextVehicle()" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); background:rgba(168,0,0,0.8); border:none; color:#fff; font-size:2rem; cursor:pointer; width:50px; height:50px; border-radius:50%; z-index:10002;">&#10095;</button>
+  1077→  <div style="text-align:center; max-width:90vw; max-height:85vh;">
+  1078→    <img id="lightboxImg" src="" alt="Vehiculo" style="max-width:90vw; max-height:75vh; object-fit:contain; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.5);">
+  1079→    <p id="lightboxTitle" style="color:#fff; font-size:1.3rem; font-weight:700; margin-top:15px;"></p>
+  1080→  </div>
+  1081→</div>
+  1082→
+  1083→<style>
+  1084→  .veh-thumb {
+  1085→    background:#fff; border-radius:12px; overflow:hidden; cursor:pointer;
+  1086→    box-shadow:0 3px 10px rgba(0,0,0,0.08); transition:transform 0.3s, box-shadow 0.3s;
+  1087→    text-align:center; padding:8px;
+  1088→  }
+  1089→  .veh-thumb:hover {
+  1090→    transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  1091→  }
+  1092→  .veh-thumb img {
+  1093→    width:100%; height:80px; object-fit:contain; border-radius:8px; background:#f8f9fa;
+  1094→  }
+  1095→  .veh-thumb-name {
+  1096→    font-size:0.75rem; font-weight:600; color:#333; margin:5px 0 0 0; white-space:nowrap;
+  1097→    overflow:hidden; text-overflow:ellipsis;
+  1098→  }
+  1099→</style>
+  1100→
+  1101→<script>
+  1102→(function(){
+  1103→  var slides = [
+  1104→    {src: "../images/wp-content/uploads/2024/10/Renault-logan.png", title: "Renault Logan"},
+  1105→    {src: "../images/wp-content/uploads/2024/10/hyundai-grandi10.png", title: "Hyundai Grand i10"},
+  1106→    {src: "../images/wp-content/uploads/2024/10/honda-city.png", title: "Honda City"},
+  1107→    {src: "../images/wp-content/uploads/2024/10/chevrolet-sonic-1024x676.png", title: "Chevrolet Sonic"},
+  1108→    {src: "../images/wp-content/uploads/2024/10/ford-fiesta-1024x680.png", title: "Ford Fiesta"},
+  1109→    {src: "../images/wp-content/uploads/2024/10/suzuki-celerio.png", title: "Suzuki Celerio"},
+  1110→    {src: "../images/wp-content/uploads/2024/10/subaru-xv.png", title: "Subaru XV"},
+  1111→    {src: "../images/wp-content/uploads/2024/10/subaru-forester-1024x587.png", title: "Subaru Forester"},
+  1112→    {src: "../images/wp-content/uploads/2024/10/renault-duster.png", title: "Renault Duster"},
+  1113→    {src: "../images/wp-content/uploads/2024/10/honda-crv.png", title: "Honda CR-V"},
+  1114→    {src: "../images/wp-content/uploads/2024/10/honda-civic.png", title: "Honda Civic"},
+  1115→    {src: "../images/wp-content/uploads/2024/10/mazda-cx-5-1024x680.png", title: "Mazda CX-5"},
+  1116→    {src: "../images/wp-content/uploads/2024/10/mazda-3.png", title: "Mazda 3"},
+  1117→    {src: "../images/wp-content/uploads/2024/10/volkswagen-gol.png", title: "Volkswagen Gol"},
+  1118→    {src: "../images/wp-content/uploads/2024/10/ford-ecosport.png", title: "Ford EcoSport"},
+  1119→    {src: "../images/wp-content/uploads/2024/10/mg-3.png", title: "MG 3"},
+  1120→    {src: "../images/wp-content/uploads/2024/10/mg-zs-1024x363.png", title: "MG ZS"},
+  1121→    {src: "../images/wp-content/uploads/2024/10/suzuki-baleno.png", title: "Suzuki Baleno"},
+  1122→    {src: "../images/wp-content/uploads/2024/10/hyundai-tucson.png", title: "Hyundai Tucson"},
+  1123→    {src: "../images/wp-content/uploads/2024/10/hyundai-accent-1024x680.png", title: "Hyundai Accent"},
+  1124→    {src: "../images/wp-content/uploads/2024/10/peugeot-3008.png", title: "Peugeot 3008"},
+  1125→    {src: "../images/wp-content/uploads/2024/10/peugeot-208.png", title: "Peugeot 208"},
+  1126→    {src: "../images/wp-content/uploads/2024/10/nissan-kicks-1024x502.png", title: "Nissan Kicks"},
+  1127→    {src: "../images/wp-content/uploads/2024/10/nissan-versa.png", title: "Nissan Versa"},
+  1128→    {src: "../images/wp-content/uploads/2024/10/kia-rio.png", title: "Kia Rio"},
+  1129→    {src: "../images/wp-content/uploads/2024/10/toyota-corolla.png", title: "Toyota Corolla"},
+  1130→    {src: "../images/wp-content/uploads/2024/10/toyota-yaris-1024x683.png", title: "Toyota Yaris"},
+  1131→    {src: "../images/wp-content/uploads/2024/10/chevrolet-spark-1024x768.png", title: "Chevrolet Spark"},
+  1132→    {src: "../images/wp-content/uploads/2024/10/chevrolet-sail.png", title: "Chevrolet Sail"},
+  1133→    {src: "../images/wp-content/uploads/2024/10/33678-MORNING-1024x768.jpg", title: "Kia Morning"},
+  1134→    {src: "../images/wp-content/uploads/2024/08/Fiat-Bravo-2016-1024x591.jpg", title: "Fiat Bravo tjet"},
+  1135→    {src: "../images/wp-content/uploads/2024/08/pngegg-1-1024x683.png", title: "Suzuki Swift"},
+  1136→  ];
+  1137→  window._vehSlides = slides;
+  1138→  window._vehIdx = 0;
+  1139→})();
+  1140→
+  1141→function openVehicleLightbox(idx){
+  1142→  window._vehIdx = idx;
+  1143→  var lb = document.getElementById('vehicleLightbox');
+  1144→  lb.style.display = 'flex';
+  1145→  document.getElementById('lightboxImg').src = window._vehSlides[idx].src;
+  1146→  document.getElementById('lightboxTitle').textContent = window._vehSlides[idx].title;
+  1147→  document.body.style.overflow = 'hidden';
+  1148→}
+  1149→function closeVehicleLightbox(){
+  1150→  document.getElementById('vehicleLightbox').style.display = 'none';
+  1151→  document.body.style.overflow = '';
+  1152→}
+  1153→function nextVehicle(){
+  1154→  window._vehIdx = (window._vehIdx + 1) % window._vehSlides.length;
+  1155→  document.getElementById('lightboxImg').src = window._vehSlides[window._vehIdx].src;
+  1156→  document.getElementById('lightboxTitle').textContent = window._vehSlides[window._vehIdx].title;
+  1157→}
+  1158→function prevVehicle(){
+  1159→  window._vehIdx = (window._vehIdx - 1 + window._vehSlides.length) % window._vehSlides.length;
+  1160→  document.getElementById('lightboxImg').src = window._vehSlides[window._vehIdx].src;
+  1161→  document.getElementById('lightboxTitle').textContent = window._vehSlides[window._vehIdx].title;
+  1162→}
+  1163→document.addEventListener('keydown', function(e){
+  1164→  if(document.getElementById('vehicleLightbox').style.display==='flex'){
+  1165→    if(e.key==='Escape') closeVehicleLightbox();
+  1166→    if(e.key==='ArrowRight') nextVehicle();
+  1167→    if(e.key==='ArrowLeft') prevVehicle();
+  1168→  }
+  1169→});
+  1170→
+  1171→function loadMoreVehicles(slug){
+  1172→  var cols = document.querySelectorAll('.veh-thumb-col');
+  1173→  var shown = 0;
+  1174→  cols.forEach(function(c){
+  1175→    if(c.style.display==='none'){ c.style.display='block'; shown++; }
+  1176→  });
+  1177→  var btn = document.getElementById('veh-load-more-container-' + slug);
+  1178→  if(shown === 0 && btn) btn.style.display = 'none';
+  1179→}
+  1180→</script>
+  1181→
+  1182→<section id="resenas" class="py-5 bg-light">
+  1183→  <div class="container text-center">
+  1184→    <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+  1185→    <p class="section-subtitle">Tu confianza es nuestra mejor carta de presentación. Lee las experiencias de quienes ya confían en nuestro trabajo.</p>
+  1186→    <div style="margin-top:25px;">
+  1187→    <!-- Badge de rating -->
+  1188→    <div style="display:inline-flex; align-items:center; gap:12px; background:#fff; border:2px solid #e8eaed; border-radius:16px; padding:14px 24px; margin-bottom:25px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+  1189→      <span style="font-size:2.2rem; font-weight:900; color:#202124;">4.9</span>
+  1190→      <div>
+  1191→        <div style="color:#FBBC05; font-size:1.1rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+  1192→        <div style="font-size:0.8rem; color:#70757a; font-weight:600;">Basado en 155+ reseñas de Google</div>
+  1193→      </div>
+  1194→      <i class="fab fa-google" style="font-size:1.5rem; color:#4285F4;"></i>
+  1195→    </div>
+  1196→    <!-- Reseñas Google Maps en grilla -->
+  1197→    <div class="reviews-grid">
+  1198→    <div class="google-review-card">
+  1199→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1200→        <div style="width:40px; height:40px; border-radius:50%; background:#4285F4; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">E</div>
+  1201→        <div style="text-align:left;">
+  1202→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Eduardo Muñoz</div>
+  1203→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 día</div>
+  1204→        </div>
+  1205→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1206→      </div>
+  1207→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1208→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Tenía un problema en mi auto, tenía un defecto en el cinturón del piloto este no enganchaba, cambiaron este y quedó todo ok. Gracias por su servicio."</p>
+  1209→    </div>
+  1210→    <div class="google-review-card">
+  1211→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1212→        <div style="width:40px; height:40px; border-radius:50%; background:#EA4335; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">L</div>
+  1213→        <div style="text-align:left;">
+  1214→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Luc</div>
+  1215→          <div style="font-size:0.75rem; color:#70757a;">Hace 3 días</div>
+  1216→        </div>
+  1217→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1218→      </div>
+  1219→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1220→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Muy buena experiencia, excelente trabajo, puntual con la entrega, buena comunicación y responsable en sus trabajos realizados. Lo recomiendo al 100%."</p>
+  1221→    </div>
+  1222→    <div class="google-review-card">
+  1223→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1224→        <div style="width:40px; height:40px; border-radius:50%; background:#FBBC05; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">A</div>
+  1225→        <div style="text-align:left;">
+  1226→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Alberto Ossandon</div>
+  1227→          <div style="font-size:0.75rem; color:#70757a;">Hace 5 días</div>
+  1228→        </div>
+  1229→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1230→      </div>
+  1231→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1232→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Muy buen servicio Global Pro. José fue muy amable y se nota que sabe lo que hace. Revisó el auto con scanner, explicó claramente los problemas y fue transparente con el diagnóstico. Totalmente recomendado."</p>
+  1233→    </div>
+  1234→    <div class="google-review-card">
+  1235→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1236→        <div style="width:40px; height:40px; border-radius:50%; background:#34A853; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">C</div>
+  1237→        <div style="text-align:left;">
+  1238→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Claudio Quezada</div>
+  1239→          <div style="font-size:0.75rem; color:#70757a;">Hace 5 días</div>
+  1240→        </div>
+  1241→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1242→      </div>
+  1243→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1244→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Excelente atención. Se acomodaron a mi horario para atenderme. Gregorio muy buen profesional, solucionó el problema del auto con una orientación muy educativa."</p>
+  1245→    </div>
+  1246→    <div class="google-review-card">
+  1247→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1248→        <div style="width:40px; height:40px; border-radius:50%; background:#a80000; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">M</div>
+  1249→        <div style="text-align:left;">
+  1250→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Marcelo Fuentes</div>
+  1251→          <div style="font-size:0.75rem; color:#70757a;">Hace 6 días</div>
+  1252→        </div>
+  1253→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1254→      </div>
+  1255→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1256→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Se agradece por la preparación del aire acondicionado de mi auto. Buena atención, rápido y buenos precios."</p>
+  1257→    </div>
+  1258→    <div class="google-review-card">
+  1259→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1260→        <div style="width:40px; height:40px; border-radius:50%; background:#FF6D00; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">L</div>
+  1261→        <div style="text-align:left;">
+  1262→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Leslie More</div>
+  1263→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 semana</div>
+  1264→        </div>
+  1265→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1266→      </div>
+  1267→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1268→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Merecidas sus 5 estrellas. Después de contactar otros servicios que me dejaron esperando horas, contacté con ellos y arreglaron mi auto de manera profesional y rápida."</p>
+  1269→    </div>
+  1270→    <div class="google-review-card">
+  1271→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1272→        <div style="width:40px; height:40px; border-radius:50%; background:#7B1FA2; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">M</div>
+  1273→        <div style="text-align:left;">
+  1274→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Mariela Muñoz</div>
+  1275→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 semana</div>
+  1276→        </div>
+  1277→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1278→      </div>
+  1279→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1280→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Muy buen servicio, profesional y sobre todo con una muy buena disposición. Nos atendió un domingo pm."</p>
+  1281→    </div>
+  1282→    <div class="google-review-card">
+  1283→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1284→        <div style="width:40px; height:40px; border-radius:50%; background:#00897B; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">E</div>
+  1285→        <div style="text-align:left;">
+  1286→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Emilio Ravena</div>
+  1287→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 semana</div>
+  1288→        </div>
+  1289→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1290→      </div>
+  1291→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1292→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"100% recomendados ante una emergencia. Honestos, te explican la falla y reparan en el instante cuando se puede. Muy buen trabajo."</p>
+  1293→    </div>
+  1294→    <div class="google-review-card">
+  1295→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1296→        <div style="width:40px; height:40px; border-radius:50%; background:#4285F4; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">D</div>
+  1297→        <div style="text-align:left;">
+  1298→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Diana Liz Avendaño Rojas</div>
+  1299→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 semana</div>
+  1300→        </div>
+  1301→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1302→      </div>
+  1303→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1304→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Muchas gracias por el servicio. Me sacaron de apuros. Recomendado."</p>
+  1305→    </div>
+  1306→    <div class="google-review-card">
+  1307→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1308→        <div style="width:40px; height:40px; border-radius:50%; background:#EA4335; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">C</div>
+  1309→        <div style="text-align:left;">
+  1310→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Cristopher Cayazzo</div>
+  1311→          <div style="font-size:0.75rem; color:#70757a;">Hace 1 semana</div>
+  1312→        </div>
+  1313→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1314→      </div>
+  1315→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1316→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Se encargó de dar solución al problema del vehículo, fue amable y tuvo paciencia."</p>
+  1317→    </div>
+  1318→    <div class="google-review-card">
+  1319→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1320→        <div style="width:40px; height:40px; border-radius:50%; background:#FBBC05; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">M</div>
+  1321→        <div style="text-align:left;">
+  1322→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">MATÍAS PEROT ORTÚZAR</div>
+  1323→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 semanas</div>
+  1324→        </div>
+  1325→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1326→      </div>
+  1327→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1328→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Excelente servicio, claro y eficiente, totalmente recomendado."</p>
+  1329→    </div>
+  1330→    <div class="google-review-card">
+  1331→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1332→        <div style="width:40px; height:40px; border-radius:50%; background:#34A853; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">R</div>
+  1333→        <div style="text-align:left;">
+  1334→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Reinaldo Silva</div>
+  1335→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 semanas</div>
+  1336→        </div>
+  1337→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1338→      </div>
+  1339→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1340→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Rápido, directo a la solución del problema. 100% recomendado."</p>
+  1341→    </div>
+  1342→    <div class="google-review-card">
+  1343→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1344→        <div style="width:40px; height:40px; border-radius:50%; background:#a80000; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">S</div>
+  1345→        <div style="text-align:left;">
+  1346→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Sebastián Pereira</div>
+  1347→          <div style="font-size:0.75rem; color:#70757a;">Hace 3 semanas</div>
+  1348→        </div>
+  1349→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1350→      </div>
+  1351→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1352→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Excelente equipo! Resuelven y bien medidos y justos en sus valores."</p>
+  1353→    </div>
+  1354→    <div class="google-review-card">
+  1355→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1356→        <div style="width:40px; height:40px; border-radius:50%; background:#FF6D00; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">C</div>
+  1357→        <div style="text-align:left;">
+  1358→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Christian Andrés Ríos Cáceres</div>
+  1359→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 meses</div>
+  1360→        </div>
+  1361→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1362→      </div>
+  1363→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1364→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Excelente atención, supieron el problema y cómo repararlo de un día para otro. Muy honestos y profesionales. Recomendados."</p>
+  1365→    </div>
+  1366→    <div class="google-review-card">
+  1367→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1368→        <div style="width:40px; height:40px; border-radius:50%; background:#7B1FA2; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">I</div>
+  1369→        <div style="text-align:left;">
+  1370→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Iván Rivera</div>
+  1371→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 meses</div>
+  1372→        </div>
+  1373→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1374→      </div>
+  1375→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1376→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Los contacté un domingo bien tarde, el lunes a las 08:00 ya estaban en mi domicilio y a las 15:00 mi auto estaba funcionando perfecto. Excelente servicio."</p>
+  1377→    </div>
+  1378→    <div class="google-review-card">
+  1379→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1380→        <div style="width:40px; height:40px; border-radius:50%; background:#00897B; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">J</div>
+  1381→        <div style="text-align:left;">
+  1382→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Juan Ignacio Errázuriz</div>
+  1383→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 meses</div>
+  1384→        </div>
+  1385→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1386→      </div>
+  1387→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1388→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Tuve un problema con la chapa de una puerta del auto durante un fin de semana y vinieron el domingo en la mañana y solucionaron el problema impecablemente. Todo por un precio súper razonable."</p>
+  1389→    </div>
+  1390→    <div class="google-review-card">
+  1391→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1392→        <div style="width:40px; height:40px; border-radius:50%; background:#4285F4; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">C</div>
+  1393→        <div style="text-align:left;">
+  1394→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Catalina Gotan</div>
+  1395→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 meses</div>
+  1396→        </div>
+  1397→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1398→      </div>
+  1399→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1400→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Llegó muy rápido y logró detectar la falla de mi auto. Recomendado."</p>
+  1401→    </div>
+  1402→    <div class="google-review-card">
+  1403→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1404→        <div style="width:40px; height:40px; border-radius:50%; background:#EA4335; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">M</div>
+  1405→        <div style="text-align:left;">
+  1406→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Macarena Gonzalez</div>
+  1407→          <div style="font-size:0.75rem; color:#70757a;">Hace 2 meses</div>
+  1408→        </div>
+  1409→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1410→      </div>
+  1411→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1412→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Me gustó mucho la atención, llegó súper puntual y me pudieron arreglar el problema que tenía en el auto. Lo recomiendo 100%."</p>
+  1413→    </div>
+  1414→    <div class="google-review-card">
+  1415→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1416→        <div style="width:40px; height:40px; border-radius:50%; background:#FBBC05; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">A</div>
+  1417→        <div style="text-align:left;">
+  1418→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Andrés Arenas</div>
+  1419→          <div style="font-size:0.75rem; color:#70757a;">Hace 3 meses</div>
+  1420→        </div>
+  1421→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1422→      </div>
+  1423→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1424→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Fui al taller por un problema del aire acondicionado y el mecánico encontró de inmediato la falla. Le hizo la mantención correspondiente y dejó todo en perfecto estado. Muy recomendado."</p>
+  1425→    </div>
+  1426→    <div class="google-review-card">
+  1427→      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+  1428→        <div style="width:40px; height:40px; border-radius:50%; background:#34A853; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0;">R</div>
+  1429→        <div style="text-align:left;">
+  1430→          <div style="font-weight:700; font-size:0.9rem; color:#202124;">Rolando Ayora</div>
+  1431→          <div style="font-size:0.75rem; color:#70757a;">Hace 4 meses</div>
+  1432→        </div>
+  1433→        <i class="fab fa-google" style="margin-left:auto; color:#4285F4; font-size:1rem; opacity:0.6;"></i>
+  1434→      </div>
+  1435→      <span style="color:#FBBC05; font-size:0.85rem; letter-spacing:1px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+  1436→      <p style="margin:8px 0 0; font-size:0.85rem; color:#333; line-height:1.6; text-align:left; font-style:italic;">"Excelente servicio a domicilio. Los técnicos vinieron a instalar el compresor del aire acondicionado de mi camioneta, van muy bien equipados y el trabajo quedó impecable."</p>
+  1437→    </div>
+  1438→      </div>
+  1439→    <!-- Botones CTA -->
+  1440→    <div style="margin-top:25px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+  1441→      <a href="https://www.google.com/maps/place/Mec%C3%A1nico+A+Domicilio+24%2F7+%F0%9F%94%A7+%7C+Global+Pro+Automotriz/@-33.4985,-70.6355,15z/data=!4m8!3m7!1s0x9662c4e7e72e6b63:0xa5a8efc1e2c5a23e!8m2!3d-33.4985!4d-70.6355!9m1!1b1!16s%2Fg%2F11t5bkm9kj5" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#4285F4; color:#fff; padding:12px 28px; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.95rem; box-shadow:0 4px 15px rgba(66,133,244,0.3); transition:all 0.3s;">
+  1442→        <i class="fab fa-google"></i> Ver en Google Maps
+  1443→      </a>
+  1444→      <a href="https://search.google.com/local/writereview?placeid=ChIJ8-Ss6LLFYpYRnFkh8v_5XEQ" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#fff; color:#a80000; padding:12px 28px; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.95rem; border:2px solid #a80000; transition:all 0.3s;">
+  1445→        <i class="fas fa-star"></i> Dejar una Reseña
+  1446→      </a>
+  1447→    </div>
+  1448→  </div>
+  1449→  <style>
+  1450→    .reviews-grid {
+  1451→      display: grid;
+  1452→      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  1453→      gap: 16px;
+  1454→      padding: 0;
+  1455→    }
+  1456→    .google-review-card {
+  1457→      background: #fff;
+  1458→      border: 1px solid #e8eaed;
+  1459→      border-radius: 16px;
+  1460→      padding: 20px;
+  1461→      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  1462→      transition: transform 0.3s, box-shadow 0.3s;
+  1463→    }
+  1464→    .google-review-card:hover {
+  1465→      transform: translateY(-3px);
+  1466→      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  1467→    }
+  1468→    @media (max-width: 768px) {
+  1469→      .reviews-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  1470→      .google-review-card { padding: 16px; }
+  1471→    }
+  1472→    @media (max-width: 480px) {
+  1473→      .reviews-grid { grid-template-columns: 1fr; }
+  1474→    }
+  1475→  </style>
+  1476→  </div>
+  1477→</section>
+  1478→
+  1479→<footer class="main-footer">
+  1480→  <div class="container">
+  1481→    <div class="row">
+  1482→      <div class="col-lg-4 col-md-6 mb-4">
+  1483→        <div class="footer-logo-box"><i class="fas fa-wrench"></i></div>
+  1484→        <h5 class="footer-title">GlobalPro</h5>
+  1485→        <p class="text-justify">Somos lideres en <strong>Mecanico a Domicilio</strong> en Santiago. Ofrecemos servicio automotriz integral con tecnologia de punta y profesionales certificados.</p>
+  1486→        <div class="social-icons mt-3">
+  1487→          <a href="#"><i class="fab fa-facebook-f"></i></a>
+  1488→          <a href="#"><i class="fab fa-instagram"></i></a>
+  1489→          <a href="#"><i class="fab fa-whatsapp"></i></a>
+  1490→        </div>
+  1491→      </div>
+  1492→      <div class="col-lg-4 col-md-6 mb-4">
+  1493→        <h5 class="footer-title">Enlaces Rapidos</h5>
+  1494→        <div class="footer-links">
+  1495→          <ul>
+  1496→            <li><a href="/">Inicio</a></li>
+  1497→            <li><a href="/vehiculos/">Vehiculos</a></li>
+  1498→            <li><a href="/#servicios">Nuestros Servicios</a></li>
+  1499→            <li><a href="/#faq">Preguntas Frecuentes</a></li>
+  1500→            <li><a href="/blog/">Blog</a></li>
+  1501→            <li><a href="/contacto">Contacto</a></li>
+  1502→          </ul>
+  1503→        </div>
+  1504→      </div>
+  1505→      <div class="col-lg-4 col-md-12 mb-4">
+  1506→        <h5 class="footer-title">Informacion de Contacto</h5>
+  1507→        <div class="contact-info-item">
+  1508→          <i class="fas fa-map-marker-alt"></i>
+  1509→          <div><strong>Ubicacion:</strong><br>Servicio a Domicilio en todo Santiago<br>Base: Pedro Aguirre Cerda, RM</div>
+  1510→        </div>
+  1511→        <div class="contact-info-item">
+  1512→          <i class="fas fa-phone-alt"></i>
+  1513→          <div><strong>Telefono:</strong><br><a href="tel:+56939026185" style="color:#bbb; text-decoration:none;">+569 39026185</a></div>
+  1514→        </div>
+  1515→        <div class="contact-info-item">
+  1516→          <i class="fas fa-envelope"></i>
+  1517→          <div><strong>Email:</strong><br><a href="mailto:contacto@globalpro.cl" style="color:#bbb; text-decoration:none;">contacto@globalpro.cl</a></div>
+  1518→        </div>
+  1519→      </div>
+  1520→    </div>
+  1521→  </div>
+  1522→  <div class="copyright-bar">
+  1523→    <div class="container">
+  1524→      <div class="row">
+  1525→        <div class="col-md-6 text-center text-md-start">&copy; 2024 GlobalPro. Todos los derechos reservados.</div>
+  1526→        <div class="col-md-6 text-center text-md-end">Especialistas en <strong>Mecanico a Domicilio</strong> | Servicio Automotriz Integral</div>
+  1527→      </div>
+  1528→    </div>
+  1529→  </div>
+  1530→</footer>
+  1531→
+  1532→<div class="sticky-bottom-bar">
+  1533→  <div class="big-buttons-container">
+  1534→    <a href="tel:+56939026185" class="btn-massive-call"><i class="fas fa-phone-alt"></i> LLAMAR</a>
+  1535→    <a href="/" class="btn-small-chat" title="Inicio"><i class="fas fa-home"></i></a>
+  1536→    <a href="https://wa.me/56939026185?text=Hola%20te%20escribo%20desde%20la%20pagina%20web%20estoy%20interesado%20en%20tus%20servicios" class="btn-massive-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  1537→  </div>
+  1538→</div>
+  1539→  <!-- Cloudflare Web Analytics -->
+  1540→  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a8a2d5e3c1b34f7b88f0e6c5a3b2d1e9"}'></script>
+  1541→  <!-- End Cloudflare Web Analytics -->
+  1542→<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  1543→<div id="lang-switcher" style="position:fixed; top:150px; right:15px; z-index:10002; display:flex; gap:4px;">
+  1544→  <span class="lang-active-es" style="background:linear-gradient(135deg, #a80000, #d32f2f); color:#fff; padding:6px 12px; border-radius:6px; font-size:0.8rem; font-weight:700;">🇪🇸 ES</span>
+  1545→  <a href="/en/vehiculos/toyota-corolla" class="" style="background:#1a1a2e; color:#FFC107; padding:6px 12px; border-radius:6px; font-size:0.8rem; font-weight:700; text-decoration:none;" onmouseover="this.style.background='linear-gradient(135deg, #2d2d5e, #4a4a8a)'" onmouseout="this.style.background='#1a1a2e'">🇬🇧 EN</a>
+  1546→</div>
+  1547→<script>
+  1548→// Language detection: redirect to English version if browser is in English
+  1549→(function() {
+  1550→  if (sessionStorage.getItem('lang_choice')) return;
+  1551→  var lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  1552→  if (lang.startsWith('en') && !window.location.pathname.startsWith('/en/')) {
+  1553→    var enPath = '/en' + window.location.pathname;
+  1554→    // Check if user hasn't manually chosen Spanish
+  1555→    if (!document.referrer.includes(window.location.hostname) || !document.referrer.includes('/en/')) {
+  1556→      // Set a flag and suggest redirect
+  1557→      sessionStorage.setItem('lang_suggested', 'en');
+  1558→    }
+  1559→  }
+  1560→  sessionStorage.setItem('lang_choice', 'es');
+  1561→})();
+  1562→</script>
+  1563→</body>
+  1564→</html>

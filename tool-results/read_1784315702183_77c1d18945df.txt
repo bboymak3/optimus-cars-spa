@@ -1,0 +1,479 @@
+     1→     1→---
+     2→     2→import BaseLayout from '../../layouts/BaseLayout.astro';
+     3→     3→import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+     4→     4→import { marcas } from '../../data/marcas';
+     5→     5→import { galeriaCategorias } from '../../data/galeria';
+     6→     6→
+     7→     7→export function getStaticPaths() {
+     8→     8→  return marcas.map((m) => ({
+     9→     9→    params: { brand: m.slug },
+    10→    10→    props: { marca: m },
+    11→    11→  }));
+    12→    12→}
+    13→    13→
+    14→    14→const { marca } = Astro.props;
+    15→    15→const brandSlug = marca.slug;
+    16→    16→
+    17→    17→// Galerila photos for the modal gallery
+    18→    18→const galerilaFotos = [
+    19→    19→  '/imagen/galerila/optimuscars-laminas-seguridad-polarizado-vehiculo.jpg',
+    20→    20→  '/imagen/galerila/optimuscars-laminas-proteccion-impactos-vidrio.jpg',
+    21→    21→  '/imagen/galerila/optimuscars-polarizado-profesional-santiago-chile.jpg',
+    22→    22→  '/imagen/galerila/optimuscars-laminas-antivandalismo-auto-lujo.jpg',
+    23→    23→  '/imagen/galerila/optimuscars-laminas-transparentes-certificacion-prt.jpg',
+    24→    24→  '/imagen/galerila/optimuscars-polarizado-vidrios-proteccion-uv.jpg',
+    25→    25→  '/imagen/galerila/optimuscars-laminas-seguridad-resistencia-rasgado.jpg',
+    26→    26→  '/imagen/galerila/optimuscars-polarizado-privacidad-habitaculo-auto.jpg',
+    27→    27→  '/imagen/galerila/optimuscars-laminas-instalacion-profesional-optimus.jpg',
+    28→    28→  '/imagen/galerila/optimuscars-laminas-proteccion-total-vidrios-auto.jpg',
+    29→    29→  '/imagen/galerila/optimuscars-polarizado-ceramic-coating-proteccion-solar.jpg',
+    30→    30→  '/imagen/galerila/optimuscars-laminas-garantia-diez-anos-santiago.jpg',
+    31→    31→  '/imagen/galerila/optimuscars-polarizado-autos-alta-gama-providencia.jpg',
+    32→    32→  '/imagen/galerila/optimuscars-laminas-seguridad-antes-despues-trabajo.jpg',
+    33→    33→];
+    34→    34→
+    35→    35→// Brand-related gallery photos from existing categories
+    36→    36→const brandGalleryPhotos = galeriaCategorias.flatMap(cat => cat.imagenes.slice(0, 3)).slice(0, 12);
+    37→    37→
+    38→    38→// All photos for the modal (galerila + brand gallery)
+    39→    39→const allModalPhotos = [...galerilaFotos, ...brandGalleryPhotos];
+    40→    40→
+    41→    41→const title = `Láminas de Seguridad, Polarizado y Detailing para ${marca.nombre} en Santiago`;
+    42→    42→const description = `Especialistas en ${marca.nombre}: láminas de seguridad con 10 años de garantía, polarizado certificado, detailing, ceramic coating, pulido, wrapping, autolavado premium, pintura de llantas y calipers. Optimus Cars SPA, Eduardo Matte 1998, Santiago.`;
+    43→    43→
+    44→    44→const marcaSchema = {
+    45→    45→  "@context": "https://schema.org",
+    46→    46→  "@type": "AutoRepair",
+    47→    47→  "name": `Optimus Cars SPA - ${marca.nombre} Especialistas`,
+    48→    48→  "image": marca.imagen ? `https://autolavadopremiun.pages.dev${marca.imagen}` : "https://autolavadopremiun.pages.dev/imagen/banner/logo.webp",
+    49→    49→  "url": `https://autolavadopremiun.pages.dev/vehiculos/${brandSlug}`,
+    50→    50→  "telephone": "+56945398710",
+    51→    51→  "address": {
+    52→    52→    "@type": "PostalAddress",
+    53→    53→    "streetAddress": "Eduardo Matte 1998",
+    54→    54→    "addressLocality": "Santiago",
+    55→    55→    "addressRegion": "Región Metropolitana",
+    56→    56→    "addressCountry": "CL"
+    57→    57→  },
+    58→    58→  "aggregateRating": {
+    59→    59→    "@type": "AggregateRating",
+    60→    60→    "ratingValue": "4.9",
+    61→    61→    "reviewCount": "387"
+    62→    62→  }
+    63→    63→};
+    64→    64→
+    65→    65→const otherMarcas = marcas.filter(m => m.slug !== marca.slug).slice(0, 10);
+    66→    66→const whatsappNumber = '56945398710';
+    67→    67→
+    68→    68→// All services offered
+    69→    69→const servicios = [
+    70→    70→  {
+    71→    71→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`,
+    72→    72→    title: 'Láminas de Seguridad',
+    73→    73→    description: `Protección anti-impacto y anti-vandalismo para tu ${marca.nombre}. Láminas de seguridad de alta resistencia que mantienen los fragmentos de vidrio adheridos en caso de rotura. Certificación PRT, resistencia al rasgado superior a 300 kg/cm y garantía de 10 años por escrito. Ideal para proteger a los ocupantes y desalentar robos en tu ${marca.nombre}.`,
+    74→    74→  },
+    75→    75→  {
+    76→    76→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`,
+    77→    77→    title: 'Polarizado Certificado',
+    78→    78→    description: `Instalación profesional de polarizado adaptado a las curvas de los vidrios de tu ${marca.nombre}. Rechazo de calor superior al 60%, bloqueo de rayos UV del 99%, reducción de deslumbramiento y mayor privacidad para los ocupantes. Trabajamos con láminas de primera calidad con 10 años de garantía contra ampollas y decoloración.`,
+    79→    79→  },
+    80→    80→  {
+    81→    81→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25"/></svg>`,
+    82→    82→    title: 'Detailing Completo',
+    83→    83→    description: `Corrección de pintura profesional específica para la cabina de tu ${marca.nombre}. Eliminamos marcas de remolino, rayaduras superficiales, hologramas y imperfecciones utilizando abrasivos de última generación. Respetamos el espesor de pintura original de fábrica y devolvemos el brillo de showroom que tu ${marca.nombre} merece.`,
+    84→    84→  },
+    85→    85→  {
+    86→    86→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>`,
+    87→    87→    title: 'Ceramic Coating',
+    88→    88→    description: `Recubrimiento cerámico nanotecnológico para ${marca.nombre} que crea una barrera de protección semi-permanente sobre la pintura. Repela agua, polvo, contaminantes y rayos UV. Mantiene el brillo y la profundidad de color de tu ${marca.nombre} por años, reduciendo la necesidad de pulidos frecuentes y facilitando el lavado.`,
+    89→    89→  },
+    90→    90→  {
+    91→    91→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 01-1.125-1.125v-3.75zM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-8.25zM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-2.25z"/></svg>`,
+    92→    92→    title: 'Pulido y Sellado Cerámico',
+    93→    93→    description: `Pulido profesional de la carrocería de tu ${marca.nombre} con corrección de rayaduras, marcas de remolino y hologramas. Completamos el servicio con sellado cerámico de cuarzo que protege la pintura contra rayos UV, lluvia ácida y contaminantes ambientales. El resultado es un brillo espejo que dura meses.`,
+    94→    94→  },
+    95→    95→  {
+    96→    96→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>`,
+    97→    97→    title: 'Autolavado Premium',
+    98→    98→    description: `Lavado profesional a mano para tu ${marca.nombre} con shampoo neutro de pH balanceado, aspirado profundo del habitáculo y maletera, limpieza de llantas, acondicionamiento de plásticos interiores y exteriores, limpieza de tablero y vidrios. Incluye secado con microfibra premium para evitar rayaduras.`,
+    99→    99→  },
+   100→   100→  {
+   101→   101→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>`,
+   102→   102→    title: 'Wrapping y Vinilos',
+   103→   103→    description: `Cambio de color total o parcial con vinilos de primera calidad para tu ${marca.nombre}. Disponemos en más de 200 colores y acabados: mate, satinado, brillante, fibra de carbono, cepillado metalizado y más. El wrapping protege la pintura original y es 100% reversible. Instalación profesional con garantía.`,
+   104→   104→  },
+   105→   105→  {
+   106→   106→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>`,
+   107→   107→    title: 'Pintura de Llantas y Calipers',
+   108→   108→    description: `Personalización de llantas y calipers de freno para tu ${marca.nombre}. Pintura de alta temperatura resistente al calor de frenado, disponible en todos los colores. Restauramos llantas dañadas, aplicamos pintura cerámica y protegemos con sellador duradero. Transforma la apariencia de tu ${marca.nombre} sin cambiar las llantas.`,
+   109→   109→  },
+   110→   110→  {
+   111→   111→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3.75 4.97v14.06"/></svg>`,
+   112→   112→    title: 'Pintura de Piezas Automotrices',
+   113→   113→    description: `Retoque y repintado de piezas como espejos, manijas, molduras, parachoques y guardafangos de tu ${marca.nombre}. Emparejamos el código de color exacto de fábrica usando sistema de espectrofotometría. Acabado impecable con pintura base/clearcoat de alta durabilidad que integra las piezas como nuevas.`,
+   114→   114→  },
+   115→   115→  {
+   116→   116→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5a1.5 1.5 0 001.5-1.5V4.5a1.5 1.5 0 00-1.5-1.5H3.75a1.5 1.5 0 00-1.5 1.5v15a1.5 1.5 0 001.5 1.5z"/></svg>`,
+   117→   117→    title: 'Pulido de Focos y Ópticas',
+   118→   118→    description: `Restauración completa de faros delanteros y traseros de tu ${marca.nombre}. Eliminamos el amarillamiento y la opacidad causada por los rayos UV, devolviendo la transparencia y luminosidad original. Mejoramos la seguridad nocturna y el aspecto estético del frontal de tu ${marca.nombre} con protección UV de larga duración.`,
+   119→   119→  },
+   120→   120→  {
+   121→   121→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+   122→   122→    title: 'Tratamiento Interior Premium',
+   123→   123→    description: `Limpieza profunda y protección de los materiales interiores de tu ${marca.nombre}. Tratamiento específico para tapicería de tela, cuero, alcántara o vinilo según el equipamiento de fábrica. Incluye hidratación de cuero, limpieza de alfombras, acondicionamiento de tablero y desinfección del habitáculo con ozono.`,
+   124→   124→  },
+   125→   125→  {
+   126→   126→    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>`,
+   127→   127→    title: 'Seguridad Vehicular',
+   128→   128→    description: `Sistemas de seguridad para tu ${marca.nombre}: alarmas con bloqueo de motor GPS, inmovilizadores, sensores de retroceso y dashcams (cámaras de tablero). La combinación recomendada es alarma + GPS + inmovilizador + láminas de seguridad para crear múltiples capas de protección que disuaden y dificultan el robo de tu vehículo.`,
+   129→   129→  },
+   130→   130→];
+   131→   131→---
+   132→   132→
+   133→   133→<BaseLayout
+   134→   134→  title={title}
+   135→   135→  description={description}
+   136→   136→  canonical={`/vehiculos/${brandSlug}`}
+   137→   137→  geoPlacename="Santiago"
+   138→   138→  geoLat="-33.4489"
+   139→   139→  geoLng="-70.6693"
+   140→   140→  schema={marcaSchema}
+   141→   141→>
+   142→   142→  <!-- Hero Marca -->
+   143→   143→  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden carbon-texture">
+   144→   144→    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+   145→   145→    <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-neon/3 rounded-full blur-3xl pointer-events-none"></div>
+   146→   146→
+   147→   147→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+   148→   148→      <nav class="mb-8" aria-label="Breadcrumb">
+   149→   149→        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+   150→   150→          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+   151→   151→          <li class="text-neutral-700">/</li>
+   152→   152→          <li><a href="/galeria" class="hover:text-neon transition-colors">Vehículos</a></li>
+   153→   153→          <li class="text-neutral-700">/</li>
+   154→   154→          <li class="text-neon font-medium">{marca.nombre}</li>
+   155→   155→        </ol>
+   156→   156→      </nav>
+   157→   157→
+   158→   158→      <div class="grid lg:grid-cols-2 gap-10 items-center">
+   159→   159→        <div class="max-w-xl">
+   160→   160→          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+   161→   161→            <svg class="w-3.5 h-3.5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+   162→   162→              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+   163→   163→            </svg>
+   164→   164→            <span class="text-xs font-semibold tracking-wider text-neon uppercase">Especialistas {marca.nombre}</span>
+   165→   165→          </div>
+   166→   166→
+   167→   167→          <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight mb-6">
+   168→   168→            Láminas de Seguridad, Polarizado y Detailing para <span class="neon-text">{marca.nombre}</span>
+   169→   169→          </h1>
+   170→   170→
+   171→   171→          <p class="text-lg text-neutral-400 max-w-xl leading-relaxed mb-8">
+   172→   172→            En <strong class="text-white">Optimus Cars SPA</strong> somos especialistas en estética automotriz y protección para vehículos
+   173→   173→            <strong class="text-white">{marca.nombre}</strong>. Conocemos cada modelo, cada tipo de pintura y cada superficie para
+   174→   174→            entregar el tratamiento perfecto. Más de 5.000 vehículos tratados con garantía de 10 años.
+   175→   175→          </p>
+   176→   176→
+   177→   177→          <div class="flex flex-wrap gap-3">
+   178→   178→            <a
+   179→   179→              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} y quiero información sobre láminas de seguridad, polarizado y detailing.`)}`}
+   180→   180→              target="_blank"
+   181→   181→              rel="noopener noreferrer"
+   182→   182→              class="btn-neon text-sm inline-flex"
+   183→   183→            >
+   184→   184→              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   185→   185→              Cotizar mi {marca.nombre}
+   186→   186→            </a>
+   187→   187→            <a href="/galeria" class="btn-neon-outline text-sm inline-flex">
+   188→   188→              Ver Galería
+   189→   189→            </a>
+   190→   190→          </div>
+   191→   191→        </div>
+   192→   192→
+   193→   193→        {marca.imagen && (
+   194→   194→          <div class="relative hidden lg:block">
+   195→   195→            <div class="absolute -inset-4 bg-neon/5 rounded-3xl blur-2xl"></div>
+   196→   196→            <img src={marca.imagen} alt={`Vehículo ${marca.nombre} con servicios de Optimus Cars SPA Santiago`} class="relative rounded-2xl shadow-2xl w-full object-cover max-h-[420px]" loading="eager" />
+   197→   197→            <div class="absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-sm rounded-xl p-4">
+   198→   198→              <p class="text-xs text-neon font-bold mb-1">+5.000 Vehículos Protegidos</p>
+   199→   199→              <p class="text-xs text-neutral-400">Garantía de 10 años en láminas de seguridad y polarizado</p>
+   200→   200→            </div>
+   201→   201→          </div>
+   202→   202→        )}
+   203→   203→      </div>
+   204→   204→    </div>
+   205→   205→  </section>
+   206→   206→
+   207→   207→  <!-- Modelos con Fotos -->
+   208→   208→  <section class="py-16 lg:py-20 bg-neutral-950">
+   209→   209→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   210→   210→      <div class="text-center mb-10">
+   211→   211→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   212→   212→          Modelos <span class="neon-text">{marca.nombre}</span> que tratamos
+   213→   213→        </h2>
+   214→   214→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   215→   215→          Nuestro equipo domina las particularidades de cada modelo {marca.nombre}. Desde autos compactos hasta SUV premium, cada vehículo recibe un protocolo de trabajo personalizado.
+   216→   216→        </p>
+   217→   217→      </div>
+   218→   218→
+   219→   219→      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+   220→   220→        {marca.modelos.map((modelo) => (
+   221→   221→          modelo.imagen ? (
+   222→   222→            <div class="neon-glow-card rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3]" onclick={`openMarcaModal('${modelo.imagen}', '${(modelo.alt || marca.nombre + ' ' + modelo.nombre).replace(/'/g, "\\'")}')`}>
+   223→   223→              <img src={modelo.imagen} alt={modelo.alt || `${marca.nombre} ${modelo.nombre} - Optimus Cars SPA`} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   224→   224→              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3 sm:p-4">
+   225→   225→                <span class="text-sm font-bold text-white">{marca.nombre} {modelo.nombre}</span>
+   226→   226→              </div>
+   227→   227→              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+   228→   228→            </div>
+   229→   229→          ) : (
+   230→   230→            <div class="neon-glow-card rounded-xl px-5 py-4 text-center group flex items-center justify-center min-h-[100px]">
+   231→   231→              <span class="text-sm font-semibold text-neutral-300 group-hover:text-neon transition-colors duration-300">
+   232→   232→                {marca.nombre} {modelo.nombre}
+   233→   233→              </span>
+   234→   234→            </div>
+   235→   235→          )
+   236→   236→        ))}
+   237→   237→      </div>
+   238→   238→    </div>
+   239→   239→  </section>
+   240→   240→
+   241→   241→  <!-- Todos los Servicios -->
+   242→   242→  <section class="py-16 lg:py-20 bg-black carbon-texture">
+   243→   243→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   244→   244→      <div class="text-center mb-12">
+   245→   245→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">12 Servicios</span>
+   246→   246→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   247→   247→          Servicios que ofrecemos para <span class="neon-text">{marca.nombre}</span>
+   248→   248→        </h2>
+   249→   249→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   250→   250→          Cada servicio está adaptado a las necesidades específicas de tu {marca.nombre}, utilizando productos y técnicas que respetan los materiales de fábrica.
+   251→   251→        </p>
+   252→   252→      </div>
+   253→   253→
+   254→   254→      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+   255→   255→        {servicios.map((servicio) => (
+   256→   256→          <article class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300">
+   257→   257→            <div class="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center text-neon mb-4 group-hover:bg-neon/20 transition-colors">
+   258→   258→              <Fragment set:html={servicio.icon} />
+   259→   259→            </div>
+   260→   260→            <h3 class="text-lg font-bold text-white mb-3">{servicio.title}</h3>
+   261→   261→            <p class="text-neutral-400 text-sm leading-relaxed">{servicio.description}</p>
+   262→   262→            <a
+   263→   263→              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} y quiero información sobre ${servicio.title}.`)}`}
+   264→   264→              target="_blank"
+   265→   265→              rel="noopener noreferrer"
+   266→   266→              class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-neon hover:underline"
+   267→   267→            >
+   268→   268→              Cotizar {servicio.title.toLowerCase()}
+   269→   269→              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+   270→   270→            </a>
+   271→   271→          </article>
+   272→   272→        ))}
+   273→   273→      </div>
+   274→   274→    </div>
+   275→   275→  </section>
+   276→   276→
+   277→   277→  <!-- Galería de Fotos - Nuestros Trabajos -->
+   278→   278→  <section class="py-16 lg:py-20 bg-neutral-950">
+   279→   279→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   280→   280→      <div class="text-center mb-10">
+   281→   281→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Galería</span>
+   282→   282→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   283→   283→          Nuestros <span class="neon-text">Trabajos</span>
+   284→   284→        </h2>
+   285→   285→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   286→   286→          Fotos reales de trabajos realizados en Optimus Cars SPA. Láminas de seguridad, polarizado, detailing y más.
+   287→   287→        </p>
+   288→   288→      </div>
+   289→   289→
+   290→   290→      <div id="marca-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+   291→   291→      <div id="marca-gallery-more" class="hidden mt-4">
+   292→   292→        <div id="marca-gallery-extra" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+   293→   293→      </div>
+   294→   294→      <div class="text-center mt-8">
+   295→   295→        <button id="marca-gallery-vermas" class="btn-neon-outline text-sm px-8 py-3 inline-flex items-center gap-2">
+   296→   296→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+   297→   297→          Ver más fotos
+   298→   298→        </button>
+   299→   299→      </div>
+   300→   300→    </div>
+   301→   301→  </section>
+   302→   302→
+   303→   303→  <!-- Modal de foto -->
+   304→   304→  <div id="marca-foto-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   305→   305→    <button id="marca-foto-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   306→   306→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   307→   307→    </button>
+   308→   308→    <button id="marca-foto-modal-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   309→   309→      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+   310→   310→    </button>
+   311→   311→    <button id="marca-foto-modal-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   312→   312→      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+   313→   313→    </button>
+   314→   314→    <img id="marca-foto-modal-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" src="" alt="" />
+   315→   315→  </div>
+   316→   316→
+   317→   317→  <!-- Modal para foto de modelo (simple) -->
+   318→   318→  <div id="marca-modelo-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   319→   319→    <button onclick="document.getElementById('marca-modelo-modal').classList.add('hidden');document.getElementById('marca-modelo-modal').classList.remove('flex');document.body.style.overflow='';" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   320→   320→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   321→   321→    </button>
+   322→   322→    <img id="marca-modelo-modal-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" src="" alt="" />
+   323→   323→  </div>
+   324→   324→
+   325→   325→  <!-- FAQ Section -->
+   326→   326→  <section class="py-16 lg:py-20 bg-black">
+   327→   327→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   328→   328→      <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-10 text-center">
+   329→   329→        Preguntas frecuentes sobre <span class="neon-text">{marca.nombre}</span>
+   330→   330→      </h2>
+   331→   331→
+   332→   332→      <div class="space-y-4">
+   333→   333→        {[
+   334→   334→          {
+   335→   335→            q: `¿Cuánto cuesta el detailing y láminas para un ${marca.nombre}?`,
+   336→   336→            a: `El valor depende del modelo específico de tu ${marca.nombre}, el estado de la pintura y los servicios que necesites. Envíanos fotos de tu vehículo por WhatsApp y recibirás una cotización personalizada y sin compromiso. Trabajamos con precios justos y transparentes para todos los modelos ${marca.nombre}.`,
+   337→   337→          },
+   338→   338→          {
+   339→   339→            q: `¿Trabajan con todos los modelos ${marca.nombre}?`,
+   340→   340→            a: `Sí, nuestro equipo tiene experiencia con todos los modelos ${marca.nombre}: ${marca.modelos.slice(0, 5).map(m => typeof m === 'string' ? m : m.nombre).join(', ')} y más. Cada vehículo recibe un protocolo adaptado a su tipo de pintura, materiales interiores y características específicas de cada generación.`,
+   341→   341→          },
+   342→   342→          {
+   343→   343→            q: `¿Cuánto demora instalar láminas de seguridad en un ${marca.nombre}?`,
+   344→   344→            a: `La instalación de láminas de seguridad y polarizado para un ${marca.nombre} toma entre 2 y 5 horas dependiendo del modelo y la cantidad de vidrios. Trabajamos con láminas Solar Gard de primera calidad con certificación PRT y 10 años de garantía escrita contra ampollas, decoloración y defectos de fabricación.`,
+   345→   345→          },
+   346→   346→          {
+   347→   347→            q: `¿El ceramic coating daña la pintura de mi ${marca.nombre}?`,
+   348→   348→            a: `No. El ceramic coating que utilizamos en Optimus Cars SPA es completamente seguro para todas las pinturas ${marca.nombre}, incluyendo pinturas metalizadas, perladas y mate. De hecho, protege la pintura original creando una barrera contra contaminantes, rayos UV y rayaduras menores, prolongando la vida útil de la pintura de fábrica.`,
+   349→   349→          },
+   350→   350→          {
+   351→   351→            q: `¿Tienen experiencia con ${marca.nombre} de alta gama?`,
+   352→   352→            a: `Sí, trabajamos regularmente con modelos premium de {marca.nombre}. Nuestro equipo está capacitado para tratar pinturas sensibles, interiores de cuero premium, sistemas electrónicos avanzados y superficies especiales que requieren protocolos de trabajo diferenciados. Consulta nuestra galería para ver trabajos realizados en modelos similares al tuyo.`,
+   353→   353→          },
+   354→   354→          {
+   355→   355→            q: `¿Dónde están ubicados y cómo agendo mi ${marca.nombre}?`,
+   356→   356→            a: `Estamos en Eduardo Matte 1998, Santiago. Para agendar tu ${marca.nombre}, escríbenos por WhatsApp con el modelo y los servicios que necesitas. Te confirmamos fecha y hora disponibles. Los servicios de detailing, láminas y polarizado se realizan en nuestro taller con equipos especializados y condiciones controladas.`,
+   357→   357→          },
+   358→   358→        ].map((faq) => (
+   359→   359→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   360→   360→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   361→   361→              <span class="text-sm font-semibold text-white pr-4">{faq.q}</span>
+   362→   362→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+   363→   363→                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+   364→   364→              </svg>
+   365→   365→            </summary>
+   366→   366→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   367→   367→              {faq.a}
+   368→   368→            </div>
+   369→   369→          </details>
+   370→   370→        ))}
+   371→   371→      </div>
+   372→   372→    </div>
+   373→   373→  </section>
+   374→   374→
+   375→   375→  <!-- Internal Links - Otras marcas -->
+   376→   376→  <section class="py-16 bg-neutral-950">
+   377→   377→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   378→   378→      <h2 class="text-xl font-bold text-white mb-6">También somos especialistas en</h2>
+   379→   379→      <div class="flex flex-wrap gap-3">
+   380→   380→        {otherMarcas.map((m) => (
+   381→   381→          <a href={`/vehiculos/${m.slug}`} class="px-4 py-2 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/30 hover:text-neon hover:bg-neon/5 transition-all duration-200">
+   382→   382→            {m.nombre}
+   383→   383→          </a>
+   384→   384→        ))}
+   385→   385→      </div>
+   386→   386→    </div>
+   387→   387→  </section>
+   388→   388→
+   389→   389→  <WhatsAppCTA />
+   390→   390→</BaseLayout>
+   391→   391→
+   392→   392→<script define:vars={{ allModalPhotos }} is:inline>
+   393→   393→(function() {
+   394→   394→  var grid = document.getElementById('marca-gallery-grid');
+   395→   395→  var gridExtra = document.getElementById('marca-gallery-extra');
+   396→   396→  var moreDiv = document.getElementById('marca-gallery-more');
+   397→   397→  var verMasBtn = document.getElementById('marca-gallery-vermas');
+   398→   398→  var modal = document.getElementById('marca-foto-modal');
+   399→   399→  var modalImg = document.getElementById('marca-foto-modal-img');
+   400→   400→  var closeBtn = document.getElementById('marca-foto-modal-close');
+   401→   401→  var prevBtn = document.getElementById('marca-foto-modal-prev');
+   402→   402→  var nextBtn = document.getElementById('marca-foto-modal-next');
+   403→   403→  var currentIdx = 0;
+   404→   404→  var fotos = allModalPhotos;
+   405→   405→
+   406→   406→  function createCard(src, idx) {
+   407→   407→    var div = document.createElement('div');
+   408→   408→    div.className = 'neon-glow-card rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3]';
+   409→   409→    div.innerHTML = '<img src="' + src + '" alt="Trabajo realizado en Optimus Cars SPA ' + (idx + 1) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />';
+   410→   410→    div.addEventListener('click', function() { openModal(idx); });
+   411→   411→    return div;
+   412→   412→  }
+   413→   413→
+   414→   414→  for (var i = 0; i < 8 && i < fotos.length; i++) {
+   415→   415→    grid.appendChild(createCard(fotos[i], i));
+   416→   416→  }
+   417→   417→  for (var j = 8; j < fotos.length; j++) {
+   418→   418→    gridExtra.appendChild(createCard(fotos[j], j));
+   419→   419→  }
+   420→   420→
+   421→   421→  if (fotos.length > 8) {
+   422→   422→    verMasBtn.addEventListener('click', function() {
+   423→   423→      var isHidden = moreDiv.classList.contains('hidden');
+   424→   424→      moreDiv.classList.toggle('hidden');
+   425→   425→      verMasBtn.innerHTML = isHidden
+   426→   426→        ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+   427→   427→        : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más fotos';
+   428→   428→    });
+   429→   429→  } else {
+   430→   430→    verMasBtn.style.display = 'none';
+   431→   431→  }
+   432→   432→
+   433→   433→  function openModal(idx) {
+   434→   434→    currentIdx = idx;
+   435→   435→    modalImg.src = fotos[idx];
+   436→   436→    modalImg.alt = 'Trabajo ' + (idx + 1) + ' - Optimus Cars SPA';
+   437→   437→    modal.classList.remove('hidden');
+   438→   438→    modal.classList.add('flex');
+   439→   439→    document.body.style.overflow = 'hidden';
+   440→   440→  }
+   441→   441→
+   442→   442→  function closeModal() {
+   443→   443→    modal.classList.add('hidden');
+   444→   444→    modal.classList.remove('flex');
+   445→   445→    document.body.style.overflow = '';
+   446→   446→  }
+   447→   447→
+   448→   448→  closeBtn.addEventListener('click', closeModal);
+   449→   449→  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+   450→   450→  document.addEventListener('keydown', function(e) {
+   451→   451→    if (modal.classList.contains('hidden')) return;
+   452→   452→    if (e.key === 'Escape') closeModal();
+   453→   453→    if (e.key === 'ArrowRight') nextBtn.click();
+   454→   454→    if (e.key === 'ArrowLeft') prevBtn.click();
+   455→   455→  });
+   456→   456→
+   457→   457→  prevBtn.addEventListener('click', function(e) {
+   458→   458→    e.stopPropagation();
+   459→   459→    currentIdx = (currentIdx - 1 + fotos.length) % fotos.length;
+   460→   460→    modalImg.src = fotos[currentIdx];
+   461→   461→  });
+   462→   462→
+   463→   463→  nextBtn.addEventListener('click', function(e) {
+   464→   464→    e.stopPropagation();
+   465→   465→    currentIdx = (currentIdx + 1) % fotos.length;
+   466→   466→    modalImg.src = fotos[currentIdx];
+   467→   467→  });
+   468→   468→})();
+   469→   469→
+   470→   470→function openMarcaModal(src, alt) {
+   471→   471→  var modal = document.getElementById('marca-modelo-modal');
+   472→   472→  var img = document.getElementById('marca-modelo-modal-img');
+   473→   473→  img.src = src;
+   474→   474→  img.alt = alt;
+   475→   475→  modal.classList.remove('hidden');
+   476→   476→  modal.classList.add('flex');
+   477→   477→  document.body.style.overflow = 'hidden';
+   478→   478→}
+   479→   479→</script>
