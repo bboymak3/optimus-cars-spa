@@ -49,7 +49,7 @@ const seoDescription = 'Galería de fotos de nuestros trabajos: autolavado premi
         <div id={cat.slug} class="galeria-cat mb-16" data-cat={cat.slug}>
           <!-- Category Header with Banner -->
           <div class="relative rounded-2xl overflow-hidden mb-8">
-            <img src={cat.banner} alt={cat.nombre} class="w-full h-48 sm:h-64 object-cover" loading="lazy" />
+            <img src={cat.banner} alt={cat.nombre} class="w-full aspect-[4/3] object-cover" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-end p-6 sm:p-8">
               <h2 class="text-2xl sm:text-3xl font-black text-white">{cat.nombre}</h2>
             </div>
