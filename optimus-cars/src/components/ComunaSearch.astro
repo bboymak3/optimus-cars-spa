@@ -1,0 +1,417 @@
+---
+import { comunas } from '../data/comunas';
+
+const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c.slug, lat: parseFloat(c.lat), lng: parseFloat(c.lng) })));
+---
+
+<section id="buscador-comunas" class="py-16 lg:py-24 bg-neutral-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
+      Instalación de Láminas en <span class="neon-text">toda la Región Metropolitana</span>
+    </h2>
+    <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Busca tu comuna y accede directamente a información de nuestros servicios en tu zona. También puedes explorar el mapa interactivo.</p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Buscador inteligente -->
+      <div class="order-2 lg:order-1">
+        <div class="relative">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+              <svg class="w-5 h-5 text-neon/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <input
+              id="comuna-search-input"
+              type="text"
+              placeholder="Escribe tu comuna... (ej: Las Condes, Providencia)"
+              autocomplete="off"
+              class="w-full pl-12 pr-4 py-4 bg-neutral-900 border-2 border-neutral-800 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all duration-300"
+            />
+            <div id="search-clear-btn" class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-neutral-600 hover:text-neon transition-colors hidden">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dropdown de resultados -->
+          <div id="comuna-search-results" class="absolute z-50 w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden shadow-2xl shadow-black/50 hidden max-h-[420px] overflow-y-auto"></div>
+
+          <div id="search-counter" class="mt-3 text-xs text-neutral-600 text-center hidden">
+            <span id="search-counter-text"></span>
+          </div>
+        </div>
+
+        <!-- Tags de comunas populares -->
+        <div class="mt-6">
+          <p class="text-xs text-neutral-600 mb-3 font-medium uppercase tracking-wider">Comunas populares</p>
+          <div class="flex flex-wrap gap-2" id="popular-comunas"></div>
+        </div>
+
+        <!-- Lista completa -->
+        <div id="comuna-full-list" class="mt-6">
+          <p class="text-xs text-neutral-600 mb-3 font-medium uppercase tracking-wider">Todas las comunas que cubrimos</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto pr-1 custom-scrollbar" id="all-comunas-grid"></div>
+        </div>
+      </div>
+
+      <!-- Mapa interactivo -->
+      <div class="order-1 lg:order-2">
+        <div class="relative rounded-xl overflow-hidden border-2 border-neutral-800" style="border-color: rgba(57,255,20,0.15);">
+          <div id="comuna-map" class="w-full" style="height: 520px; background: #0a0a0a;"></div>
+          <div class="absolute bottom-4 left-4 z-[1000] bg-black/80 backdrop-blur-sm border border-neutral-800 rounded-lg px-3 py-2">
+            <p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-1">Optimus Cars SPA</p>
+            <p class="text-[10px] text-neutral-400">Eduardo Matte 1998, Santiago</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+              <span class="text-[10px] text-neon font-medium">Taller principal</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-[10px] text-neutral-700 mt-2 text-center">Haz clic en cualquier marcador para ir a la página de esa comuna</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(57,255,20,0.2); border-radius: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(57,255,20,0.4); }
+  .leaflet-container { background: #0a0a0a !important; font-family: 'Inter', sans-serif !important; }
+  .leaflet-control-zoom a { background: #171717 !important; color: #39FF14 !important; border-color: #333 !important; }
+  .leaflet-control-zoom a:hover { background: #222 !important; }
+  .leaflet-control-attribution { background: rgba(0,0,0,0.7) !important; color: #555 !important; font-size: 9px !important; }
+  .leaflet-control-attribution a { color: #39FF14 !important; }
+  .custom-popup .leaflet-popup-content-wrapper {
+    background: #171717; color: #fff; border: 1px solid rgba(57,255,20,0.3);
+    border-radius: 12px; box-shadow: 0 0 20px rgba(57,255,20,0.1);
+  }
+  .custom-popup .leaflet-popup-tip { background: #171717; }
+  .custom-popup .leaflet-popup-content { margin: 12px 16px; font-family: 'Inter', sans-serif; }
+  .search-result-item { transition: all 0.15s ease; }
+  .search-result-item:hover, .search-result-item.active {
+    background: rgba(57,255,20,0.08) !important; border-left: 3px solid #39FF14;
+  }
+  .highlight-match { color: #39FF14; font-weight: 700; }
+  @keyframes pulse-marker {
+    0%,100% { box-shadow: 0 0 12px rgba(57,255,20,0.8),0 0 30px rgba(57,255,20,0.3); }
+    50% { box-shadow: 0 0 20px rgba(57,255,20,1),0 0 50px rgba(57,255,20,0.5); }
+  }
+</style>
+
+<script define:vars={{ comunasData: JSON.parse(comunasJSON) }}>
+(function() {
+  const searchInput = document.getElementById('comuna-search-input');
+  const searchResults = document.getElementById('comuna-search-results');
+  const searchClear = document.getElementById('search-clear-btn');
+  const searchCounter = document.getElementById('search-counter');
+  const searchCounterText = document.getElementById('search-counter-text');
+  const fullList = document.getElementById('comuna-full-list');
+  const allComunasGrid = document.getElementById('all-comunas-grid');
+  const popularContainer = document.getElementById('popular-comunas');
+
+  let activeIndex = -1;
+  let filteredResults = [];
+  let map = null;
+  let markers = [];
+
+  // Popular comunas
+  const popularSlugs = ['las-condes', 'providencia', 'vitacura', 'santiago', 'lo-barnechea', 'nunoa', 'la-florida', 'maipu'];
+  const popularComunas = comunasData.filter(c => popularSlugs.includes(c.slug));
+
+  // Render popular tags
+  popularComunas.forEach(c => {
+    const tag = document.createElement('a');
+    tag.href = '/comunas/' + c.slug;
+    tag.className = 'px-3 py-1.5 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/40 hover:text-neon hover:bg-neon/5 transition-all duration-200';
+    tag.textContent = c.nombre;
+    popularContainer.appendChild(tag);
+  });
+
+  // Render full grid
+  comunasData.forEach(c => {
+    const a = document.createElement('a');
+    a.href = '/comunas/' + c.slug;
+    a.className = 'block px-3 py-2 text-xs font-medium text-neutral-500 rounded-lg hover:text-neon hover:bg-neon/5 border border-transparent hover:border-neon/10 transition-all duration-200';
+    a.textContent = c.nombre;
+    a.dataset.slug = c.slug;
+    allComunasGrid.appendChild(a);
+  });
+
+  // Normalize text for search (handles accents, ñ)
+  function normalize(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  // Highlight matching portion of text
+  function highlightMatch(text, query) {
+    if (!query) return text;
+    const normText = normalize(text);
+    const normQuery = normalize(query);
+    const idx = normText.indexOf(normQuery);
+    if (idx === -1) return text;
+    return text.substring(0, idx) +
+      '<span class="highlight-match">' + text.substring(idx, idx + query.length) + '</span>' +
+      text.substring(idx + query.length);
+  }
+
+  // Search function
+  function searchComunas(query) {
+    if (!query || query.trim().length === 0) {
+      searchResults.classList.add('hidden');
+      searchClear.classList.add('hidden');
+      searchCounter.classList.add('hidden');
+      fullList.style.display = '';
+      activeIndex = -1;
+      filteredResults = [];
+      resetMapMarkers();
+      return;
+    }
+
+    searchClear.classList.remove('hidden');
+    fullList.style.display = 'none';
+
+    const normQuery = normalize(query);
+    filteredResults = comunasData.filter(c => normalize(c.nombre).includes(normQuery));
+
+    if (filteredResults.length === 0) {
+      searchResults.innerHTML =
+        '<div class="p-6 text-center">' +
+          '<svg class="w-8 h-8 text-neutral-700 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>' +
+          '</svg>' +
+          '<p class="text-sm text-neutral-500">No encontramos "<span class="text-neutral-300">' + query + '</span>"</p>' +
+          '<p class="text-xs text-neutral-600 mt-1">Prueba con otra comuna de la Región Metropolitana</p>' +
+        '</div>';
+      searchResults.classList.remove('hidden');
+      searchCounter.classList.add('hidden');
+      resetMapMarkers();
+      return;
+    }
+
+    searchResults.innerHTML = '';
+    filteredResults.forEach((c, i) => {
+      const item = document.createElement('div');
+      item.className = 'search-result-item border-b border-neutral-800/50 last:border-b-0 cursor-pointer';
+      item.dataset.index = i;
+      item.innerHTML =
+        '<a href="/comunas/' + c.slug + '" class="flex items-center gap-3 p-3 px-4 no-underline text-inherit">' +
+          '<div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(57,255,20,0.08);border:1px solid rgba(57,255,20,0.15);">' +
+            '<svg class="w-4 h-4" style="color:rgba(57,255,20,0.6)" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>' +
+              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="flex-1 min-w-0">' +
+            '<p class="text-sm font-semibold text-white truncate">' + highlightMatch(c.nombre, query) + '</p>' +
+            '<p class="text-[10px] text-neutral-500">Láminas de seguridad en ' + c.nombre + '</p>' +
+          '</div>' +
+          '<svg class="w-4 h-4 text-neutral-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>' +
+          '</svg>' +
+        '</a>';
+      item.addEventListener('mouseenter', function() {
+        setActiveItem(i);
+        focusMapMarker(c.slug);
+      });
+      searchResults.appendChild(item);
+    });
+
+    searchResults.classList.remove('hidden');
+    activeIndex = -1;
+
+    searchCounter.classList.remove('hidden');
+    searchCounterText.textContent = filteredResults.length + ' comuna' + (filteredResults.length !== 1 ? 's' : '') + ' encontrada' + (filteredResults.length !== 1 ? 's' : '');
+
+    updateMapMarkers(filteredResults);
+  }
+
+  function setActiveItem(index) {
+    var items = searchResults.querySelectorAll('.search-result-item');
+    for (var j = 0; j < items.length; j++) {
+      items[j].classList.toggle('active', j === index);
+    }
+    activeIndex = index;
+    if (items[index]) items[index].scrollIntoView({ block: 'nearest' });
+  }
+
+  // Input events
+  searchInput.addEventListener('input', function(e) { searchComunas(e.target.value); });
+  searchInput.addEventListener('focus', function() {
+    if (searchInput.value.trim()) searchComunas(searchInput.value);
+  });
+
+  // Keyboard navigation
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filteredResults.length === 0) return;
+      activeIndex = Math.min(activeIndex + 1, filteredResults.length - 1);
+      setActiveItem(activeIndex);
+      focusMapMarker(filteredResults[activeIndex].slug);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filteredResults.length === 0) return;
+      activeIndex = Math.max(activeIndex - 1, 0);
+      setActiveItem(activeIndex);
+      focusMapMarker(filteredResults[activeIndex].slug);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (activeIndex >= 0 && filteredResults[activeIndex]) {
+        window.location.href = '/comunas/' + filteredResults[activeIndex].slug;
+      } else if (filteredResults.length === 1) {
+        window.location.href = '/comunas/' + filteredResults[0].slug;
+      }
+    } else if (e.key === 'Escape') {
+      searchResults.classList.add('hidden');
+      searchInput.blur();
+    }
+  });
+
+  // Clear button
+  searchClear.addEventListener('click', function() {
+    searchInput.value = '';
+    searchComunas('');
+    searchInput.focus();
+  });
+
+  // Close dropdown on outside click
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#comuna-search-input') && !e.target.closest('#comuna-search-results')) {
+      searchResults.classList.add('hidden');
+    }
+  });
+
+  // ===== LEAFLET MAP =====
+  function initMap() {
+    map = L.map('comuna-map', {
+      center: [-33.4489, -70.6693],
+      zoom: 10,
+      zoomControl: true,
+      scrollWheelZoom: true
+    });
+
+    // Dark map tiles
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Main workshop marker with pulsing animation
+    var mainIcon = L.divIcon({
+      html: '<div style="width:18px;height:18px;background:#39FF14;border-radius:50%;box-shadow:0 0 12px rgba(57,255,20,0.8),0 0 30px rgba(57,255,20,0.3);border:3px solid #fff;animation:pulse-marker 2s infinite;"></div>',
+      className: '',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+
+    L.marker([-33.4489, -70.6693], { icon: mainIcon })
+      .addTo(map)
+      .bindPopup(
+        '<div style="text-align:center;">' +
+          '<p style="font-weight:800;font-size:14px;color:#39FF14;margin:0 0 4px;">Optimus Cars SPA</p>' +
+          '<p style="font-size:11px;color:#aaa;margin:0;">Eduardo Matte 1998, Santiago</p>' +
+          '<p style="font-size:10px;color:#666;margin:4px 0 0;">Taller principal</p>' +
+        '</div>',
+        { className: 'custom-popup' }
+      );
+
+    // Comuna markers
+    comunasData.forEach(function(c) {
+      var icon = L.divIcon({
+        html: '<div style="width:10px;height:10px;background:rgba(57,255,20,0.6);border-radius:50%;border:1.5px solid rgba(57,255,20,0.9);transition:all 0.3s;cursor:pointer;"></div>',
+        className: '',
+        iconSize: [10, 10],
+        iconAnchor: [5, 5]
+      });
+
+      var marker = L.marker([c.lat, c.lng], { icon: icon })
+        .addTo(map)
+        .bindPopup(
+          '<div style="text-align:center;">' +
+            '<p style="font-weight:700;font-size:13px;color:#fff;margin:0 0 4px;">' + c.nombre + '</p>' +
+            '<p style="font-size:10px;color:#888;margin:0 0 8px;">Servicio de láminas disponible</p>' +
+            '<a href="/comunas/' + c.slug + '" style="display:inline-block;padding:6px 16px;background:#39FF14;color:#000;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">Ir a ' + c.nombre + ' →</a>' +
+          '</div>',
+          { className: 'custom-popup' }
+        );
+
+      marker._comunaSlug = c.slug;
+      markers.push(marker);
+
+      marker.on('mouseover', function() {
+        var el = this.getElement();
+        if (el) {
+          el.querySelector('div').style.background = '#39FF14';
+          el.querySelector('div').style.boxShadow = '0 0 10px rgba(57,255,20,0.8)';
+          el.querySelector('div').style.transform = 'scale(1.5)';
+        }
+      });
+      marker.on('mouseout', function() {
+        var el = this.getElement();
+        if (el) {
+          el.querySelector('div').style.background = 'rgba(57,255,20,0.6)';
+          el.querySelector('div').style.boxShadow = 'none';
+          el.querySelector('div').style.transform = 'scale(1)';
+        }
+      });
+    });
+
+    // Fit bounds
+    var bounds = L.latLngBounds(comunasData.map(function(c) { return [c.lat, c.lng]; }));
+    map.fitBounds(bounds, { padding: [30, 30] });
+  }
+
+  function updateMapMarkers(filteredComunas) {
+    var filteredSlugs = {};
+    filteredComunas.forEach(function(c) { filteredSlugs[c.slug] = true; });
+
+    markers.forEach(function(m) {
+      if (filteredSlugs[m._comunaSlug]) {
+        m.setOpacity(1);
+      } else {
+        m.setOpacity(0.15);
+      }
+    });
+
+    if (filteredComunas.length > 0 && filteredComunas.length <= 10) {
+      var bounds = L.latLngBounds(filteredComunas.map(function(c) { return [c.lat, c.lng]; }));
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+    } else if (filteredComunas.length === 1) {
+      map.setView([filteredComunas[0].lat, filteredComunas[0].lng], 13);
+    }
+  }
+
+  function resetMapMarkers() {
+    markers.forEach(function(m) { m.setOpacity(1); });
+    var bounds = L.latLngBounds(comunasData.map(function(c) { return [c.lat, c.lng]; }));
+    map.fitBounds(bounds, { padding: [30, 30] });
+  }
+
+  function focusMapMarker(slug) {
+    var marker = null;
+    for (var i = 0; i < markers.length; i++) {
+      if (markers[i]._comunaSlug === slug) { marker = markers[i]; break; }
+    }
+    if (marker) {
+      var ll = marker.getLatLng();
+      map.setView(ll, 13, { animate: true, duration: 0.5 });
+      marker.openPopup();
+    }
+  }
+
+  // Init map
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMap);
+  } else {
+    initMap();
+  }
+})();
+</script>
