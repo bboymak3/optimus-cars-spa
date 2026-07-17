@@ -1,0 +1,187 @@
+/home/z/my-project/optimus-cars/src/styles/global.css:24:  .neon-text {
+/home/z/my-project/optimus-cars/src/styles/global.css:29:  .neon-text-subtle {
+/home/z/my-project/optimus-cars/src/styles/global.css:34:  .neon-border {
+/home/z/my-project/optimus-cars/src/styles/global.css:39:  .neon-border-hover:hover {
+/home/z/my-project/optimus-cars/src/styles/global.css:44:  .neon-glow-card {
+/home/z/my-project/optimus-cars/src/styles/global.css:51:  .neon-glow-card:hover {
+/home/z/my-project/optimus-cars/src/styles/global.css:57:  .neon-glow-card::before {
+/home/z/my-project/optimus-cars/src/styles/global.css:68:  .neon-glow-card:hover::before {
+/home/z/my-project/optimus-cars/src/styles/global.css:84:  .btn-neon-outline {
+/home/z/my-project/optimus-cars/src/styles/global.css:91:  .btn-neon-outline:hover {
+/home/z/my-project/optimus-cars/src/components/Testimonials.astro:14:        Lo que dicen <span class="neon-text">nuestros clientes</span>
+/home/z/my-project/optimus-cars/src/components/Testimonials.astro:23:        <article class="neon-glow-card rounded-xl p-3 sm:p-4">
+/home/z/my-project/optimus-cars/src/components/Footer.astro:14:            <span class="text-lg font-extrabold tracking-tight">OPTIMUS <span class="neon-text-subtle">CARS</span></span>
+/home/z/my-project/optimus-cars/src/components/ComunaSearch.astro:16:      {servicioNombre} en <span class="neon-text">toda la Región Metropolitana</span>
+/home/z/my-project/optimus-cars/src/components/Header.astro:45:              <span class="text-white">Optimus</span> <span class="neon-text">Cars</span>
+/home/z/my-project/optimus-cars/src/components/WhatsAppCTA.astro:18:      ¿Listo para transformar <span class="neon-text">tu auto</span>?
+/home/z/my-project/optimus-cars/src/components/Services.astro:62:        Todo lo que tu auto <span class="neon-text">necesita</span>
+/home/z/my-project/optimus-cars/src/components/Services.astro:72:        <article class="neon-glow-card rounded-2xl p-8 group">
+/home/z/my-project/optimus-cars/src/components/Hero.astro:39:        <span class="block neon-text">y Protección</span>
+/home/z/my-project/optimus-cars/src/components/Hero.astro:57:        <a href="#servicios" class="btn-neon-outline text-sm">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:98:          <span class="neon-text">Láminas de Seguridad - Polarizado y más</span> en {comuna.nombre}
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:151:          Galería de <span class="neon-text">Servicios</span>
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:166:              <a href={`/galeria#${cat.slug}`} class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:181:          Nuestros servicios disponibles para <span class="neon-text">{comuna.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:189:        <article class="neon-glow-card rounded-2xl p-8">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:204:        <article class="neon-glow-card rounded-2xl p-8">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:219:        <article class="neon-glow-card rounded-2xl p-8">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:234:        <article class="neon-glow-card rounded-2xl p-8">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:256:        ¿Por qué los de <span class="neon-text">{comuna.nombre}</span> nos eligen?
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:266:          <div class="neon-glow-card rounded-2xl p-6 text-center">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:267:            <div class="text-4xl font-black neon-text mb-2">{stat.number}</div>
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:279:      <div class="neon-glow-card rounded-2xl p-8 lg:p-12">
+/home/z/my-project/optimus-cars/src/pages/comunas/[comuna].astro:283:              Visítanos desde <span class="neon-text">{comuna.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/politicas-de-privacidad.astro:22:          Políticas de <span class="neon-text">Privacidad</span>
+/home/z/my-project/optimus-cars/src/pages/auto.astro:100:        Selecciona tu <span class="neon-text">Vehículo</span>
+/home/z/my-project/optimus-cars/src/pages/auto.astro:124:          <a href={`/vehiculos/${v.slug}`} class="neon-glow-card rounded-2xl overflow-hidden group block">
+/home/z/my-project/optimus-cars/src/pages/auto.astro:161:        ¿No encuentras tu <span class="neon-text">vehículo</span>?
+/home/z/my-project/optimus-cars/src/pages/auto.astro:176:        <a href="/galeria" class="btn-neon-outline text-sm inline-flex">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:23:          Dudas y <span class="neon-text">Preguntas</span> Frecuentes
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:47:          <details class="neon-glow-card rounded-xl overflow-hidden group" open>
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:58:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:69:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:80:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:91:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:102:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:113:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:124:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:135:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:146:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:170:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:177:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:198:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:205:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:212:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:233:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:240:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:261:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:282:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:289:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:310:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:317:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/preguntas-frecuentes.astro:324:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:23:          Quiénes <span class="neon-text">Somos</span>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:35:      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">De la pasión por los autos al <span class="neon-text">centro automotriz de referencia</span> en Santiago</h2>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:51:      <h2 class="text-2xl sm:text-3xl font-black text-white mb-10 text-center">Nuestros <span class="neon-text">Valores</span></h2>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:53:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:60:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:67:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:74:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:81:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:88:        <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:104:          <span class="block text-3xl sm:text-4xl font-black neon-text">4.9</span>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:108:          <span class="block text-3xl sm:text-4xl font-black neon-text">15+</span>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:112:          <span class="block text-3xl sm:text-4xl font-black neon-text">52</span>
+/home/z/my-project/optimus-cars/src/pages/quienes-somos.astro:116:          <span class="block text-3xl sm:text-4xl font-black neon-text">10</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:67:        <span class="neon-text">🛡️ Láminas de Seguridad - Polarizado y Autolavado Premium</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:75:        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 bg-black/60 backdrop-blur-md">
+/home/z/my-project/optimus-cars/src/pages/index.astro:105:          <a href="/galeria#laminas" class="neon-glow-card rounded-xl overflow-hidden group aspect-[4/3]">
+/home/z/my-project/optimus-cars/src/pages/index.astro:147:        <span class="neon-text">🧽 Autolavado y Car Wash Premium</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:161:              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:174:              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:197:              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:216:        <span class="neon-text">🛡️ Protección y Estética Avanzada</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:230:              <a href="/galeria#pulidos" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:243:              <a href="/galeria#laminas" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:266:              <a href="/galeria#vinilos" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:279:              <a href="/galeria#pulidos" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:302:              <a href="/galeria#scaliper" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:320:        <span class="neon-text">🔧 Taller y Soluciones Integrales</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:326:        <a href="/aire-acondicionado" class="neon-glow-card rounded-xl p-6 group block">
+/home/z/my-project/optimus-cars/src/pages/index.astro:331:        <a href="/cambio-de-parabrisas" class="neon-glow-card rounded-xl p-6 group block">
+/home/z/my-project/optimus-cars/src/pages/index.astro:336:        <a href="/laminas-de-seguridad" class="neon-glow-card rounded-xl p-6 group block">
+/home/z/my-project/optimus-cars/src/pages/index.astro:341:        <a href="/paneles-led" class="neon-glow-card rounded-xl p-6 group block">
+/home/z/my-project/optimus-cars/src/pages/index.astro:355:                <a href="/galeria#pintura" class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:363:        <a href="/carroceria" class="neon-glow-card rounded-xl p-6 group block md:col-span-2">
+/home/z/my-project/optimus-cars/src/pages/index.astro:386:        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+/home/z/my-project/optimus-cars/src/pages/index.astro:412:        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+/home/z/my-project/optimus-cars/src/pages/index.astro:438:        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+/home/z/my-project/optimus-cars/src/pages/index.astro:464:        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+/home/z/my-project/optimus-cars/src/pages/index.astro:503:          Nuestros <span class="neon-text">Servicios en Detalle</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:509:            <div class="neon-glow-card rounded-2xl overflow-hidden">
+/home/z/my-project/optimus-cars/src/pages/index.astro:514:                <span class="btn-neon-outline text-xs px-5 py-2 inline-block">{p.nombre} →</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:531:          Nuestros <span class="neon-text">Trabajos</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:540:        <button id="trabajos-ver-mas" class="btn-neon-outline text-sm px-8 py-3 inline-flex items-center gap-2">
+/home/z/my-project/optimus-cars/src/pages/index.astro:570:          Todo lo que tu auto <span class="neon-text">necesita</span> en un solo lugar
+/home/z/my-project/optimus-cars/src/pages/index.astro:575:          <a href={`/${s.slug}`} class="neon-glow-card rounded-xl p-5 group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:590:          Trabajamos con <span class="neon-text">tu vehículo</span>
+/home/z/my-project/optimus-cars/src/pages/index.astro:601:        <button id="index-vermas-btn" class="btn-neon-outline text-sm px-6 py-3 inline-flex items-center gap-2">
+/home/z/my-project/optimus-cars/src/pages/index.astro:623:          ¿Dónde <span class="neon-text">estamos</span>?
+/home/z/my-project/optimus-cars/src/pages/index.astro:629:        <a href="https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,870m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9662c5c765cbb25f:0xa0808eea6bcbed3a!8m2!3d-33.4713548!4d-70.6384554!16s%2Fg%2F11wqyr0925?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block neon-glow-card rounded-2xl overflow-hidden group" aria-label="Abrir Optimus Cars SPA en Google Maps">
+/home/z/my-project/optimus-cars/src/pages/index.astro:673:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:686:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:700:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:713:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:727:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:741:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:755:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:769:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:782:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:796:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:810:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/index.astro:866:    div.className = 'neon-glow-card rounded-xl overflow-hidden group cursor-pointer aspect-[4/3]';
+/home/z/my-project/optimus-cars/src/pages/index.astro:977:    a.className = 'neon-glow-card rounded-2xl overflow-hidden group block';
+/home/z/my-project/optimus-cars/src/pages/[servicio]/[sub].astro:83:          <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/[servicio]/[sub].astro:99:            <article class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/[servicio]/[sub].astro:120:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:24:          Galería de <span class="neon-text">Trabajos</span>
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:39:          Nuestros <span class="neon-text">Trabajos</span>
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:44:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-seguridad-polarizado-vehiculo.jpg" data-alt="Láminas de seguridad y polarizado en vehículo - Optimus Cars SPA Santiago" aria-label="Abrir imagen: Láminas de seguridad y polarizado en vehículo">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:50:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-proteccion-impactos-vidrio.jpg" data-alt="Protección contra impactos en vidrios con láminas - Optimus Cars" aria-label="Abrir imagen: Protección contra impactos en vidrios">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:56:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-polarizado-profesional-santiago-chile.jpg" data-alt="Polarizado profesional en Santiago Chile - Optimus Cars SPA" aria-label="Abrir imagen: Polarizado profesional Santiago">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:62:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-antivandalismo-auto-lujo.jpg" data-alt="Láminas antivandalismo para auto de lujo - Optimus Cars" aria-label="Abrir imagen: Láminas antivandalismo auto de lujo">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:68:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-transparentes-certificacion-prt.jpg" data-alt="Láminas transparentes con certificación PRT Chile - Optimus Cars" aria-label="Abrir imagen: Láminas transparentes certificación PRT">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:74:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-polarizado-vidrios-proteccion-uv.jpg" data-alt="Polarizado de vidrios con protección UV - Optimus Cars Santiago" aria-label="Abrir imagen: Polarizado vidrios protección UV">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:80:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-seguridad-resistencia-rasgado.jpg" data-alt="Láminas de seguridad con resistencia al rasgado - Optimus Cars" aria-label="Abrir imagen: Láminas seguridad resistencia rasgado">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:86:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-polarizado-privacidad-habitaculo-auto.jpg" data-alt="Polarizado para privacidad del habitáculo del auto - Optimus Cars" aria-label="Abrir imagen: Polarizado privacidad habitáculo">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:92:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-instalacion-profesional-optimus.jpg" data-alt="Instalación profesional de láminas en Optimus Cars SPA Santiago" aria-label="Abrir imagen: Instalación profesional láminas Optimus">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:98:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-proteccion-total-vidrios-auto.jpg" data-alt="Láminas de protección total para vidrios de auto - Optimus Cars" aria-label="Abrir imagen: Láminas protección total vidrios">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:104:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-polarizado-ceramic-coating-proteccion-solar.jpg" data-alt="Polarizado y ceramic coating con protección solar - Optimus Cars" aria-label="Abrir imagen: Polarizado ceramic coating protección solar">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:110:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-garantia-diez-anos-santiago.jpg" data-alt="Láminas de seguridad con garantía de 10 años en Santiago - Optimus Cars" aria-label="Abrir imagen: Láminas garantía 10 años Santiago">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:116:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-polarizado-autos-alta-gama-providencia.jpg" data-alt="Polarizado para autos de alta gama en Providencia - Optimus Cars" aria-label="Abrir imagen: Polarizado autos alta gama Providencia">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:122:        <button class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card" data-src="/imagen/galerila/optimuscars-laminas-seguridad-antes-despues-trabajo.jpg" data-alt="Láminas de seguridad antes y después del trabajo - Optimus Cars SPA" aria-label="Abrir imagen: Láminas seguridad antes y después">
+/home/z/my-project/optimus-cars/src/pages/galeria.astro:167:                class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card"
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:109:            <span class="neon-text">Láminas de Seguridad Certificadas</span> para Autos en Santiago
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:117:            <a href="tel:945398710" class="btn-neon-outline text-sm inline-flex items-center justify-center">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:139:            <Fragment set:html={servicio.h1.replace(/(detailing|polarizado|láminas de seguridad|autolavado|car wash|wrapping|sellado cerámico|pulido de autos|ceramic coating|optimus cars spa)/gi, '<span class="neon-text">$1</span>')} />
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:165:          ¿Por qué elegir <span class="neon-text">Láminas de Seguridad</span> en Optimus Cars?
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:168:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:175:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:182:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:189:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:196:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:203:          <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:220:          Galería de <span class="neon-text">{servicio.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:225:            <div class={`neon-glow-card rounded-xl overflow-hidden group ${i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}`}>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:243:            <a href="/galeria" class="btn-neon-outline text-xs">Ver Toda la Galería →</a>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:258:          Láminas de Seguridad para <span class="neon-text">todas las marcas</span>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:263:            <a href={`/vehiculos/${m.slug}`} class="neon-glow-card rounded-xl p-4 text-center group">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:277:        ¿Por qué elegir <span class="neon-text">{servicio.nombre}</span> en Optimus Cars?
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:281:          <div class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:297:            <a href={`/${sub.parentSlug}/${sub.slug}`} class="neon-glow-card rounded-xl p-5 group">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:312:          Lo que dicen nuestros clientes sobre <span class="neon-text">{servicio.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:319:            <article class="neon-glow-card rounded-xl p-6">
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:346:        Preguntas frecuentes sobre <span class="neon-text">{servicio.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/[servicio].astro:350:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:24:          Contacta a <span class="neon-text">Optimus Cars</span>
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:42:          class="neon-glow-card rounded-xl p-8 group block"
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:59:          class="neon-glow-card rounded-xl p-8 group block"
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:74:        <div class="neon-glow-card rounded-xl p-8">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:89:        <div class="neon-glow-card rounded-xl p-8">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:111:      <div class="neon-glow-card rounded-xl p-8 text-center">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:129:      <h2 class="text-2xl font-black text-white mb-10 text-center">Preguntas frecuentes sobre <span class="neon-text">contacto</span></h2>
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:131:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:138:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:145:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/contacto.astro:152:        <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:168:            Láminas de Seguridad, Polarizado y Detailing para <span class="neon-text">{marca.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:187:            <a href="/galeria" class="btn-neon-outline text-sm inline-flex">
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:212:          Modelos <span class="neon-text">{marca.nombre}</span> que tratamos
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:222:            <div class="neon-glow-card rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3]" onclick={`openMarcaModal('${modelo.imagen}', '${(modelo.alt || marca.nombre + ' ' + modelo.nombre).replace(/'/g, "\\'")}')`}>
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:262:          Servicios que ofrecemos para <span class="neon-text">{marca.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:271:          <article class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300">
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:298:          Nuestros <span class="neon-text">Trabajos</span>
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:310:        <button id="marca-gallery-vermas" class="btn-neon-outline text-sm px-8 py-3 inline-flex items-center gap-2">
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:344:        Preguntas frecuentes sobre <span class="neon-text">{marca.nombre}</span>
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:374:          <details class="neon-glow-card rounded-xl overflow-hidden group">
+/home/z/my-project/optimus-cars/src/pages/vehiculos/[brand].astro:423:    div.className = 'neon-glow-card rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3]';
