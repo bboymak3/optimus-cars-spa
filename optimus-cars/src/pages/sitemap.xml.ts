@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
   // Páginas estáticas
   const staticPages: string[] = [
     '/',
+    '/auto',
     '/galeria',
     '/contacto',
     '/quienes-somos',
@@ -45,59 +46,133 @@ export const GET: APIRoute = async () => {
     ...comunaPages,
   ];
 
-  // Mapear imágenes por ruta de servicio para el image sitemap
+  // Mapear imágenes por ruta para el image sitemap
   const imagesByPath = new Map<string, ImageEntry[]>();
 
-  // Imágenes de la galería mapeadas a sus servicios
+  // ========================================
+  // BANNERS — disponibles en todo el sitio
+  // ========================================
+  const allBanners: ImageEntry[] = [
+    { loc: `${SITE_URL}/imagen/banner/bannerprincipal.webp`, title: 'Optimus Cars SPA - Centro Automotriz Premium Santiago' },
+    { loc: `${SITE_URL}/imagen/banner/bannercarwash.webp`, title: 'Autolavado Premium en Santiago - Optimus Cars SPA' },
+    { loc: `${SITE_URL}/imagen/banner/bannerlaminasdeseguridad.webp`, title: 'Láminas de Seguridad Automotriz Certificadas' },
+    { loc: `${SITE_URL}/imagen/banner/bannerpulido.webp`, title: 'Pulido y Detailing Profesional Santiago' },
+    { loc: `${SITE_URL}/imagen/banner/bannervinilos.webp`, title: 'Wrapping y Vinilos Automotrices Santiago' },
+    { loc: `${SITE_URL}/imagen/banner/bannerllantas.webp`, title: 'Pintura de Llantas y Calipers Santiago' },
+    { loc: `${SITE_URL}/imagen/banner/pinturadepiezas.webp`, title: 'Pintura de Piezas Automotrices Santiago' },
+    { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' },
+    { loc: `${SITE_URL}/imagen/banner/og-image.webp`, title: 'Optimus Cars SPA - Imagen de compartición' },
+    { loc: `${SITE_URL}/imagen/icon.webp`, title: 'Optimus Cars SPA - Favicon' },
+  ];
+
+  // ========================================
+  // GALERÍA — mapear TODAS las imágenes
+  // ========================================
   galeriaCategorias.forEach((cat) => {
+    // Todas las imágenes de esta categoría para su servicio
     const servicePath = `/servicio/${cat.slug}`;
-    const serviceImages = cat.imagenes.slice(0, 6).map((img) => ({
+    const serviceImages = cat.imagenes.map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
     }));
 
-    // Asignar al servicio principal
     const existing = imagesByPath.get(servicePath) || [];
     imagesByPath.set(servicePath, [...existing, ...serviceImages]);
 
-    // Asignar a la página de galería
+    // Asignar primeras 10 a la página de galería
     const galExisting = imagesByPath.get('/galeria') || [];
-    imagesByPath.set('/galeria', [...galExisting, ...cat.imagenes.slice(0, 3).map((img) => ({
+    imagesByPath.set('/galeria', [...galExisting, ...cat.imagenes.slice(0, 10).map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
     }))]);
 
-    // Asignar al index (las primeras 2 de cada categoría)
+    // Asignar primeras 3 al index
     const idxExisting = imagesByPath.get('/') || [];
-    imagesByPath.set('/', [...idxExisting, ...cat.imagenes.slice(0, 2).map((img) => ({
+    imagesByPath.set('/', [...idxExisting, ...cat.imagenes.slice(0, 3).map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
     }))]);
   });
 
-  // Asignar imágenes del banner principal a comunas y index
-  const bannerImages = [
-    { loc: `${SITE_URL}/imagen/banner/bannerprincipal.webp`, title: 'Optimus Cars SPA - Centro Automotriz Premium Santiago' },
-    { loc: `${SITE_URL}/imagen/banner/bannercarwash.webp`, title: 'Autolavado Premium en Santiago' },
-    { loc: `${SITE_URL}/imagen/banner/bannerlaminasdeseguridad.webp`, title: 'Láminas de Seguridad Automotriz' },
-    { loc: `${SITE_URL}/imagen/banner/bannerpulido.webp`, title: 'Pulido y Detailing Profesional' },
-    { loc: `${SITE_URL}/imagen/banner/bannervinilos.webp`, title: 'Wrapping y Vinilos Automotrices' },
-    { loc: `${SITE_URL}/imagen/banner/bannerllantas.webp`, title: 'Pintura de Llantas y Calipers' },
-    { loc: `${SITE_URL}/imagen/banner/pinturadepiezas.webp`, title: 'Pintura de Piezas Automotrices' },
-  ];
-
-  comunaPages.forEach((path) => {
-    imagesByPath.set(path, bannerImages);
+  // ========================================
+  // SUBCATEGORÍAS — heredar imágenes del padre
+  // ========================================
+  subcategorias.forEach((sub) => {
+    const subPath = `/servicio/${sub.parentSlug}/${sub.slug}`;
+    const parentCat = galeriaCategorias.find((c) => c.slug === sub.parentSlug);
+    if (parentCat) {
+      const imgs = parentCat.imagenes.slice(0, 6).map((img) => ({
+        loc: `${SITE_URL}${img.src}`,
+        title: img.alt,
+      }));
+      imagesByPath.set(subPath, imgs);
+    }
   });
 
-  // Logo para el index
+  // ========================================
+  // MARCAS — imágenes de vehículos
+  // ========================================
+  marcas.forEach((marca) => {
+    const marcaPath = `/vehiculos/${marca.slug}`;
+    const marcaImgs: ImageEntry[] = [];
+
+    if (marca.imagen) {
+      marcaImgs.push({ loc: `${SITE_URL}${marca.imagen}`, title: `${marca.nombre} - Optimus Cars SPA` });
+    }
+
+    // Agregar imágenes de modelos que tengan foto
+    marca.modelos.forEach((modelo) => {
+      if (modelo.imagen) {
+        marcaImgs.push({
+          loc: `${SITE_URL}${modelo.imagen}`,
+          title: modelo.alt || `${marca.nombre} ${modelo.nombre} - Optimus Cars SPA`,
+        });
+      }
+    });
+
+    if (marcaImgs.length > 0) {
+      imagesByPath.set(marcaPath, marcaImgs);
+    }
+  });
+
+  // ========================================
+  // COMUNAS — banners
+  // ========================================
+  comunaPages.forEach((path) => {
+    imagesByPath.set(path, allBanners.slice(0, 7));
+  });
+
+  // ========================================
+  // AUTO (página de todos los vehículos)
+  // ========================================
+  const autoImgs: ImageEntry[] = [
+    { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' },
+  ];
+  marcas.forEach((marca) => {
+    if (marca.imagen) {
+      autoImgs.push({ loc: `${SITE_URL}${marca.imagen}`, title: `${marca.nombre} - Optimus Cars SPA` });
+    }
+  });
+  imagesByPath.set('/auto', autoImgs);
+
+  // ========================================
+  // INDEX — logo + banners + galería
+  // ========================================
   const idxImgs = imagesByPath.get('/') || [];
-  if (idxImgs.length > 0) {
-    imagesByPath.set('/', [
-      { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' },
-      ...idxImgs,
-    ]);
-  }
+  imagesByPath.set('/', [
+    { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' },
+    ...allBanners.slice(0, 7),
+    ...idxImgs,
+  ]);
+
+  // ========================================
+  // OTRAS PÁGINAS ESTÁTICAS — logo
+  // ========================================
+  const logoImg = { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' };
+  const pagesWithLogo = ['/contacto', '/quienes-somos', '/preguntas-frecuentes', '/politicas-de-privacidad'];
+  pagesWithLogo.forEach((path) => {
+    imagesByPath.set(path, [logoImg]);
+  });
 
   const today = new Date().toISOString().split('T')[0];
 
@@ -139,6 +214,9 @@ ${urls.join('')}
 
 function getPriority(path: string): string {
   if (path === '/') return '1.0';
+  if (path === '/auto') return '0.9';
+  if (path === '/galeria') return '0.8';
+  if (path === '/contacto') return '0.7';
   if (path.startsWith('/servicio/')) return '0.8';
   if (path.startsWith('/vehiculos/')) return '0.7';
   if (path.startsWith('/comunas/')) return '0.6';

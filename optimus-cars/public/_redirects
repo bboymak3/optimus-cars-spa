@@ -1,0 +1,6 @@
+# Redirecciones para Cloudflare Pages — Optimus Cars SPA
+# www → sin www
+https://www.optimuscars.cl/* https://optimuscars.cl/:splat 301
+
+# Redirección del dominio antiguo de CF Pages al dominio propio
+https://autolavadopremiun.pages.dev/* https://optimuscars.cl/:splat 301
