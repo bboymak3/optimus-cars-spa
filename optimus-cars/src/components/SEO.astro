@@ -36,6 +36,10 @@ const fullTitle = `${title} | Optimus Cars SPA`;
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<!-- Bloquear bots de IA -->
+<meta name="robots" content="noai, noimageai" />
+<meta name="claudbot" content="noindex, nofollow" />
+<meta name="gptbot" content="noindex, nofollow" />
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Favicon -->

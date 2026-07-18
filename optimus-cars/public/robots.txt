@@ -16,6 +16,33 @@ Allow: /imagen/
 User-agent: Bingbot
 Allow: /
 
+# =============================================
+# BLOQUEAR BOTS DE IA — Claude, ChatGPT, etc.
+# =============================================
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
 # Bloquear scraping innecesario
 User-agent: AhrefsBot
 Crawl-delay: 10
