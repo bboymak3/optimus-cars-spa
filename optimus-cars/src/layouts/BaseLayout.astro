@@ -106,5 +106,53 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
         });
       })();
     </script>
+  <!-- Protección anti-inspección -->
+  <script is:inline>
+    // Bloquear clic derecho
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      return false;
+    });
+
+    // Bloquear atajos de teclado: F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+    document.addEventListener('keydown', function(e) {
+      // F12
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+      // Ctrl+Shift+I (inspector), Ctrl+Shift+J (consola), Ctrl+Shift+C (selector)
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+      // Ctrl+U (ver código fuente)
+      if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+      // Ctrl+S (guardar página)
+      if (e.ctrlKey && (e.key === 'S' || e.key === 's')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    });
+
+    // Detectar devtools abierto ( debugger trap )
+    (function() {
+      var threshold = 160;
+      var checkInterval = setInterval(function() {
+        var widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        var heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        if (widthThreshold || heightThreshold) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:20px;"><div><h1 style="font-size:2em;margin-bottom:10px;">Acceso restringido</h1><p>Esta acción no está permitida.</p></div></div>';
+        }
+      }, 1000);
+    })();
+  </script>
   </body>
 </html>
