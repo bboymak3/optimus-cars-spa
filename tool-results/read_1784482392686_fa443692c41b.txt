@@ -1,0 +1,525 @@
+     1→---
+     2→import BaseLayout from '../../layouts/BaseLayout.astro';
+     3→import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+     4→import { comunas } from '../../data/comunas';
+     5→import { galeriaCategorias } from '../../data/galeria';
+     6→
+     7→export function getStaticPaths() {
+     8→  return comunas.map((c) => ({
+     9→    params: { comuna: c.slug },
+    10→    props: { comuna: c },
+    11→  }));
+    12→}
+    13→
+    14→const { comuna } = Astro.props;
+    15→
+    16→const title = `Instalación de Láminas de Seguridad Certificadas en ${comuna.nombre} | Optimus Cars`;
+    17→const description = `Láminas de Seguridad Certificadas en ${comuna.nombre}. Instalación profesional con certificación PRT, 10 años de garantía, protección contra impactos y rayos UV. Polarizado, detailing, ceramic coating, autolavado premium. Optimus Cars SPA, Eduardo Matte 1998, Santiago.`;
+    18→
+    19→const comunaSchema = {
+    20→  "@context": "https://schema.org",
+    21→  "@type": "AutoRepair",
+    22→  "name": `Optimus Cars SPA - Láminas de Seguridad Certificadas en ${comuna.nombre}`,
+    23→  "image": "https://optimuscars.cl/imagen/banner/logo.webp",
+    24→  "url": `https://optimuscars.cl/comunas/${comuna.slug}`,
+    25→  "telephone": import.meta.env.PUBLIC_PHONE || "+56912345678",
+    26→  "address": {
+    27→    "@type": "PostalAddress",
+    28→    "streetAddress": "Eduardo Matte 1998",
+    29→    "addressLocality": "Santiago",
+    30→    "addressRegion": "Región Metropolitana",
+    31→    "addressCountry": "CL"
+    32→  },
+    33→  "areaServed": {
+    34→    "@type": "Place",
+    35→    "name": `${comuna.nombre}, Santiago`,
+    36→    "geo": {
+    37→      "@type": "GeoCoordinates",
+    38→      "latitude": parseFloat(comuna.lat),
+    39→      "longitude": parseFloat(comuna.lng),
+    40→    },
+    41→  },
+    42→  "aggregateRating": {
+    43→    "@type": "AggregateRating",
+    44→    "ratingValue": "4.9",
+    45→    "reviewCount": "387"
+    46→  }
+    47→};
+    48→
+    49→const nearbyComunas = comunas.filter(c => c.slug !== comuna.slug).slice(0, 12);
+    50→
+    51→// Galería: 6 fotos por categoría
+    52→const galeriaServicios = galeriaCategorias.map(cat => ({
+    53→  slug: cat.slug,
+    54→  nombre: cat.nombre,
+    55→  imagenes: cat.imagenes.slice(0, 6),
+    56→  href: cat.slug === 'autolavado' ? '/autolavado'
+    57→    : cat.slug === 'laminas' ? '/laminas-de-seguridad'
+    58→    : cat.slug === 'pulidos' ? '/pulido-de-autos'
+    59→    : cat.slug === 'scaliper' ? '/pintura-de-llantas'
+    60→    : cat.slug === 'vinilos' ? '/wrapping'
+    61→    : '/carroceria',
+    62→}));
+    63→
+    64→// JSON data for map and FAQ
+    65→const allComunasJson = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c.slug, lat: parseFloat(c.lat), lng: parseFloat(c.lng) })));
+    66→const currentComunaJson = JSON.stringify({ nombre: comuna.nombre, slug: comuna.slug, lat: parseFloat(comuna.lat), lng: parseFloat(comuna.lng) });
+    67→const shopLocation = { lat: -33.4489, lng: -70.6693 }; // Eduardo Matte, Santiago
+    68→---
+    69→
+    70→<BaseLayout
+    71→  title={title}
+    72→  description={description}
+    73→  canonical={`/comunas/${comuna.slug}`}
+    74→  geoPlacename={`${comuna.nombre}, Santiago`}
+    75→  geoLat={comuna.lat}
+    76→  geoLng={comuna.lng}
+    77→  schema={comunaSchema}
+    78→>
+    79→  <!-- Hero Comuna -->
+    80→  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden carbon-texture">
+    81→    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    82→
+    83→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    84→      <nav class="mb-8" aria-label="Breadcrumb">
+    85→        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+    86→          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+    87→          <li class="text-neutral-700">/</li>
+    88→          <li><a href="/#servicios" class="hover:text-neon transition-colors">Servicios</a></li>
+    89→          <li class="text-neutral-700">/</li>
+    90→          <li class="text-neon font-medium">{comuna.nombre}</li>
+    91→        </ol>
+    92→      </nav>
+    93→
+    94→      <div class="max-w-3xl">
+    95→        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+    96→          <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+    97→          <span class="text-xs font-semibold tracking-wider text-neon uppercase">Servicio en {comuna.nombre}</span>
+    98→        </div>
+    99→
+   100→        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-6">
+   101→          Instalación de <span class="neon-text">Láminas de Seguridad Certificadas</span> en {comuna.nombre}
+   102→        </h1>
+   103→
+   104→        <p class="text-lg sm:text-xl text-neutral-400 max-w-xl leading-relaxed mb-4">
+   105→          Protege tu vehículo con <strong class="text-white">láminas de seguridad de alto micraje</strong>, certificación PRT y <strong class="text-white">10 años de garantía por escrito</strong>.
+   106→          Además ofrecemos polarizado, detailing, ceramic coating, wrapping, autolavado premium y más.
+   107→        </p>
+   108→        <p class="text-neutral-500 max-w-xl leading-relaxed mb-8">
+   109→          Si estás en <strong class="text-neutral-300">{comuna.nombre}</strong>, visita <strong class="text-white">Optimus Cars SPA</strong> en Eduardo Matte 1998, Santiago. Agenda por WhatsApp y te indicamos la mejor ruta.
+   110→        </p>
+   111→
+   112→        <div class="flex flex-wrap gap-3">
+   113→          <a
+   114→            href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710'}?text=${encodeURIComponent(`Hola! Soy de ${comuna.nombre} y quiero información sobre láminas de seguridad certificadas.`)}`}
+   115→            target="_blank"
+   116→            rel="noopener noreferrer"
+   117→            class="btn-neon text-sm inline-flex"
+   118→          >
+   119→            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   120→            Cotizar Láminas Certificadas
+   121→          </a>
+   122→          <button onclick="document.getElementById('map-modal').classList.remove('hidden');document.getElementById('map-modal').classList.add('flex');document.body.style.overflow='hidden';" class="btn-neon-outline text-sm inline-flex">
+   123→            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+   124→            Ver Mapa de Cobertura
+   125→          </button>
+   126→        </div>
+   127→      </div>
+   128→    </div>
+   129→  </section>
+   130→
+   131→  <!-- Servicios con Galería Integrada -->
+   132→  <section class="py-16 lg:py-24 bg-neutral-950">
+   133→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   134→      <div class="text-center mb-12">
+   135→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Nuestros Servicios</span>
+   136→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+   137→          Servicios disponibles para clientes de <span class="neon-text">{comuna.nombre}</span>
+   138→        </h2>
+   139→        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+   140→          Cada servicio con fotos reales de trabajos realizados. Selecciona un servicio para ver más detalles, precios y galería completa.
+   141→        </p>
+   142→      </div>
+   143→
+   144→      {galeriaServicios.map((cat) => (
+   145→        <div class="mb-16 last:mb-0">
+   146→          <div class="flex items-center justify-between mb-5">
+   147→            <div>
+   148→              <h3 class="text-xl font-bold text-white">{cat.nombre}</h3>
+   149→              <p class="text-neutral-500 text-xs mt-1">Trabajos realizados para clientes de {comuna.nombre} y toda la RM</p>
+   150→            </div>
+   151→            <div class="flex items-center gap-3">
+   152→              <a href={cat.href} class="inline-flex items-center gap-1.5 text-xs font-semibold text-neon hover:underline">
+   153→                Ver Precios de {cat.nombre}
+   154→                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+   155→              </a>
+   156→              <a href={`/galeria#${cat.slug}`} class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neon transition-colors">
+   157→                Galería completa
+   158→              </a>
+   159→            </div>
+   160→          </div>
+   161→          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+   162→            {cat.imagenes.map((img) => (
+   163→              <a href={cat.href} class="neon-glow-card rounded-xl overflow-hidden group">
+   164→                <img src={img.src} alt={`${cat.nombre} en ${comuna.nombre} - Optimus Cars SPA`} class="w-full h-40 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   165→              </a>
+   166→            ))}
+   167→          </div>
+   168→        </div>
+   169→      ))}
+   170→    </div>
+   171→  </section>
+   172→
+   173→  <!-- Más Servicios con Links Internos -->
+   174→  <section class="py-20 lg:py-28 bg-black carbon-texture">
+   175→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   176→      <div class="text-center mb-12">
+   177→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+   178→          Todos los <span class="neon-text">Servicios</span> para tu Vehículo
+   179→        </h2>
+   180→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   181→          En Optimus Cars SPA ofrecemos soluciones completas de estética automotriz y protección vehicular. Todos los servicios incluyen garantía.
+   182→        </p>
+   183→      </div>
+   184→
+   185→      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+   186→        <a href="/laminas-de-seguridad" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   187→          <div class="flex items-start gap-4">
+   188→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   189→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+   190→            </div>
+   191→            <div>
+   192→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Láminas de Seguridad Certificadas</h3>
+   193→              <p class="text-neutral-400 text-sm leading-relaxed">Protección anti-impacto y anti-vandalismo con certificación PRT. Garantía de 10 años por escrito. Resistencia al rasgado superior a 300 kg/cm.</p>
+   194→            </div>
+   195→          </div>
+   196→        </a>
+   197→
+   198→        <a href="/polarizado" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   199→          <div class="flex items-start gap-4">
+   200→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   201→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+   202→            </div>
+   203→            <div>
+   204→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Polarizado Certificado</h3>
+   205→              <p class="text-neutral-400 text-sm leading-relaxed">Rechazo de calor superior al 60%, bloqueo UV del 99%, reducción de deslumbramiento y privacidad. 10 años de garantía.</p>
+   206→            </div>
+   207→          </div>
+   208→        </a>
+   209→
+   210→        <a href="/detailing" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   211→          <div class="flex items-start gap-4">
+   212→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   213→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+   214→            </div>
+   215→            <div>
+   216→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Detailing Premium</h3>
+   217→              <p class="text-neutral-400 text-sm leading-relaxed">Corrección de pintura, pulido multi-etapa, eliminación de rayaduras y marcas de remolino. Resultados de showroom.</p>
+   218→            </div>
+   219→          </div>
+   220→        </a>
+   221→
+   222→        <a href="/sellado-ceramico" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   223→          <div class="flex items-start gap-4">
+   224→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   225→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
+   226→            </div>
+   227→            <div>
+   228→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Sellado Cerámico</h3>
+   229→              <p class="text-neutral-400 text-sm leading-relaxed">Recubrimiento nanotecnológico semi-permanente que repela agua, polvo y contaminantes. Protección duradera por años.</p>
+   230→            </div>
+   231→          </div>
+   232→        </a>
+   233→
+   234→        <a href="/autolavado" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   235→          <div class="flex items-start gap-4">
+   236→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   237→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-6.75 7.5-6.75 11.25a6.75 6.75 0 0013.5 0C18.75 9.75 12 2.25 12 2.25z"/></svg>
+   238→            </div>
+   239→            <div>
+   240→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Autolavado Premium</h3>
+   241→              <p class="text-neutral-400 text-sm leading-relaxed">Lavado 100% a mano con productos premium. Incluye espuma activa, limpieza de llantas, encerado y aromatización.</p>
+   242→            </div>
+   243→          </div>
+   244→        </a>
+   245→
+   246→        <a href="/wrapping" class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300 block">
+   247→          <div class="flex items-start gap-4">
+   248→            <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   249→              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+   250→            </div>
+   251→            <div>
+   252→              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neon transition-colors">Wrapping y Vinilos</h3>
+   253→              <p class="text-neutral-400 text-sm leading-relaxed">Más de 200 colores y acabados. Mate, satinado, brillante, fibra de carbono. 100% reversible y protege la pintura original.</p>
+   254→            </div>
+   255→          </div>
+   256→        </a>
+   257→      </div>
+   258→
+   259→      <div class="flex flex-wrap justify-center gap-3 mt-8">
+   260→        {[
+   261→          { nombre: 'Pulido de Autos', href: '/pulido-de-autos' },
+   262→          { nombre: 'Pintura de Llantas', href: '/pintura-de-llantas' },
+   263→          { nombre: 'Carrocería', href: '/carroceria' },
+   264→          { nombre: 'Pulido de Focos', href: '/pulido-de-focos' },
+   265→          { nombre: 'Limpieza de Tapiz', href: '/limpieza-de-tapiz' },
+   266→          { nombre: 'Estética Interior', href: '/estetica-interior' },
+   267→          { nombre: 'Aire Acondicionado', href: '/aire-acondicionado' },
+   268→          { nombre: 'Mecánica Ligera', href: '/mecanica-ligera' },
+   269→        ].map((s) => (
+   270→          <a href={s.href} class="px-4 py-2 text-xs font-medium text-neutral-400 border border-neutral-800 rounded-lg hover:border-neon/30 hover:text-neon hover:bg-neon/5 transition-all duration-200">
+   271→            {s.nombre} →
+   272→          </a>
+   273→        ))}
+   274→      </div>
+   275→    </div>
+   276→  </section>
+   277→
+   278→  <!-- Por qué elegirnos -->
+   279→  <section class="py-20 lg:py-28 bg-neutral-950">
+   280→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   281→      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-12 text-center">
+   282→        ¿Por qué los clientes de <span class="neon-text">{comuna.nombre}</span> nos eligen?
+   283→      </h2>
+   284→
+   285→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+   286→        {[
+   287→          { number: '4.9', label: 'Rating Google', desc: 'Más de 387 reseñas verificadas de 5 estrellas' },
+   288→          { number: '10', label: 'Años Garantía', desc: 'Garantía escrita en láminas de seguridad y ceramic coating' },
+   289→          { number: '52', label: 'Comunas RM', desc: 'Recibimos vehículos de toda la Región Metropolitana' },
+   290→          { number: '+5K', label: 'Autos Procesados', desc: 'Experiencia comprobada en todo tipo de vehículos' },
+   291→        ].map((stat) => (
+   292→          <div class="neon-glow-card rounded-2xl p-6 text-center">
+   293→            <div class="text-4xl font-black neon-text mb-2">{stat.number}</div>
+   294→            <div class="text-sm font-bold text-white mb-1">{stat.label}</div>
+   295→            <p class="text-xs text-neutral-500">{stat.desc}</p>
+   296→          </div>
+   297→        ))}
+   298→      </div>
+   299→    </div>
+   300→  </section>
+   301→
+   302→  <!-- FAQ por Comuna -->
+   303→  <section class="py-16 lg:py-24 bg-black">
+   304→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   305→      <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-10 text-center">
+   306→        Preguntas frecuentes sobre nuestros servicios en <span class="neon-text">{comuna.nombre}</span>
+   307→      </h2>
+   308→
+   309→      <div class="space-y-4">
+   310→        {[
+   311→          {
+   312→            q: `¿Cuánto cuesta instalar láminas de seguridad en ${comuna.nombre}?`,
+   313→            a: `El costo depende del modelo de tu vehículo y la cantidad de vidrios. Los precios para láminas de seguridad certificadas parten desde valores accesibles para autos compactos hasta rangos premium para SUV y camionetas. Envíanos fotos de tu vehículo por WhatsApp con el modelo y te entregamos una cotización personalizada sin compromiso. El servicio incluye instalación profesional, certificación PRT y 10 años de garantía por escrito.`,
+   314→          },
+   315→          {
+   316→            q: `¿Cómo llego desde ${comuna.nombre} a Optimus Cars SPA?`,
+   317→            a: `Estamos ubicados en Eduardo Matte 1998, Santiago. Desde ${comuna.nombre} puedes llegar por la red de autopistas urbanas (Costanera Norte, Vespucio o Américo Vespucio) según tu ubicación. El viaje suele tomar entre 15 y 40 minutos dependiendo del tráfico. Al agendar por WhatsApp te enviamos la ubicación exacta con indicaciones de estacionamiento disponible.`,
+   318→          },
+   319→          {
+   320→            q: `¿Cuánto demora la instalación de láminas de seguridad?`,
+   321→            a: `La instalación profesional toma entre 2 y 5 horas dependiendo del modelo del vehículo. Trabajamos con láminas de primera calidad (Solar Gard) con certificación PRT, resistencia al rasgado superior a 300 kg/cm y protección UV del 99%. Puedes dejar tu vehículo en la mañana y retirarlo el mismo día con la garantía de 10 años por escrito.`,
+   322→          },
+   323→          {
+   324→            q: `¿Las láminas de seguridad son legales en Chile?`,
+   325→            a: `Sí, las láminas de seguridad son completamente legales en Chile. La normativa exige que los vidrios delanteros (parabrisas y ventanillas delanteras) mantengan una transmisión luminosa mínima del 70%, y los vidrios traseros del 28%. En Optimus Cars SPA cumplimos estrictamente con esta normativa, por lo que tu vehículo pasará la revisión técnica sin problemas.`,
+   326→          },
+   327→          {
+   328→            q: `¿Ofrecen servicio de retirada y entrega a domicilio en ${comuna.nombre}?`,
+   329→            a: `Actualmente el servicio se realiza en nuestro taller en Eduardo Matte 1998, Santiago. Contamos con estacionamiento amplio y zona de espera. Muchos clientes de ${comuna.nombre} aprovechan de dejar su vehículo en la mañana y lo retiran al finalizar el día. Agenda por WhatsApp y coordinamos los horarios que mejor te convengan.`,
+   330→          },
+   331→          {
+   332→            q: `¿Qué garantía tienen los servicios en Optimus Cars SPA?`,
+   333→            a: `Todos nuestros servicios incluyen garantía. Las láminas de seguridad y polarizado tienen 10 años de garantía por escrito contra defectos de fabricación, ampollas y decoloración. El ceramic coating tiene garantía de durabilidad. El detailing y pulido incluyen garantía de satisfacción. Emitimos comprobante de garantía al momento de retirar tu vehículo.`,
+   334→          },
+   335→          {
+   336→            q: `¿Trabajan con todas las marcas de vehículos para clientes de ${comuna.nombre}?`,
+   337→            a: `Sí, trabajamos con todas las marcas y modelos: Toyota, Hyundai, Kia, Chevrolet, Nissan, Mazda, Honda, Ford, Peugeot, Renault, Subaru, Suzuki, Volkswagen, BMW, Mercedes-Benz, Audi, Porsche, Lexus, Jeep, Mitsubishi y más. Nuestro equipo conoce las particularidades de cada marca para entregar resultados óptimos.`,
+   338→          },
+   339→          {
+   340→            q: `¿Puedo combinar varios servicios en una sola visita?`,
+   341→            a: `Claro que sí. Muchos clientes de ${comuna.nombre} combinan láminas de seguridad con polarizado, o autolavado premium con detailing interior. Al agendar por WhatsApp puedes indicar los servicios que necesitas y te confirmamos tiempo estimado y precio combinado con descuento por paquete.`,
+   342→          },
+   343→        ].map((faq) => (
+   344→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   345→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   346→              <span class="text-sm font-semibold text-white pr-4">{faq.q}</span>
+   347→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+   348→                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+   349→              </svg>
+   350→            </summary>
+   351→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   352→              {faq.a}
+   353→            </div>
+   354→          </details>
+   355→        ))}
+   356→      </div>
+   357→    </div>
+   358→  </section>
+   359→
+   360→  <!-- Ubicación -->
+   361→  <section class="py-16 lg:py-20 bg-neutral-950">
+   362→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   363→      <div class="neon-glow-card rounded-2xl p-8 lg:p-12">
+   364→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   365→          <div>
+   366→            <h2 class="text-2xl lg:text-3xl font-black text-white mb-4">
+   367→              Visítanos desde <span class="neon-text">{comuna.nombre}</span>
+   368→            </h2>
+   369→            <p class="text-neutral-400 mb-6 leading-relaxed">
+   370→              Nuestro centro se ubica en <strong class="text-white">Eduardo Matte 1998, Santiago</strong>, con fácil acceso desde cualquier punto de la Región Metropolitana.
+   371→              Si resides en {comuna.nombre}, llegar a Optimus Cars SPA es rápido y directo. Agenda por WhatsApp y te indicamos la mejor ruta.
+   372→            </p>
+   373→            <div class="flex items-center gap-3 text-sm text-neutral-500 mb-4">
+   374→              <svg class="w-5 h-5 text-neon/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+   375→              <span>Eduardo Matte 1998, Santiago - Región Metropolitana, Chile</span>
+   376→            </div>
+   377→            <div class="flex items-center gap-3 text-sm text-neutral-500 mb-6">
+   378→              <svg class="w-5 h-5 text-neon/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+   379→              <span>+56 9 4539 8710</span>
+   380→            </div>
+   381→            <a
+   382→              href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710'}?text=${encodeURIComponent(`Hola! Soy de ${comuna.nombre} y quiero agendar una hora.`)}`}
+   383→              target="_blank"
+   384→              rel="noopener noreferrer"
+   385→              class="btn-neon text-sm inline-flex"
+   386→            >
+   387→              Agendar desde {comuna.nombre}
+   388→            </a>
+   389→          </div>
+   390→          <button onclick="document.getElementById('map-modal').classList.remove('hidden');document.getElementById('map-modal').classList.add('flex');document.body.style.overflow='hidden';" class="aspect-video rounded-xl bg-neutral-900 flex items-center justify-center border border-neutral-800 hover:border-neon/30 transition-colors cursor-pointer group">
+   391→            <div class="text-center">
+   392→              <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-neon/10 flex items-center justify-center group-hover:bg-neon/20 transition-colors">
+   393→                <svg class="w-8 h-8 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+   394→              </div>
+   395→              <p class="text-sm font-bold text-white mb-1">Ver Mapa de Cobertura</p>
+   396→              <p class="text-xs text-neutral-500">52 comunas de la RM</p>
+   397→            </div>
+   398→          </button>
+   399→        </div>
+   400→      </div>
+   401→    </div>
+   402→  </section>
+   403→
+   404→  <WhatsAppCTA />
+   405→</BaseLayout>
+   406→
+   407→<!-- Modal de Mapa Interactivo -->
+   408→<div id="map-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-2 sm:p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   409→  <div class="relative w-full max-w-5xl max-h-[95vh] flex flex-col">
+   410→    <!-- Header del modal -->
+   411→    <div class="flex items-center justify-between p-4 border-b border-neutral-800">
+   412→      <div>
+   413→        <h3 class="text-lg font-bold text-white">Cobertura en la Región Metropolitana</h3>
+   414→        <p class="text-xs text-neutral-400">Optimus Cars SPA - Eduardo Matte 1998, Santiago</p>
+   415→      </div>
+   416→      <button id="map-modal-close" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   417→        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   418→      </button>
+   419→    </div>
+   420→    <!-- Mapa -->
+   421→    <div class="flex-1 min-h-0">
+   422→      <iframe id="map-iframe" class="w-full h-full min-h-[400px] sm:min-h-[500px] lg:min-h-[600px] rounded-b-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+   423→    </div>
+   424→    <!-- Lista de comunas -->
+   425→    <div class="max-h-[150px] overflow-y-auto p-4 border-t border-neutral-800 bg-black/50">
+   426→      <p class="text-[10px] font-semibold tracking-wider uppercase text-neutral-500 mb-2">Selecciona una comuna</p>
+   427→      <div id="map-comuna-list" class="flex flex-wrap gap-2"></div>
+   428→    </div>
+   429→  </div>
+   430→</div>
+   431→
+   432→<script define:vars={{ allComunasJson, currentComunaJson, shopLocation }} is:inline>
+   433→(function() {
+   434→  var comunas = JSON.parse(allComunasJson);
+   435→  var current = JSON.parse(currentComunaJson);
+   436→  var shop = shopLocation;
+   437→
+   438→  var modal = document.getElementById('map-modal');
+   439→  var closeBtn = document.getElementById('map-modal-close');
+   440→  var iframe = document.getElementById('map-iframe');
+   441→  var list = document.getElementById('map-comuna-list');
+   442→
+   443→  function buildMapUrl(lat, lng) {
+   444→    return 'https://www.openstreetmap.org/export/embed.html?bbox=' +
+   445→      (lng - 0.15) + '%2C' + (lat - 0.12) + '%2C' +
+   446→      (lng + 0.15) + '%2C' + (lat + 0.12) +
+   447→      '&layer=mapnik&marker=' + lat + '%2C' + lng;
+   448→  }
+   449→
+   450→  function openMap(comuna) {
+   451→    var lat = comuna ? comuna.lat : shop.lat;
+   452→    var lng = comuna ? comuna.lng : shop.lng;
+   453→    iframe.src = buildMapUrl(lat, lng);
+   454→
+   455→    // Highlight active
+   456→    if (list) {
+   457→      var links = list.querySelectorAll('a');
+   458→      links.forEach(function(l) {
+   459→        l.classList.remove('border-neon/50', 'text-neon', 'bg-neon/10');
+   460→        l.classList.add('border-neutral-800', 'text-neutral-400');
+   461→      });
+   462→      if (comuna) {
+   463→        var active = list.querySelector('[data-slug="' + comuna.slug + '"]');
+   464→        if (active) {
+   465→          active.classList.add('border-neon/50', 'text-neon', 'bg-neon/10');
+   466→          active.classList.remove('border-neutral-800', 'text-neutral-400');
+   467→        }
+   468→      }
+   469→    }
+   470→  }
+   471→
+   472→  function closeModal() {
+   473→    modal.classList.add('hidden');
+   474→    modal.classList.remove('flex');
+   475→    document.body.style.overflow = '';
+   476→    iframe.src = '';
+   477→  }
+   478→
+   479→  closeBtn.addEventListener('click', closeModal);
+   480→  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+   481→  document.addEventListener('keydown', function(e) {
+   482→    if (modal.classList.contains('hidden')) return;
+   483→    if (e.key === 'Escape') closeModal();
+   484→  });
+   485→
+   486→  // Build comuna list
+   487→  if (list) {
+   488→    // Shop marker button
+   489→    var shopBtn = document.createElement('a');
+   490→    shopBtn.href = '#';
+   491→    shopBtn.textContent = '🟢 Taller (Eduardo Matte)';
+   492→    shopBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border rounded-lg transition-all duration-200 cursor-pointer border-neon/50 text-neon bg-neon/10';
+   493→    shopBtn.addEventListener('click', function(e) { e.preventDefault(); openMap(null); });
+   494→    list.appendChild(shopBtn);
+   495→
+   496→    comunas.forEach(function(c) {
+   497→      var a = document.createElement('a');
+   498→      a.href = '/comunas/' + c.slug;
+   499→      a.setAttribute('data-slug', c.slug);
+   500→      a.textContent = c.nombre;
+   501→      var isActive = c.slug === current.slug;
+   502→      a.className = 'inline-flex items-center px-3 py-1.5 text-xs font-medium border rounded-lg transition-all duration-200 cursor-pointer ' +
+   503→        (isActive
+   504→          ? 'border-neon/50 text-neon bg-neon/10'
+   505→          : 'border-neutral-800 text-neutral-400 hover:border-neon/30 hover:text-neon hover:bg-neon/5');
+   506→      a.addEventListener('click', function(e) {
+   507→        e.preventDefault();
+   508→        openMap(c);
+   509→      });
+   510→      a.addEventListener('dblclick', function() {
+   511→        window.location.href = '/comunas/' + c.slug;
+   512→      });
+   513→      list.appendChild(a);
+   514→    });
+   515→  }
+   516→
+   517→  // Open with current comuna when modal opens
+   518→  var observer = new MutationObserver(function() {
+   519→    if (!modal.classList.contains('hidden')) {
+   520→      openMap(current);
+   521→    }
+   522→  });
+   523→  observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+   524→})();
+   525→</script>
