@@ -217,11 +217,11 @@ export const servicios: Servicio[] = [
   {
     slug: "laminas-de-seguridad",
     nombre: "Láminas de Seguridad",
-    tagline: "Láminas de Seguridad - Polarizado y Autolavado Premium",
-    h1: "Láminas de Seguridad Certificadas para Autos en Santiago | Optimus Cars SPA",
-    metaTitle: "Láminas de Seguridad Certificadas para Autos en Santiago | Optimus Cars SPA",
+    tagline: "Láminas de Seguridad Certificadas en Santiago",
+    h1: "Instalación de Láminas de Seguridad Certificadas",
+    metaTitle: "Láminas de Seguridad Certificadas en Santiago | Optimus Cars",
     metaDescription:
-      "Láminas de Seguridad Certificadas para Autos en Santiago. Instalación de láminas de seguridad de alto micraje para protección contra impactos y robos, con filtrado UV. Servicio certificado con hasta 10 años de garantía conforme a las normativas vigentes en Optimus Cars SPA, Eduardo Matte 1998.",
+      "Protege tu vehículo con láminas de seguridad certificadas con hasta 10 años de garantía. Instalación profesional Solar Gard – Saint Gobain, aprobada por PRT. ¡Cotiza por WhatsApp!",
     paragraphs: [
       "En Optimus Cars SPA, elevamos la protección de tu vehículo al máximo nivel. Nuestra serie premium de láminas de seguridad para vidrios está desarrollada con tecnología de punta de Solar Gard – Saint Gobain. Estas láminas están compuestas por hasta 11 capas de poliéster translúcido de alta resistencia y adhesivos de última generación, diseñados especialmente para absorber impactos extremos e intentos de vandalismo, evitando por completo que los fragmentos de vidrio se desprendan hacia el interior del habitáculo.",
       "Nuestra tecnología ofrece una resistencia al rasgado brutal que va desde los 22 kg/cm hasta los 300 kg/cm. Además de la protección física, nuestras láminas aportan seguridad activa e inteligente: cuentan con un poderoso filtro del 99% contra rayos UV (A & B) y un factor de protección solar superior a +285, protegiendo tu piel y evitando el desgaste del tapiz de tu auto.",
