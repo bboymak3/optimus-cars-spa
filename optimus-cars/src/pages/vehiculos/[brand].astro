@@ -65,66 +65,78 @@ const marcaSchema = {
 const otherMarcas = marcas.filter(m => m.slug !== marca.slug).slice(0, 10);
 const whatsappNumber = '56945398710';
 
-// All services offered
+// All services offered — cada uno con link a su página de servicio
 const servicios = [
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`,
     title: 'Láminas de Seguridad',
+    href: '/laminas-de-seguridad',
     description: `Protección anti-impacto y anti-vandalismo para tu ${marca.nombre}. Láminas de seguridad de alta resistencia que mantienen los fragmentos de vidrio adheridos en caso de rotura. Certificación PRT, resistencia al rasgado superior a 300 kg/cm y garantía de 10 años por escrito. Ideal para proteger a los ocupantes y desalentar robos en tu ${marca.nombre}.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`,
     title: 'Polarizado Certificado',
+    href: '/polarizado',
     description: `Instalación profesional de polarizado adaptado a las curvas de los vidrios de tu ${marca.nombre}. Rechazo de calor superior al 60%, bloqueo de rayos UV del 99%, reducción de deslumbramiento y mayor privacidad para los ocupantes. Trabajamos con láminas de primera calidad con 10 años de garantía contra ampollas y decoloración.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25"/></svg>`,
     title: 'Detailing Completo',
+    href: '/detailing',
     description: `Corrección de pintura profesional específica para la cabina de tu ${marca.nombre}. Eliminamos marcas de remolino, rayaduras superficiales, hologramas y imperfecciones utilizando abrasivos de última generación. Respetamos el espesor de pintura original de fábrica y devolvemos el brillo de showroom que tu ${marca.nombre} merece.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>`,
     title: 'Ceramic Coating',
+    href: '/sellado-ceramico',
     description: `Recubrimiento cerámico nanotecnológico para ${marca.nombre} que crea una barrera de protección semi-permanente sobre la pintura. Repela agua, polvo, contaminantes y rayos UV. Mantiene el brillo y la profundidad de color de tu ${marca.nombre} por años, reduciendo la necesidad de pulidos frecuentes y facilitando el lavado.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 01-1.125-1.125v-3.75zM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-8.25zM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-2.25z"/></svg>`,
     title: 'Pulido y Sellado Cerámico',
+    href: '/pulido-de-autos',
     description: `Pulido profesional de la carrocería de tu ${marca.nombre} con corrección de rayaduras, marcas de remolino y hologramas. Completamos el servicio con sellado cerámico de cuarzo que protege la pintura contra rayos UV, lluvia ácida y contaminantes ambientales. El resultado es un brillo espejo que dura meses.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>`,
     title: 'Autolavado Premium',
+    href: '/autolavado',
     description: `Lavado profesional a mano para tu ${marca.nombre} con shampoo neutro de pH balanceado, aspirado profundo del habitáculo y maletera, limpieza de llantas, acondicionamiento de plásticos interiores y exteriores, limpieza de tablero y vidrios. Incluye secado con microfibra premium para evitar rayaduras.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>`,
     title: 'Wrapping y Vinilos',
+    href: '/wrapping',
     description: `Cambio de color total o parcial con vinilos de primera calidad para tu ${marca.nombre}. Disponemos en más de 200 colores y acabados: mate, satinado, brillante, fibra de carbono, cepillado metalizado y más. El wrapping protege la pintura original y es 100% reversible. Instalación profesional con garantía.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>`,
     title: 'Pintura de Llantas y Calipers',
+    href: '/pintura-de-llantas',
     description: `Personalización de llantas y calipers de freno para tu ${marca.nombre}. Pintura de alta temperatura resistente al calor de frenado, disponible en todos los colores. Restauramos llantas dañadas, aplicamos pintura cerámica y protegemos con sellador duradero. Transforma la apariencia de tu ${marca.nombre} sin cambiar las llantas.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3.75 4.97v14.06"/></svg>`,
     title: 'Pintura de Piezas Automotrices',
+    href: '/carroceria',
     description: `Retoque y repintado de piezas como espejos, manijas, molduras, parachoques y guardafangos de tu ${marca.nombre}. Emparejamos el código de color exacto de fábrica usando sistema de espectrofotometría. Acabado impecable con pintura base/clearcoat de alta durabilidad que integra las piezas como nuevas.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5a1.5 1.5 0 001.5-1.5V4.5a1.5 1.5 0 00-1.5-1.5H3.75a1.5 1.5 0 00-1.5 1.5v15a1.5 1.5 0 001.5 1.5z"/></svg>`,
     title: 'Pulido de Focos y Ópticas',
+    href: '/pulido-de-focos',
     description: `Restauración completa de faros delanteros y traseros de tu ${marca.nombre}. Eliminamos el amarillamiento y la opacidad causada por los rayos UV, devolviendo la transparencia y luminosidad original. Mejoramos la seguridad nocturna y el aspecto estético del frontal de tu ${marca.nombre} con protección UV de larga duración.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
     title: 'Tratamiento Interior Premium',
+    href: '/estetica-interior',
     description: `Limpieza profunda y protección de los materiales interiores de tu ${marca.nombre}. Tratamiento específico para tapicería de tela, cuero, alcántara o vinilo según el equipamiento de fábrica. Incluye hidratación de cuero, limpieza de alfombras, acondicionamiento de tablero y desinfección del habitáculo con ozono.`,
   },
   {
     icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>`,
     title: 'Seguridad Vehicular',
+    href: '/laminas-de-seguridad',
     description: `Sistemas de seguridad para tu ${marca.nombre}: alarmas con bloqueo de motor GPS, inmovilizadores, sensores de retroceso y dashcams (cámaras de tablero). La combinación recomendada es alarma + GPS + inmovilizador + láminas de seguridad para crear múltiples capas de protección que disuaden y dificultan el robo de tu vehículo.`,
   },
 ];
@@ -269,20 +281,30 @@ const servicios = [
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {servicios.map((servicio) => (
           <article class="neon-glow-card rounded-2xl p-6 group hover:border-neon/20 transition-all duration-300">
-            <div class="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center text-neon mb-4 group-hover:bg-neon/20 transition-colors">
-              <Fragment set:html={servicio.icon} />
-            </div>
-            <h3 class="text-lg font-bold text-white mb-3">{servicio.title}</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed">{servicio.description}</p>
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} y quiero información sobre ${servicio.title}.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-neon hover:underline"
-            >
-              Cotizar {servicio.title.toLowerCase()}
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            <a href={servicio.href} class="block">
+              <div class="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center text-neon mb-4 group-hover:bg-neon/20 transition-colors">
+                <Fragment set:html={servicio.icon} />
+              </div>
+              <h3 class="text-lg font-bold text-white mb-3 group-hover:text-neon transition-colors">{servicio.title}</h3>
             </a>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-4">{servicio.description}</p>
+            <div class="flex items-center gap-4">
+              <a
+                href={servicio.href}
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-neon hover:underline"
+              >
+                Ver {servicio.title}
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Tengo un ${marca.nombre} y quiero información sobre ${servicio.title}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-white transition-colors"
+              >
+                Cotizar por WhatsApp
+              </a>
+            </div>
           </article>
         ))}
       </div>

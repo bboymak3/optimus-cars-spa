@@ -154,6 +154,45 @@ const whatsappNumber = '56945398710';
     </div>
   </section>
 
+  <!-- Servicios Disponibles - Internal Linking -->
+  <section class="py-16 lg:py-20 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Nuestros Servicios</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          Servicios de <span class="neon-text">Estética Automotriz</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto">
+          Selecciona un servicio para ver detalles completos, precios, galería de trabajos y agendar tu cita.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+        {[
+          { nombre: 'Láminas de Seguridad', href: '/laminas-de-seguridad' },
+          { nombre: 'Polarizado Certificado', href: '/polarizado' },
+          { nombre: 'Detailing Completo', href: '/detailing' },
+          { nombre: 'Autolavado Premium', href: '/autolavado' },
+          { nombre: 'Pulido de Autos', href: '/pulido-de-autos' },
+          { nombre: 'Sellado Cerámico', href: '/sellado-ceramico' },
+          { nombre: 'Wrapping y Vinilos', href: '/wrapping' },
+          { nombre: 'Pintura de Llantas', href: '/pintura-de-llantas' },
+          { nombre: 'Carrocería', href: '/carroceria' },
+          { nombre: 'Pulido de Focos', href: '/pulido-de-focos' },
+          { nombre: 'Limpieza de Tapiz', href: '/limpieza-de-tapiz' },
+          { nombre: 'Estética Interior', href: '/estetica-interior' },
+          { nombre: 'Aire Acondicionado', href: '/aire-acondicionado' },
+          { nombre: 'Mecánica Ligera', href: '/mecanica-ligera' },
+          { nombre: 'Paneles LED', href: '/paneles-led' },
+        ].map((s) => (
+          <a href={s.href} class="neon-glow-card rounded-xl p-4 text-center group hover:border-neon/30 transition-all duration-200">
+            <span class="text-xs font-bold text-neutral-300 group-hover:text-neon transition-colors leading-tight block">{s.nombre}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- CTA Section -->
   <section class="py-16 lg:py-20 bg-black carbon-texture">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
