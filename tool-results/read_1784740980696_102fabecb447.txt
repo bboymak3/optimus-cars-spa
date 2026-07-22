@@ -1,0 +1,297 @@
+   700→   700→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   701→   701→          </summary>
+   702→   702→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   703→   703→            <p>Sí, nuestras láminas de seguridad cuentan con una de las mejores garantías del mercado. Ofrecemos <strong class="text-neutral-200">hasta 10 años de garantía</strong> en nuestras láminas de seguridad de alto micraje, lo que respalda la calidad del producto y la experticia de nuestra instalación profesional.</p>
+   704→   704→            <p>La garantía cubre específicamente <strong class="text-neutral-200">defectos de fabricación</strong> como burbujas, decoloración prematura, desprendimiento del film y alteraciones en la adhesión del material al vidrio. Estos son problemas que pueden presentarse con láminas de baja calidad o instalaciones deficientes, pero con nuestro producto premium y equipo certificado, las probabilidades son mínimas.</p>
+   705→   705→            <p>Es importante tener en cuenta que la garantía <strong class="text-neutral-200">no cubre daños causados por impactos fuertes</strong> tales como golpes directos con objetos contundentes, accidentes de tránsito o actos vandálicos que superen la capacidad de retención de la lámina. La función de la lámina de seguridad es retardar el ingreso y contener los cristales en caso de rotura, protegiendo a los ocupantes del vehículo.</p>
+   706→   706→            <p>Nuestras láminas cumplen con las normativas chilenas vigentes para polarizado vehicular, lo que significa que el nivel de oscurecimiento se encuentra dentro de los porcentajes legales permitidos. Esto te evita problemas con controles de Carabineros y garantiza que tu vehículo cumple con la regulación de tránsito.</p>
+   707→   707→            <p>Trabajamos con láminas de marcas reconocidas a nivel mundial que cuentan con certificaciones internacionales de calidad, resistencia al impacto y filtrado UV. Al instalar nuestras láminas, no solo proteges el interior de tu vehículo de los rayos ultravioleta (protegiendo tapicería, tablero y piel de los asientos), sino que también reduces la temperatura interior y aumentas la privacidad de los ocupantes.</p>
+   708→   708→            <p>Al momento de la instalación te entregamos un <strong class="text-neutral-200">certificado de garantía</strong> físico con la fecha de instalación, el tipo de lámina utilizada y el plazo de cobertura. Este documento es tu respaldo oficial ante cualquier eventualidad y debes conservarlo junto con la documentación de tu vehículo.</p>
+   709→   709→          </div>
+   710→   710→        </details>
+   711→   711→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   712→   712→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   713→   713→            <span class="text-sm font-semibold text-white pr-4">¿Atienden mi comuna y cómo funciona el servicio de recogida o entrega?</span>
+   714→   714→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   715→   715→          </summary>
+   716→   716→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   717→   717→            <p>En Optimus Cars SPA <strong class="text-neutral-200">recibimos vehículos de las 52 comunas de la Región Metropolitana</strong>. Nuestro taller está ubicado en una ubicación céntrica de Santiago, en Eduardo Matte 1998, lo que facilita el acceso desde cualquier punto de la capital ya sea en vehículo propio, en transporte público (metro y buses) o a través de aplicaciones de movilidad.</p>
+   718→   718→            <p>Para los servicios de <strong class="text-neutral-200">autolavado, detailing, pulido, polarizado, láminas de seguridad, wrapping y pintura de piezas</strong>, el vehículo debe ser traído a nuestro taller. No ofrecemos servicio a domicilio para estos trabajos, ya que requieren de equipos especializados, productos profesionales y condiciones controladas de temperatura e iluminación que solo podemos garantizar en nuestras instalaciones.</p>
+   719→   719→            <p>El proceso es muy sencillo: agendamos tu cita por WhatsApp, llegas con tu vehículo al horario acordado, lo dejas en nuestro taller y te coordinamos para que lo retires una vez que el servicio esté terminado. Si el servicio toma varias horas o más de un día, te iremos informando del avance por WhatsApp para que estés siempre al tanto.</p>
+   720→   720→            <p>Para clientes de comunas lejanas como <strong class="text-neutral-200">Puente Alto, San Bernardo, Maipú, Quilicura o Colina</strong>, recomendamos coordinar el traslado del vehículo en la mañana y retirarlo al finalizar el día, o dejarlo un día completo para servicios extensos como wrapping o sellado cerámico completo. Nuestro horario extendido de lunes a viernes hasta las 19:00 horas facilita el retiro para quienes trabajan.</p>
+   721→   721→            <p>Si necesitas que alguien más traiga o retire tu vehículo, no hay problema. Solo necesitamos que nos confirmen por WhatsApp el nombre de la persona autorizada. De igual forma, si vienes en aplicación de transporte (Uber, Cabify, DiDi), puedes pedir que te dejen directamente en nuestro taller y coordinamos tu regreso de la misma manera.</p>
+   722→   722→            <p>Para cada comuna de la Región Metropolitana tenemos una página dedicada en nuestro sitio web con información específica sobre los servicios disponibles, rutas de acceso sugeridas y datos de contacto personalizados. Puedes buscar tu comuna en la sección de cobertura disponible en el menú de navegación de esta página.</p>
+   723→   723→          </div>
+   724→   724→        </details>
+   725→   725→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   726→   726→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   727→   727→            <span class="text-sm font-semibold text-white pr-4">¿Qué diferencia hay entre pulido, sellado cerámico y cuándo conviene cada uno?</span>
+   728→   728→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   729→   729→          </summary>
+   730→   730→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   731→   731→            <p>Es una consulta muy frecuente y es importante entender las diferencias para elegir el servicio adecuado para tu vehículo. El <strong class="text-neutral-200">pulido</strong> es un proceso de corrección de la pintura que consiste en eliminar imperfecciones superficiales como micro-rayas (swirls), marcas de lavado incorrecto, rayones leves y opacidad causada por la exposición solar.</p>
+   732→   732→            <p>El pulido se realiza con máquinas pulidoras profesionales y compuestos abrasivos de diferentes grados, desde cortes más agresivos para rayones profundos hasta pulidos de acabado fino para un brillo espejo. El resultado es una pintura libre de defectos visibles, restaurando el color y la profundidad originales de la fábrica. Es el servicio ideal si tu pintura se ve opaca, rayada o sin vida.</p>
+   733→   733→            <p>El <strong class="text-neutral-200">sellado cerámico</strong>, por su parte, no corrige imperfecciones sino que crea una capa protectora transparente sobre la pintura. Está compuesto por nanopartículas de dióxido de silicio (SiO2) que se adhieren químicamente a la superficie, formando un escudo hidrofóbico y oleofóbico extremadamente duradero. Esto significa que el agua y la suciedad resbalan fácilmente, facilitando el lavado y protegiendo contra rayos UV, contaminación ambiental y ácidos.</p>
+   734→   734→            <p>Lo ideal es combinar ambos servicios: <strong class="text-neutral-200">primero un pulido para corregir la pintura</strong> y dejarla perfecta, y luego <strong class="text-neutral-200">aplicar el sellado cerámico</strong> sobre esa superficie corregida para protegerla y mantener el brillo por mucho más tiempo. En Optimus Cars SPA ofrecemos paquetes combinados de pulido + cerámico con un precio especial.</p>
+   735→   735→            <p>El sellado cerámico tiene una duración de entre 6 meses y 2 años, dependiendo del tipo de cerámica aplicada (cuarzo, nano-cerámica o cerámica de alto rendimiento) y del mantenimiento que se le dé al vehículo. Nosotros recomendamos reaplicaciones anuales para mantener la máxima protección.</p>
+   736→   736→            <p>Si tu vehículo es nuevo o tiene la pintura en excelente estado, puedes aplicar directamente el sellado cerámico sin necesidad de pulido previo. En cambio, si la pintura presenta rayones, marcas o desgaste visible, te recomendamos el pulido primero para obtener el mejor resultado posible. Contáctanos por WhatsApp con fotos de tu vehículo y te asesoramos sin compromiso sobre qué servicio es el más indicado.</p>
+   737→   737→          </div>
+   738→   738→        </details>
+   739→   739→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   740→   740→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   741→   741→            <span class="text-sm font-semibold text-white pr-4">¿Qué es el wrapping y cuánto dura? ¿Daña la pintura original?</span>
+   742→   742→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   743→   743→          </summary>
+   744→   744→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   745→   745→            <p>El <strong class="text-neutral-200">wrapping</strong> es la técnica de recubrir total o parcialmente la carrocería de un vehículo con láminas de vinilo de alta calidad. Permite cambiar completamente el color del auto, proteger la pintura original o crear diseños personalizados sin necesidad de repintar, lo que es mucho más económico y reversible que una pintura completa.</p>
+   746→   746→            <p>En Optimus Cars SPA trabajamos con vinilos de marcas premium como 3M, Avery Dennison y Oracal, que ofrecen acabados en mate, satinado, brillante, fibra de carbono, texturizados y efectos especiales. La duración del wrapping depende del tipo de vinilo y el cuidado, pero en general puede durar entre <strong class="text-neutral-200">3 y 7 años</strong> sin decolorarse ni perder adherencia.</p>
+   747→   747→            <p>Respecto a si daña la pintura original, la respuesta es <strong class="text-neutral-200">no, si se realiza correctamente</strong>. El vinilo actúa como una capa protectora que resiste rayones menores, piedras, radiación UV y contaminación ambiental. Cuando se retira el wrapping, la pintura original se encuentra en el mismo estado que el día en que se instaló, siempre y cuando la pintura base esté en buen condición al momento de la aplicación.</p>
+   748→   748→            <p>Es importante destacar que si la pintura original ya tiene daños previos como chipping, pintura reseca, retoques mal hechos o láminas de pintura que se están descascarando, al retirar el vinilo estos problemas podrían hacerse más evidentes. Por eso, en Optimus Cars evaluamos el estado de la pintura antes de instalar el wrapping y te informamos de cualquier condición que debas considerar.</p>
+   749→   749→            <p>El proceso de instalación incluye una limpieza profunda de la superficie, desengrase, preparación de los bordes y aplicación del vinilo con técnicas de estiramiento térmico y encapsulado para un acabado invisible. Un wrapping completo de un sedan toma aproximadamente 2 a 3 días, mientras que un SUV puede requerir 3 a 4 días.</p>
+   750→   750→            <p>Además del wrapping completo, ofrecemos opciones de <strong class="text-neutral-200">wrapping parcial</strong> para zonas específicas como el techo, capó, espejos, aletas o la parte inferior del parachoques. Estos permiten personalizar tu vehículo con un toque distinto a un costo menor y con una instalación más rápida.</p>
+   751→   751→          </div>
+   752→   752→        </details>
+   753→   753→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   754→   754→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   755→   755→            <span class="text-sm font-semibold text-white pr-4">¿Qué incluye el lavado premium a mano y por qué es mejor que un lavado automático?</span>
+   756→   756→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   757→   757→          </summary>
+   758→   758→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   759→   759→            <p>Nuestro <strong class="text-neutral-200">lavado premium a mano</strong> es un servicio integral que va mucho más allá de un simple lavado de autos. A diferencia de los lavados automáticos que usan cepillos giratorios abrasivos y detergentes genéricos, nuestro proceso es 100% manual utilizando productos de grado profesional, microfibras de alta calidad y técnicas especializadas para cada superficie del vehículo.</p>
+   760→   760→            <p>El servicio incluye: lavado exterior con <strong class="text-neutral-200">shampoo pH neutro</strong> que limpia sin alterar la protección de la pintura ni los sellantes aplicados; limpieza detallada de llantas con cepillos específicos para cada perfil y productos desengrasantes; aspirado profundo de habitáculo y maletera con equipos de alta succión; limpieza de tablero, consola, puertas y paneles con productos antimicrobianos; y acondicionamiento de plásticos exteriores e interiores para devolverles el color y la flexibilidad original.</p>
+   761→   761→            <p>La diferencia principal con un lavado automático es el <strong class="text-neutral-200">cuidado y la atención al detalle</strong>. Los cepillos de los túneles de lavado causan micro-rayas (swirls) en la pintura que con el tiempo opacan el color y generan un aspecto desgastado. Además, los detergentes usados en los lavados automáticos suelen ser muy agresivos, retirando cualquier protección previa como cera o sellado cerámico que tengas aplicado.</p>
+   762→   762→            <p>En nuestro lavado premium, cada zona del vehículo se trata con el producto y la técnica adecuados: las llantas se cepillan individualmente por dentro y por fuera, los intersticios de las molduras se limpian con pinceles de cerdas suaves, los vidrios se limpian con limpiacristales profesionales que no dejan residuos, y los tapizados se tratan según su material (cuero, tela, alcántara) con productos específicos que nutren y protegen la fibra.</p>
+   763→   763→            <p>Para vehículos de alta gama como BMW, Mercedes-Benz, Porsche, Audi, Lexus, entre otros, este nivel de cuidado es especialmente importante. Un lavado inadecuado puede depreciar la apariencia y el valor del vehículo, mientras que un mantenimiento regular con lavado profesional preserva la pintura, los materiales interiores y el valor de reventa del auto a largo plazo.</p>
+   764→   764→          </div>
+   765→   765→        </details>
+   766→   766→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   767→   767→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   768→   768→            <span class="text-sm font-semibold text-white pr-4">¿Trabajan con todas las marcas de autos y modelos?</span>
+   769→   769→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   770→   770→          </summary>
+   771→   771→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   772→   772→            <p>Sí, en Optimus Cars SPA <strong class="text-neutral-200">trabajamos con todas las marcas y modelos de vehículos</strong> disponibles en el mercado chileno. Nuestro equipo tiene experiencia trabajando con marcas de lujo como BMW, Mercedes-Benz, Audi, Porsche, Lexus, Volvo, Jaguar, Land Rover y Tesla, así como con marcas populares como Toyota, Hyundai, Kia, Chevrolet, Nissan, Peugeot, Renault y muchas más.</p>
+   773→   773→            <p>Cada marca y modelo puede tener particularidades específicas en sus materiales, pinturas, sistemas electrónicos y componentes que requieren un conocimiento técnico especializado. Por ejemplo, los vehículos Tesla requieren precauciones adicionales con los sistemas eléctricos al realizar lavados, los BMW negros necesitan productos específicos para mantener el brillo profundo del pintura, y los vehículos con pintura cerámica de fábrica requieren técnicas de pulido diferentes a los de pintura metalizada convencional.</p>
+   774→   774→            <p>En nuestro sitio web tenemos <strong class="text-neutral-200">páginas dedicadas para 20 marcas principales</strong> donde puedes encontrar información específica sobre los servicios que ofrecemos para tu marca, fotos de trabajos realizados en vehículos similares al tuyo, y recomendaciones de mantenimiento personalizadas. Puedes acceder a estas páginas desde la sección de marcas disponible en el menú de navegación.</p>
+   775→   775→            <p>Para modelos específicos como SUVs, camionetas, vans, vehículos deportivos o autos compactos, ajustamos nuestra metodología de trabajo para adaptarnos a las dimensiones, formas y características de cada tipo de vehículo. Nuestro taller está equipado para manejar desde autos compactos hasta SUVs de gran tamaño sin inconvenientes.</p>
+   776→   776→            <p>Si tienes un vehículo importado, clásico o de una marca menos común, no dudes en consultarnos. Nuestro equipo tiene experiencia con una amplia variedad de vehículos y siempre investigamos las particularidades de cada modelo antes de realizar cualquier servicio para garantizar el mejor resultado posible.</p>
+   777→   777→            <p>Te invitamos a enviarnos fotos de tu vehículo por WhatsApp junto con el servicio que necesitas, y te entregaremos una cotización personalizada y precisa basada en las características específicas de tu auto.</p>
+   778→   778→          </div>
+   779→   779→        </details>
+   780→   780→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   781→   781→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   782→   782→            <span class="text-sm font-semibold text-white pr-4">¿Qué servicios de seguridad vehicular ofrecen y cuáles son los más recomendados?</span>
+   783→   783→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   784→   784→          </summary>
+   785→   785→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   786→   786→            <p>En Optimus Cars SPA ofrecemos una línea completa de servicios de seguridad vehicular para proteger tu inversión y la tranquilidad de tu familia. Contamos con instalación profesional de <strong class="text-neutral-200">alarmas premium con corte de corriente</strong>, que son el primer nivel de protección activa contra robos y cuentan con sensores de impacto, apertura de puertas, movimiento interior y sirena de alta potencia.</p>
+   787→   787→            <p>Uno de los servicios más demandados es la instalación de <strong class="text-neutral-200">sistemas GPS de rastreo en tiempo real</strong>. Estos dispositivos te permiten monitorear la ubicación de tu vehículo las 24 horas del día desde una aplicación en tu celular, configurar geocercas (alertas cuando el auto sale o entra de una zona definida), revisar el historial de recorridos, y recibir notificaciones inmediatas en caso de movimiento no autorizado o desconexión del sistema.</p>
+   788→   788→            <p>El <strong class="text-neutral-200">inmovilizador</strong> es otro sistema de seguridad altamente efectivo que impide el arranque del motor sin la autorización correspondiente. Funciona mediante un chip o tarjeta que debe estar presente para que el vehículo pueda encenderse, lo que dificulta significativamente el robo del auto incluso si el delincuente logra acceder al interior del habitáculo.</p>
+   789→   789→            <p>Complementariamente, instalamos <strong class="text-neutral-200">cámaras de tablero (dashcams)</strong> que graban en video lo que ocurre dentro y fuera del vehículo mientras circulas o cuando está estacionado. Estas cámaras son fundamentales como evidencia en caso de accidentes, robos o vandalismo, y algunos modelos incluyen modo de estacionamiento con detección de movimiento que activa la grabación automáticamente.</p>
+   790→   790→            <p>También ofrecemos <strong class="text-neutral-200">sensores de retroceso</strong> que emiten señales auditivas y visuales para facilitar el estacionamiento y evitar colisiones al retroceder, y <strong class="text-neutral-200">láminas de seguridad</strong> que protegen los vidrios contra impactos, roturas y robos, además de brindar protección UV y mayor privacidad para los ocupantes.</p>
+   791→   791→            <p>La combinación más recomendada por nuestro equipo es <strong class="text-neutral-200">alarma + GPS + inmovilizador + láminas de seguridad</strong>, ya que crea múltiples capas de protección que disuaden y dificultan el robo del vehículo. Contáctanos por WhatsApp y te asesoramos sobre la mejor combinación de seguridad para tu vehículo y presupuesto.</p>
+   792→   792→          </div>
+   793→   793→        </details>
+   794→   794→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   795→   795→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   796→   796→            <span class="text-sm font-semibold text-white pr-4">¿El pulido de focos realmente funciona y cuánto tiempo dura el resultado?</span>
+   797→   797→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   798→   798→          </summary>
+   799→   799→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   800→   800→            <p>Sí, el <strong class="text-neutral-200">pulido de focos y restauración óptica</strong> es uno de los servicios con mayor impacto visual y funcional que ofrecemos. Con el tiempo, los focos y ópticas de los vehículos se amarillean y se opacan debido a la exposición constante a los rayos UV del sol, la lluvia ácida, el smog y los cambios de temperatura. Esto no solo afecta la estética del auto, sino que <strong class="text-neutral-200">reduce significativamente la potencia lumínica</strong> de los faros, comprometiendo la seguridad al conducir de noche.</p>
+   801→   801→            <p>Nuestro proceso de restauración comienza con un diagnóstico del estado de los focos para determinar el nivel de opacidad. Luego aplicamos un desengrase profundo para eliminar residuos de cera, grasa y contaminantes superficiales. A continuación realizamos un lijado progresivo con abrasivos de grano decreciente (desde grano grueso hasta grano ultrafino) para retirar la capa de policarbonato degradado y dejar una superficie lisa y uniforme.</p>
+   802→   802→            <p>Después del lijado, aplicamos un <strong class="text-neutral-200">pulido de acabado fino</strong> que devuelve la transparencia original del policarbonato, eliminando las micro-rayas dejadas por el lijado. Finalmente, protegemos la superficie restaurada con una <strong class="text-neutral-200">capa de sellador UV transparente</strong> que actúa como escudo contra los rayos solares y retrasa significativamente el proceso de amarillamiento futuro.</p>
+   803→   803→            <p>El resultado es inmediato y dramático: los focos recuperan su claridad original, la potencia lumínica se incrementa notablemente (puedes notar la diferencia al conducir de noche), y el aspecto frontal del vehículo se renova por completo. Es un servicio especialmente recomendado para vehículos con más de 3 años de antigüedad que no han tenido mantenimiento de sus ópticas.</p>
+   804→   804→            <p>La duración del resultado depende de las condiciones de exposición del vehículo, pero en general el efecto dura entre <strong class="text-neutral-200">6 meses y 2 años</strong>. Los vehículos que permanecen más tiempo a la intemperie o estacionados al sol directo pueden requerir una reaplicación más temprana. Para maximizar la duración, recomendamos estacionar bajo techo cuando sea posible y aplicar un limpiador de focos con protección UV cada pocos meses.</p>
+   805→   805→            <p>Es importante destacar que el pulido de focos se puede realizar múltiples veces a lo largo de la vida útil del vehículo, ya que siempre estamos retirando una capa microscópica de material. Solo en casos extremadamente avanzados donde el policarbonato está muy delgado o presenta fisuras internas, podría ser necesario reemplazar el foco completo, pero esto es excepcional y lo evaluamos antes de comenzar el servicio.</p>
+   806→   806→          </div>
+   807→   807→        </details>
+   808→   808→      </div>
+   809→   809→    </div>
+   810→   810→  </section>
+   811→   811→
+   812→   812→  <!-- ===== Buscador inteligente de comunas + Mapa ===== -->
+   813→   813→  <ComunaSearch servicioNombre="Láminas de Seguridad - Polarizado y Autolavado Premium" />
+   814→   814→
+   815→   815→  <WhatsAppCTA />
+   816→   816→</BaseLayout>
+   817→   817→
+   818→   818→<script is:inline>
+   819→   819→(function() {
+   820→   820→  var fotos = [
+   821→   821→    '/imagen/laminas/optimuscars-laminas-seguridad-certificadas-santiago-chile.webp',
+   822→   822→    '/imagen/laminas/optimuscars-polarizado-vidrios-proteccion-uv-auto.webp',
+   823→   823→    '/imagen/laminas/optimuscars-instalacion-laminas-impactos-vehiculo.webp',
+   824→   824→    '/imagen/laminas/optimuscars-laminas-antivandalismo-alta-gama-santiago.webp',
+   825→   825→    '/imagen/laminas/optimuscars-polarizado-ceramic-coating-proteccion-solar.webp',
+   826→   826→    '/imagen/laminas/optimuscars-laminas-seguridad-garantia-diez-anos.webp',
+   827→   827→    '/imagen/laminas/optimuscars-laminas-transparentes-certificacion-prt.webp',
+   828→   828→    '/imagen/laminas/optimuscars-polarizado-autos-lujo-providencia-chile.webp',
+   829→   829→    '/imagen/laminas/optimuscars-instalacion-profesional-laminas-optimus.webp',
+   830→   830→    '/imagen/laminas/optimuscars-laminas-seguridad-resistencia-rasgado.webp',
+   831→   831→    '/imagen/laminas/optimuscars-proteccion-uv-filtro-solar-automotriz.webp',
+   832→   832→    '/imagen/laminas/optimuscars-polarizado-vidrios-privacidad-vehiculo.webp',
+   833→   833→    '/imagen/laminas/optimuscars-laminas-seguridad-antes-despues-auto.webp',
+   834→   834→    '/imagen/laminas/optimuscars-laminas-proteccion-total-habitaculo.webp'
+   835→   835→  ];
+   836→   836→
+   837→   837→  var grid = document.getElementById('trabajos-grid');
+   838→   838→  var gridExtra = document.getElementById('trabajos-grid-extra');
+   839→   839→  var moreDiv = document.getElementById('trabajos-more');
+   840→   840→  var verMasBtn = document.getElementById('trabajos-ver-mas');
+   841→   841→  var modal = document.getElementById('foto-modal');
+   842→   842→  var modalImg = document.getElementById('foto-modal-img');
+   843→   843→  var closeBtn = document.getElementById('foto-modal-close');
+   844→   844→  var prevBtn = document.getElementById('foto-modal-prev');
+   845→   845→  var nextBtn = document.getElementById('foto-modal-next');
+   846→   846→  var currentIdx = 0;
+   847→   847→
+   848→   848→  function createCard(src, idx) {
+   849→   849→    var div = document.createElement('div');
+   850→   850→    div.className = 'neon-glow-card rounded-xl overflow-hidden group cursor-pointer aspect-[4/3]';
+   851→   851→    div.innerHTML = '<img src="' + src + '" alt="Trabajo realizado en Optimus Cars SPA ' + (idx + 1) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />';
+   852→   852→    div.addEventListener('click', function() { openModal(idx); });
+   853→   853→    return div;
+   854→   854→  }
+   855→   855→
+   856→   856→  // First 4 visible
+   857→   857→  for (var i = 0; i < 4 && i < fotos.length; i++) {
+   858→   858→    grid.appendChild(createCard(fotos[i], i));
+   859→   859→  }
+   860→   860→
+   861→   861→  // Rest hidden
+   862→   862→  for (var j = 4; j < fotos.length; j++) {
+   863→   863→    gridExtra.appendChild(createCard(fotos[j], j));
+   864→   864→  }
+   865→   865→
+   866→   866→  if (fotos.length > 4) {
+   867→   867→    verMasBtn.addEventListener('click', function() {
+   868→   868→      var isHidden = moreDiv.classList.contains('hidden');
+   869→   869→      moreDiv.classList.toggle('hidden');
+   870→   870→      verMasBtn.innerHTML = isHidden
+   871→   871→        ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+   872→   872→        : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más fotos';
+   873→   873→    });
+   874→   874→  } else {
+   875→   875→    verMasBtn.style.display = 'none';
+   876→   876→  }
+   877→   877→
+   878→   878→  function openModal(idx) {
+   879→   879→    currentIdx = idx;
+   880→   880→    modalImg.src = fotos[idx];
+   881→   881→    modalImg.alt = 'Trabajo ' + (idx + 1) + ' - Optimus Cars SPA';
+   882→   882→    modal.classList.remove('hidden');
+   883→   883→    modal.classList.add('flex');
+   884→   884→    document.body.style.overflow = 'hidden';
+   885→   885→  }
+   886→   886→
+   887→   887→  function closeModal() {
+   888→   888→    modal.classList.add('hidden');
+   889→   889→    modal.classList.remove('flex');
+   890→   890→    document.body.style.overflow = '';
+   891→   891→  }
+   892→   892→
+   893→   893→  closeBtn.addEventListener('click', closeModal);
+   894→   894→  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+   895→   895→  document.addEventListener('keydown', function(e) {
+   896→   896→    if (modal.classList.contains('hidden')) return;
+   897→   897→    if (e.key === 'Escape') closeModal();
+   898→   898→    if (e.key === 'ArrowRight') nextBtn.click();
+   899→   899→    if (e.key === 'ArrowLeft') prevBtn.click();
+   900→   900→  });
+   901→   901→
+   902→   902→  prevBtn.addEventListener('click', function(e) {
+   903→   903→    e.stopPropagation();
+   904→   904→    currentIdx = (currentIdx - 1 + fotos.length) % fotos.length;
+   905→   905→    modalImg.src = fotos[currentIdx];
+   906→   906→  });
+   907→   907→
+   908→   908→  nextBtn.addEventListener('click', function(e) {
+   909→   909→    e.stopPropagation();
+   910→   910→    currentIdx = (currentIdx + 1) % fotos.length;
+   911→   911→    modalImg.src = fotos[currentIdx];
+   912→   912→  });
+   913→   913→})();
+   914→   914→</script>
+   915→   915→
+   916→   916→<script is:inline>
+   917→   917→(function() {
+   918→   918→  var vehiculos = [
+   919→   919→    { marca: 'Chevrolet', modelo: 'Sail', slug: 'chevrolet', cilindraje: '1.3L - 1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sail-detailing-profesional.webp' },
+   920→   920→    { marca: 'Chevrolet', modelo: 'Spark', slug: 'chevrolet', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-chevrolet-spark-laminas-seguridad-auto.webp' },
+   921→   921→    { marca: 'Chevrolet', modelo: 'Sonic', slug: 'chevrolet', cilindraje: '1.4L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sonic-polarizado-vidrios-uv.webp' },
+   922→   922→    { marca: 'Toyota', modelo: 'Yaris', slug: 'toyota', cilindraje: '1.3L - 1.5L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-toyota-yaris-detailing-santiago.webp' },
+   923→   923→    { marca: 'Toyota', modelo: 'Corolla', slug: 'toyota', cilindraje: '1.6L - 2.0L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-toyota-corolla-polarizado-proteccion.webp' },
+   924→   924→    { marca: 'Suzuki', modelo: 'Baleno', slug: 'suzuki', cilindraje: '1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+   925→   925→    { marca: 'Suzuki', modelo: 'Celerio', slug: 'suzuki', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-suzuki-celerio-autolavado-premium-optimus.webp' },
+   926→   926→    { marca: 'Suzuki', modelo: 'Swift', slug: 'suzuki', cilindraje: '1.2L - 1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+   927→   927→    { marca: 'Hyundai', modelo: 'Accent', slug: 'hyundai', cilindraje: '1.4L - 1.6L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-hyundai-accent-ceramic-coating-santiago.webp' },
+   928→   928→    { marca: 'Hyundai', modelo: 'Tucson', slug: 'hyundai', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-hyundai-tucson-laminas-proteccion-uv.webp' },
+   929→   929→    { marca: 'Hyundai', modelo: 'Grand i10', slug: 'hyundai', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-hyundai-grand-i10-pulido-brillo-auto.webp' },
+   930→   930→    { marca: 'Kia', modelo: 'Picanto', slug: 'kia', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-kia-morning-polarizado-certificado.webp' },
+   931→   931→    { marca: 'Kia', modelo: 'Rio', slug: 'kia', cilindraje: '1.2L - 1.4L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-kia-rio-wrapping-vinilo-santiago-chile.webp' },
+   932→   932→    { marca: 'Nissan', modelo: 'Versa', slug: 'nissan', cilindraje: '1.6L - 1.8L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-nissan-versa-autolavado-detallado.webp' },
+   933→   933→    { marca: 'Nissan', modelo: 'Kicks', slug: 'nissan', cilindraje: '1.5L - 1.6L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+   934→   934→    { marca: 'Mazda', modelo: '3', slug: 'mazda', cilindraje: '1.6L - 2.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+   935→   935→    { marca: 'Mazda', modelo: 'CX-5', slug: 'mazda', cilindraje: '2.0L - 2.5L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-mazda-cx5-laminas-seguridad-optimus.webp' },
+   936→   936→    { marca: 'Honda', modelo: 'City', slug: 'honda', cilindraje: '1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-honda-city-autolavado-premium-chile.webp' },
+   937→   937→    { marca: 'Honda', modelo: 'Civic', slug: 'honda', cilindraje: '1.6L - 2.0L', tipo: 'Sedan deportivo', imagen: '/imagen/vehiculos/optimuscars-honda-civic-laminas-seguridad-santiago.webp' },
+   938→   938→    { marca: 'Honda', modelo: 'CR-V', slug: 'honda', cilindraje: '2.0L - 2.4L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-honda-cr-v-polarizado-detailing-optimus.webp' },
+   939→   939→    { marca: 'Volkswagen', modelo: 'Gol', slug: 'volkswagen', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-volkswagen-gol-pulido-focos-restauracion.webp' },
+   940→   940→    { marca: 'Ford', modelo: 'EcoSport', slug: 'ford', cilindraje: '1.4L - 2.0L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+   941→   941→    { marca: 'Ford', modelo: 'Fiesta', slug: 'ford', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-ford-fiesta-laminas-polarizado-chile.webp' },
+   942→   942→    { marca: 'Peugeot', modelo: '208', slug: 'peugeot', cilindraje: '1.2L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-peugeot-208-ceramic-coating-proteccion.webp' },
+   943→   943→    { marca: 'Peugeot', modelo: '3008', slug: 'peugeot', cilindraje: '1.5L - 2.0L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-peugeot-3008-laminas-antivandalismo.webp' },
+   944→   944→    { marca: 'Renault', modelo: 'Duster', slug: 'renault', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-renault-duster-pintura-llantas-calipers.webp' },
+   945→   945→    { marca: 'Renault', modelo: 'Logan', slug: 'renault', cilindraje: '1.0L - 1.6L', tipo: 'Sedan compacto', imagen: '/imagen/vehiculos/optimuscars-renault-logan-detailing-interior-limpieza.webp' },
+   946→   946→    { marca: 'Subaru', modelo: 'Forester', slug: 'subaru', cilindraje: '2.0L - 2.5L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-subaru-forester-polarizado-proteccion.webp' },
+   947→   947→    { marca: 'Subaru', modelo: 'XV', slug: 'subaru', cilindraje: '1.6L - 2.0L', tipo: 'Crossover', imagen: '/imagen/vehiculos/optimuscars-subaru-xv-laminas-seguridad-santiago.webp' },
+   948→   948→    { marca: 'Fiat', modelo: 'Bravo TJet', slug: 'fiat', cilindraje: '1.4L', tipo: 'Hatchback turbo', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+   949→   949→    { marca: 'MG', modelo: '3', slug: 'mg', cilindraje: '1.5L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+   950→   950→    { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' }
+   951→   951→  ];
+   952→   952→
+   953→   953→  var grid = document.getElementById('index-vehicles-grid');
+   954→   954→  var gridExtra = document.getElementById('index-vehicles-extra');
+   955→   955→  var verMasBtn = document.getElementById('index-vermas-btn');
+   956→   956→  var INITIAL = 9;
+   957→   957→
+   958→   958→  function createCard(v) {
+   959→   959→    var a = document.createElement('a');
+   960→   960→    a.href = '/vehiculos/' + v.slug;
+   961→   961→    a.className = 'neon-glow-card rounded-2xl overflow-hidden group block';
+   962→   962→    a.innerHTML =
+   963→   963→      '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
+   964→   964→        '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + ' - Optimus Cars SPA Santiago" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
+   965→   965→        '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>' +
+   966→   966→        '<div class="absolute top-3 left-3"><span class="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">' + v.tipo + '</span></div>' +
+   967→   967→        '<div class="absolute bottom-0 left-0 right-0 p-4">' +
+   968→   968→          '<h3 class="text-base font-bold text-white"><span class="text-[#CCFF00]">' + v.marca + '</span> ' + v.modelo + '</h3>' +
+   969→   969→          '<div class="flex items-center gap-3 mt-1">' +
+   970→   970→            '<span class="inline-flex items-center gap-1 text-xs text-neutral-300"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' + v.cilindraje + '</span>' +
+   971→   971→          '</div>' +
+   972→   972→        '</div>' +
+   973→   973→      '</div>';
+   974→   974→    return a;
+   975→   975→  }
+   976→   976→
+   977→   977→  for (var i = 0; i < INITIAL && i < vehiculos.length; i++) {
+   978→   978→    grid.appendChild(createCard(vehiculos[i]));
+   979→   979→  }
+   980→   980→  for (var j = INITIAL; j < vehiculos.length; j++) {
+   981→   981→    gridExtra.appendChild(createCard(vehiculos[j]));
+   982→   982→  }
+   983→   983→
+   984→   984→  if (vehiculos.length <= INITIAL) {
+   985→   985→    verMasBtn.style.display = 'none';
+   986→   986→  }
+   987→   987→
+   988→   988→  verMasBtn.addEventListener('click', function() {
+   989→   989→    var isHidden = gridExtra.classList.contains('hidden');
+   990→   990→    gridExtra.classList.toggle('hidden');
+   991→   991→    verMasBtn.innerHTML = isHidden
+   992→   992→      ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+   993→   993→      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más vehículos';
+   994→   994→  });
+   995→   995→})();
+   996→   996→</script>
