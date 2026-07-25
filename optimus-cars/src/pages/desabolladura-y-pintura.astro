@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import { galeriaCategorias } from '../data/galeria';
+import { comunas } from '../data/comunas';
+import ComunaSearch from '../components/ComunaSearch.astro';
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const whatsappMsg = encodeURIComponent('Hola! Quiero información sobre desabolladura y pintura en Optimus Cars SPA.');
+const galCat = galeriaCategorias.find(c => c.slug === 'pintura');
+const imagenes = galCat ? galCat.imagenes : [];
+
+const beneficios = [
+  { title: 'Desabolladura sin pintura', desc: 'Eliminamos abolladuras preservando la pintura original de fábrica de tu vehículo, ahorrando tiempo y dinero.' },
+  { title: 'Desabolladura en frío', desc: 'Técnica especializada que moldea el metal sin afectar el recubrimiento original, ideal para granizo y golpes leves.' },
+  { title: 'Pintura computarizada', desc: 'Sistema de mezcla digital que garantiza coincidencia exacta del color con la pintura de fábrica.' },
+  { title: 'Retoques localizados', desc: 'Repintamos solo la zona afectada, minimizando costo y tiempo de entrega sin sacrificar calidad.' },
+  { title: 'Cuadratura de piezas', desc: 'Enderezado y alineación precisa de piezas exteriores afectadas por impactos o accidentes menores.' },
+  { title: 'A domicilio y express', desc: 'Servicio de desabolladura a domicilio en Santiago. Opción express para reparaciones rápidas el mismo día.' },
+];
+
+const faq = [
+  { q: '¿Qué tipo de abolladuras se pueden reparar sin pintura?', a: 'Las abolladuras menores donde la pintura no se ha roto ni agrietado son ideales para la técnica sin pintura. Esto incluye golpes de puertas de estacionamiento, daño por granizo leve y abolladuras por impacto de objetos pequeños. Evaluamos cada caso para determinar la técnica más eficiente de reparación, ya sea desabolladura en frío o tradicional.' },
+  { q: '¿Cuánto cuesta una desabolladura y pintura?', a: 'El precio de desabolladura y pintura varía según la extensión del daño, la técnica utilizada y el modelo del vehículo. Una desabolladura sin pintura es más económica que un repintado completo. Solicita tu cotización personalizada por WhatsApp y te entregamos un presupuesto sin compromiso. Trabajamos con todas las marcas: Chevrolet, Hyundai, Kia, Mazda, Toyota, Suzuki, Nissan, Volkswagen, Subaru, Peugeot, Ford y más.' },
+  { q: '¿Cuánto tarda una desabolladura?', a: 'Una desabolladura sin pintura puede completarse en 1 a 3 horas. Los retoques de pintura localizados requieren entre 1 y 2 días incluyendo tiempos de secado. Contamos con servicio de desabolladura express para casos que permiten reparación el mismo día. Reparaciones más complejas con cuadratura pueden tomar de 3 a 5 días.' },
+  { q: '¿Realizan desabolladura a domicilio?', a: 'Sí, ofrecemos servicio de desabolladura y pintura a domicilio en Santiago y comunas cercanas. Nuestro equipo se desplaza con las herramientas necesarias para realizar desabolladuras en frío y retoques de pintura directamente en tu ubicación. Coordinamos por WhatsApp para agendar la visita según tu disponibilidad.' },
+  { q: '¿La pintura de retoque se nota respecto al color original?', a: 'Gracias a nuestro sistema de mezcla computarizada de colores, la diferencia es prácticamente imperceptible. Realizamos un pulido de transición que difumina cualquier línea entre la zona repintada y la pintura original, logrando un resultado uniforme e impecable.' },
+  { q: '¿Trabajan con seguros para desabolladura y pintura?', a: 'Sí, podemos coordinar con tu compañía de seguros para gestionar las reparaciones de carrocería amparadas por tu póliza. Proporcionamos presupuestos detallados y documentación fotográfica para facilitar el proceso de autorización y cobro con tu aseguradora.' },
+  { q: '¿En qué comunas de Santiago realizan desabolladura?', a: 'Brindamos servicio de desabolladura y pintura en Providencia, San Bernardo, Puente Alto, San Miguel, Quilicura, Recoleta, Quinta Normal, Independencia, La Florida, Las Condes, Ñuñoa, Santiago Centro y toda la Región Metropolitana. También ofrecemos servicio a domicilio en estas zonas.' },
+];
+
+const keywords = [
+  'desabolladura', 'desabolladura y pintura', 'desabolladura a domicilio', 'desabolladura en frío',
+  'desabolladura y pintura precios', 'desabolladura y pintura automotriz', 'desabolladura express',
+  'pintura y desabolladura de autos', 'desabolladura de autos', 'desabolladura sin pintura',
+  'desabolladura y pintura providencia', 'desabolladura y pintura san bernardo',
+  'desabolladura y pintura puente alto', 'desabolladura y cuadratura',
+];
+---
+
+<BaseLayout
+  title="Desabolladura y Pintura de Autos en Santiago | Optimus Cars SPA"
+  description="Servicio profesional de desabolladura y pintura de autos en Santiago. Desabolladura sin pintura, en frío, a domicilio y express. Precios competitivos en Optimus Cars SPA, Eduardo Matte 1998. ¡Cotiza por WhatsApp!"
+  canonical="/desabolladura-y-pintura"
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+>
+  <!-- Hero con banner 4:3 -->
+  <section class="relative pt-28 pb-4 sm:pb-6 lg:pt-36 lg:pb-8 bg-black">
+    <div class="relative z-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <img
+        src="/imagen/banner/desabolladura.jpeg"
+        alt="Desabolladura y pintura de autos en Santiago - Optimus Cars SPA"
+        class="w-full aspect-[4/3] object-cover rounded-2xl"
+        loading="eager"
+        width="1920" height="1440"
+      />
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-400">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-600">/</li>
+          <li class="text-neon font-medium">Desabolladura y Pintura</li>
+        </ol>
+      </nav>
+      <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 backdrop-blur-sm mb-6">Desabolladura y pintura automotriz profesional</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight text-white mb-6">
+        <span class="neon-text">Desabolladura y Pintura de Autos</span> en Santiago
+      </h1>
+      <p class="text-lg text-neutral-200 max-w-2xl leading-relaxed mb-8">Servicio profesional de <strong class="text-white">desabolladura y pintura automotriz</strong> en Santiago. Desabolladura sin pintura, en frío, a domicilio y express. Preservamos la pintura de fábrica y devolvemos el aspecto impecable de tu vehículo en <strong class="text-white">Optimus Cars SPA</strong>, Eduardo Matte 1998.</p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex items-center justify-center">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Cotizar Desabolladura y Pintura
+        </a>
+        <a href="tel:945398710" class="btn-neon-outline text-sm inline-flex items-center justify-center">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Llamar Ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido SEO descriptivo -->
+  <section class="py-16 lg:py-24 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-neutral-300 text-base leading-relaxed mb-6">
+        El servicio de <strong class="text-white">desabolladura y pintura</strong> de Optimus Cars SPA es la solución integral para devolverle a tu vehículo su aspecto impecable de concesionario. Ubicados en Eduardo Matte 1998, Santiago, contamos con técnicos especializados en <strong class="text-white">desabolladura sin pintura</strong>, desabolladura en frío, cuadratura de piezas y retoques de pintura computarizada que garantizan resultados profesionales para todas las marcas: Chevrolet, Hyundai, Kia, Mazda, Toyota, Suzuki, Nissan, Volkswagen, Subaru, Peugeot y Ford.
+      </p>
+      <p class="text-neutral-300 text-base leading-relaxed mb-6">
+        La <strong class="text-white">desabolladura sin pintura</strong> es una de nuestras técnicas más valoradas. Permite eliminar abolladuras menores causadas por granizo, puertas de otros autos o impactos suaves sin necesidad de repintar la zona afectada. Mediante herramientas especializadas y técnicas de acceso trasero, nuestros técnicos moldean el metal de vuelta a su forma original preservando la pintura de fábrica. Ofrecemos <strong class="text-white">desabolladura a domicilio</strong> en Santiago y servicio de <strong class="text-white">desabolladura express</strong> para quienes necesitan su auto listo el mismo día.
+      </p>
+      <p class="text-neutral-300 text-base leading-relaxed mb-6">
+        Para daños más profundos que requieren repintura, utilizamos sistemas de pintura de última generación con mezcla computarizada de colores que garantizan una coincidencia perfecta con el tono original del vehículo. Nuestro servicio de <strong class="text-white">desabolladura y pintura automotriz</strong> abarca desde pequeños retoques localizados hasta repintado completo de piezas, siempre con acabados de calidad profesional. Brindamos atención en Providencia, San Bernardo, Puente Alto, San Miguel, Quilicura, Recoleta, Las Condes y toda la Región Metropolitana.
+      </p>
+      <p class="text-neutral-300 text-base leading-relaxed mb-6">
+        En Optimus Cars SPA entendemos que cada vehículo es diferente. Por eso evaluamos cada daño de carrocería de forma personalizada y proponemos la solución más eficiente en costo y tiempo. Ya sea que necesites una <strong class="text-white">desabolladura de autos</strong> por granizo, un retoque de pintura por roce de estacionamiento, o una reparación completa de <strong class="text-white">pintura y desabolladura de autos</strong> tras un accidente menor, nuestro equipo tiene la experiencia y el equipamiento para entregar un resultado impecable. Agenda tu evaluación por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30–19:00, sábados 9:30–16:00, domingos 10:00–16:00.
+      </p>
+    </div>
+  </section>
+
+  <!-- Galería de fotos -->
+  <section class="py-16 lg:py-24 bg-black carbon-texture" id="galeria">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Galería</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          Nuestros Trabajos de <span class="neon-text">Desabolladura y Pintura</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {imagenes.map((img) => (
+          <a href="/galeria#pintura" class="neon-glow-card rounded-xl overflow-hidden group">
+            <img src={img.src} alt={img.alt} class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Buscador por comuna -->
+  <section class="py-16 lg:py-24 bg-neutral-950" id="comunas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ComunaSearch comunas={comunas} servicioNombre="desabolladura y pintura" servicioSlug="desabolladura-y-pintura" />
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="py-16 lg:py-24 bg-black carbon-texture" id="beneficios">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">¿Por qué elegirnos?</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          Beneficios de Nuestra <span class="neon-text">Desabolladura y Pintura</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {beneficios.map((b) => (
+          <div class="neon-glow-card rounded-xl p-6 bg-neutral-900/50 border border-neutral-800/50 hover:border-neon/30 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-neon/10 flex items-center justify-center mb-4">
+              <span class="text-neon text-xl">✅</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">{b.title}</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 lg:py-24 bg-neutral-950" id="faq">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Preguntas Frecuentes</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          FAQ sobre <span class="neon-text">Desabolladura y Pintura</span>
+        </h2>
+      </div>
+      <div class="space-y-3">
+        {faq.map((item, i) => (
+          <details class="neon-glow-card rounded-xl overflow-hidden group" open={i === 0}>
+            <summary class="flex items-center justify-between p-5 cursor-pointer text-white font-medium hover:text-neon transition-colors">
+              <span>{item.q}</span>
+              <svg class="w-5 h-5 shrink-0 text-neutral-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-neutral-400 text-sm leading-relaxed">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Keywords -->
+  <section class="py-12 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 justify-center">
+        {keywords.map((kw) => (
+          <span class="px-3 py-1 text-xs text-neutral-500 bg-neutral-900/60 rounded-full border border-neutral-800/40">{kw}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios relacionados -->
+  <section class="py-16 lg:py-24 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Servicios Relacionados</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          También te Puede <span class="neon-text">Interesar</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="/pulido-de-autos" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">💎</span>
+          <span class="text-xs text-neutral-300 font-medium">Pulido de Autos</span>
+        </a>
+        <a href="/pintura-de-llantas" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">🔴</span>
+          <span class="text-xs text-neutral-300 font-medium">Pintura de Llantas</span>
+        </a>
+        <a href="/wrapping" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">🎨</span>
+          <span class="text-xs text-neutral-300 font-medium">Wrapping</span>
+        </a>
+        <a href="/carroceria" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">🔧</span>
+          <span class="text-xs text-neutral-300 font-medium">Carrocería</span>
+        </a>
+        <a href="/autolavado" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">🧽</span>
+          <span class="text-xs text-neutral-300 font-medium">Autolavado</span>
+        </a>
+        <a href="/laminas-de-seguridad" class="neon-glow-card rounded-xl p-4 text-center hover:border-neon/30 transition-all duration-300">
+          <span class="text-2xl block mb-2">🛡️</span>
+          <span class="text-xs text-neutral-300 font-medium">Láminas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>

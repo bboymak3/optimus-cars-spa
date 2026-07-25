@@ -18,6 +18,7 @@ const pulidosImgs = galeriaCategorias.find(c => c.slug === 'pulidos')!.imagenes.
 const vinilosImgs = galeriaCategorias.find(c => c.slug === 'vinilos')!.imagenes.slice(0, 4);
 const scaliperImgs = galeriaCategorias.find(c => c.slug === 'scaliper')!.imagenes.slice(0, 4);
 const pinturaImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.imagenes.slice(0, 4);
+const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.imagenes.slice(0, 4);
 
 // Poster/banner mapping for index (not hero/logo)
 const posters = [
@@ -27,6 +28,7 @@ const posters = [
   { src: '/imagen/banner/bannerpulido.webp', href: '/pulido-de-autos', nombre: 'Pulido de Autos' },
   { src: '/imagen/banner/bannervinilos.webp', href: '/wrapping', nombre: 'Wrapping y Vinilos' },
   { src: '/imagen/banner/pinturadepiezas.webp', href: '/carroceria', nombre: 'Pintura de Piezas' },
+  { src: '/imagen/banner/desabolladura.jpeg', href: '/desabolladura-y-pintura', nombre: 'Desabolladura y Pintura' },
 ];
 ---
 
@@ -217,17 +219,22 @@ const posters = [
       </h1>
       <p class="text-neutral-400 max-w-3xl mx-auto text-center mb-12">Detailing profesional, protección de pintura, polarizado, láminas de seguridad y <span style="color:#c084fc">personalización estética</span> de alta gama.</p>
 
-      <!-- Servicio 4: Pulido + Cerámico -->
-      <div class="mb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Pulido de autos y sello cerámico</h2>
-            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Corrección de pintura profesional para eliminar micro-rayas (swirls) y restaurar el brillo original. Aplicación de sellado cerámico de alta gama para una protección hidrofóbica prolongada contra rayos UV y agentes químicos.</p>
-            <a href="/pulido-de-autos" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            {pulidosImgs.map((img) => (
-              <a href="/galeria#pulidos" class="neon-glow-card rounded-xl overflow-hidden group">
+      <!-- Servicio 4: Desabolladura y Pintura (con banner de fondo) -->
+      <div class="mb-16 relative rounded-2xl overflow-hidden">
+        <!-- Banner de fondo -->
+        <div class="absolute inset-0 z-0">
+          <img src="/imagen/banner/desabolladura.jpeg" alt="Desabolladura y pintura de autos - Optimus Cars SPA" class="w-full h-full object-cover" loading="lazy" width="1920" height="800" />
+          <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+        </div>
+        <!-- Contenido sobre el banner -->
+        <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Desabolladura y pintura de autos</h2>
+          <p class="text-neutral-200 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">Corrección de pintura profesional para eliminar micro-rayas (swirls) y restaurar el brillo original. Aplicación de sellado cerámico de alta gama para una protección hidrofóbica prolongada contra rayos UV y agentes químicos.</p>
+          <a href="/desabolladura-y-pintura" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+          <div class="grid grid-cols-2 gap-3 mt-6 max-w-md">
+            {desabolladuraImgs.map((img) => (
+              <a href="/desabolladura-y-pintura#galeria" class="neon-glow-card rounded-xl overflow-hidden group">
                 <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               </a>
             ))}
