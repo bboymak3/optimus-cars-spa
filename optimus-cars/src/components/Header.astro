@@ -81,6 +81,17 @@ const navLinks = [
                           </div>
                           <svg class="w-3.5 h-3.5 text-neon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
+                      ) : s.slug === 'carroceria' ? (
+                        <a href="/desabolladura-y-pintura" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden ${currentPath === '/desabolladura-y-pintura' ? 'bg-neon/15' : 'bg-neon/8 hover:bg-neon/15'}`}>
+                          <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.66-3.28a.75.75 0 010-1.3l5.66-3.28a.75.75 0 011.08.67v6.52a.75.75 0 01-1.08.67zM21 7.5V18M15 7.5V18M3 16.811V8.69c0-.864.933-1.406 1.683-.977l7.108 4.061a1.125 1.125 0 010 1.954l-7.108 4.061A1.125 1.125 0 013 16.811z"/></svg>
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <span class="text-sm font-bold text-neon block">Desabolladura y Pintura</span>
+                            <span class="text-[10px] text-neon/70 font-medium">Reparación de carrocería · Pintura computarizada</span>
+                          </div>
+                          <svg class="w-3.5 h-3.5 text-neon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
                       ) : (
                         <a href={`/${s.slug}`} class={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors group/item ${currentPath === `/${s.slug}` ? 'bg-neon/10 text-neon' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>
                           <span class="w-1.5 h-1.5 rounded-full bg-neon/50 group-hover/item:bg-neon transition-colors"></span>
@@ -165,6 +176,16 @@ const navLinks = [
                     <div class="flex-1 min-w-0">
                       <span class="text-base font-bold text-neon block">{s.nombre}</span>
                       <span class="text-[10px] text-neon/70 font-medium">Certificadas · 10 años garantía</span>
+                    </div>
+                  </a>
+                ) : s.slug === 'carroceria' ? (
+                  <a href="/desabolladura-y-pintura" class={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors border border-neon/20 ${currentPath === '/desabolladura-y-pintura' ? 'bg-neon/15' : 'bg-neon/8'}`}>
+                    <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.66-3.28a.75.75 0 010-1.3l5.66-3.28a.75.75 0 011.08.67v6.52a.75.75 0 01-1.08.67zM21 7.5V18M15 7.5V18M3 16.811V8.69c0-.864.933-1.406 1.683-.977l7.108 4.061a1.125 1.125 0 010 1.954l-7.108 4.061A1.125 1.125 0 013 16.811z"/></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <span class="text-sm font-bold text-neon block">Desabolladura y Pintura</span>
+                      <span class="text-[10px] text-neon/70 font-medium">Reparación de carrocería · Pintura computarizada</span>
                     </div>
                   </a>
                 ) : (
