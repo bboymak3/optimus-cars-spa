@@ -1,0 +1,349 @@
+     1→---
+     2→import BaseLayout from '../layouts/BaseLayout.astro';
+     3→
+     4→const seoTitle = 'Preguntas Frecuentes | Optimus Cars SPA - Dudas sobre Láminas de Seguridad, Polarizado, Detailing y más';
+     5→const seoDescription = 'Respuestas a las preguntas más comunes sobre láminas de seguridad, polarizado, detailing, ceramic coating, pulido, wrapping, autolavado premium y todos los servicios de Optimus Cars SPA en Santiago Chile.';
+     6→---
+     7→
+     8→<BaseLayout title={seoTitle} description={seoDescription} canonical="/preguntas-frecuentes" geoPlacename="Santiago" geoLat="-33.4489" geoLng="-70.6693">
+     9→  <!-- Hero -->
+    10→  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
+    11→    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    12→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    13→      <nav class="mb-8" aria-label="Breadcrumb">
+    14→        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+    15→          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+    16→          <li class="text-neutral-700">/</li>
+    17→          <li class="text-neon font-medium">Preguntas Frecuentes</li>
+    18→        </ol>
+    19→      </nav>
+    20→      <div class="max-w-3xl">
+    21→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-6">FAQ</span>
+    22→        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
+    23→          Dudas y <span class="neon-text">Preguntas</span> Frecuentes
+    24→        </h1>
+    25→        <p class="text-lg text-neutral-400 max-w-xl leading-relaxed">
+    26→          Encuentra respuestas detalladas sobre todos nuestros servicios: láminas de seguridad, polarizado, detailing, ceramic coating, wrapping, autolavado premium y más en <strong class="text-white">Optimus Cars SPA</strong>.
+    27→        </p>
+    28→      </div>
+    29→    </div>
+    30→  </section>
+    31→
+    32→  <!-- FAQ Sections -->
+    33→  <section class="py-16 lg:py-24 bg-neutral-950">
+    34→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    35→
+    36→      <!-- ============================================ -->
+    37→      <!-- LÁMINAS DE SEGURIDAD (10 preguntas primero) -->
+    38→      <!-- ============================================ -->
+    39→      <div>
+    40→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+    41→          <span class="w-8 h-8 rounded-lg bg-neon/20 border border-neon/40 flex items-center justify-center shrink-0">
+    42→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+    43→          </span>
+    44→          Láminas de Seguridad
+    45→        </h2>
+    46→        <div class="space-y-3">
+    47→          <details class="neon-glow-card rounded-xl overflow-hidden group" open>
+    48→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+    49→              <span class="text-sm font-semibold text-white pr-4">¿Qué son las láminas de seguridad y para qué sirven?</span>
+    50→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    51→            </summary>
+    52→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+    53→              <p>Las <strong class="text-neutral-200">láminas de seguridad</strong> son películas de poliéster de alta resistencia que se adhieren a los vidrios de tu vehículo. Su función principal es <strong class="text-neutral-200">proteger contra impactos, roturas y robos</strong>: en caso de que el vidrio se rompa por un golpe, accidente o intento de vandalismo, los fragmentos de vidrio permanecen adheridos a la lámina en lugar de dispersarse, protegiendo a los ocupantes del vehículo de cortes y lesiones graves.</p>
+    54→              <p class="mt-3">Además de la protección física, las láminas de seguridad ofrecen <strong class="text-neutral-200">protección UV del 99%</strong>, rechazo de calor solar que mejora el confort del habitáculo, reducción del deslumbramiento y mayor privacidad para los ocupantes. En Optimus Cars SPA trabajamos exclusivamente con láminas de marcas reconocidas como Solar Gard, que cuentan con certificación internacional y han sido testeadas en condiciones extremas.</p>
+    55→            </div>
+    56→          </details>
+    57→
+    58→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+    59→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+    60→              <span class="text-sm font-semibold text-white pr-4">¿Cuánto cuestan las láminas de seguridad?</span>
+    61→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    62→            </summary>
+    63→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+    64→              <p>El valor de las láminas de seguridad depende del <strong class="text-neutral-200">tipo de lámina, la cantidad de vidrios del vehículo y el modelo específico</strong>. Tenemos opciones en diferentes rangos de espesor y nivel de protección. Para darte un precio exacto, te recomendamos enviarnos fotos de tu vehículo por <strong class="text-neutral-200">WhatsApp al +56 9 4539 8710</strong> indicando la marca, modelo y año. Así evaluamos las necesidades específicas de tu auto y te entregamos una cotización justa y transparente sin compromiso.</p>
+    65→              <p class="mt-3">Todos nuestros precios incluyen la instalación profesional, los materiales y la garantía escrita. No hay costos ocultos ni cargos adicionales por mano de obra.</p>
+    66→            </div>
+    67→          </details>
+    68→
+    69→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+    70→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+    71→              <span class="text-sm font-semibold text-white pr-4">¿Cuánto tiempo demora la instalación de láminas de seguridad?</span>
+    72→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    73→            </summary>
+    74→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+    75→              <p>La instalación de láminas de seguridad toma entre <strong class="text-neutral-200">2 y 5 horas</strong> dependiendo del modelo del vehículo y la cantidad de vidrios a instalar. Los vehículos con más vidrios (SUV, station wagons, vans con ventanas traseras adicionales) pueden requerir más tiempo. Nuestros instaladores son certificados y trabajan en un taller controlado con temperatura e iluminación adecuadas para garantizar un acabado perfecto sin burbujas ni imperfecciones.</p>
+    76→              <p class="mt-3">Te recomendamos agendar tu cita con anticipación por WhatsApp para garantizar disponibilidad inmediata. Puedes esperar en nuestras instalaciones o dejarnos el vehículo y pasarlo a buscar cuando esté listo.</p>
+    77→            </div>
+    78→          </details>
+    79→
+    80→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+    81→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+    82→              <span class="text-sm font-semibold text-white pr-4">¿Qué garantía tienen las láminas de seguridad?</span>
+    83→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    84→            </summary>
+    85→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+    86→              <p>Nuestras láminas de seguridad cuentan con <strong class="text-neutral-200">hasta 10 años de garantía por escrito</strong> que cubre defectos de fabricación, decoloración, burbujas, ampollas y desprendimiento. La garantía es respaldada directamente por la marca fabricante (Solar Gard) y está respaldada por nuestra certificación como instaladores autorizados. En caso de cualquier problema cubierto por la garantía, reemplazamos la lámina sin costo para el cliente.</p>
+    87→              <p class="mt-3">Es importante destacar que la garantía se mantiene vigente siempre que la lámina no sea dañada por uso inadecuado, productos químicos agresivos no recomendados o manipulación externa. En Optimus Cars SPA entregamos un documento físico de garantía al momento de la instalación.</p>
+    88→            </div>
+    89→          </details>
+    90→
+    91→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+    92→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+    93→              <span class="text-sm font-semibold text-white pr-4">¿Qué certificación tienen las láminas que instalan?</span>
+    94→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    95→            </summary>
+    96→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+    97→              <p>Las láminas que instalamos en Optimus Cars SPA cuentan con <strong class="text-neutral-200">certificación PRT (Prueba de Resistencia al Impacto)</strong> según normativa chilena. Esto significa que han sido sometidas a pruebas de laboratorio que certifican su resistencia a impactos y al rasgado. Las láminas de seguridad que utilizamos tienen una resistencia al rasgado superior a <strong class="text-neutral-200">300 kg/cm</strong>, lo que significa que resisten fuerzas extremas antes de ceder.</p>
+    98→              <p class="mt-3">Además, nuestras láminas cumplen con estándares internacionales como ANSI Z97.1 para seguridad vidriada y han sido testeadas por laboratorios independientes. Esto las diferencia de láminas genéricas o de baja calidad que no ofrecen ninguna certificación y que pueden fallar al momento de un impacto real.</p>
+    99→            </div>
+   100→          </details>
+   101→
+   102→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   103→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   104→              <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad son iguales al polarizado?</span>
+   105→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   106→            </summary>
+   107→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   108→              <p><strong class="text-neutral-200">No, son productos diferentes</strong> aunque se instalan de forma similar. El <strong class="text-neutral-200">polarizado</strong> es principalmente estético y funcional para reducir el deslumbramiento, el calor y proteger los rayos UV. Las <strong class="text-neutral-200">láminas de seguridad</strong> tienen un grosor mayor (desde 100 micras hasta 200+ micras) y están diseñadas específicamente para resistir impactos, mantener los fragmentos de vidrio unidos en caso de rotura y disuadir robos.</p>
+   109→              <p class="mt-3">En Optimus Cars SPA ofrecemos ambos servicios y puedes combinarlos: instalar láminas de seguridad en todos los vidrios para la protección máxima, y elegir el nivel de oscurecimiento que prefieras. También podemos instalar láminas de seguridad transparentes que no alteran la apariencia del vidrio pero ofrecen la misma resistencia al impacto. Consulta por WhatsApp para que te asesoremos sobre la mejor combinación para tu vehículo y necesidades.</p>
+   110→            </div>
+   111→          </details>
+   112→
+   113→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   114→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   115→              <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad afectan la visibilidad al conducir?</span>
+   116→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   117→            </summary>
+   118→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   119→              <p>Depende del tipo de lámina que elijas. Ofrecemos <strong class="text-neutral-200">láminas transparentes que no afectan la visibilidad</strong> en absoluto, con la misma resistencia al impacto que las versiones oscuras. También tenemos láminas con diferentes niveles de oscurecimiento (claro, medio y oscuro) para que elijas el balance entre privacidad y visibilidad que más te convenga.</p>
+   120→              <p class="mt-3">Es importante considerar que en Chile existe una normativa sobre el nivel de oscurecimiento permitido en los vidrios laterales y traseros. Nuestro equipo te asesora sobre las opciones legales y recomendadas para cada vidrio del vehículo. El parabrisas delantero y los vidrios laterales del conductor siempre deben mantener una visibilidad óptima, por lo que en esos vidrios usamos láminas de muy baja tonalidad o transparentes.</p>
+   121→            </div>
+   122→          </details>
+   123→
+   124→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   125→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   126→              <span class="text-sm font-semibold text-white pr-4">¿Puedo instalar láminas de seguridad en cualquier vehículo?</span>
+   127→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   128→            </summary>
+   129→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   130→              <p><strong class="text-neutral-200">Sí, instalamos láminas de seguridad en todas las marcas y modelos</strong> del mercado chileno: Toyota, Hyundai, Kia, Chevrolet, Nissan, BMW, Mercedes-Benz, Audi, Porsche, Ford, Peugeot, Renault, Subaru, Mitsubishi, Honda, Mazda, Suzuki, Volkswagen, Jeep y Lexus. Cada vehículo tiene características específicas en sus vidrios (curvatura, tamaño, tipo de vidrio) y nuestro equipo está capacitado para trabajar con todas ellas.</p>
+   131→              <p class="mt-3">Contamos con experiencia en más de 5.000 vehículos y tenemos protocolos de instalación específicos para cada tipo de vidrio: curvos, planos, tintados de fábrica, con calefacción, antena integrada y más. Si tu vehículo tiene vidrios especiales, consúltanos por WhatsApp y te confirmamos la compatibilidad.</p>
+   132→            </div>
+   133→          </details>
+   134→
+   135→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   136→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   137→              <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad realmente protegen contra robos?</span>
+   138→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   139→            </summary>
+   140→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   141→              <p><strong class="text-neutral-200">Sí, son una de las medidas de protección más efectivas contra el robo de vehículos y sus contenidos.</strong> Las láminas de seguridad dificultan significativamente la entrada por ventanas: un ladrón necesitaría mucho más tiempo y ruido para romper un vidrio protegido con lámina de seguridad, lo que aumenta las probabilidades de que desista o sea detectado. Además, incluso si logra abrir una brecha, la lámina mantiene los fragmentos adheridos, creando una barrera física que dificulta el acceso al interior.</p>
+   142→              <p class="mt-3">En Optimus Cars SPA recomendamos combinar las láminas de seguridad con un sistema de alarma y GPS para crear múltiples capas de protección. Esta combinación es la más efectiva según los expertos en seguridad vehicular y es la que más disuade a los delincuentes.</p>
+   143→            </div>
+   144→          </details>
+   145→
+   146→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   147→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   148→              <span class="text-sm font-semibold text-white pr-4">¿Se pueden quitar las láminas de seguridad sin dañar el vidrio?</span>
+   149→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   150→            </summary>
+   151→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">
+   152→              <p><strong class="text-neutral-200">Sí, las láminas de seguridad se pueden retirar</strong> sin causar daño al vidrio cuando son removidas por un profesional con las herramientas y técnicas adecuadas. Sin embargo, el retiro es un proceso delicado que requiere experiencia, especialmente en láminas que llevan varios años instaladas, ya que el adhesivo se endurece con el tiempo.</p>
+   153→              <p class="mt-3">En Optimus Cars SPA también ofrecemos el servicio de retiro de láminas viejas o dañadas antes de instalar las nuevas. No recomendamos intentar retirar las láminas por tu cuenta, ya que podrías dejar residuos de adhesivo en el vidrio o incluso dañar el desempañador eléctrico o la antena si el vidrio los tiene integrados.</p>
+   154→            </div>
+   155→          </details>
+   156→        </div>
+   157→      </div>
+   158→
+   159→      <!-- ============================================ -->
+   160→      <!-- POLARIZADO Y PROTECCIÓN UV                  -->
+   161→      <!-- ============================================ -->
+   162→      <div>
+   163→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   164→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   165→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+   166→          </span>
+   167→          Polarizado y Protección UV
+   168→        </h2>
+   169→        <div class="space-y-3">
+   170→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   171→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   172→              <span class="text-sm font-semibold text-white pr-4">¿Cuánto demora instalar el polarizado en mi auto?</span>
+   173→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   174→            </summary>
+   175→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">La instalación del polarizado toma entre <strong class="text-neutral-200">1.5 y 4 horas</strong> dependiendo del modelo del vehículo y la cantidad de vidrios. Los sedanes compactos son más rápidos (1.5-2 horas), mientras que SUV o camionetas con más vidrios pueden tomar hasta 4 horas. Trabajamos con láminas de primera calidad con <strong class="text-neutral-200">10 años de garantía</strong> contra ampollas y decoloración.</div>
+   176→          </details>
+   177→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   178→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   179→              <span class="text-sm font-semibold text-white pr-4">¿El polarizado es legal en Chile?</span>
+   180→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   181→            </summary>
+   182→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Sí, el polarizado es legal en Chile con ciertas restricciones. El <strong class="text-neutral-200">parabrisas delantero debe permitir al menos un 75% de transmisión de luz</strong>, y los vidrios laterales delanteros un mínimo del 70%. Para los vidrios laterales traseros y la luneta, no hay restricciones de oscuridad. Nuestro equipo te asesora sobre las opciones legales y te instala láminas que cumplen con la normativa vigente, evitando multas y problemas con la revisión técnica.</div>
+   183→          </details>
+   184→        </div>
+   185→      </div>
+   186→
+   187→      <!-- ============================================ -->
+   188→      <!-- DETAILING, PULIDO Y CERAMIC COATING          -->
+   189→      <!-- ============================================ -->
+   190→      <div>
+   191→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   192→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   193→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+   194→          </span>
+   195→          Detailing, Pulido y Ceramic Coating
+   196→        </h2>
+   197→        <div class="space-y-3">
+   198→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   199→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   200→              <span class="text-sm font-semibold text-white pr-4">¿Cuánto tiempo demora un servicio de detailing completo?</span>
+   201→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   202→            </summary>
+   203→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Un detailing integral puede tomar entre <strong class="text-neutral-200">4 y 8 horas</strong> dependiendo del estado del vehículo y los servicios solicitados. Un pulido de corrección de pintura con ceramic coating puede requerir hasta dos días para lograr un acabado de showroom perfecto. Para servicios más rápidos como el autolavado premium (30-45 minutos) o el pulido de focos (1-2 horas), consulta por WhatsApp para una estimación exacta según tu vehículo.</div>
+   204→          </details>
+   205→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   206→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   207→              <span class="text-sm font-semibold text-white pr-4">¿El ceramic coating daña la pintura de mi auto?</span>
+   208→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   209→            </summary>
+   210→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed"><strong class="text-neutral-200">No, el ceramic coating es completamente seguro</strong> para todas las pinturas del mercado, incluyendo pinturas metalizadas, perladas, mate y de dos tonos. De hecho, protege la pintura original creando una barrera nanotecnológica contra contaminantes, rayos UV, lluvia ácida y rayaduras menores. El ceramic coating que utilizamos en Optimus Cars SPA es de grado profesional y puede durar entre 1 y 3 años dependiendo del mantenimiento. Facilita el lavado, repela el agua y mantiene el brillo profundo de la pintura por mucho más tiempo que una cera convencional.</div>
+   211→          </details>
+   212→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   213→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   214→              <span class="text-sm font-semibold text-white pr-4">¿El pulido de focos realmente funciona y cuánto dura?</span>
+   215→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   216→            </summary>
+   217→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Sí, el pulido de focos es uno de los servicios con <strong class="text-neutral-200">mayor impacto visual y funcional</strong>. Con el tiempo, los focos se amarillean y opacan por la exposición solar, lo que reduce hasta un 50% la potencia lumínica y compromete la seguridad nocturna. Nuestro proceso incluye lijado progresivo, pulido de acabado fino y protección UV transparente. El resultado dura entre <strong class="text-neutral-200">6 meses y 2 años</strong> dependiendo de la exposición del vehículo al sol.</div>
+   218→          </details>
+   219→        </div>
+   220→      </div>
+   221→
+   222→      <!-- ============================================ -->
+   223→      <!-- WRAPPING Y VINILOS                          -->
+   224→      <!-- ============================================ -->
+   225→      <div>
+   226→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   227→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   228→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+   229→          </span>
+   230→          Wrapping y Vinilos
+   231→        </h2>
+   232→        <div class="space-y-3">
+   233→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   234→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   235→              <span class="text-sm font-semibold text-white pr-4">¿El wrapping daña la pintura original del vehículo?</span>
+   236→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   237→            </summary>
+   238→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed"><strong class="text-neutral-200">No, al contrario: el wrapping protege la pintura original.</strong> El vinilo de calidad actúa como una barrera contra rayaduras menores, contaminantes ambientales, rayos UV y pequeños impactos de piedras. Cuando decidas retirarlo, la pintura debajo quedará en las mismas condiciones que el día de la instalación (asumiendo que estaba en buen estado). Además, el wrapping es 100% reversible y permite cambiar el color de tu vehículo sin comprometer el valor de reventa.</div>
+   239→          </details>
+   240→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   241→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   242→              <span class="text-sm font-semibold text-white pr-4">¿Cuántos colores y acabados hay disponibles para wrapping?</span>
+   243→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   244→            </summary>
+   245→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Disponemos de <strong class="text-neutral-200">más de 200 colores y acabados</strong>: mate, satinado, brillante, fibra de carbono, cepillado metalizado, cromado, perla, cambios de color psicodélicos y texturas especiales. Trabajamos con vinilos de marcas premium como 3M y Avery Dennison. Puedes ver muestras físicas en nuestro taller en Eduardo Matte 1998 o pedimos muestras por WhatsApp para que elijas desde la comodidad de tu hogar.</div>
+   246→          </details>
+   247→        </div>
+   248→      </div>
+   249→
+   250→      <!-- ============================================ -->
+   251→      <!-- AUTOLAVADO PREMIUM                         -->
+   252→      <!-- ============================================ -->
+   253→      <div>
+   254→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   255→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   256→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+   257→          </span>
+   258→          Autolavado Premium
+   259→        </h2>
+   260→        <div class="space-y-3">
+   261→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   262→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   263→              <span class="text-sm font-semibold text-white pr-4">¿En qué se diferencia su autolavado de un lavado normal?</span>
+   264→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   265→            </summary>
+   266→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Nuestro autolavado es <strong class="text-neutral-200">100% a mano con shampoo neutro de pH balanceado</strong>, a diferencia de los lavados automáticos que usan cepillos abrasivos que rayan la pintura. Incluye: lavado exterior con shampoo neutro, aspirado profundo del habitáculo y maletera, limpieza de llantas con cepillas específicas, acondicionamiento de plásticos interiores y exteriores, limpieza de tablero con productos especiales, limpieza de vidrios con alcohol isopropílico y secado con toallas de microfibra premium. No usamos el mismo paño en superficies distintas, evitando cruces de contaminación.</div>
+   267→          </details>
+   268→        </div>
+   269→      </div>
+   270→
+   271→      <!-- ============================================ -->
+   272→      <!-- PINTURA DE LLANTAS Y PIEZAS                -->
+   273→      <!-- ============================================ -->
+   274→      <div>
+   275→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   276→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   277→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
+   278→          </span>
+   279→          Pintura de Llantas, Calipers y Piezas
+   280→        </h2>
+   281→        <div class="space-y-3">
+   282→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   283→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   284→              <span class="text-sm font-semibold text-white pr-4">¿La pintura de calipers resiste el calor de frenado?</span>
+   285→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   286→            </summary>
+   287→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed"><strong class="text-neutral-200">Sí, utilizamos pintura de alta temperatura</strong> específicamente formulada para soportar las temperaturas extremas que generan los frenos (pueden superar los 300°C en uso intensivo). El proceso incluye desmontaje de las llantas, limpieza profunda de los calipers, lijado, aplicación de imprimación resistente al calor, dos capas de pintura color y dos capas de clearcoat protector. Disponible en todos los colores: rojo, amarillo, azul, negro, blanco, naranja y más.</div>
+   288→          </details>
+   289→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   290→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   291→              <span class="text-sm font-semibold text-white pr-4">¿Cómo emparejan el color de las piezas que repintan?</span>
+   292→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   293→            </summary>
+   294→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Utilizamos <strong class="text-neutral-200">espectrofotometría</strong> para leer el color exacto de la pintura de tu vehículo desde la carrocería. Con ese código, preparamos la pintura en el tono preciso de fábrica, incluso para colores metalizados y perlados que son los más difíciles de igualar. Esto nos permite repintar espejos, manijas, molduras, parachoques y guardafangos con un acabado que se integra perfectamente con el resto del vehículo, sin diferencias de tono visibles.</div>
+   295→          </details>
+   296→        </div>
+   297→      </div>
+   298→
+   299→      <!-- ============================================ -->
+   300→      <!-- UBICACIÓN, AGENDAMIENTO Y PAGOS             -->
+   301→      <!-- ============================================ -->
+   302→      <div>
+   303→        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+   304→          <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center shrink-0">
+   305→            <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+   306→          </span>
+   307→          Ubicación, Agendamiento y Pagos
+   308→        </h2>
+   309→        <div class="space-y-3">
+   310→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   311→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   312→              <span class="text-sm font-semibold text-white pr-4">¿Dónde están ubicados y cuáles son los horarios?</span>
+   313→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   314→            </summary>
+   315→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Estamos en <strong class="text-neutral-200">Eduardo Matte 1998, Santiago</strong>. Abrimos <strong class="text-neutral-200">7 días a la semana</strong>: lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00. Recibimos vehículos de todas las comunas de la Región Metropolitana y contamos con estacionamiento para clientes.</div>
+   316→          </details>
+   317→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   318→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   319→              <span class="text-sm font-semibold text-white pr-4">¿Cómo agendo una cita y qué métodos de pago aceptan?</span>
+   320→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   321→            </summary>
+   322→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Agenda por <strong class="text-neutral-200">WhatsApp al +56 9 4539 8710</strong> indicando servicio, marca y modelo de tu vehículo, y día/horario preferido. También puedes llegar sin cita, aunque los clientes agendados tienen prioridad. Aceptamos <strong class="text-neutral-200">efectivo, transferencia bancaria y tarjeta</strong> sin recargo adicional por ningún medio de pago.</div>
+   323→          </details>
+   324→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   325→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   326→              <span class="text-sm font-semibold text-white pr-4">¿Puedo enviar fotos de mi auto para cotizar?</span>
+   327→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   328→            </summary>
+   329→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Sí, te invitamos a enviar fotos por <strong class="text-neutral-200">WhatsApp al +56 9 4539 8710</strong> para que evaluemos el estado de tu vehículo y te entreguemos una cotización precisa sin compromiso. Mientras más detalles envíes (exterior, interior, zonas dañadas, vidrios), más exacta será nuestra estimación de precio y tiempo. Respondemos en minutos durante horario de atención.</div>
+   330→          </details>
+   331→        </div>
+   332→      </div>
+   333→
+   334→      <!-- CTA -->
+   335→      <div class="text-center pt-8 border-t border-neutral-800">
+   336→        <p class="text-neutral-400 mb-6">¿Tienes otra consulta que no aparece aquí? Escríbenos por WhatsApp.</p>
+   337→        <a
+   338→          href="https://wa.me/56945398710?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20los%20servicios%20de%20Optimus%20Cars%20SPA."
+   339→          target="_blank"
+   340→          rel="noopener noreferrer"
+   341→          class="btn-neon text-sm px-8 py-3.5 inline-flex items-center gap-2"
+   342→        >
+   343→          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   344→          Pregúntanos por WhatsApp
+   345→        </a>
+   346→      </div>
+   347→    </div>
+   348→  </section>
+   349→</BaseLayout>
