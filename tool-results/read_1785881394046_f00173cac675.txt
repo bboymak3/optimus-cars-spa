@@ -1,0 +1,1169 @@
+     1→---
+     2→import BaseLayout from '../layouts/BaseLayout.astro';
+     3→import Hero from '../components/Hero.astro';
+     4→import Testimonials from '../components/Testimonials.astro';
+     5→import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+     6→import { comunas } from '../data/comunas';
+     7→import { servicios } from '../data/servicios';
+     8→
+     9→import { galeriaCategorias } from '../data/galeria';
+    10→import ComunaSearch from '../components/ComunaSearch.astro';
+    11→
+    12→const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
+    13→const seoDescription = 'Optimus Cars SPA - Centro Automotriz Integral en Santiago. Autolavado, detailing profesional, polarizado, láminas de seguridad con 10 años de garantía, wrapping, sellado cerámico, pulido, aire acondicionado, mecánica ligera y más. Eduardo Matte 1998, Santiago.';
+    14→
+    15→const autolavadoImgs = galeriaCategorias.find(c => c.slug === 'autolavado')!.imagenes.slice(0, 4);
+    16→const laminasImgs = galeriaCategorias.find(c => c.slug === 'laminas')!.imagenes.slice(0, 10);
+    17→const pulidosImgs = galeriaCategorias.find(c => c.slug === 'pulidos')!.imagenes.slice(0, 4);
+    18→const vinilosImgs = galeriaCategorias.find(c => c.slug === 'vinilos')!.imagenes.slice(0, 4);
+    19→const scaliperImgs = galeriaCategorias.find(c => c.slug === 'scaliper')!.imagenes.slice(0, 4);
+    20→const pinturaImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.imagenes.slice(0, 4);
+    21→const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.imagenes.slice(0, 4);
+    22→
+    23→// Poster/banner mapping for index (not hero/logo)
+    24→const posters = [
+    25→  { src: '/imagen/banner/bannercarwash.webp', href: '/autolavado', nombre: 'Autolavado Premium' },
+    26→  { src: '/imagen/banner/bannerlaminasdeseguridad.webp', href: '/laminas-de-seguridad', nombre: 'Láminas de Seguridad' },
+    27→  { src: '/imagen/banner/bannerllantas.webp', href: '/pintura-de-llantas', nombre: 'Pintura de Llantas' },
+    28→  { src: '/imagen/banner/bannerpulido.webp', href: '/pulido-de-autos', nombre: 'Pulido de Autos' },
+    29→  { src: '/imagen/banner/bannervinilos.webp', href: '/wrapping', nombre: 'Wrapping y Vinilos' },
+    30→  { src: '/imagen/banner/desabolladura.jpeg', href: '/desabolladura-y-pintura', nombre: 'Desabolladura y Pintura' },
+    31→];
+    32→---
+    33→
+    34→<BaseLayout title={seoTitle} description={seoDescription} canonical="/">
+    35→  <!-- Google tag (gtag.js) -->
+    36→  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-ZRBD102289"></script>
+    37→  <script is:inline>
+    38→    window.dataLayer = window.dataLayer || [];
+    39→    function gtag(){dataLayer.push(arguments);}
+    40→    gtag('js', new Date());
+    41→    gtag('config', 'G-ZRBD102289');
+    42→  </script>
+    43→
+    44→  <Hero />
+    45→
+    46→  <!-- ============================================ -->
+    47→  <!-- COBERTURA TOTAL RM - SERVICIO A DOMICILIO -->
+    48→  <!-- ============================================ -->
+    49→  <section class="relative py-16 lg:py-20 overflow-hidden carbon-texture">
+    50→    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    51→
+    52→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    53→      <div class="neon-glow-card rounded-2xl p-6 sm:p-8 lg:p-10 bg-black/60 backdrop-blur-md">
+    54→        <!-- Encabezado -->
+    55→        <div class="text-center mb-8">
+    56→          <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full border border-neon/30 bg-neon/5">
+    57→            <svg class="w-3.5 h-3.5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+    58→              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+    59→            </svg>
+    60→            <span class="text-xs font-semibold tracking-wider text-neon uppercase">Cobertura Total RM</span>
+    61→          </span>
+    62→          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+    63→            Servicio a <span class="neon-text">Domicilio</span>
+    64→          </h2>
+    65→          <p class="text-neutral-400 max-w-3xl mx-auto leading-relaxed">
+    66→            Todos los servicios que ofrecemos en nuestro taller también están disponibles a domicilio en las 52 comunas de la Región Metropolitana. Láminas de seguridad, autolavado premium, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico y más. Nuestro equipo se desplaza con todo el equipamiento profesional necesario. <strong class="text-white">Misma calidad, misma garantía.</strong>
+    67→          </p>
+    68→        </div>
+    69→
+    70→        <!-- Features grid -->
+    71→        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mb-8">
+    72→          <!-- 52 Comunas -->
+    73→          <div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-800/50 border border-neutral-800">
+    74→            <div class="w-10 h-10 shrink-0 rounded-lg bg-neon/10 flex items-center justify-center text-neon">
+    75→              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+    76→                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+    77→                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+    78→              </svg>
+    79→            </div>
+    80→            <div>
+    81→              <h3 class="text-sm font-bold text-white mb-1">52 Comunas</h3>
+    82→              <p class="text-xs text-neutral-400 leading-relaxed">Cobertura total en toda la Región Metropolitana de Santiago</p>
+    83→            </div>
+    84→          </div>
+    85→          <!-- Misma Garantía -->
+    86→          <div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-800/50 border border-neutral-800">
+    87→            <div class="w-10 h-10 shrink-0 rounded-lg bg-neon/10 flex items-center justify-center text-neon">
+    88→              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+    89→                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+    90→              </svg>
+    91→            </div>
+    92→            <div>
+    93→              <h3 class="text-sm font-bold text-white mb-1">Misma Garantía</h3>
+    94→              <p class="text-xs text-neutral-400 leading-relaxed">10 años en láminas, garantía de satisfacción en todos los servicios</p>
+    95→            </div>
+    96→          </div>
+    97→          <!-- Equipamiento Móvil -->
+    98→          <div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-800/50 border border-neutral-800">
+    99→            <div class="w-10 h-10 shrink-0 rounded-lg bg-neon/10 flex items-center justify-center text-neon">
+   100→              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+   101→                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+   102→              </svg>
+   103→            </div>
+   104→            <div>
+   105→              <h3 class="text-sm font-bold text-white mb-1">Equipamiento Móvil</h3>
+   106→              <p class="text-xs text-neutral-400 leading-relaxed">Llegamos con herramientas, productos premium y carpa de trabajo</p>
+   107→            </div>
+   108→          </div>
+   109→          <!-- Horarios Flexibles -->
+   110→          <div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-800/50 border border-neutral-800">
+   111→            <div class="w-10 h-10 shrink-0 rounded-lg bg-neon/10 flex items-center justify-center text-neon">
+   112→              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+   113→                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+   114→              </svg>
+   115→            </div>
+   116→            <div>
+   117→              <h3 class="text-sm font-bold text-white mb-1">Horarios Flexibles</h3>
+   118→              <p class="text-xs text-neutral-400 leading-relaxed">Lunes a domingo, adaptados a tu agenda y disponibilidad</p>
+   119→            </div>
+   120→          </div>
+   121→        </div>
+   122→
+   123→        <!-- CTA -->
+   124→        <div class="text-center">
+   125→          <a href="/servicio-a-domicilio" class="btn-neon text-sm inline-flex items-center gap-2">
+   126→            Ver Todos los Servicios a Domicilio
+   127→            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+   128→          </a>
+   129→        </div>
+   130→      </div>
+   131→    </div>
+   132→  </section>
+   133→
+   134→  <!-- ============================================ -->
+   135→  <!-- BLOQUE 1: POLARIZADO Y LÁMINAS DE SEGURIDAD (H1) -->
+   136→  <!-- ============================================ -->
+   137→  <section id="servicios" class="relative py-24 lg:py-36 overflow-hidden">
+   138→    <!-- Banner de fondo a todo lo ancho - más visible -->
+   139→    <div class="absolute inset-0 z-0">
+   140→      <img
+   141→        src="/imagen/banner/bannerlaminasdeseguridad.webp"
+   142→        alt="Láminas de seguridad certificadas en Santiago - Optimus Cars SPA"
+   143→        class="w-full h-full object-cover"
+   144→        loading="eager"
+   145→        width="1920"
+   146→        height="900"
+   147→      />
+   148→      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+   149→      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+   150→    </div>
+   151→
+   152→    <!-- Contenido sobre el banner -->
+   153→    <div class="relative z-10">
+   154→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   155→      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
+   156→        <span class="neon-text">🛡️ Láminas de Seguridad - Polarizado y Autolavado Premium</span>
+   157→      </h1>
+   158→      <p class="text-neutral-200 max-w-4xl mx-auto text-center mb-10 text-sm sm:text-base leading-relaxed">
+   159→        Instalación de láminas de seguridad de alto micraje para protección contra impactos y robos, con filtrado UV. Servicio certificado con hasta <strong class="text-white">10 años de garantía</strong> conforme a las normativas vigentes.
+   160→      </p>
+   161→
+   162→      <!-- Contexto enriquecido -->
+   163→      <div class="max-w-5xl mx-auto mb-12">
+   164→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 bg-black/60 backdrop-blur-md">
+   165→          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+   166→            <div>
+   167→              <h3 class="text-lg font-bold text-white mb-2">Tecnología Solar Gard – Saint Gobain</h3>
+   168→              <p class="text-sm text-neutral-300 leading-relaxed">Nuestras láminas premium están compuestas por hasta <strong class="text-white">11 capas de poliéster translúcido de alta resistencia</strong> y adhesivos de última generación, diseñados para absorber impactos extremos e intentos de vandalismo, evitando que los fragmentos de vidrio se desprendan hacia el interior del habitáculo.</p>
+   169→            </div>
+   170→            <div>
+   171→              <h3 class="text-lg font-bold text-white mb-2">Resistencia y Protección Solar</h3>
+   172→              <p class="text-sm text-neutral-300 leading-relaxed">Resistencia al rasgado desde <strong class="text-neon">22 kg/cm hasta 300 kg/cm</strong>. Filtro del <strong class="text-white">99% contra rayos UV</strong> (A & B) y factor de protección solar superior a <strong class="text-white">+285</strong>, protegiendo tu piel y evitando el desgaste del tapiz de tu auto.</p>
+   173→            </div>
+   174→          </div>
+   175→          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+   176→            <div>
+   177→              <h3 class="text-lg font-bold text-white mb-2">Certificación PRT y Cumplimiento Legal</h3>
+   178→              <p class="text-sm text-neutral-300 leading-relaxed">Nuestras láminas 100% transparentes cumplen estrictamente con la legislación vigente en Chile y están completamente autorizadas por las <strong class="text-white">Plantas de Revisión Técnica (PRT)</strong>. Todas las instalaciones se ejecutan bajo normativa legal, entregándote el sello y la certificación correspondiente para que circules con total tranquilidad.</p>
+   179→            </div>
+   180→            <div>
+   181→              <h3 class="text-lg font-bold text-white mb-2">Garantía Certificada de 10 Años</h3>
+   182→              <p class="text-sm text-neutral-300 leading-relaxed">Desde espesores de <strong class="text-white">7 MIL (38 kg/cm)</strong> en planes base hasta un nivel extremo de protección. Nos destacamos por la precisión en la instalación y, para tu máxima tranquilidad, respaldamos nuestro trabajo con una <strong class="text-neon">garantía certificada de hasta 10 años</strong>.</p>
+   183→            </div>
+   184→          </div>
+   185→          <div class="text-center">
+   186→            <a href="/laminas-de-seguridad" class="btn-neon text-xs px-6 py-3">Conoce más sobre Láminas de Seguridad →</a>
+   187→          </div>
+   188→        </div>
+   189→      </div>
+   190→
+   191→      <!-- Galería de 10 fotos -->
+   192→      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+   193→        {laminasImgs.map((img) => (
+   194→          <a href="/galeria#laminas" class="neon-glow-card rounded-xl overflow-hidden group aspect-[4/3]">
+   195→            <img src={img.src} alt={img.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   196→          </a>
+   197→        ))}
+   198→      </div>
+   199→
+   200→      <!-- Botón ver más fotos -->
+   201→      <div class="text-center">
+   202→        <a href="/galeria#laminas" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neon/40 text-neon text-sm font-bold hover:bg-neon/10 transition-all duration-300">
+   203→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+   204→          Ver más fotos de Láminas
+   205→        </a>
+   206→      </div>
+   207→    </div>
+   208→    </div>
+   209→  </section>
+   210→
+   211→  <section class="divider"></section>
+   212→
+   213→  <!-- ============================================ -->
+   214→  <!-- BLOQUE 2: AUTOLAVADO Y CAR WASH PREMIUM (H1) -->
+   215→  <!-- ============================================ -->
+   216→  <section class="relative py-20 lg:py-28 overflow-hidden">
+   217→    <!-- Banner de fondo a todo lo ancho -->
+   218→    <div class="absolute inset-0 z-0">
+   219→      <img
+   220→        src="/imagen/banner/bannercarwash.webp"
+   221→        alt="Autolavado premium en Santiago - Optimus Cars SPA"
+   222→        class="w-full h-full object-cover"
+   223→        loading="lazy"
+   224→        width="1920"
+   225→        height="800"
+   226→      />
+   227→      <div class="hero-gradient absolute inset-0"></div>
+   228→      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+   229→      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+   230→    </div>
+   231→
+   232→    <!-- Contenido sobre el banner -->
+   233→    <div class="relative z-10">
+   234→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   235→      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
+   236→        <span class="neon-text">🧽 Autolavado y Car Wash Premium</span>
+   237→      </h1>
+   238→      <p class="text-neutral-300 max-w-3xl mx-auto text-center mb-12">Servicios de lavado y limpieza profesional 100% a mano para vehículos de <span style="color:#c084fc">alta gama</span> en Santiago, Chile.</p>
+   239→
+   240→      <!-- Servicio 1 -->
+   241→      <div class="mb-16">
+   242→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   243→          <div>
+   244→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Lavado de autos premium a mano</h2>
+   245→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Servicio de autolavado detallado 100% a mano para vehículos de alta gama. Incluye lavado exterior con shampoo pH neutro, limpieza técnica de llantas, aspirado profundo de habitáculo y maletera, y aplicación de acondicionador de plásticos con terminación premium.</p>
+   246→            <a href="/autolavado" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   247→          </div>
+   248→          <div class="grid grid-cols-2 gap-3">
+   249→            {autolavadoImgs.slice(0, 2).map((img) => (
+   250→              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+   251→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   252→              </a>
+   253→            ))}
+   254→          </div>
+   255→        </div>
+   256→      </div>
+   257→
+   258→      <!-- Servicio 2 -->
+   259→      <div class="mb-16">
+   260→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   261→          <div class="order-2 lg:order-1 grid grid-cols-2 gap-3">
+   262→            {autolavadoImgs.slice(2, 4).map((img) => (
+   263→              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+   264→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   265→              </a>
+   266→            ))}
+   267→          </div>
+   268→          <div class="order-1 lg:order-2">
+   269→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Car wash y limpieza de tapiz profunda</h2>
+   270→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Sanitizado y lavado profundo interior de asientos (tela o cuero), alfombras, techos y paneles de puertas. Eliminación de manchas difíciles, olores y reacondicionamiento completo del habitáculo con productos de grado profesional.</p>
+   271→            <a href="/limpieza-de-tapiz" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   272→          </div>
+   273→        </div>
+   274→      </div>
+   275→
+   276→      <!-- Servicio 3 -->
+   277→      <div class="mb-8">
+   278→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   279→          <div>
+   280→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Detailing auto y acondicionado de motor</h2>
+   281→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Estética automotriz detallada. Limpieza técnica del vano motor (remoción de grasa y suciedad acumulada de forma segura) y detallado minucioso de juntas, emblemas y contornos exteriores.</p>
+   282→            <a href="/detailing" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   283→          </div>
+   284→          <div class="grid grid-cols-2 gap-3">
+   285→            {autolavadoImgs.slice(9, 11).map((img) => (
+   286→              <a href="/galeria#autolavado" class="neon-glow-card rounded-xl overflow-hidden group">
+   287→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   288→              </a>
+   289→            ))}
+   290→          </div>
+   291→        </div>
+   292→      </div>
+   293→    </div>
+   294→    </div>
+   295→  </section>
+   296→
+   297→  <section class="divider"></section>
+   298→
+   299→  <!-- =============================================== -->
+   300→  <!-- BLOQUE 2: PROTECCIÓN Y ESTÉTICA AVANZADA (H1)   -->
+   301→  <!-- =============================================== -->
+   302→  <section class="py-16 lg:py-24 bg-neutral-950">
+   303→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   304→      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
+   305→        <span class="neon-text">🛡️ Protección y Estética Avanzada</span>
+   306→      </h1>
+   307→      <p class="text-neutral-400 max-w-3xl mx-auto text-center mb-12">Detailing profesional, protección de pintura, polarizado, láminas de seguridad y <span style="color:#c084fc">personalización estética</span> de alta gama.</p>
+   308→
+   309→      <!-- Servicio 4: Desabolladura y Pintura (con banner de fondo) -->
+   310→      <div class="mb-16 relative rounded-2xl overflow-hidden">
+   311→        <!-- Banner de fondo -->
+   312→        <div class="absolute inset-0 z-0">
+   313→          <img src="/imagen/banner/desabolladura.jpeg" alt="Desabolladura y pintura de autos - Optimus Cars SPA" class="w-full h-full object-cover" loading="lazy" width="1920" height="800" />
+   314→          <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+   315→          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+   316→        </div>
+   317→        <!-- Contenido sobre el banner -->
+   318→        <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+   319→          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Desabolladura y pintura de autos</h2>
+   320→          <p class="text-neutral-200 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">Corrección de pintura profesional para eliminar micro-rayas (swirls) y restaurar el brillo original. Aplicación de sellado cerámico de alta gama para una protección hidrofóbica prolongada contra rayos UV y agentes químicos.</p>
+   321→          <a href="/desabolladura-y-pintura" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   322→          <div class="grid grid-cols-2 gap-3 mt-6 max-w-md">
+   323→            {desabolladuraImgs.map((img) => (
+   324→              <a href="/desabolladura-y-pintura#galeria" class="neon-glow-card rounded-xl overflow-hidden group">
+   325→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   326→              </a>
+   327→            ))}
+   328→          </div>
+   329→        </div>
+   330→      </div>
+   331→
+   332→      <!-- Servicio 5: Polarizado + Láminas (eliminado - se muestra arriba) -->
+   333→
+   334→      <!-- Servicio 6: Wrapping -->
+   335→      <div class="mb-16">
+   336→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   337→          <div>
+   338→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Wrapping y personalización con vinilo</h2>
+   339→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Instalación premium de vinilo de alta calidad (revestimiento completo o parcial) para cambiar el color del vehículo o proteger la pintura original, con acabados mate, satinado o brillante.</p>
+   340→            <a href="/wrapping" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   341→          </div>
+   342→          <div class="grid grid-cols-2 gap-3">
+   343→            {vinilosImgs.map((img) => (
+   344→              <a href="/galeria#vinilos" class="neon-glow-card rounded-xl overflow-hidden group">
+   345→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   346→              </a>
+   347→            ))}
+   348→          </div>
+   349→        </div>
+   350→      </div>
+   351→
+   352→      <!-- Servicio 7: Pulido focos -->
+   353→      <div class="mb-16">
+   354→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   355→          <div class="order-2 lg:order-1 grid grid-cols-2 gap-3">
+   356→            {pulidosImgs.slice(2, 4).map((img) => (
+   357→              <a href="/galeria#pulidos" class="neon-glow-card rounded-xl overflow-hidden group">
+   358→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   359→              </a>
+   360→            ))}
+   361→          </div>
+   362→          <div class="order-1 lg:order-2">
+   363→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Pulido de focos y restauración óptica</h2>
+   364→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Tratamiento de restauración para focos y ópticas amarillentas u opacas debido al sol. Devuelve la transparencia original del policarbonato, mejorando radicalmente la estética y la potencia lumínica nocturna.</p>
+   365→            <a href="/pulido-de-focos" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   366→          </div>
+   367→        </div>
+   368→      </div>
+   369→
+   370→      <!-- Servicio 8: Pintura llantas -->
+   371→      <div class="mb-8">
+   372→        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   373→          <div>
+   374→            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Pintura de llantas y calipers</h2>
+   375→            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">Personalización y restauración estética de llantas de aleación y calipers de freno. Remoción de imperfecciones, aplicación de pintura automotriz de alta resistencia y acabados personalizados.</p>
+   376→            <a href="/pintura-de-llantas" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   377→          </div>
+   378→          <div class="grid grid-cols-2 gap-3">
+   379→            {scaliperImgs.map((img) => (
+   380→              <a href="/galeria#scaliper" class="neon-glow-card rounded-xl overflow-hidden group">
+   381→                <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   382→              </a>
+   383→            ))}
+   384→          </div>
+   385→        </div>
+   386→      </div>
+   387→    </div>
+   388→  </section>
+   389→
+   390→  <section class="divider"></section>
+   391→
+   392→  <!-- ========================================= -->
+   393→  <!-- BLOQUE 3: TALLER Y SOLUCIONES INTEGRALES  -->
+   394→  <!-- ========================================= -->
+   395→  <section class="py-16 lg:py-24 bg-black">
+   396→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   397→      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 text-center">
+   398→        <span class="neon-text">🔧 Taller y Soluciones Integrales</span>
+   399→      </h1>
+   400→      <p class="text-neutral-400 max-w-3xl mx-auto text-center mb-12">Servicios técnicos automotrices profesionales: aire acondicionado, parabrisas, <span style="color:#c084fc">seguridad vehicular</span> y carrocería.</p>
+   401→
+   402→      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+   403→        <!-- Servicio 11 -->
+   404→        <a href="/aire-acondicionado" class="neon-glow-card rounded-xl p-6 group block">
+   405→          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Reparación de aire acondicionado y calefacción</h2>
+   406→          <p class="text-sm text-neutral-400 leading-relaxed">Diagnóstico de fugas, reparación de compresores, mantenimiento del sistema de climatización automotriz y recarga de gas refrigerante para mantener la temperatura ideal del habitáculo.</p>
+   407→        </a>
+   408→        <!-- Servicio 12 -->
+   409→        <a href="/cambio-de-parabrisas" class="neon-glow-card rounded-xl p-6 group block">
+   410→          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Cambio de parabrisas y vidrios automotrices</h2>
+   411→          <p class="text-sm text-neutral-400 leading-relaxed">Instalación y sustitución de parabrisas, lunetas y vidrios laterales dañados o trizados. Trabajamos con sellantes de alta resistencia que garantizan la hermeticidad y seguridad estructural del automóvil.</p>
+   412→        </a>
+   413→        <!-- Servicio 13 -->
+   414→        <a href="/laminas-de-seguridad" class="neon-glow-card rounded-xl p-6 group block">
+   415→          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Instalación de sistemas de seguridad para automóviles</h2>
+   416→          <p class="text-sm text-neutral-400 leading-relaxed">Montaje y configuración de alarmas premium, corta-corrientes, sensores de retroceso, cámaras de tablero (dashcams) y dispositivos de rastreo GPS para la máxima protección de tu vehículo.</p>
+   417→        </a>
+   418→        <!-- Servicio 14 -->
+   419→        <a href="/paneles-led" class="neon-glow-card rounded-xl p-6 group block">
+   420→          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Instalación de paneles LED publicitarios</h2>
+   421→          <p class="text-sm text-neutral-400 leading-relaxed">Integración técnica de pantallas y paneles LED informáticos o publicitarios en vehículos comerciales y de transporte, optimizando el cableado y la sujeción estética.</p>
+   422→        </a>
+   423→        <!-- Servicio 15: Pintura de Piezas (con fotos) -->
+   424→        <div class="mb-16 md:col-span-2">
+   425→          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+   426→            <div>
+   427→              <h2 class="text-lg sm:text-xl font-bold text-white mb-4">Pintura de piezas automotrices</h2>
+   428→              <p class="text-sm text-neutral-400 leading-relaxed mb-4">Reparación, retoque y repintado profesional de piezas de automóviles: parachoques, espejos, molduras, manijas y más. Trabajamos con pintura automotriz de alta calidad para un acabado de fábrica que devuelve la estética original a tu vehículo.</p>
+   429→              <a href="/desabolladura-y-pintura" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+   430→            </div>
+   431→            <div class="grid grid-cols-2 gap-3">
+   432→              {pinturaImgs.map((img) => (
+   433→                <a href="/galeria#pintura" class="neon-glow-card rounded-xl overflow-hidden group">
+   434→                  <img src={img.src} alt={img.alt} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   435→                </a>
+   436→              ))}
+   437→            </div>
+   438→          </div>
+   439→        </div>
+   440→        <!-- Servicio 15b: Carrocería (sin fotos) -->
+   441→        <a href="/desabolladura-y-pintura" class="neon-glow-card rounded-xl p-6 group block md:col-span-2">
+   442→          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Taller de desabolladura y pintura profesional</h2>
+   443→          <p class="text-sm text-neutral-400 leading-relaxed">Servicio técnico integral de desabolladura sin pintura, desabolladura en frío, cuadratura de piezas y retoques de pintura computarizada para devolverle a tu auto su aspecto impecable.</p>
+   444→        </a>
+   445→      </div>
+   446→    </div>
+   447→  </section>
+   448→
+   449→  <!-- ========================================= -->
+   450→  <!-- SERVICIO A DOMICILIO                       -->
+   451→  <!-- ========================================= -->
+   452→  <section class="py-16 lg:py-24 bg-neutral-950 carbon-texture">
+   453→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   454→      <div class="text-center mb-12">
+   455→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Cobertura Total RM</span>
+   456→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   457→          Servicio a <span class="neon-text">Domicilio</span>
+   458→        </h2>
+   459→        <p class="text-neutral-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+   460→          Todos los servicios que ofrecemos en nuestro taller también están disponibles <strong class="text-white">a domicilio en las 52 comunas de la Región Metropolitana</strong>. Láminas de seguridad, autolavado premium, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico y más. Nuestro equipo se desplaza con todo el equipamiento profesional necesario. Misma calidad, misma garantía.
+   461→        </p>
+   462→      </div>
+   463→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+   464→        <div class="neon-glow-card rounded-xl p-5 text-center">
+   465→          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   466→            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+   467→          </div>
+   468→          <h3 class="text-sm font-bold text-white mb-1">52 Comunas</h3>
+   469→          <p class="text-xs text-neutral-500">Cobertura total en toda la Región Metropolitana de Santiago</p>
+   470→        </div>
+   471→        <div class="neon-glow-card rounded-xl p-5 text-center">
+   472→          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   473→            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   474→          </div>
+   475→          <h3 class="text-sm font-bold text-white mb-1">Misma Garantía</h3>
+   476→          <p class="text-xs text-neutral-500">10 años en láminas, garantía de satisfacción en todos los servicios</p>
+   477→        </div>
+   478→        <div class="neon-glow-card rounded-xl p-5 text-center">
+   479→          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   480→            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+   481→          </div>
+   482→          <h3 class="text-sm font-bold text-white mb-1">Equipamiento Móvil</h3>
+   483→          <p class="text-xs text-neutral-500">Llegamos con herramientas, productos premium y carpa de trabajo</p>
+   484→        </div>
+   485→        <div class="neon-glow-card rounded-xl p-5 text-center">
+   486→          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   487→            <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   488→          </div>
+   489→          <h3 class="text-sm font-bold text-white mb-1">Horarios Flexibles</h3>
+   490→          <p class="text-xs text-neutral-500">Lunes a domingo, adaptados a tu agenda y disponibilidad</p>
+   491→        </div>
+   492→      </div>
+   493→      <div class="text-center">
+   494→        <a href="/servicio-a-domicilio" class="btn-neon text-sm px-6 py-3 inline-flex items-center gap-2">
+   495→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+   496→          Ver Todos los Servicios a Domicilio
+   497→        </a>
+   498→      </div>
+   499→    </div>
+   500→  </section>
+   501→
+   502→  <!-- ========================================= -->
+   503→  <!-- PUBLICACIONES DE INSTAGRAM                -->
+   504→  <!-- ========================================= -->
+   505→  <section class="py-16 lg:py-20 bg-neutral-950 carbon-texture">
+   506→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   507→      <div class="text-center mb-12">
+   508→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase border rounded-full bg-neon/5 mb-4" style="color:#c084fc; border-color: rgba(192,132,252,0.3);">Nuestras Redes</span>
+   509→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   510→          Síguenos en <span style="color:#c084fc">Instagram</span>
+   511→        </h2>
+   512→      </div>
+   513→
+   514→      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+   515→
+   516→        <!-- Post 5: Servicios Integrales (más reciente) -->
+   517→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+   518→          <div class="flex items-start gap-4 mb-5">
+   519→            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center shrink-0">
+   520→              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+   521→            </div>
+   522→            <div>
+   523→              <p class="text-xs text-neutral-500 mb-0.5">optimuscars · 1 sem</p>
+   524→              <p class="text-[10px] text-neutral-600">Reel</p>
+   525→            </div>
+   526→          </div>
+   527→          <div class="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+   528→            <p class="text-base">🚗✨ <strong class="text-white">Todo lo que tu auto necesita, en un solo lugar.</strong></p>
+   529→            <p>Haz que tu auto luzca impecable, protegido y equipado con los <strong class="text-white">mejores servicios</strong> para mantenerlo como nuevo.</p>
+   530→            <div class="grid grid-cols-2 gap-1.5 py-1.5 text-xs">
+   531→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Láminas de seguridad</div>
+   532→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Pulido + sello cerámico</div>
+   533→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Alarmas, GPS e inmovilizador</div>
+   534→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Pintura de piezas y llantas</div>
+   535→            </div>
+   536→          </div>
+   537→          <a href="https://www.instagram.com/reel/DayIMLeCvsi/" target="_blank" rel="noopener noreferrer" class="mt-5 block">
+   538→            <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">Ver en Instagram →</span>
+   539→          </a>
+   540→        </div>
+   541→
+   542→        <!-- Post 1: Seguridad Vehicular -->
+   543→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+   544→          <div class="flex items-start gap-4 mb-5">
+   545→            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center shrink-0">
+   546→              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+   547→            </div>
+   548→            <div>
+   549→              <p class="text-xs text-neutral-500 mb-0.5">optimuscars · 6 sem</p>
+   550→              <p class="text-[10px] text-neutral-600">Reel</p>
+   551→            </div>
+   552→          </div>
+   553→          <div class="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+   554→            <p class="text-base">🚗🔒 <strong class="text-white">Protege tu vehículo con tecnología de seguridad avanzada.</strong></p>
+   555→            <p>Instala tu <strong class="text-white">Inmovilizador + Alarma + GPS</strong> y mantén el control de tu vehículo en todo momento.</p>
+   556→            <div class="grid grid-cols-2 gap-1.5 py-1.5 text-xs">
+   557→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Inmovilizador</div>
+   558→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Alarma</div>
+   559→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> GPS en tiempo real</div>
+   560→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Instalación profesional</div>
+   561→            </div>
+   562→          </div>
+   563→          <a href="https://www.instagram.com/reel/DZLTp-SiOXg/" target="_blank" rel="noopener noreferrer" class="mt-5 block">
+   564→            <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">Ver en Instagram →</span>
+   565→          </a>
+   566→        </div>
+   567→
+   568→        <!-- Post 2: Polarizado -->
+   569→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+   570→          <div class="flex items-start gap-4 mb-5">
+   571→            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center shrink-0">
+   572→              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+   573→            </div>
+   574→            <div>
+   575→              <p class="text-xs text-neutral-500 mb-0.5">optimuscars · 5 sem</p>
+   576→              <p class="text-[10px] text-neutral-600">Publicación</p>
+   577→            </div>
+   578→          </div>
+   579→          <div class="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+   580→            <p class="text-base">🕶️ <strong class="text-white">Protege tu vehículo con estilo y mayor privacidad.</strong></p>
+   581→            <p>El polarizado no solo mejora la apariencia de tu auto, también aporta mayor <strong class="text-white">seguridad y confort</strong> en cada trayecto.</p>
+   582→            <div class="grid grid-cols-2 gap-1.5 py-1.5 text-xs">
+   583→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Protección UV</div>
+   584→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Mayor privacidad</div>
+   585→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Reducción de calor</div>
+   586→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Estética premium</div>
+   587→            </div>
+   588→          </div>
+   589→          <a href="https://www.instagram.com/p/DZXySMUu438/" target="_blank" rel="noopener noreferrer" class="mt-5 block">
+   590→            <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">Ver en Instagram →</span>
+   591→          </a>
+   592→        </div>
+   593→
+   594→        <!-- Post 3: Pintura de Piezas -->
+   595→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+   596→          <div class="flex items-start gap-4 mb-5">
+   597→            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center shrink-0">
+   598→              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+   599→            </div>
+   600→            <div>
+   601→              <p class="text-xs text-neutral-500 mb-0.5">optimuscars · 1 sem</p>
+   602→              <p class="text-[10px] text-neutral-600">Publicación</p>
+   603→            </div>
+   604→          </div>
+   605→          <div class="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+   606→            <p class="text-base">🎨 <strong class="text-white">Devuélvele a tu vehículo el acabado que merece.</strong></p>
+   607→            <p>Los rayones, golpes menores y el desgaste no tienen por qué quedarse. Restauramos y <strong class="text-white">pintamos piezas automotrices</strong> con terminaciones de alta calidad, igualando el color original.</p>
+   608→            <div class="grid grid-cols-2 gap-1.5 py-1.5 text-xs">
+   609→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Pintura profesional</div>
+   610→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Acabados premium</div>
+   611→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Color original</div>
+   612→              <div class="flex items-center gap-2"><span class="text-neon">✅</span> Terminaciones limpias</div>
+   613→            </div>
+   614→          </div>
+   615→          <a href="https://www.instagram.com/p/DaYDiEDu29H/" target="_blank" rel="noopener noreferrer" class="mt-5 block">
+   616→            <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">Ver en Instagram →</span>
+   617→          </a>
+   618→        </div>
+   619→
+   620→        <!-- Post 4: Servicios Generales -->
+   621→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8">
+   622→          <div class="flex items-start gap-4 mb-5">
+   623→            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center shrink-0">
+   624→              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+   625→            </div>
+   626→            <div>
+   627→              <p class="text-xs text-neutral-500 mb-0.5">optimuscars · 8 sem</p>
+   628→              <p class="text-[10px] text-neutral-600">Publicación</p>
+   629→            </div>
+   630→          </div>
+   631→          <div class="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
+   632→            <p class="text-base">🔥 <strong class="text-white">Tu auto merece verse y sentirse increíble.</strong></p>
+   633→            <p>Contamos con servicios especializados para <strong class="text-white">proteger, renovar y potenciar</strong> cada detalle de tu vehículo.</p>
+   634→            <div class="grid grid-cols-2 gap-1.5 py-1.5 text-xs">
+   635→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> Láminas de seguridad</div>
+   636→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> Polarizados</div>
+   637→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> Lavado Full & Premium</div>
+   638→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> Pintura llantas</div>
+   639→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> GPS y alarmas</div>
+   640→              <div class="flex items-center gap-2"><span class="text-neon">🔹</span> Vinilos y más</div>
+   641→            </div>
+   642→          </div>
+   643→          <a href="https://www.instagram.com/p/DYiKOQWlnay/" target="_blank" rel="noopener noreferrer" class="mt-5 block">
+   644→            <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">Ver en Instagram →</span>
+   645→          </a>
+   646→        </div>
+   647→
+   648→      </div>
+   649→    </div>
+   650→  </section>
+   651→
+   652→  <!-- ========================================= -->
+   653→  <!-- POSTERS / FLYERS DE SERVICIOS             -->
+   654→  <!-- ========================================= -->
+   655→  <section class="py-16 lg:py-24 bg-neutral-950">
+   656→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   657→      <div class="text-center mb-12">
+   658→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Conoce Nuestros Servicios</span>
+   659→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   660→          Nuestros <span class="neon-text">Servicios en Detalle</span>
+   661→        </h2>
+   662→      </div>
+   663→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+   664→        {posters.map((p) => (
+   665→          <a href={p.href} class="group block">
+   666→            <div class="neon-glow-card rounded-2xl overflow-hidden">
+   667→              <div class="bg-black p-2">
+   668→                <img src={p.src} alt={p.nombre} class="w-full object-contain max-h-[400px]" loading="lazy" />
+   669→              </div>
+   670→              <div class="p-4 text-center">
+   671→                <span class="btn-neon-outline text-xs px-5 py-2 inline-block">{p.nombre} →</span>
+   672→              </div>
+   673→            </div>
+   674→          </a>
+   675→        ))}
+   676→      </div>
+   677→    </div>
+   678→  </section>
+   679→
+   680→  <!-- ========================================= -->
+   681→  <!-- NUESTROS TRABAJOS - Galería modal 2x2     -->
+   682→  <!-- ========================================= -->
+   683→  <section class="py-16 lg:py-24 bg-black carbon-texture" id="nuestros-trabajos">
+   684→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   685→      <div class="text-center mb-10">
+   686→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Galería</span>
+   687→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   688→          Nuestros <span class="neon-text">Trabajos</span>
+   689→        </h2>
+   690→        <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">Mira algunos de nuestros trabajos reales realizados en Optimus Cars SPA. Cada reflejo muestra nuestro compromiso con la excelencia y el detalle profesional.</p>
+   691→      </div>
+   692→      <div id="trabajos-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+   693→      <div id="trabajos-more" class="hidden mt-6">
+   694→        <div id="trabajos-grid-extra" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+   695→      </div>
+   696→      <div class="text-center mt-8">
+   697→        <button id="trabajos-ver-mas" class="btn-neon-outline text-sm px-8 py-3 inline-flex items-center gap-2">
+   698→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+   699→          Ver más fotos
+   700→        </button>
+   701→      </div>
+   702→    </div>
+   703→  </section>
+   704→
+   705→  <!-- Modal de foto -->
+   706→  <div id="foto-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   707→    <button id="foto-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   708→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   709→    </button>
+   710→    <button id="foto-modal-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   711→      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+   712→    </button>
+   713→    <button id="foto-modal-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   714→      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+   715→    </button>
+   716→    <img id="foto-modal-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" src="" alt="" />
+   717→  </div>
+   718→
+   719→  <!-- ========================================= -->
+   720→  <!-- TODOS LOS SERVICIOS (grid)                -->
+   721→  <!-- ========================================= -->
+   722→  <section class="py-16 lg:py-20 bg-black">
+   723→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   724→      <div class="text-center mb-12">
+   725→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase border rounded-full bg-neon/5 mb-4" style="color:#c084fc; border-color: rgba(192,132,252,0.3);">20 Servicios</span>
+   726→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   727→          Todo lo que tu auto <span class="neon-text">necesita</span> en un solo lugar
+   728→        </h2>
+   729→      </div>
+   730→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+   731→        {servicios.filter(s => !['optimus-cars-spa', 'resenas', 'agendamiento', 'comunas', 'vehiculos'].includes(s.slug)).map((s) => (
+   732→          <a href={`/${s.slug}`} class="neon-glow-card rounded-xl p-5 group">
+   733→            <span class="text-sm font-bold text-neutral-200 group-hover:text-neon transition-colors duration-300 block mb-1">{s.nombre}</span>
+   734→            <span class="text-xs text-neutral-500 line-clamp-2">{s.tagline}</span>
+   735→          </a>
+   736→        ))}
+   737→      </div>
+   738→    </div>
+   739→  </section>
+   740→
+   741→  <!-- Vehículos -->
+   742→  <section class="py-16 lg:py-24 bg-black">
+   743→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   744→      <div class="text-center mb-10">
+   745→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">32 Vehículos</span>
+   746→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+   747→          Trabajamos con <span class="neon-text">tu vehículo</span>
+   748→        </h2>
+   749→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   750→          Láminas de seguridad, polarizado, detailing y más para las principales marcas del mercado chileno.
+   751→        </p>
+   752→      </div>
+   753→
+   754→      <div id="index-vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+   755→      <div id="index-vehicles-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+   756→
+   757→      <div class="flex flex-wrap justify-center gap-4 mt-10">
+   758→        <button id="index-vermas-btn" class="btn-neon-outline text-sm px-6 py-3 inline-flex items-center gap-2">
+   759→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+   760→          Ver más vehículos
+   761→        </button>
+   762→        <a href="/auto" class="btn-neon text-sm px-6 py-3 inline-flex items-center gap-2">
+   763→          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+   764→          Ver Todos los Vehículos (32)
+   765→        </a>
+   766→      </div>
+   767→    </div>
+   768→  </section>
+   769→
+   770→  <Testimonials />
+   771→
+   772→  <!-- ========================================= -->
+   773→  <!-- UBICACIÓN - GOOGLE MAPS                   -->
+   774→  <!-- ========================================= -->
+   775→  <section id="ubicacion" class="py-16 lg:py-24 bg-black">
+   776→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   777→      <div class="text-center mb-12">
+   778→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Encuéntranos</span>
+   779→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+   780→          ¿Dónde <span class="neon-text">estamos</span>?
+   781→        </h2>
+   782→        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">Eduardo Matte 1998, Santiago — Región Metropolitana, Chile</p>
+   783→      </div>
+   784→
+   785→      <div class="max-w-4xl mx-auto">
+   786→        <a href="https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,870m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9662c5c765cbb25f:0xa0808eea6bcbed3a!8m2!3d-33.4713548!4d-70.6384554!16s%2Fg%2F11wqyr0925?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block neon-glow-card rounded-2xl overflow-hidden group" aria-label="Abrir Optimus Cars SPA en Google Maps">
+   787→          <div class="relative">
+   788→            <iframe
+   789→              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8!2d-70.6406449!3d-33.4713548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c5c765cbb25f%3A0xa0808eea6bcbed3a!2sOptimus%20Cars%20SPA!5e0!3m2!1ses!2scl!4v1752734400000!5m2!1ses!2scl"
+   790→              width="100%"
+   791→              height="400"
+   792→              style="border:0; display:block;"
+   793→              allowfullscreen=""
+   794→              loading="lazy"
+   795→              referrerpolicy="no-referrer-when-downgrade"
+   796→              title="Ubicación de Optimus Cars SPA en Google Maps"
+   797→              class="w-full pointer-events-none"
+   798→            ></iframe>
+   799→            <!-- Overlay con ícono para indicar que es clickeable -->
+   800→            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center pointer-events-none">
+   801→              <div class="bg-[#CCFF00] text-black font-black px-6 py-3 rounded-xl shadow-[0_0_20px_rgba(204,255,0,0.5)] opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 flex items-center gap-2">
+   802→                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+   803→                Ver en Google Maps
+   804→              </div>
+   805→            </div>
+   806→          </div>
+   807→          <div class="p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+   808→            <div class="flex items-center gap-3 text-neutral-300">
+   809→              <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+   810→              <span class="text-sm">Eduardo Matte 1998, Santiago, Chile</span>
+   811→            </div>
+   812→            <div class="flex items-center gap-3 text-neutral-300">
+   813→              <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   814→              <span class="text-sm">L-V 9:30–19:00 · Sáb 9:30–16:00 · Dom 10:00–16:00</span>
+   815→            </div>
+   816→          </div>
+   817→        </a>
+   818→      </div>
+   819→    </div>
+   820→  </section>
+   821→
+   822→  <!-- Preguntas Frecuentes -->
+   823→  <section id="preguntas" class="py-16 lg:py-24 bg-neutral-950">
+   824→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   825→      <div class="text-center mb-12">
+   826→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Dudas Resueltas</span>
+   827→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">Preguntas <span style="color:#c084fc">Frecuentes</span></h2>
+   828→      </div>
+   829→      <div class="space-y-3">
+   830→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   831→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   832→            <span class="text-sm font-semibold text-white pr-4">¿Dónde están ubicados y cuáles son sus horarios de atención?</span>
+   833→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   834→          </summary>
+   835→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   836→            <p>Optimus Cars SPA se encuentra ubicado en <strong class="text-neutral-200">Eduardo Matte 1998, comuna de Santiago, Región Metropolitana, Chile</strong>. Nuestra ubicación es de fácil acceso tanto en vehículo particular como en transporte público, lo que facilita el traslado de tu auto a nuestro centro de estética automotriz.</p>
+   837→            <p>Nuestros horarios de atención son los siguientes: de <strong class="text-neutral-200">lunes a viernes de 9:30 a 19:00 horas</strong>, lo que te permite traer tu vehículo antes o después de tu jornada laboral. Los <strong class="text-neutral-200">sábados atendemos de 9:30 a 16:00 horas</strong> y los <strong class="text-neutral-200">domingos de 10:00 a 16:00 horas</strong>, para que puedas aprovechar el fin de semana para dejar tu auto impecable.</p>
+   838→            <p>Te recomendamos agendar tu cita previamente por WhatsApp para garantizar disponibilidad, especialmente los días sábados que suelen tener alta demanda. Sin embargo, también aceptamos llegadas sin reserva sujetas a disponibilidad del taller.</p>
+   839→            <p>Puedes encontrarnos directamente en Google Maps buscando "Optimus Cars SPA" y activando la navegación GPS hasta nuestra dirección. También puedes copiar nuestro enlace de Google Maps disponible en la sección de ubicación de esta misma página para abrir la aplicación con nuestra ubicación precargada.</p>
+   840→            <p>Contamos con estacionamiento disponible para nuestros clientes dentro del recinto, para que puedas dejar tu vehículo con total tranquilidad mientras realizamos el servicio solicitado.</p>
+   841→          </div>
+   842→        </details>
+   843→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   844→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   845→            <span class="text-sm font-semibold text-white pr-4">¿Cómo puedo agendar una cita y cuánto tiempo toma cada servicio?</span>
+   846→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   847→          </summary>
+   848→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   849→            <p>Agendar una cita en Optimus Cars SPA es muy sencillo y rápido. Puedes hacerlo directamente a través de <strong class="text-neutral-200">WhatsApp al número +56 9 4539 8710</strong>, donde nuestro equipo te responderá en minutos. Solo necesitas indicarnos el servicio que requieres, la marca y modelo de tu vehículo, y tu día y horario preferido para visitarnos.</p>
+   850→            <p>En cuanto a la duración de los servicios, esta varía según la complejidad del trabajo solicitado. Un <strong class="text-neutral-200">lavado premium a mano</strong> tiene una duración aproximada de 45 a 90 minutos, dependiendo del tamaño del vehículo y el nivel de detalle requerido. El <strong class="text-neutral-200">pulido profesional con sellado cerámico</strong> puede tomar entre 3 y 6 horas, ya que implica un proceso minucioso de corrección de pintura, abrillantado y aplicación de la capa protectora cerámica.</p>
+   851→            <p>La <strong class="text-neutral-200">instalación de láminas de seguridad o polarizado</strong> generalmente toma entre 2 y 4 horas, dependiendo de la cantidad de vidrios a trabajar y el tipo de lámina seleccionada. El <strong class="text-neutral-200">wrapping completo</strong> es uno de los servicios más extensos y puede requerir de 2 a 4 días hábiles, ya que implica la preparación minuciosa de cada superficie y la aplicación del vinilo con precisión milimétrica.</p>
+   852→            <p>Para servicios como la <strong class="text-neutral-200">pintura de llantas y calipers</strong> o el <strong class="text-neutral-200">pulido de focos</strong>, el tiempo estimado es de 2 a 4 horas. La <strong class="text-neutral-200">pintura de piezas automotrices</strong> depende de la cantidad de piezas y la complejidad del color a igualar, pudiendo tomar desde unas horas hasta un par de días si se requiere trabajo de chapa.</p>
+   853→            <p>Nuestro equipo siempre te informará el tiempo estimado al momento de confirmar tu cita, para que puedas planificar tu día con anticipación. También ofrecemos el servicio de coordinación para que puedas retirar tu auto en el horario que más te convenga una vez que el trabajo esté terminado.</p>
+   854→            <p>Recuerda que todos nuestros servicios se realizan 100% en nuestro taller ubicado en Eduardo Matte 1998, Santiago. No trabajamos a domicilio, lo que nos permite mantener el control de calidad y contar con todos los equipos profesionales necesarios para un resultado de primer nivel.</p>
+   855→          </div>
+   856→        </details>
+   857→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   858→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   859→            <span class="text-sm font-semibold text-white pr-4">¿Qué métodos de pago aceptan y hay alguna forma de financiamiento?</span>
+   860→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   861→          </summary>
+   862→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   863→            <p>En Optimus Cars SPA entendemos que la comodidad al momento de pagar es fundamental por eso ofrecemos múltiples opciones para que puedas elegir la que mejor se adapte a tus necesidades. Aceptamos <strong class="text-neutral-200">efectivo</strong> como forma de pago tradicional, ideal para quienes prefieren transacciones en dinero en efectivo.</p>
+   864→            <p>También aceptamos <strong class="text-neutral-200">transferencia bancaria</strong>, lo que te permite realizar el pago de forma rápida y segura desde la aplicación de tu banco. Para transferencias, te proporcionaremos nuestros datos bancarios al momento de confirmar el servicio y podrás realizar el pago antes o al momento de retirar tu vehículo.</p>
+   865→            <p>Adicionalmente, aceptamos <strong class="text-neutral-200">tarjetas de débito y crédito</strong> (Visa, Mastercard, American Express y otras), lo que te da la flexibilidad de pagar con tu plástico preferido. Las transacciones con tarjeta se procesan de forma segura en nuestro punto de venta físico dentro del taller.</p>
+   866→            <p>Si el servicio que requieres tiene un valor elevado, como un wrapping completo o un detailing integral con sellado cerámico, podemos coordinar una forma de <strong class="text-neutral-200">pago parcial o abono anticipado</strong> para que puedas dividir el monto total. Esto se acuerda directamente con nuestro equipo por WhatsApp al momento de agendar tu cita, y siempre buscamos la mejor alternativa para que puedas acceder a todos nuestros servicios sin inconvenientes.</p>
+   867→            <p>Te entregamos siempre un comprobante de pago o boleta por cada servicio realizado, para tu respaldo y tranquilidad. Nuestros precios son transparentes y sin costos ocultos; la cotización que te entregamos por WhatsApp es el precio final que pagarás por el servicio acordado.</p>
+   868→          </div>
+   869→        </details>
+   870→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   871→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   872→            <span class="text-sm font-semibold text-white pr-4">¿Las láminas de seguridad tienen garantía y qué cubre exactamente?</span>
+   873→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   874→          </summary>
+   875→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   876→            <p>Sí, nuestras láminas de seguridad cuentan con una de las mejores garantías del mercado. Ofrecemos <strong class="text-neutral-200">hasta 10 años de garantía</strong> en nuestras láminas de seguridad de alto micraje, lo que respalda la calidad del producto y la experticia de nuestra instalación profesional.</p>
+   877→            <p>La garantía cubre específicamente <strong class="text-neutral-200">defectos de fabricación</strong> como burbujas, decoloración prematura, desprendimiento del film y alteraciones en la adhesión del material al vidrio. Estos son problemas que pueden presentarse con láminas de baja calidad o instalaciones deficientes, pero con nuestro producto premium y equipo certificado, las probabilidades son mínimas.</p>
+   878→            <p>Es importante tener en cuenta que la garantía <strong class="text-neutral-200">no cubre daños causados por impactos fuertes</strong> tales como golpes directos con objetos contundentes, accidentes de tránsito o actos vandálicos que superen la capacidad de retención de la lámina. La función de la lámina de seguridad es retardar el ingreso y contener los cristales en caso de rotura, protegiendo a los ocupantes del vehículo.</p>
+   879→            <p>Nuestras láminas cumplen con las normativas chilenas vigentes para polarizado vehicular, lo que significa que el nivel de oscurecimiento se encuentra dentro de los porcentajes legales permitidos. Esto te evita problemas con controles de Carabineros y garantiza que tu vehículo cumple con la regulación de tránsito.</p>
+   880→            <p>Trabajamos con láminas de marcas reconocidas a nivel mundial que cuentan con certificaciones internacionales de calidad, resistencia al impacto y filtrado UV. Al instalar nuestras láminas, no solo proteges el interior de tu vehículo de los rayos ultravioleta (protegiendo tapicería, tablero y piel de los asientos), sino que también reduces la temperatura interior y aumentas la privacidad de los ocupantes.</p>
+   881→            <p>Al momento de la instalación te entregamos un <strong class="text-neutral-200">certificado de garantía</strong> físico con la fecha de instalación, el tipo de lámina utilizada y el plazo de cobertura. Este documento es tu respaldo oficial ante cualquier eventualidad y debes conservarlo junto con la documentación de tu vehículo.</p>
+   882→          </div>
+   883→        </details>
+   884→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   885→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   886→            <span class="text-sm font-semibold text-white pr-4">¿Atienden mi comuna y cómo funciona el servicio de recogida o entrega?</span>
+   887→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   888→          </summary>
+   889→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   890→            <p>En Optimus Cars SPA <strong class="text-neutral-200">recibimos vehículos de las 52 comunas de la Región Metropolitana</strong>. Nuestro taller está ubicado en una ubicación céntrica de Santiago, en Eduardo Matte 1998, lo que facilita el acceso desde cualquier punto de la capital ya sea en vehículo propio, en transporte público (metro y buses) o a través de aplicaciones de movilidad.</p>
+   891→            <p>Para los servicios de <strong class="text-neutral-200">autolavado, detailing, pulido, polarizado, láminas de seguridad, wrapping y pintura de piezas</strong>, el vehículo debe ser traído a nuestro taller. No ofrecemos servicio a domicilio para estos trabajos, ya que requieren de equipos especializados, productos profesionales y condiciones controladas de temperatura e iluminación que solo podemos garantizar en nuestras instalaciones.</p>
+   892→            <p>El proceso es muy sencillo: agendamos tu cita por WhatsApp, llegas con tu vehículo al horario acordado, lo dejas en nuestro taller y te coordinamos para que lo retires una vez que el servicio esté terminado. Si el servicio toma varias horas o más de un día, te iremos informando del avance por WhatsApp para que estés siempre al tanto.</p>
+   893→            <p>Para clientes de comunas lejanas como <strong class="text-neutral-200">Puente Alto, San Bernardo, Maipú, Quilicura o Colina</strong>, recomendamos coordinar el traslado del vehículo en la mañana y retirarlo al finalizar el día, o dejarlo un día completo para servicios extensos como wrapping o sellado cerámico completo. Nuestro horario extendido de lunes a viernes hasta las 19:00 horas facilita el retiro para quienes trabajan.</p>
+   894→            <p>Si necesitas que alguien más traiga o retire tu vehículo, no hay problema. Solo necesitamos que nos confirmen por WhatsApp el nombre de la persona autorizada. De igual forma, si vienes en aplicación de transporte (Uber, Cabify, DiDi), puedes pedir que te dejen directamente en nuestro taller y coordinamos tu regreso de la misma manera.</p>
+   895→            <p>Para cada comuna de la Región Metropolitana tenemos una página dedicada en nuestro sitio web con información específica sobre los servicios disponibles, rutas de acceso sugeridas y datos de contacto personalizados. Puedes buscar tu comuna en la sección de cobertura disponible en el menú de navegación de esta página.</p>
+   896→          </div>
+   897→        </details>
+   898→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   899→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   900→            <span class="text-sm font-semibold text-white pr-4">¿Qué diferencia hay entre pulido, sellado cerámico y cuándo conviene cada uno?</span>
+   901→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   902→          </summary>
+   903→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   904→            <p>Es una consulta muy frecuente y es importante entender las diferencias para elegir el servicio adecuado para tu vehículo. El <strong class="text-neutral-200">pulido</strong> es un proceso de corrección de la pintura que consiste en eliminar imperfecciones superficiales como micro-rayas (swirls), marcas de lavado incorrecto, rayones leves y opacidad causada por la exposición solar.</p>
+   905→            <p>El pulido se realiza con máquinas pulidoras profesionales y compuestos abrasivos de diferentes grados, desde cortes más agresivos para rayones profundos hasta pulidos de acabado fino para un brillo espejo. El resultado es una pintura libre de defectos visibles, restaurando el color y la profundidad originales de la fábrica. Es el servicio ideal si tu pintura se ve opaca, rayada o sin vida.</p>
+   906→            <p>El <strong class="text-neutral-200">sellado cerámico</strong>, por su parte, no corrige imperfecciones sino que crea una capa protectora transparente sobre la pintura. Está compuesto por nanopartículas de dióxido de silicio (SiO2) que se adhieren químicamente a la superficie, formando un escudo hidrofóbico y oleofóbico extremadamente duradero. Esto significa que el agua y la suciedad resbalan fácilmente, facilitando el lavado y protegiendo contra rayos UV, contaminación ambiental y ácidos.</p>
+   907→            <p>Lo ideal es combinar ambos servicios: <strong class="text-neutral-200">primero un pulido para corregir la pintura</strong> y dejarla perfecta, y luego <strong class="text-neutral-200">aplicar el sellado cerámico</strong> sobre esa superficie corregida para protegerla y mantener el brillo por mucho más tiempo. En Optimus Cars SPA ofrecemos paquetes combinados de pulido + cerámico con un precio especial.</p>
+   908→            <p>El sellado cerámico tiene una duración de entre 6 meses y 2 años, dependiendo del tipo de cerámica aplicada (cuarzo, nano-cerámica o cerámica de alto rendimiento) y del mantenimiento que se le dé al vehículo. Nosotros recomendamos reaplicaciones anuales para mantener la máxima protección.</p>
+   909→            <p>Si tu vehículo es nuevo o tiene la pintura en excelente estado, puedes aplicar directamente el sellado cerámico sin necesidad de pulido previo. En cambio, si la pintura presenta rayones, marcas o desgaste visible, te recomendamos el pulido primero para obtener el mejor resultado posible. Contáctanos por WhatsApp con fotos de tu vehículo y te asesoramos sin compromiso sobre qué servicio es el más indicado.</p>
+   910→          </div>
+   911→        </details>
+   912→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   913→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   914→            <span class="text-sm font-semibold text-white pr-4">¿Qué es el wrapping y cuánto dura? ¿Daña la pintura original?</span>
+   915→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   916→          </summary>
+   917→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   918→            <p>El <strong class="text-neutral-200">wrapping</strong> es la técnica de recubrir total o parcialmente la carrocería de un vehículo con láminas de vinilo de alta calidad. Permite cambiar completamente el color del auto, proteger la pintura original o crear diseños personalizados sin necesidad de repintar, lo que es mucho más económico y reversible que una pintura completa.</p>
+   919→            <p>En Optimus Cars SPA trabajamos con vinilos de marcas premium como 3M, Avery Dennison y Oracal, que ofrecen acabados en mate, satinado, brillante, fibra de carbono, texturizados y efectos especiales. La duración del wrapping depende del tipo de vinilo y el cuidado, pero en general puede durar entre <strong class="text-neutral-200">3 y 7 años</strong> sin decolorarse ni perder adherencia.</p>
+   920→            <p>Respecto a si daña la pintura original, la respuesta es <strong class="text-neutral-200">no, si se realiza correctamente</strong>. El vinilo actúa como una capa protectora que resiste rayones menores, piedras, radiación UV y contaminación ambiental. Cuando se retira el wrapping, la pintura original se encuentra en el mismo estado que el día en que se instaló, siempre y cuando la pintura base esté en buen condición al momento de la aplicación.</p>
+   921→            <p>Es importante destacar que si la pintura original ya tiene daños previos como chipping, pintura reseca, retoques mal hechos o láminas de pintura que se están descascarando, al retirar el vinilo estos problemas podrían hacerse más evidentes. Por eso, en Optimus Cars evaluamos el estado de la pintura antes de instalar el wrapping y te informamos de cualquier condición que debas considerar.</p>
+   922→            <p>El proceso de instalación incluye una limpieza profunda de la superficie, desengrase, preparación de los bordes y aplicación del vinilo con técnicas de estiramiento térmico y encapsulado para un acabado invisible. Un wrapping completo de un sedan toma aproximadamente 2 a 3 días, mientras que un SUV puede requerir 3 a 4 días.</p>
+   923→            <p>Además del wrapping completo, ofrecemos opciones de <strong class="text-neutral-200">wrapping parcial</strong> para zonas específicas como el techo, capó, espejos, aletas o la parte inferior del parachoques. Estos permiten personalizar tu vehículo con un toque distinto a un costo menor y con una instalación más rápida.</p>
+   924→          </div>
+   925→        </details>
+   926→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   927→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   928→            <span class="text-sm font-semibold text-white pr-4">¿Qué incluye el lavado premium a mano y por qué es mejor que un lavado automático?</span>
+   929→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   930→          </summary>
+   931→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   932→            <p>Nuestro <strong class="text-neutral-200">lavado premium a mano</strong> es un servicio integral que va mucho más allá de un simple lavado de autos. A diferencia de los lavados automáticos que usan cepillos giratorios abrasivos y detergentes genéricos, nuestro proceso es 100% manual utilizando productos de grado profesional, microfibras de alta calidad y técnicas especializadas para cada superficie del vehículo.</p>
+   933→            <p>El servicio incluye: lavado exterior con <strong class="text-neutral-200">shampoo pH neutro</strong> que limpia sin alterar la protección de la pintura ni los sellantes aplicados; limpieza detallada de llantas con cepillos específicos para cada perfil y productos desengrasantes; aspirado profundo de habitáculo y maletera con equipos de alta succión; limpieza de tablero, consola, puertas y paneles con productos antimicrobianos; y acondicionamiento de plásticos exteriores e interiores para devolverles el color y la flexibilidad original.</p>
+   934→            <p>La diferencia principal con un lavado automático es el <strong class="text-neutral-200">cuidado y la atención al detalle</strong>. Los cepillos de los túneles de lavado causan micro-rayas (swirls) en la pintura que con el tiempo opacan el color y generan un aspecto desgastado. Además, los detergentes usados en los lavados automáticos suelen ser muy agresivos, retirando cualquier protección previa como cera o sellado cerámico que tengas aplicado.</p>
+   935→            <p>En nuestro lavado premium, cada zona del vehículo se trata con el producto y la técnica adecuados: las llantas se cepillan individualmente por dentro y por fuera, los intersticios de las molduras se limpian con pinceles de cerdas suaves, los vidrios se limpian con limpiacristales profesionales que no dejan residuos, y los tapizados se tratan según su material (cuero, tela, alcántara) con productos específicos que nutren y protegen la fibra.</p>
+   936→            <p>Para vehículos de alta gama como BMW, Mercedes-Benz, Porsche, Audi, Lexus, entre otros, este nivel de cuidado es especialmente importante. Un lavado inadecuado puede depreciar la apariencia y el valor del vehículo, mientras que un mantenimiento regular con lavado profesional preserva la pintura, los materiales interiores y el valor de reventa del auto a largo plazo.</p>
+   937→          </div>
+   938→        </details>
+   939→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   940→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   941→            <span class="text-sm font-semibold text-white pr-4">¿Trabajan con todas las marcas de autos y modelos?</span>
+   942→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   943→          </summary>
+   944→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   945→            <p>Sí, en Optimus Cars SPA <strong class="text-neutral-200">trabajamos con todas las marcas y modelos de vehículos</strong> disponibles en el mercado chileno. Nuestro equipo tiene experiencia trabajando con marcas de lujo como BMW, Mercedes-Benz, Audi, Porsche, Lexus, Volvo, Jaguar, Land Rover y Tesla, así como con marcas populares como Toyota, Hyundai, Kia, Chevrolet, Nissan, Peugeot, Renault y muchas más.</p>
+   946→            <p>Cada marca y modelo puede tener particularidades específicas en sus materiales, pinturas, sistemas electrónicos y componentes que requieren un conocimiento técnico especializado. Por ejemplo, los vehículos Tesla requieren precauciones adicionales con los sistemas eléctricos al realizar lavados, los BMW negros necesitan productos específicos para mantener el brillo profundo del pintura, y los vehículos con pintura cerámica de fábrica requieren técnicas de pulido diferentes a los de pintura metalizada convencional.</p>
+   947→            <p>En nuestro sitio web tenemos <strong class="text-neutral-200">páginas dedicadas para 20 marcas principales</strong> donde puedes encontrar información específica sobre los servicios que ofrecemos para tu marca, fotos de trabajos realizados en vehículos similares al tuyo, y recomendaciones de mantenimiento personalizadas. Puedes acceder a estas páginas desde la sección de marcas disponible en el menú de navegación.</p>
+   948→            <p>Para modelos específicos como SUVs, camionetas, vans, vehículos deportivos o autos compactos, ajustamos nuestra metodología de trabajo para adaptarnos a las dimensiones, formas y características de cada tipo de vehículo. Nuestro taller está equipado para manejar desde autos compactos hasta SUVs de gran tamaño sin inconvenientes.</p>
+   949→            <p>Si tienes un vehículo importado, clásico o de una marca menos común, no dudes en consultarnos. Nuestro equipo tiene experiencia con una amplia variedad de vehículos y siempre investigamos las particularidades de cada modelo antes de realizar cualquier servicio para garantizar el mejor resultado posible.</p>
+   950→            <p>Te invitamos a enviarnos fotos de tu vehículo por WhatsApp junto con el servicio que necesitas, y te entregaremos una cotización personalizada y precisa basada en las características específicas de tu auto.</p>
+   951→          </div>
+   952→        </details>
+   953→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   954→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   955→            <span class="text-sm font-semibold text-white pr-4">¿Qué servicios de seguridad vehicular ofrecen y cuáles son los más recomendados?</span>
+   956→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   957→          </summary>
+   958→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   959→            <p>En Optimus Cars SPA ofrecemos una línea completa de servicios de seguridad vehicular para proteger tu inversión y la tranquilidad de tu familia. Contamos con instalación profesional de <strong class="text-neutral-200">alarmas premium con corte de corriente</strong>, que son el primer nivel de protección activa contra robos y cuentan con sensores de impacto, apertura de puertas, movimiento interior y sirena de alta potencia.</p>
+   960→            <p>Uno de los servicios más demandados es la instalación de <strong class="text-neutral-200">sistemas GPS de rastreo en tiempo real</strong>. Estos dispositivos te permiten monitorear la ubicación de tu vehículo las 24 horas del día desde una aplicación en tu celular, configurar geocercas (alertas cuando el auto sale o entra de una zona definida), revisar el historial de recorridos, y recibir notificaciones inmediatas en caso de movimiento no autorizado o desconexión del sistema.</p>
+   961→            <p>El <strong class="text-neutral-200">inmovilizador</strong> es otro sistema de seguridad altamente efectivo que impide el arranque del motor sin la autorización correspondiente. Funciona mediante un chip o tarjeta que debe estar presente para que el vehículo pueda encenderse, lo que dificulta significativamente el robo del auto incluso si el delincuente logra acceder al interior del habitáculo.</p>
+   962→            <p>Complementariamente, instalamos <strong class="text-neutral-200">cámaras de tablero (dashcams)</strong> que graban en video lo que ocurre dentro y fuera del vehículo mientras circulas o cuando está estacionado. Estas cámaras son fundamentales como evidencia en caso de accidentes, robos o vandalismo, y algunos modelos incluyen modo de estacionamiento con detección de movimiento que activa la grabación automáticamente.</p>
+   963→            <p>También ofrecemos <strong class="text-neutral-200">sensores de retroceso</strong> que emiten señales auditivas y visuales para facilitar el estacionamiento y evitar colisiones al retroceder, y <strong class="text-neutral-200">láminas de seguridad</strong> que protegen los vidrios contra impactos, roturas y robos, además de brindar protección UV y mayor privacidad para los ocupantes.</p>
+   964→            <p>La combinación más recomendada por nuestro equipo es <strong class="text-neutral-200">alarma + GPS + inmovilizador + láminas de seguridad</strong>, ya que crea múltiples capas de protección que disuaden y dificultan el robo del vehículo. Contáctanos por WhatsApp y te asesoramos sobre la mejor combinación de seguridad para tu vehículo y presupuesto.</p>
+   965→          </div>
+   966→        </details>
+   967→        <details class="neon-glow-card rounded-xl overflow-hidden group">
+   968→          <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   969→            <span class="text-sm font-semibold text-white pr-4">¿El pulido de focos realmente funciona y cuánto tiempo dura el resultado?</span>
+   970→            <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   971→          </summary>
+   972→          <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed space-y-3">
+   973→            <p>Sí, el <strong class="text-neutral-200">pulido de focos y restauración óptica</strong> es uno de los servicios con mayor impacto visual y funcional que ofrecemos. Con el tiempo, los focos y ópticas de los vehículos se amarillean y se opacan debido a la exposición constante a los rayos UV del sol, la lluvia ácida, el smog y los cambios de temperatura. Esto no solo afecta la estética del auto, sino que <strong class="text-neutral-200">reduce significativamente la potencia lumínica</strong> de los faros, comprometiendo la seguridad al conducir de noche.</p>
+   974→            <p>Nuestro proceso de restauración comienza con un diagnóstico del estado de los focos para determinar el nivel de opacidad. Luego aplicamos un desengrase profundo para eliminar residuos de cera, grasa y contaminantes superficiales. A continuación realizamos un lijado progresivo con abrasivos de grano decreciente (desde grano grueso hasta grano ultrafino) para retirar la capa de policarbonato degradado y dejar una superficie lisa y uniforme.</p>
+   975→            <p>Después del lijado, aplicamos un <strong class="text-neutral-200">pulido de acabado fino</strong> que devuelve la transparencia original del policarbonato, eliminando las micro-rayas dejadas por el lijado. Finalmente, protegemos la superficie restaurada con una <strong class="text-neutral-200">capa de sellador UV transparente</strong> que actúa como escudo contra los rayos solares y retrasa significativamente el proceso de amarillamiento futuro.</p>
+   976→            <p>El resultado es inmediato y dramático: los focos recuperan su claridad original, la potencia lumínica se incrementa notablemente (puedes notar la diferencia al conducir de noche), y el aspecto frontal del vehículo se renova por completo. Es un servicio especialmente recomendado para vehículos con más de 3 años de antigüedad que no han tenido mantenimiento de sus ópticas.</p>
+   977→            <p>La duración del resultado depende de las condiciones de exposición del vehículo, pero en general el efecto dura entre <strong class="text-neutral-200">6 meses y 2 años</strong>. Los vehículos que permanecen más tiempo a la intemperie o estacionados al sol directo pueden requerir una reaplicación más temprana. Para maximizar la duración, recomendamos estacionar bajo techo cuando sea posible y aplicar un limpiador de focos con protección UV cada pocos meses.</p>
+   978→            <p>Es importante destacar que el pulido de focos se puede realizar múltiples veces a lo largo de la vida útil del vehículo, ya que siempre estamos retirando una capa microscópica de material. Solo en casos extremadamente avanzados donde el policarbonato está muy delgado o presenta fisuras internas, podría ser necesario reemplazar el foco completo, pero esto es excepcional y lo evaluamos antes de comenzar el servicio.</p>
+   979→          </div>
+   980→        </details>
+   981→      </div>
+   982→    </div>
+   983→  </section>
+   984→
+   985→  <!-- ===== Buscador inteligente de comunas + Mapa ===== -->
+   986→  <ComunaSearch servicioNombre="Láminas de Seguridad - Polarizado y Autolavado Premium" />
+   987→
+   988→  <WhatsAppCTA />
+   989→</BaseLayout>
+   990→
+   991→<script is:inline>
+   992→(function() {
+   993→  var fotos = [
+   994→    '/imagen/laminas/optimuscars-laminas-seguridad-certificadas-santiago-chile.webp',
+   995→    '/imagen/laminas/optimuscars-polarizado-vidrios-proteccion-uv-auto.webp',
+   996→    '/imagen/laminas/optimuscars-instalacion-laminas-impactos-vehiculo.webp',
+   997→    '/imagen/laminas/optimuscars-laminas-antivandalismo-alta-gama-santiago.webp',
+   998→    '/imagen/laminas/optimuscars-polarizado-ceramic-coating-proteccion-solar.webp',
+   999→    '/imagen/laminas/optimuscars-laminas-seguridad-garantia-diez-anos.webp',
+  1000→    '/imagen/laminas/optimuscars-laminas-transparentes-certificacion-prt.webp',
+  1001→    '/imagen/laminas/optimuscars-polarizado-autos-lujo-providencia-chile.webp',
+  1002→    '/imagen/laminas/optimuscars-instalacion-profesional-laminas-optimus.webp',
+  1003→    '/imagen/laminas/optimuscars-laminas-seguridad-resistencia-rasgado.webp',
+  1004→    '/imagen/laminas/optimuscars-proteccion-uv-filtro-solar-automotriz.webp',
+  1005→    '/imagen/laminas/optimuscars-polarizado-vidrios-privacidad-vehiculo.webp',
+  1006→    '/imagen/laminas/optimuscars-laminas-seguridad-antes-despues-auto.webp',
+  1007→    '/imagen/laminas/optimuscars-laminas-proteccion-total-habitaculo.webp'
+  1008→  ];
+  1009→
+  1010→  var grid = document.getElementById('trabajos-grid');
+  1011→  var gridExtra = document.getElementById('trabajos-grid-extra');
+  1012→  var moreDiv = document.getElementById('trabajos-more');
+  1013→  var verMasBtn = document.getElementById('trabajos-ver-mas');
+  1014→  var modal = document.getElementById('foto-modal');
+  1015→  var modalImg = document.getElementById('foto-modal-img');
+  1016→  var closeBtn = document.getElementById('foto-modal-close');
+  1017→  var prevBtn = document.getElementById('foto-modal-prev');
+  1018→  var nextBtn = document.getElementById('foto-modal-next');
+  1019→  var currentIdx = 0;
+  1020→
+  1021→  function createCard(src, idx) {
+  1022→    var div = document.createElement('div');
+  1023→    div.className = 'neon-glow-card rounded-xl overflow-hidden group cursor-pointer aspect-[4/3]';
+  1024→    div.innerHTML = '<img src="' + src + '" alt="Trabajo realizado en Optimus Cars SPA ' + (idx + 1) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />';
+  1025→    div.addEventListener('click', function() { openModal(idx); });
+  1026→    return div;
+  1027→  }
+  1028→
+  1029→  // First 4 visible
+  1030→  for (var i = 0; i < 4 && i < fotos.length; i++) {
+  1031→    grid.appendChild(createCard(fotos[i], i));
+  1032→  }
+  1033→
+  1034→  // Rest hidden
+  1035→  for (var j = 4; j < fotos.length; j++) {
+  1036→    gridExtra.appendChild(createCard(fotos[j], j));
+  1037→  }
+  1038→
+  1039→  if (fotos.length > 4) {
+  1040→    verMasBtn.addEventListener('click', function() {
+  1041→      var isHidden = moreDiv.classList.contains('hidden');
+  1042→      moreDiv.classList.toggle('hidden');
+  1043→      verMasBtn.innerHTML = isHidden
+  1044→        ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+  1045→        : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más fotos';
+  1046→    });
+  1047→  } else {
+  1048→    verMasBtn.style.display = 'none';
+  1049→  }
+  1050→
+  1051→  function openModal(idx) {
+  1052→    currentIdx = idx;
+  1053→    modalImg.src = fotos[idx];
+  1054→    modalImg.alt = 'Trabajo ' + (idx + 1) + ' - Optimus Cars SPA';
+  1055→    modal.classList.remove('hidden');
+  1056→    modal.classList.add('flex');
+  1057→    document.body.style.overflow = 'hidden';
+  1058→  }
+  1059→
+  1060→  function closeModal() {
+  1061→    modal.classList.add('hidden');
+  1062→    modal.classList.remove('flex');
+  1063→    document.body.style.overflow = '';
+  1064→  }
+  1065→
+  1066→  closeBtn.addEventListener('click', closeModal);
+  1067→  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+  1068→  document.addEventListener('keydown', function(e) {
+  1069→    if (modal.classList.contains('hidden')) return;
+  1070→    if (e.key === 'Escape') closeModal();
+  1071→    if (e.key === 'ArrowRight') nextBtn.click();
+  1072→    if (e.key === 'ArrowLeft') prevBtn.click();
+  1073→  });
+  1074→
+  1075→  prevBtn.addEventListener('click', function(e) {
+  1076→    e.stopPropagation();
+  1077→    currentIdx = (currentIdx - 1 + fotos.length) % fotos.length;
+  1078→    modalImg.src = fotos[currentIdx];
+  1079→  });
+  1080→
+  1081→  nextBtn.addEventListener('click', function(e) {
+  1082→    e.stopPropagation();
+  1083→    currentIdx = (currentIdx + 1) % fotos.length;
+  1084→    modalImg.src = fotos[currentIdx];
+  1085→  });
+  1086→})();
+  1087→</script>
+  1088→
+  1089→<script is:inline>
+  1090→(function() {
+  1091→  var vehiculos = [
+  1092→    { marca: 'Chevrolet', modelo: 'Sail', slug: 'chevrolet', cilindraje: '1.3L - 1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sail-detailing-profesional.webp' },
+  1093→    { marca: 'Chevrolet', modelo: 'Spark', slug: 'chevrolet', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-chevrolet-spark-laminas-seguridad-auto.webp' },
+  1094→    { marca: 'Chevrolet', modelo: 'Sonic', slug: 'chevrolet', cilindraje: '1.4L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sonic-polarizado-vidrios-uv.webp' },
+  1095→    { marca: 'Toyota', modelo: 'Yaris', slug: 'toyota', cilindraje: '1.3L - 1.5L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-toyota-yaris-detailing-santiago.webp' },
+  1096→    { marca: 'Toyota', modelo: 'Corolla', slug: 'toyota', cilindraje: '1.6L - 2.0L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-toyota-corolla-polarizado-proteccion.webp' },
+  1097→    { marca: 'Suzuki', modelo: 'Baleno', slug: 'suzuki', cilindraje: '1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+  1098→    { marca: 'Suzuki', modelo: 'Celerio', slug: 'suzuki', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-suzuki-celerio-autolavado-premium-optimus.webp' },
+  1099→    { marca: 'Suzuki', modelo: 'Swift', slug: 'suzuki', cilindraje: '1.2L - 1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+  1100→    { marca: 'Hyundai', modelo: 'Accent', slug: 'hyundai', cilindraje: '1.4L - 1.6L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-hyundai-accent-ceramic-coating-santiago.webp' },
+  1101→    { marca: 'Hyundai', modelo: 'Tucson', slug: 'hyundai', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-hyundai-tucson-laminas-proteccion-uv.webp' },
+  1102→    { marca: 'Hyundai', modelo: 'Grand i10', slug: 'hyundai', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-hyundai-grand-i10-pulido-brillo-auto.webp' },
+  1103→    { marca: 'Kia', modelo: 'Picanto', slug: 'kia', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-kia-morning-polarizado-certificado.webp' },
+  1104→    { marca: 'Kia', modelo: 'Rio', slug: 'kia', cilindraje: '1.2L - 1.4L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-kia-rio-wrapping-vinilo-santiago-chile.webp' },
+  1105→    { marca: 'Nissan', modelo: 'Versa', slug: 'nissan', cilindraje: '1.6L - 1.8L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-nissan-versa-autolavado-detallado.webp' },
+  1106→    { marca: 'Nissan', modelo: 'Kicks', slug: 'nissan', cilindraje: '1.5L - 1.6L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+  1107→    { marca: 'Mazda', modelo: '3', slug: 'mazda', cilindraje: '1.6L - 2.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+  1108→    { marca: 'Mazda', modelo: 'CX-5', slug: 'mazda', cilindraje: '2.0L - 2.5L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-mazda-cx5-laminas-seguridad-optimus.webp' },
+  1109→    { marca: 'Honda', modelo: 'City', slug: 'honda', cilindraje: '1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-honda-city-autolavado-premium-chile.webp' },
+  1110→    { marca: 'Honda', modelo: 'Civic', slug: 'honda', cilindraje: '1.6L - 2.0L', tipo: 'Sedan deportivo', imagen: '/imagen/vehiculos/optimuscars-honda-civic-laminas-seguridad-santiago.webp' },
+  1111→    { marca: 'Honda', modelo: 'CR-V', slug: 'honda', cilindraje: '2.0L - 2.4L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-honda-cr-v-polarizado-detailing-optimus.webp' },
+  1112→    { marca: 'Volkswagen', modelo: 'Gol', slug: 'volkswagen', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-volkswagen-gol-pulido-focos-restauracion.webp' },
+  1113→    { marca: 'Ford', modelo: 'EcoSport', slug: 'ford', cilindraje: '1.4L - 2.0L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+  1114→    { marca: 'Ford', modelo: 'Fiesta', slug: 'ford', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-ford-fiesta-laminas-polarizado-chile.webp' },
+  1115→    { marca: 'Peugeot', modelo: '208', slug: 'peugeot', cilindraje: '1.2L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-peugeot-208-ceramic-coating-proteccion.webp' },
+  1116→    { marca: 'Peugeot', modelo: '3008', slug: 'peugeot', cilindraje: '1.5L - 2.0L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-peugeot-3008-laminas-antivandalismo.webp' },
+  1117→    { marca: 'Renault', modelo: 'Duster', slug: 'renault', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-renault-duster-pintura-llantas-calipers.webp' },
+  1118→    { marca: 'Renault', modelo: 'Logan', slug: 'renault', cilindraje: '1.0L - 1.6L', tipo: 'Sedan compacto', imagen: '/imagen/vehiculos/optimuscars-renault-logan-detailing-interior-limpieza.webp' },
+  1119→    { marca: 'Subaru', modelo: 'Forester', slug: 'subaru', cilindraje: '2.0L - 2.5L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-subaru-forester-polarizado-proteccion.webp' },
+  1120→    { marca: 'Subaru', modelo: 'XV', slug: 'subaru', cilindraje: '1.6L - 2.0L', tipo: 'Crossover', imagen: '/imagen/vehiculos/optimuscars-subaru-xv-laminas-seguridad-santiago.webp' },
+  1121→    { marca: 'Fiat', modelo: 'Bravo TJet', slug: 'fiat', cilindraje: '1.4L', tipo: 'Hatchback turbo', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+  1122→    { marca: 'MG', modelo: '3', slug: 'mg', cilindraje: '1.5L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+  1123→    { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' }
+  1124→  ];
+  1125→
+  1126→  var grid = document.getElementById('index-vehicles-grid');
+  1127→  var gridExtra = document.getElementById('index-vehicles-extra');
+  1128→  var verMasBtn = document.getElementById('index-vermas-btn');
+  1129→  var INITIAL = 9;
+  1130→
+  1131→  function createCard(v) {
+  1132→    var a = document.createElement('a');
+  1133→    a.href = '/vehiculos/' + v.slug;
+  1134→    a.className = 'neon-glow-card rounded-2xl overflow-hidden group block';
+  1135→    a.innerHTML =
+  1136→      '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
+  1137→        '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + ' - Optimus Cars SPA Santiago" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
+  1138→        '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>' +
+  1139→        '<div class="absolute top-3 left-3"><span class="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">' + v.tipo + '</span></div>' +
+  1140→        '<div class="absolute bottom-0 left-0 right-0 p-4">' +
+  1141→          '<h3 class="text-base font-bold text-white"><span class="text-[#CCFF00]">' + v.marca + '</span> ' + v.modelo + '</h3>' +
+  1142→          '<div class="flex items-center gap-3 mt-1">' +
+  1143→            '<span class="inline-flex items-center gap-1 text-xs text-neutral-300"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' + v.cilindraje + '</span>' +
+  1144→          '</div>' +
+  1145→        '</div>' +
+  1146→      '</div>';
+  1147→    return a;
+  1148→  }
+  1149→
+  1150→  for (var i = 0; i < INITIAL && i < vehiculos.length; i++) {
+  1151→    grid.appendChild(createCard(vehiculos[i]));
+  1152→  }
+  1153→  for (var j = INITIAL; j < vehiculos.length; j++) {
+  1154→    gridExtra.appendChild(createCard(vehiculos[j]));
+  1155→  }
+  1156→
+  1157→  if (vehiculos.length <= INITIAL) {
+  1158→    verMasBtn.style.display = 'none';
+  1159→  }
+  1160→
+  1161→  verMasBtn.addEventListener('click', function() {
+  1162→    var isHidden = gridExtra.classList.contains('hidden');
+  1163→    gridExtra.classList.toggle('hidden');
+  1164→    verMasBtn.innerHTML = isHidden
+  1165→      ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+  1166→      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más vehículos';
+  1167→  });
+  1168→})();
+  1169→</script>
