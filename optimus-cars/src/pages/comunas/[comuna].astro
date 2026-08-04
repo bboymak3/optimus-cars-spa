@@ -302,6 +302,74 @@ const shopLocation = { lat: -33.4489, lng: -70.6693 }; // Eduardo Matte, Santiag
     </div>
   </section>
 
+  <!-- Servicio a Domicilio -->
+  <section class="py-16 lg:py-24 bg-black carbon-texture">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Disponible a Domicilio en {comuna.nombre}</span>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-4">
+          Todos los Servicios <span class="neon-text">a Domicilio</span>
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          No necesitas venir al taller. <strong class="text-white">Todos nuestros servicios también se realizan a domicilio</strong> en {comuna.nombre} y las 52 comunas de la RM. Nuestro equipo se desplaza con equipamiento completo: láminas de seguridad, autolavado, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico y más. Misma calidad, misma garantía.
+        </p>
+      </div>
+      <div class="neon-glow-card rounded-2xl p-6 sm:p-8 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <h3 class="text-base font-bold text-white mb-2">Cobertura en {comuna.nombre}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">Nuestro equipo llega a tu domicilio en <strong class="text-neutral-200">{comuna.nombre}</strong> con todo lo necesario: herramientas profesionales, productos premium y carpa de trabajo techada si no dispones de un lugar cubierto. Láminas de seguridad, wrapping, sellado cerámico, desabolladura con pintura, pulido, autolavado y todos los demás servicios se realizan con los mismos estándares de calidad que en nuestro taller.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white mb-2">Misma Garantía que en Taller</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">Los servicios a domicilio incluyen <strong class="text-neutral-200">las mismas garantías</strong> que en nuestro taller de Eduardo Matte 1998: 10 años en láminas de seguridad, garantía de durabilidad en sellado cerámico, y garantía de satisfacción en todos los servicios. Emitimos comprobante y documentación al finalizar cada intervención.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-neutral-900/50 border border-neutral-800/50">
+            <span class="text-neon font-bold text-lg">52</span>
+            <span class="text-xs text-neutral-400">Comunas de la RM cubiertas</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-neutral-900/50 border border-neutral-800/50">
+            <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-xs text-neutral-400">Lunes a domingo</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-neutral-900/50 border border-neutral-800/50">
+            <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            <span class="text-xs text-neutral-400">Equipamiento móvil completo</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710'}?text=${encodeURIComponent(`Hola! Soy de ${comuna.nombre} y quiero agendar un servicio a domicilio.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-neon text-xs px-5 py-2.5"
+          >
+            Agendar Servicio a Domicilio en {comuna.nombre}
+          </a>
+          <a href="/servicio-a-domicilio" class="btn-neon-outline text-xs px-5 py-2.5">
+            Ver Todos los Servicios a Domicilio
+          </a>
+        </div>
+      </div>
+      <details class="neon-glow-card rounded-xl overflow-hidden group mb-3">
+        <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+          <span class="text-sm font-semibold text-white pr-4">¿Se pueden realizar los servicios a domicilio en {comuna.nombre}?</span>
+          <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Sí, <strong class="text-neutral-200">todos los servicios</strong> que ofrecemos en nuestro taller también están disponibles a domicilio en {comuna.nombre}: láminas de seguridad, autolavado, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico, detailing, pulido de focos, limpieza de tapiz y más. Nuestro equipo se desplaza con todo el equipamiento necesario, incluyendo carpa de trabajo si no tienes un lugar techado. La garantía es la misma que en taller.</div>
+      </details>
+      <details class="neon-glow-card rounded-xl overflow-hidden group">
+        <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+          <span class="text-sm font-semibold text-white pr-4">¿Tiene costo adicional el servicio a domicilio en {comuna.nombre}?</span>
+          <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">Puede tener un costo de desplazamiento que depende de la comuna, pero te lo informamos de forma transparente al momento de la cotización por WhatsApp, <strong class="text-neutral-200">antes de confirmar</strong>. Para servicios combinados o paquetes, el desplazamiento suele incluirse sin costo adicional. La calidad y las garantías son exactamente las mismas que en nuestro taller.</div>
+      </details>
+    </div>
+  </section>
+
   <!-- Por qué elegirnos -->
   <section class="py-20 lg:py-28 bg-neutral-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -353,7 +421,7 @@ const shopLocation = { lat: -33.4489, lng: -70.6693 }; // Eduardo Matte, Santiag
           },
           {
             q: `¿Ofrecen servicio de retirada y entrega a domicilio en ${comuna.nombre}?`,
-            a: `Actualmente el servicio se realiza en nuestro taller en Eduardo Matte 1998, Santiago. Contamos con estacionamiento amplio y zona de espera. Muchos clientes de ${comuna.nombre} aprovechan de dejar su vehículo en la mañana y lo retiran al finalizar el día. Agenda por WhatsApp y coordinamos los horarios que mejor te convengan.`,
+            a: `Sí, ofrecemos <strong class="text-neutral-200">servicio a domicilio</strong> en ${comuna.nombre}. Todos los servicios que realizamos en el taller también los hacemos a domicilio con el mismo equipamiento, calidad y garantía. Nuestro equipo se desplaza con carpa de trabajo y herramientas profesionales. También puedes venir a nuestro taller en Eduardo Matte 1998, Santiago, que cuenta con estacionamiento amplio. Agenda por WhatsApp y elige la modalidad que prefieras.`,
           },
           {
             q: `¿Qué garantía tienen los servicios en Optimus Cars SPA?`,
