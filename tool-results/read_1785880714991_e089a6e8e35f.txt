@@ -1,0 +1,633 @@
+     1→---
+     2→import BaseLayout from '../layouts/BaseLayout.astro';
+     3→import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+     4→import ComunaSearch from '../components/ComunaSearch.astro';
+     5→import { servicios } from '../data/servicios';
+     6→import { galeriaCategorias } from '../data/galeria';
+     7→
+     8→const seoTitle = 'Servicio a Domicilio en Todas las Comunas de Santiago | Optimus Cars SPA';
+     9→const seoDescription = 'Todos los servicios de Optimus Cars SPA también a domicilio: láminas de seguridad, autolavado, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico y más. Cobertura en 52 comunas de la RM. Agenda por WhatsApp.';
+    10→
+    11→const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+    12→const whatsappMsg = encodeURIComponent('Hola! Quiero información sobre servicio a domicilio en Optimus Cars SPA.');
+    13→
+    14→const todosLosServicios = [
+    15→  { nombre: 'Láminas de Seguridad', href: '/laminas-de-seguridad', icon: 'shield', desc: 'Instalación certificada Solar Gard con 10 años de garantía. Protección anti-impacto y UV 99%.' },
+    16→  { nombre: 'Autolavado Premium', href: '/autolavado', icon: 'drop', desc: 'Lavado 100% a mano con shampoo pH neutro, limpieza de llantas, aspirado profundo.' },
+    17→  { nombre: 'Pulido de Autos', href: '/pulido-de-autos', icon: 'sparkle', desc: 'Corrección de pintura, eliminación de rayaduras y marcas de remolino profesionales.' },
+    18→  { nombre: 'Pintura de Llantas y Calipers', href: '/pintura-de-llantas', icon: 'circle', desc: 'Personalización de llantas y calipers con pintura de alta temperatura resistente al calor.' },
+    19→  { nombre: 'Wrapping y Vinilos', href: '/wrapping', icon: 'palette', desc: 'Más de 200 colores y acabados: mate, satinado, brillante, fibra de carbono y más.' },
+    20→  { nombre: 'Desabolladura y Pintura', href: '/desabolladura-y-pintura', icon: 'car', desc: 'Reparación de abolladuras, retoques computarizados y pintura de piezas automotrices.' },
+    21→  { nombre: 'Sellado Cerámico', href: '/sellado-ceramico', icon: 'crystal', desc: 'Recubrimiento nanotecnológico que repela agua, polvo y contaminantes por años.' },
+    22→  { nombre: 'Detailing Premium', href: '/detailing', icon: 'star', desc: 'Estética automotriz completa: corrección de pintura, interior, motor y más.' },
+    23→  { nombre: 'Pulido de Focos', href: '/pulido-de-focos', icon: 'light', desc: 'Restauración de ópticas amarillentas u opacas para mejorar visibilidad nocturna.' },
+    24→  { nombre: 'Limpieza de Tapiz', href: '/limpieza-de-tapiz', icon: 'clean', desc: 'Sanitizado profundo de asientos, alfombras, techos y paneles interiores.' },
+    25→  { nombre: 'Estética Interior', href: '/estetica-interior', icon: 'interior', desc: 'Detallado completo del habitáculo: cuero, plásticos, tablero y juntas.' },
+    26→  { nombre: 'Aire Acondicionado', href: '/aire-acondicionado', icon: 'wind', desc: 'Diagnóstico de fugas, reparación de compresores y recarga de gas refrigerante.' },
+    27→];
+    28→
+    29→const iconMap: Record<string, string> = {
+    30→  shield: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>',
+    31→  drop: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2.25c0 0-6.75 7.5-6.75 11.25a6.75 6.75 0 0013.5 0C18.75 9.75 12 2.25 12 2.25z"/>',
+    32→  sparkle: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z"/>',
+    33→  circle: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/>',
+    34→  palette: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>',
+    35→  car: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>',
+    36→  crystal: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>',
+    37→  star: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>',
+    38→  light: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>',
+    39→  clean: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>',
+    40→  interior: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 01-1.125-1.125v-3.75zM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-8.25zM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 01-1.125-1.125v-2.25z"/>',
+    41→  wind: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>',
+    42→};
+    43→
+    44→const faqs = [
+    45→  { q: '¿Cómo funciona el servicio a domicilio?', a: 'Es muy sencillo: nos contactas por WhatsApp al +56 9 4539 8710 indicando el servicio que necesitas, tu comuna, marca y modelo del vehículo. Coordinamos un día y horario convenido, y nuestro equipo se desplaza a tu domicilio con todo el equipamiento necesario para realizar el servicio con la misma calidad y garantía que en nuestro taller. No necesitas moverte de tu casa ni oficina.' },
+    46→  { q: '¿Qué servicios se pueden realizar a domicilio?', a: 'Absolutamente todos los servicios que ofrecemos en nuestro taller también están disponibles a domicilio: láminas de seguridad, autolavado premium, pulido de autos, pintura de llantas y calipers, wrapping y vinilos, desabolladura y pintura, sellado cerámico, detailing, pulido de focos, limpieza de tapiz, estética interior, aire acondicionado y más. Nuestro equipo móvil está equipado para realizar cualquier servicio profesional en tu ubicación.' },
+    47→  { q: '¿En qué comunas ofrecen servicio a domicilio?', a: 'Cobrimos las 52 comunas de la Región Metropolitana de Santiago: Las Condes, Providencia, Vitacura, Lo Barnechea, Ñuñoa, La Reina, Peñalolén, Macul, San Joaquín, La Florida, Puente Alto, La Granja, San Ramón, San Miguel, La Cisterna, El Bosque, Pedro Aguirre Cerda, Lo Espejo, Cerrillos, Maipú, Estación Central, Renca, Independencia, Recoleta, Conchalí, Huechuraba, Quilicura, Pudahuel, Cerro Navia, Lo Prado, Quinta Normal, Santiago Centro, San Bernardo, Buin, Paine, Lampa, Colina, Batuco, Tiltil, Peñaflor, Padre Hurtado, Pirque, San José de Maipo, Curacaví, María Pinto, Isla de Maipo, El Monte, La Pintana, La Cruz, San Pedro, y más. Si tu comuna no aparece en la lista, consúltanos igualmente.' },
+    48→  { q: '¿El servicio a domicilio tiene algún costo adicional?', a: 'El servicio a domicilio puede tener un costo de desplazamiento que depende de la comuna y el servicio solicitado. Este valor se te informa de forma transparente al momento de la cotización por WhatsApp antes de confirmar la reserva. En muchos casos, para servicios combinados o paquetes, el desplazamiento se incluye sin costo adicional. La calidad del servicio y las garantías son exactamente las mismas que en nuestro taller físico.' },
+    49→  { q: '¿Necesito algún requisito especial para el servicio a domicilio?', a: 'Solo necesitas un espacio donde nuestro equipo pueda trabajar cómodamente con tu vehículo: un estacionamiento, calle tranquila con espacio suficiente, o garaje. Para servicios como láminas de seguridad o wrapping, se necesita un lugar techado o con sombra para garantizar un resultado perfecto. Si no cuentas con techado, nuestro equipo lleva una carpa de trabajo. El acceso a electricidad es un plus pero no es obligatorio ya que trabajamos con equipos autónomos.' },
+    50→  { q: '¿Las láminas de seguridad se pueden instalar a domicilio?', a: 'Sí, las láminas de seguridad se pueden instalar a domicilio con los mismos estándares de calidad que en nuestro taller. Nuestros técnicos certificados se desplazan con todo el equipamiento necesario, incluyendo herramientas de corte, soluciones de aplicación y materiales de preparación. Para la instalación de láminas, preferimos un lugar techado o con sombra para un mejor control de temperatura. Si no dispones de uno, llevamos carpa de trabajo. La garantía de 10 años se mantiene igual.' },
+    51→  { q: '¿La garantía es la misma que en el taller?', a: 'Sí, absolutamente. Todos los servicios realizados a domicilio tienen exactamente las mismas garantías que si los realizaras en nuestro taller de Eduardo Matte 1998. Las láminas de seguridad mantienen 10 años de garantía por escrito, el sellado cerámico su garantía de durabilidad, y todos los servicios incluyen garantía de satisfacción. Emitimos comprobante y documentación de garantía al momento de finalizar el servicio.' },
+    52→  { q: '¿Puedo combinar varios servicios en una sola visita a domicilio?', a: 'Claro que sí. Puedes combinar varios servicios en una sola visita para aprovechar el costo de desplazamiento. Por ejemplo, muchos clientes solicitan autolavado premium + pulido + sellado cerámico en una misma sesión, o láminas de seguridad + polarizado + detailing interior. Al cotizar por WhatsApp puedes indicar los servicios que necesitas y te confirmamos tiempo estimado y precio con descuento por paquete.' },
+    53→];
+    54→
+    55→// Build service gallery data - 2 photos per service
+    56→const serviceGalleryData = galeriaCategorias.map(cat => ({
+    57→  nombre: cat.nombre,
+    58→  slug: cat.slug,
+    59→  href: cat.slug === 'laminas' ? '/laminas-de-seguridad' : '/' + cat.slug,
+    60→  imagenes: cat.imagenes.slice(0, 4),
+    61→}));
+    62→---
+    63→
+    64→<BaseLayout title={seoTitle} description={seoDescription} canonical="/servicio-a-domicilio" ogImage="/imagen/banner/og-logo-domicilio.png">
+    65→  <!-- Hero -->
+    66→  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden carbon-texture">
+    67→    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    68→    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-900/10 rounded-full blur-3xl pointer-events-none"></div>
+    69→
+    70→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    71→      <nav class="mb-8" aria-label="Breadcrumb">
+    72→        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+    73→          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+    74→          <li class="text-neutral-700">/</li>
+    75→          <li class="text-neon font-medium">Servicio a Domicilio</li>
+    76→        </ol>
+    77→      </nav>
+    78→
+    79→      <div class="max-w-3xl">
+    80→        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-neon/30 bg-neon/5">
+    81→          <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+    82→          <span class="text-xs font-semibold tracking-wider text-neon uppercase">Cobertura 52 Comunas RM</span>
+    83→        </div>
+    84→
+    85→        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
+    86→          Todos Nuestros Servicios <span class="neon-text">a Domicilio</span>
+    87→        </h1>
+    88→
+    89→        <p class="text-lg sm:text-xl text-neutral-400 max-w-xl leading-relaxed mb-4">
+    90→          Llevamos el taller completo hasta tu puerta. <strong class="text-white">Todos los servicios</strong> que ofrecemos en nuestras instalaciones también los realizamos a domicilio en las 52 comunas de la Región Metropolitana.
+    91→        </p>
+    92→        <p class="text-neutral-500 max-w-xl leading-relaxed mb-8">
+    93→          Láminas de seguridad, autolavado, pulido, wrapping, desabolladura, pintura de llantas, sellado cerámico y más. Con la misma calidad, garantía y equipamiento profesional que en nuestro taller de Eduardo Matte 1998.
+    94→        </p>
+    95→
+    96→        <div class="flex flex-wrap gap-4">
+    97→          <button onclick="document.getElementById('agendar-modal').classList.remove('hidden');document.getElementById('agendar-modal').classList.add('flex');document.body.style.overflow='hidden';" class="btn-neon text-sm inline-flex items-center">
+    98→            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+    99→            Agendar Servicio a Domicilio
+   100→          </button>
+   101→          <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon-outline text-sm inline-flex items-center">
+   102→            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   103→            WhatsApp Directo
+   104→          </a>
+   105→        </div>
+   106→      </div>
+   107→    </div>
+   108→  </section>
+   109→
+   110→  <!-- Todos los servicios a domicilio -->
+   111→  <section class="py-16 lg:py-24 bg-neutral-950">
+   112→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   113→      <div class="text-center mb-12">
+   114→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Servicios Disponibles</span>
+   115→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   116→          Todos los servicios a <span class="neon-text">domicilio</span>
+   117→        </h2>
+   118→        <p class="text-neutral-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+   119→          Cada uno de nuestros servicios profesionales está disponible tanto en nuestro taller como a domicilio. Misma calidad, misma garantía, mismo equipamiento. Nuestro equipo se desplaza con todo lo necesario para realizar el trabajo en tu ubicación.
+   120→        </p>
+   121→      </div>
+   122→
+   123→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+   124→        {todosLosServicios.map((s) => (
+   125→          <a href={s.href} class="neon-glow-card rounded-xl p-6 group hover:border-neon/30 transition-all duration-300 block">
+   126→            <div class="flex items-start gap-4">
+   127→              <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+   128→                <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" set:html={iconMap[s.icon]} />
+   129→              </div>
+   130→              <div class="flex-1 min-w-0">
+   131→                <h3 class="text-base font-bold text-white mb-2 group-hover:text-neon transition-colors">{s.nombre}</h3>
+   132→                <p class="text-sm text-neutral-400 leading-relaxed">{s.desc}</p>
+   133→              </div>
+   134→            </div>
+   135→          </a>
+   136→        ))}
+   137→      </div>
+   138→    </div>
+   139→  </section>
+   140→
+   141→  <!-- Galería de Fotos por Servicio -->
+   142→  <section class="py-16 lg:py-24 bg-black">
+   143→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   144→      <div class="text-center mb-12">
+   145→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Nuestros Trabajos</span>
+   146→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   147→          Fotos de nuestros servicios <span class="neon-text">a domicilio</span>
+   148→        </h2>
+   149→        <p class="text-neutral-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+   150→          Estos son algunos de los trabajos realizados por nuestro equipo, tanto en taller como a domicilio. El mismo nivel de calidad y detalle profesional en cualquier ubicación.
+   151→        </p>
+   152→      </div>
+   153→
+   154→      {serviceGalleryData.map((cat) => (
+   155→        <div class="mb-12 last:mb-0">
+   156→          <div class="flex items-center justify-between mb-4">
+   157→            <h3 class="text-lg font-bold text-white">{cat.nombre}</h3>
+   158→            <a href={cat.href} class="text-xs text-neon hover:text-white transition-colors font-medium">Ver más →</a>
+   159→          </div>
+   160→          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" data-gallery="{cat.slug}">
+   161→            {cat.imagenes.map((img, idx) => (
+   162→              <div class="neon-glow-card rounded-xl overflow-hidden group cursor-pointer aspect-[4/3]" data-gallery-item data-img={img.src} data-alt={img.alt}>
+   163→                <img src={img.src} alt={img.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+   164→              </div>
+   165→            ))}
+   166→          </div>
+   167→        </div>
+   168→      ))}
+   169→    </div>
+   170→  </section>
+   171→
+   172→  <!-- Modal de Fotos -->
+   173→  <div id="foto-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   174→    <button id="foto-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   175→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   176→    </button>
+   177→    <button id="foto-modal-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   178→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+   179→    </button>
+   180→    <button id="foto-modal-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   181→      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+   182→    </button>
+   183→    <img id="foto-modal-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" src="" alt="" />
+   184→  </div>
+   185→
+   186→  <!-- Cómo funciona -->
+   187→  <section class="py-16 lg:py-24 bg-black carbon-texture">
+   188→    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+   189→      <div class="text-center mb-12">
+   190→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Proceso Simple</span>
+   191→        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+   192→          ¿Cómo funciona el <span class="neon-text">servicio a domicilio</span>?
+   193→        </h2>
+   194→        <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">Agendar un servicio a domicilio es tan fácil como contactarnos por WhatsApp. En 4 pasos simples tu vehículo queda impecable sin que tengas que moverte.</p>
+   195→      </div>
+   196→
+   197→      <div class="space-y-6">
+   198→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon/60">
+   199→          <div class="flex gap-5">
+   200→            <div class="w-10 h-10 shrink-0 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon font-bold text-lg">1</div>
+   201→            <div>
+   202→              <h3 class="text-lg font-bold text-white mb-2">Contáctanos por WhatsApp o usa el formulario de agendamiento</h3>
+   203→              <p class="text-sm text-neutral-400 leading-relaxed">Escríbenos al <strong class="text-neutral-200">+56 9 4539 8710</strong> o usa el formulario de agendamiento en esta página indicando el servicio que necesitas, tu comuna, y la marca y modelo de tu vehículo. Te responderemos con una cotización personalizada, tiempo estimado y disponibilidad de horarios.</p>
+   204→            </div>
+   205→          </div>
+   206→        </div>
+   207→
+   208→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon/60">
+   209→          <div class="flex gap-5">
+   210→            <div class="w-10 h-10 shrink-0 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon font-bold text-lg">2</div>
+   211→            <div>
+   212→              <h3 class="text-lg font-bold text-white mb-2">Agenda día y horario</h3>
+   213→              <p class="text-sm text-neutral-400 leading-relaxed">Coordinamos un día y horario que te quede conveniente. Nuestro equipo se desplaza a tu domicilio, oficina o cualquier ubicación dentro de la Región Metropolitana. Podemos atender de lunes a domingo en horarios flexibles, incluyendo sábados y domingos.</p>
+   214→            </div>
+   215→          </div>
+   216→        </div>
+   217→
+   218→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon/60">
+   219→          <div class="flex gap-5">
+   220→            <div class="w-10 h-10 shrink-0 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon font-bold text-lg">3</div>
+   221→            <div>
+   222→              <h3 class="text-lg font-bold text-white mb-2">Realizamos el servicio en tu ubicación</h3>
+   223→              <p class="text-sm text-neutral-400 leading-relaxed">Nuestro equipo llega con todo el equipamiento profesional necesario: herramientas, productos premium, carpa de trabajo techada (si no tienes un lugar techado) y equipos autónomos. Realizamos el servicio con los mismos estándares de calidad que en nuestro taller, aplicando los mismos protocolos y garantías.</p>
+   224→            </div>
+   225→          </div>
+   226→        </div>
+   227→
+   228→        <div class="neon-glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon/60">
+   229→          <div class="flex gap-5">
+   230→            <div class="w-10 h-10 shrink-0 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon font-bold text-lg">4</div>
+   231→            <div>
+   232→              <h3 class="text-lg font-bold text-white mb-2">Entrega y garantía</h3>
+   233→              <p class="text-sm text-neutral-400 leading-relaxed">Al finalizar, realizamos una inspección de calidad contigo. Te entregamos comprobante del servicio realizado y la documentación de garantía correspondiente. Las láminas de seguridad mantienen 10 años de garantía por escrito, y todos los servicios incluyen garantía de satisfacción.</p>
+   234→            </div>
+   235→          </div>
+   236→        </div>
+   237→      </div>
+   238→    </div>
+   239→  </section>
+   240→
+   241→  <!-- Ventajas del servicio a domicilio -->
+   242→  <section class="py-16 lg:py-24 bg-neutral-950">
+   243→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   244→      <h2 class="text-2xl sm:text-3xl font-black text-white mb-10 text-center">
+   245→        ¿Por qué elegir nuestro <span class="neon-text">servicio a domicilio</span>?
+   246→      </h2>
+   247→      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+   248→        <div class="neon-glow-card rounded-xl p-6">
+   249→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   250→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+   251→          </div>
+   252→          <h3 class="text-base font-bold text-white mb-2">Cobertura en 52 Comunas</h3>
+   253→          <p class="text-sm text-neutral-400 leading-relaxed">Llegamos a todas las comunas de la Región Metropolitana. Desde Las Condes hasta Puente Alto, desde Lo Barnechea hasta San Bernardo. Donde estés, te cubrimos.</p>
+   254→        </div>
+   255→        <div class="neon-glow-card rounded-xl p-6">
+   256→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   257→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   258→          </div>
+   259→          <h3 class="text-base font-bold text-white mb-2">Misma Calidad que en Taller</h3>
+   260→          <p class="text-sm text-neutral-400 leading-relaxed">Utilizamos los mismos productos premium, el mismo equipamiento profesional y los mismos protocolos de trabajo. El resultado es idéntico al que obtendrías en nuestro taller físico.</p>
+   261→        </div>
+   262→        <div class="neon-glow-card rounded-xl p-6">
+   263→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   264→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+   265→          </div>
+   266→          <h3 class="text-base font-bold text-white mb-2">Garantía Completa</h3>
+   267→          <p class="text-sm text-neutral-400 leading-relaxed">Todos los servicios a domicilio incluyen las mismas garantías que en taller: 10 años en láminas de seguridad, garantía de durabilidad en cerámico, y garantía de satisfacción en todos los servicios.</p>
+   268→        </div>
+   269→        <div class="neon-glow-card rounded-xl p-6">
+   270→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   271→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   272→          </div>
+   273→          <h3 class="text-base font-bold text-white mb-2">Horarios Flexibles</h3>
+   274→          <p class="text-sm text-neutral-400 leading-relaxed">Atendemos de lunes a domingo con horarios adaptables a tu agenda. Puedes coordinar para antes del trabajo, durante la jornada o en el fin de semana sin interrumpir tus actividades.</p>
+   275→        </div>
+   276→        <div class="neon-glow-card rounded-xl p-6">
+   277→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   278→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+   279→          </div>
+   280→          <h3 class="text-base font-bold text-white mb-2">Equipamiento Móvil Completo</h3>
+   281→          <p class="text-sm text-neutral-400 leading-relaxed">Nuestro equipo se desplaza con herramientas profesionales, productos premium, carpa de trabajo techada y equipos autónomos. No necesitas proveer nada, solo tu vehículo y un espacio para trabajar.</p>
+   282→        </div>
+   283→        <div class="neon-glow-card rounded-xl p-6">
+   284→          <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon/10 border border-neon/20 mb-4">
+   285→            <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+   286→          </div>
+   287→          <h3 class="text-base font-bold text-white mb-2">Cotización Transparente</h3>
+   288→          <p class="text-sm text-neutral-400 leading-relaxed">Recibes una cotización completa antes de confirmar, sin costos ocultos. El precio incluye servicio profesional, materiales y garantía. El costo de desplazamiento se informa de antemano según tu comuna.</p>
+   289→        </div>
+   290→      </div>
+   291→    </div>
+   292→  </section>
+   293→
+   294→  <!-- Vehículos -->
+   295→  <section class="py-16 lg:py-24 bg-black">
+   296→    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   297→      <div class="text-center mb-10">
+   298→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">32 Vehículos</span>
+   299→        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+   300→          Trabajamos con <span class="neon-text">tu vehículo</span> a domicilio
+   301→        </h2>
+   302→        <p class="text-neutral-400 max-w-2xl mx-auto">
+   303→          Láminas, pulido, wrapping, detailing y más para las principales marcas del mercado chileno. Todos los servicios también disponibles a domicilio.
+   304→        </p>
+   305→      </div>
+   306→
+   307→      <div id="domicilio-vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+   308→      <div id="domicilio-vehicles-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+   309→
+   310→      <div class="flex flex-wrap justify-center gap-4 mt-10">
+   311→        <button id="domicilio-vermas-btn" class="btn-neon-outline text-sm px-6 py-3 inline-flex items-center gap-2">
+   312→          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+   313→          Ver más vehículos
+   314→        </button>
+   315→        <a href="/auto" class="btn-neon text-sm px-6 py-3 inline-flex items-center gap-2">
+   316→          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+   317→          Ver Todos los Vehículos (32)
+   318→        </a>
+   319→      </div>
+   320→    </div>
+   321→  </section>
+   322→
+   323→  <!-- Mapa interactivo de comunas -->
+   324→  <ComunaSearch servicioNombre="Servicio a Domicilio" />
+   325→
+   326→  <!-- FAQ -->
+   327→  <section class="py-16 lg:py-24 bg-black">
+   328→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   329→      <div class="text-center mb-12">
+   330→        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Dudas Resueltas</span>
+   331→        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-4">Preguntas frecuentes sobre <span class="neon-text">servicio a domicilio</span></h2>
+   332→      </div>
+   333→      <div class="space-y-3">
+   334→        {faqs.map((faq) => (
+   335→          <details class="neon-glow-card rounded-xl overflow-hidden group">
+   336→            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+   337→              <span class="text-sm font-semibold text-white pr-4">{faq.q}</span>
+   338→              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+   339→            </summary>
+   340→            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">{faq.a}</div>
+   341→          </details>
+   342→        ))}
+   343→      </div>
+   344→    </div>
+   345→  </section>
+   346→
+   347→  <!-- CTA Final -->
+   348→  <section class="py-16 lg:py-24 bg-neutral-950 carbon-texture">
+   349→    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+   350→      <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+   351→        ¿Listo para disfrutar nuestros servicios <span class="neon-text">sin salir de casa</span>?
+   352→      </h2>
+   353→      <p class="text-neutral-400 max-w-xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
+   354→        Agenda ahora por WhatsApp o usa el formulario de agendamiento y recibe una cotización personalizada. Atendemos todas las comunas de Santiago con la misma calidad y garantía que en nuestro taller.
+   355→      </p>
+   356→      <div class="flex flex-wrap justify-center gap-4">
+   357→        <button onclick="document.getElementById('agendar-modal').classList.remove('hidden');document.getElementById('agendar-modal').classList.add('flex');document.body.style.overflow='hidden';" class="btn-neon text-sm inline-flex items-center">
+   358→          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+   359→          Agendar por Formulario
+   360→        </button>
+   361→        <a href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" class="btn-neon-outline text-sm inline-flex items-center">
+   362→          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   363→          Agendar por WhatsApp
+   364→        </a>
+   365→      </div>
+   366→    </div>
+   367→  </section>
+   368→
+   369→  <WhatsAppCTA />
+   370→</BaseLayout>
+   371→
+   372→<!-- Modal de Agendamiento -->
+   373→<div id="agendar-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-2 sm:p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+   374→  <div class="relative w-full max-w-lg max-h-[95vh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl">
+   375→    <!-- Header -->
+   376→    <div class="flex items-center justify-between p-5 border-b border-neutral-800">
+   377→      <div>
+   378→        <h3 class="text-lg font-bold text-white">Agendar Servicio a Domicilio</h3>
+   379→        <p class="text-xs text-neutral-500 mt-0.5">Completa el formulario y te contactamos por WhatsApp</p>
+   380→      </div>
+   381→      <button onclick="document.getElementById('agendar-modal').classList.add('hidden');document.getElementById('agendar-modal').classList.remove('flex');document.body.style.overflow='';" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors">
+   382→        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+   383→      </button>
+   384→    </div>
+   385→    <!-- Form -->
+   386→    <form id="agendar-form" class="p-5 space-y-4">
+   387→      <div>
+   388→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Nombre completo *</label>
+   389→        <input type="text" id="ag-nombre" required placeholder="Tu nombre" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+   390→      </div>
+   391→      <div>
+   392→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Teléfono *</label>
+   393→        <input type="tel" id="ag-telefono" required placeholder="Ej: +56 9 1234 5678" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+   394→      </div>
+   395→      <div>
+   396→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Comuna *</label>
+   397→        <input type="text" id="ag-comuna" required placeholder="Ej: Las Condes, Providencia" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+   398→      </div>
+   399→      <div>
+   400→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Servicio que necesitas *</label>
+   401→        <select id="ag-servicio" required class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all">
+   402→          <option value="" class="text-neutral-600">Selecciona un servicio</option>
+   403→          <option value="Láminas de Seguridad">Láminas de Seguridad</option>
+   404→          <option value="Autolavado Premium">Autolavado Premium</option>
+   405→          <option value="Pulido de Autos">Pulido de Autos</option>
+   406→          <option value="Pintura de Llantas y Calipers">Pintura de Llantas y Calipers</option>
+   407→          <option value="Wrapping y Vinilos">Wrapping y Vinilos</option>
+   408→          <option value="Desabolladura y Pintura">Desabolladura y Pintura</option>
+   409→          <option value="Sellado Cerámico">Sellado Cerámico</option>
+   410→          <option value="Detailing Premium">Detailing Premium</option>
+   411→          <option value="Pulido de Focos">Pulido de Focos</option>
+   412→          <option value="Limpieza de Tapiz">Limpieza de Tapiz</option>
+   413→          <option value="Estética Interior">Estética Interior</option>
+   414→          <option value="Aire Acondicionado">Aire Acondicionado</option>
+   415→          <option value="Varios servicios">Varios servicios (paquete)</option>
+   416→        </select>
+   417→      </div>
+   418→      <div>
+   419→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Marca y modelo del vehículo *</label>
+   420→        <input type="text" id="ag-vehiculo" required placeholder="Ej: Toyota Corolla 2023" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+   421→      </div>
+   422→      <div>
+   423→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Día y horario preferido</label>
+   424→        <input type="text" id="ag-horario" placeholder="Ej: Sábado a las 10:00" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+   425→      </div>
+   426→      <div>
+   427→        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Comentarios adicionales</label>
+   428→        <textarea id="ag-comentarios" rows="3" placeholder="Algo que debamos saber sobre tu vehículo o el servicio..." class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all resize-none"></textarea>
+   429→      </div>
+   430→      <button type="submit" class="w-full btn-neon text-sm py-3.5 flex items-center justify-center gap-2">
+   431→        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+   432→        Enviar por WhatsApp
+   433→      </button>
+   434→    </form>
+   435→  </div>
+   436→</div>
+   437→
+   438→<!-- Script: Galería de fotos modal -->
+   439→<script is:inline>
+   440→(function() {
+   441→  var allItems = document.querySelectorAll('[data-gallery-item]');
+   442→  var fotos = [];
+   443→  allItems.forEach(function(el) {
+   444→    fotos.push({ src: el.getAttribute('data-img'), alt: el.getAttribute('data-alt') });
+   445→  });
+   446→
+   447→  var modal = document.getElementById('foto-modal');
+   448→  var modalImg = document.getElementById('foto-modal-img');
+   449→  var closeBtn = document.getElementById('foto-modal-close');
+   450→  var prevBtn = document.getElementById('foto-modal-prev');
+   451→  var nextBtn = document.getElementById('foto-modal-next');
+   452→  var currentIdx = 0;
+   453→
+   454→  allItems.forEach(function(el, idx) {
+   455→    el.addEventListener('click', function() { openModal(idx); });
+   456→  });
+   457→
+   458→  function openModal(idx) {
+   459→    currentIdx = idx;
+   460→    modalImg.src = fotos[idx].src;
+   461→    modalImg.alt = fotos[idx].alt;
+   462→    modal.classList.remove('hidden');
+   463→    modal.classList.add('flex');
+   464→    document.body.style.overflow = 'hidden';
+   465→  }
+   466→
+   467→  function closeModal() {
+   468→    modal.classList.add('hidden');
+   469→    modal.classList.remove('flex');
+   470→    document.body.style.overflow = '';
+   471→  }
+   472→
+   473→  closeBtn.addEventListener('click', closeModal);
+   474→  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+   475→  document.addEventListener('keydown', function(e) {
+   476→    if (modal.classList.contains('hidden')) return;
+   477→    if (e.key === 'Escape') closeModal();
+   478→    if (e.key === 'ArrowRight') nextBtn.click();
+   479→    if (e.key === 'ArrowLeft') prevBtn.click();
+   480→  });
+   481→
+   482→  prevBtn.addEventListener('click', function(e) {
+   483→    e.stopPropagation();
+   484→    currentIdx = (currentIdx - 1 + fotos.length) % fotos.length;
+   485→    modalImg.src = fotos[currentIdx].src;
+   486→    modalImg.alt = fotos[currentIdx].alt;
+   487→  });
+   488→
+   489→  nextBtn.addEventListener('click', function(e) {
+   490→    e.stopPropagation();
+   491→    currentIdx = (currentIdx + 1) % fotos.length;
+   492→    modalImg.src = fotos[currentIdx].src;
+   493→    modalImg.alt = fotos[currentIdx].alt;
+   494→  });
+   495→})();
+   496→</script>
+   497→
+   498→<!-- Script: Vehículos grid -->
+   499→<script is:inline>
+   500→(function() {
+   501→  var vehiculos = [
+   502→    { marca: 'Chevrolet', modelo: 'Sail', slug: 'chevrolet', cilindraje: '1.3L - 1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sail-detailing-profesional.webp' },
+   503→    { marca: 'Chevrolet', modelo: 'Spark', slug: 'chevrolet', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-chevrolet-spark-laminas-seguridad-auto.webp' },
+   504→    { marca: 'Chevrolet', modelo: 'Sonic', slug: 'chevrolet', cilindraje: '1.4L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-chevrolet-sonic-polarizado-vidrios-uv.webp' },
+   505→    { marca: 'Toyota', modelo: 'Yaris', slug: 'toyota', cilindraje: '1.3L - 1.5L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-toyota-yaris-detailing-santiago.webp' },
+   506→    { marca: 'Toyota', modelo: 'Corolla', slug: 'toyota', cilindraje: '1.6L - 2.0L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-toyota-corolla-polarizado-proteccion.webp' },
+   507→    { marca: 'Suzuki', modelo: 'Baleno', slug: 'suzuki', cilindraje: '1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+   508→    { marca: 'Suzuki', modelo: 'Celerio', slug: 'suzuki', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-suzuki-celerio-autolavado-premium-optimus.webp' },
+   509→    { marca: 'Suzuki', modelo: 'Swift', slug: 'suzuki', cilindraje: '1.2L - 1.4L', tipo: 'Hatchback', imagen: '/imagen/vehiculos/optimuscars-suzuki-baleno-pulido-sellado-ceramico.webp' },
+   510→    { marca: 'Hyundai', modelo: 'Accent', slug: 'hyundai', cilindraje: '1.4L - 1.6L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-hyundai-accent-ceramic-coating-santiago.webp' },
+   511→    { marca: 'Hyundai', modelo: 'Tucson', slug: 'hyundai', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-hyundai-tucson-laminas-proteccion-uv.webp' },
+   512→    { marca: 'Hyundai', modelo: 'Grand i10', slug: 'hyundai', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-hyundai-grand-i10-pulido-brillo-auto.webp' },
+   513→    { marca: 'Kia', modelo: 'Picanto', slug: 'kia', cilindraje: '1.0L - 1.2L', tipo: 'City car', imagen: '/imagen/vehiculos/optimuscars-kia-morning-polarizado-certificado.webp' },
+   514→    { marca: 'Kia', modelo: 'Rio', slug: 'kia', cilindraje: '1.2L - 1.4L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-kia-rio-wrapping-vinilo-santiago-chile.webp' },
+   515→    { marca: 'Nissan', modelo: 'Versa', slug: 'nissan', cilindraje: '1.6L - 1.8L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-nissan-versa-autolavado-detallado.webp' },
+   516→    { marca: 'Nissan', modelo: 'Kicks', slug: 'nissan', cilindraje: '1.5L - 1.6L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' },
+   517→    { marca: 'Mazda', modelo: '3', slug: 'mazda', cilindraje: '1.6L - 2.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+   518→    { marca: 'Mazda', modelo: 'CX-5', slug: 'mazda', cilindraje: '2.0L - 2.5L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-mazda-cx5-laminas-seguridad-optimus.webp' },
+   519→    { marca: 'Honda', modelo: 'City', slug: 'honda', cilindraje: '1.5L', tipo: 'Sedan', imagen: '/imagen/vehiculos/optimuscars-honda-city-autolavado-premium-chile.webp' },
+   520→    { marca: 'Honda', modelo: 'Civic', slug: 'honda', cilindraje: '1.6L - 2.0L', tipo: 'Sedan deportivo', imagen: '/imagen/vehiculos/optimuscars-honda-civic-laminas-seguridad-santiago.webp' },
+   521→    { marca: 'Honda', modelo: 'CR-V', slug: 'honda', cilindraje: '2.0L - 2.4L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-honda-cr-v-polarizado-detailing-optimus.webp' },
+   522→    { marca: 'Volkswagen', modelo: 'Gol', slug: 'volkswagen', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-volkswagen-gol-pulido-focos-restauracion.webp' },
+   523→    { marca: 'Ford', modelo: 'EcoSport', slug: 'ford', cilindraje: '1.4L - 2.0L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+   524→    { marca: 'Ford', modelo: 'Fiesta', slug: 'ford', cilindraje: '1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-ford-fiesta-laminas-polarizado-chile.webp' },
+   525→    { marca: 'Peugeot', modelo: '208', slug: 'peugeot', cilindraje: '1.2L - 1.6L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-peugeot-208-ceramic-coating-proteccion.webp' },
+   526→    { marca: 'Peugeot', modelo: '3008', slug: 'peugeot', cilindraje: '1.5L - 2.0L', tipo: 'SUV premium', imagen: '/imagen/vehiculos/optimuscars-peugeot-3008-laminas-antivandalismo.webp' },
+   527→    { marca: 'Renault', modelo: 'Duster', slug: 'renault', cilindraje: '1.6L - 2.0L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-renault-duster-pintura-llantas-calipers.webp' },
+   528→    { marca: 'Renault', modelo: 'Logan', slug: 'renault', cilindraje: '1.0L - 1.6L', tipo: 'Sedan compacto', imagen: '/imagen/vehiculos/optimuscars-renault-logan-detailing-interior-limpieza.webp' },
+   529→    { marca: 'Subaru', modelo: 'Forester', slug: 'subaru', cilindraje: '2.0L - 2.5L', tipo: 'SUV', imagen: '/imagen/vehiculos/optimuscars-subaru-forester-polarizado-proteccion.webp' },
+   530→    { marca: 'Subaru', modelo: 'XV', slug: 'subaru', cilindraje: '1.6L - 2.0L', tipo: 'Crossover', imagen: '/imagen/vehiculos/optimuscars-subaru-xv-laminas-seguridad-santiago.webp' },
+   531→    { marca: 'Fiat', modelo: 'Bravo TJet', slug: 'fiat', cilindraje: '1.4L', tipo: 'Hatchback turbo', imagen: '/imagen/vehiculos/optimuscars-ford-ecosport-wrapping-vinilo-completo.webp' },
+   532→    { marca: 'MG', modelo: '3', slug: 'mg', cilindraje: '1.5L', tipo: 'Compacto', imagen: '/imagen/vehiculos/optimuscars-mazda-3-detailing-pulido-premium.webp' },
+   533→    { marca: 'MG', modelo: 'ZS', slug: 'mg', cilindraje: '1.5L', tipo: 'SUV compacto', imagen: '/imagen/vehiculos/optimuscars-nissan-kicks-polarizado-vidrios-auto.webp' }
+   534→  ];
+   535→
+   536→  var grid = document.getElementById('domicilio-vehicles-grid');
+   537→  var gridExtra = document.getElementById('domicilio-vehicles-extra');
+   538→  var verMasBtn = document.getElementById('domicilio-vermas-btn');
+   539→  var INITIAL = 9;
+   540→
+   541→  function createCard(v) {
+   542→    var a = document.createElement('a');
+   543→    a.href = '/vehiculos/' + v.slug;
+   544→    a.className = 'neon-glow-card rounded-2xl overflow-hidden group block';
+   545→    a.innerHTML =
+   546→      '<div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">' +
+   547→        '<img src="' + v.imagen + '" alt="' + v.marca + ' ' + v.modelo + ' - Servicio a Domicilio Optimus Cars SPA Santiago" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
+   548→        '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>' +
+   549→        '<div class="absolute top-3 left-3"><span class="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">' + v.tipo + '</span></div>' +
+   550→        '<div class="absolute bottom-0 left-0 right-0 p-4">' +
+   551→          '<h3 class="text-base font-bold text-white"><span class="text-[#CCFF00]">' + v.marca + '</span> ' + v.modelo + '</h3>' +
+   552→          '<div class="flex items-center gap-3 mt-1">' +
+   553→            '<span class="inline-flex items-center gap-1 text-xs text-neutral-300"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' + v.cilindraje + '</span>' +
+   554→          '</div>' +
+   555→        '</div>' +
+   556→      '</div>';
+   557→    return a;
+   558→  }
+   559→
+   560→  for (var i = 0; i < INITIAL && i < vehiculos.length; i++) {
+   561→    grid.appendChild(createCard(vehiculos[i]));
+   562→  }
+   563→  for (var j = INITIAL; j < vehiculos.length; j++) {
+   564→    gridExtra.appendChild(createCard(vehiculos[j]));
+   565→  }
+   566→
+   567→  if (vehiculos.length <= INITIAL) {
+   568→    verMasBtn.style.display = 'none';
+   569→  }
+   570→
+   571→  verMasBtn.addEventListener('click', function() {
+   572→    var isHidden = gridExtra.classList.contains('hidden');
+   573→    gridExtra.classList.toggle('hidden');
+   574→    verMasBtn.innerHTML = isHidden
+   575→      ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M5 15l7-7 7 7"/></svg> Ver menos'
+   576→      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ver más vehículos';
+   577→  });
+   578→})();
+   579→</script>
+   580→
+   581→<!-- Script: Agendamiento modal -->
+   582→<script is:inline>
+   583→(function() {
+   584→  var modal = document.getElementById('agendar-modal');
+   585→  var form = document.getElementById('agendar-form');
+   586→
+   587→  modal.addEventListener('click', function(e) {
+   588→    if (e.target === modal) {
+   589→      modal.classList.add('hidden');
+   590→      modal.classList.remove('flex');
+   591→      document.body.style.overflow = '';
+   592→    }
+   593→  });
+   594→
+   595→  document.addEventListener('keydown', function(e) {
+   596→    if (modal.classList.contains('hidden')) return;
+   597→    if (e.key === 'Escape') {
+   598→      modal.classList.add('hidden');
+   599→      modal.classList.remove('flex');
+   600→      document.body.style.overflow = '';
+   601→    }
+   602→  });
+   603→
+   604→  form.addEventListener('submit', function(e) {
+   605→    e.preventDefault();
+   606→    var nombre = document.getElementById('ag-nombre').value.trim();
+   607→    var telefono = document.getElementById('ag-telefono').value.trim();
+   608→    var comuna = document.getElementById('ag-comuna').value.trim();
+   609→    var servicio = document.getElementById('ag-servicio').value;
+   610→    var vehiculo = document.getElementById('ag-vehiculo').value.trim();
+   611→    var horario = document.getElementById('ag-horario').value.trim();
+   612→    var comentarios = document.getElementById('ag-comentarios').value.trim();
+   613→
+   614→    var msg = 'Hola! Quiero agendar un *SERVICIO A DOMICILIO* en Optimus Cars SPA.\n\n';
+   615→    msg += '*Nombre:* ' + nombre + '\n';
+   616→    msg += '*Teléfono:* ' + telefono + '\n';
+   617→    msg += '*Comuna:* ' + comuna + '\n';
+   618→    msg += '*Servicio:* ' + servicio + '\n';
+   619→    msg += '*Vehículo:* ' + vehiculo + '\n';
+   620→    if (horario) msg += '*Horario preferido:* ' + horario + '\n';
+   621→    if (comentarios) msg += '*Comentarios:* ' + comentarios + '\n';
+   622→    msg += '\nGracias!';
+   623→
+   624→    var waUrl = 'https://wa.me/56945398710?text=' + encodeURIComponent(msg);
+   625→    window.open(waUrl, '_blank');
+   626→
+   627→    modal.classList.add('hidden');
+   628→    modal.classList.remove('flex');
+   629→    document.body.style.overflow = '';
+   630→  });
+   631→})();
+   632→</script>
+   633→
