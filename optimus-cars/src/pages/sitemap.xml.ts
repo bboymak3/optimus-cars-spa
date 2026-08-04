@@ -23,6 +23,8 @@ export const GET: APIRoute = async () => {
     '/quienes-somos',
     '/preguntas-frecuentes',
     '/politicas-de-privacidad',
+    '/servicio-a-domicilio',
+    '/desabolladura-y-pintura',
   ];
 
   // Páginas de servicios
@@ -169,7 +171,7 @@ export const GET: APIRoute = async () => {
   // OTRAS PÁGINAS ESTÁTICAS — logo
   // ========================================
   const logoImg = { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' };
-  const pagesWithLogo = ['/contacto', '/quienes-somos', '/preguntas-frecuentes', '/politicas-de-privacidad'];
+  const pagesWithLogo = ['/contacto', '/quienes-somos', '/preguntas-frecuentes', '/politicas-de-privacidad', '/servicio-a-domicilio', '/desabolladura-y-pintura'];
   pagesWithLogo.forEach((path) => {
     imagesByPath.set(path, [logoImg]);
   });
@@ -214,9 +216,11 @@ ${urls.join('')}
 
 function getPriority(path: string): string {
   if (path === '/') return '1.0';
+  if (path === '/servicio-a-domicilio') return '0.9';
   if (path === '/auto') return '0.9';
   if (path === '/galeria') return '0.8';
   if (path === '/contacto') return '0.7';
+  if (path === '/desabolladura-y-pintura') return '0.7';
   if (path.startsWith('/servicio/')) return '0.8';
   if (path.startsWith('/vehiculos/')) return '0.7';
   if (path.startsWith('/comunas/')) return '0.6';
