@@ -1,0 +1,127 @@
+---
+const serviciosVidrios = [
+  {
+    titulo: 'Cambio de Parabrisas',
+    descripcion: 'Instalación y reposición de parabrisas y lunetas homologadas con sellado de uretano de curado rápido y máxima adherencia. Atención directa con servicio a domicilio en Santiago, servicio a domicilio en la región metropolitana de Santiago o en el taller en Eduardo Matte 1998.',
+    tipoCotizacion: 'Parabrisas',
+    link: '/cambio-de-parabrisas',
+  },
+  {
+    titulo: 'Cambio de Vidrios Laterales',
+    descripcion: 'Reposición técnica de aletas, vidrios de puertas y custodias rotas por robo o impacto, con aspirado exhaustivo de esquirlas internas y calibración del alzacristales. Disponible con servicio a domicilio en Santiago, cobertura con servicio a domicilio en la región metropolitana de Santiago y atención directa en el taller.',
+    tipoCotizacion: 'Vidrio lateral',
+    link: '/cambio-de-vidrios-laterales',
+  },
+  {
+    titulo: 'Pulido de Vidrios',
+    descripcion: 'Restauración óptica para eliminar rayas de limpiaparabrisas, manchas de sarro o lluvia ácida y detención de piquetes leves antes de que se expandan. Realizamos este tratamiento mediante servicio a domicilio en Santiago, cobertura integral con servicio a domicilio en la región metropolitana de Santiago o cómodamente en el taller.',
+    tipoCotizacion: 'Pulido de vidrios',
+    link: '/pulido-de-vidrios',
+  },
+];
+---
+
+<div id="info-vidrios-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-2 sm:p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+  <div class="relative w-full max-w-2xl max-h-[95vh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl">
+    <!-- Header -->
+    <div class="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-neutral-800 bg-neutral-900/95 backdrop-blur-xl">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-2">Vidrios y Parabrisas</span>
+        <h3 class="text-xl font-bold text-white">Servicios de Vidrios y Parabrisas</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">Cambio, reposición y pulido de cristales automotrices en Santiago y RM</p>
+      </div>
+      <button onclick="document.getElementById('info-vidrios-modal').classList.add('hidden');document.getElementById('info-vidrios-modal').classList.remove('flex');document.body.style.overflow='';" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors shrink-0" aria-label="Cerrar modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-5 space-y-4">
+      {serviciosVidrios.map((s) => (
+        <div class="neon-glow-card rounded-2xl p-5">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 shrink-0">
+              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-base font-bold text-white mb-2">{s.titulo}</h4>
+              <p class="text-neutral-400 text-sm leading-relaxed mb-4">{s.descripcion}</p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-cotizar-vidrios={s.tipoCotizacion}
+                  class="btn-neon text-[11px] py-2 px-4 normal-case tracking-normal"
+                >
+                  <svg class="w-3.5 h-3.5 mr-1.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Cotizar
+                </button>
+                <a
+                  href={s.link}
+                  class="btn-neon-outline text-[11px] py-2 px-4 normal-case tracking-normal"
+                >
+                  Ver detalles
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <!-- Contact info -->
+      <div class="rounded-2xl bg-neon/5 border border-neon/20 p-4">
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          <span class="font-bold text-neon">📍 Taller:</span> Eduardo Matte 1998, Santiago<br/>
+          <span class="font-bold text-neon">📱 WhatsApp:</span> +56 9 4539 8710<br/>
+          <span class="font-bold text-neon">🕒 Horarios:</span> Lun-Vie 9:30-19:00 · Sáb 9:30-16:00 · Dom 10:00-16:00
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-5 border-t border-neutral-800">
+      <button onclick="document.getElementById('info-vidrios-modal').classList.add('hidden');document.getElementById('info-vidrios-modal').classList.remove('flex');document.body.style.overflow='';" class="w-full px-4 py-3 text-sm font-medium text-neutral-400 hover:text-white rounded-xl bg-neutral-800 border border-neutral-700 hover:bg-neutral-700 transition-colors">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+(function() {
+  var modal = document.getElementById('info-vidrios-modal');
+  if (!modal) return;
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Global opener
+  window.openInfoVidrios = function() {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  document.querySelectorAll('[data-info-vidrios]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.openInfoVidrios();
+    });
+  });
+})();
+</script>

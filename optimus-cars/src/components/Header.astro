@@ -9,6 +9,12 @@ const sortedServicios = [...servicios].sort((a, b) => {
   return 0;
 });
 
+// Filter out non-service pages from the menu
+// vidrios-y-parabrisas se abre como modal, no como link directo
+const menuServicios = sortedServicios.filter(s =>
+  !['resenas', 'optimus-cars-spa', 'agendamiento', 'vidrios-y-parabrisas'].includes(s.slug)
+);
+
 const currentPath = Astro.url.pathname;
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMessage = encodeURIComponent('Hola! Quiero agendar una hora para mi auto en Optimus Cars SPA.');
@@ -70,7 +76,7 @@ const navLinks = [
               <div class="absolute top-full left-0 pt-2 hidden group-hover:block z-[60]">
                 {link.label === 'Servicios' ? (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
-                    {sortedServicios.map((s) => (
+                    {menuServicios.map((s) => (
                       s.slug === 'laminas-de-seguridad' ? (
                         <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8 hover:bg-neon/15'}`}>
                           <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
@@ -93,6 +99,8 @@ const navLinks = [
                           </div>
                           <svg class="w-3.5 h-3.5 text-neon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
+                      ) : s.slug === 'vidrios-y-parabrisas' ? (
+                        null
                       ) : (
                         <a href={`/${s.slug}`} class={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors group/item ${currentPath === `/${s.slug}` ? 'bg-neon/10 text-neon' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>
                           <span class="w-1.5 h-1.5 rounded-full bg-neon/50 group-hover/item:bg-neon transition-colors"></span>
@@ -100,6 +108,17 @@ const navLinks = [
                         </a>
                       )
                     ))}
+                    <!-- Vidrios y Parabrisas - abre modal -->
+                    <a href="#" data-info-vidrios class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden bg-neon/8 hover:bg-neon/15`}>
+                      <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9-5 9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8"/></svg>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <span class="text-sm font-bold text-neon block">Vidrios y Parabrisas</span>
+                        <span class="text-[10px] text-neon/70 font-medium">Cambio · Pulido · Reposición</span>
+                      </div>
+                      <svg class="w-3.5 h-3.5 text-neon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
                     <!-- Servicio a Domicilio -->
                     <div class="mt-1 pt-1 border-t border-neutral-800/50">
                       <a href="/servicio-a-domicilio" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors bg-neon/5 hover:bg-neon/15`}>
@@ -194,7 +213,7 @@ const navLinks = [
               <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="mobile-servicios-dropdown" class="hidden pl-4 pb-2 space-y-0.5">
-              {sortedServicios.map((s) => (
+              {menuServicios.map((s) => (
                 s.slug === 'laminas-de-seguridad' ? (
                   <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors border border-neon/20 ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8'}`}>
                     <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
@@ -215,12 +234,24 @@ const navLinks = [
                       <span class="text-[10px] text-neon/70 font-medium">Reparación de carrocería · Pintura computarizada</span>
                     </div>
                   </a>
+                ) : s.slug === 'vidrios-y-parabrisas' ? (
+                  null
                 ) : (
                   <a href={`/${s.slug}`} class={`block px-4 py-2 text-xs font-medium rounded-lg transition-colors ${currentPath === `/${s.slug}` ? 'text-neon bg-neon/10' : 'text-neutral-400 hover:text-neon hover:bg-neutral-900'}`}>
                     {s.nombre}
                   </a>
                 )
               ))}
+              <!-- Vidrios y Parabrisas - abre modal -->
+              <a href="#" data-info-vidrios class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors border border-neon/20 bg-neon/8">
+                <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9-5 9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <span class="text-sm font-bold text-neon block">Vidrios y Parabrisas</span>
+                  <span class="text-[10px] text-neon/70 font-medium">Cambio · Pulido · Reposición</span>
+                </div>
+              </a>
               <!-- Servicio a Domicilio -->
               <a href="/servicio-a-domicilio" class={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors border border-neon/20 mt-1 pt-2 ${currentPath === '/servicio-a-domicilio' ? 'bg-neon/15' : 'bg-neon/5'}`}>
                 <div class="w-8 h-8 rounded-lg bg-neon/25 border border-neon/50 flex items-center justify-center shrink-0">

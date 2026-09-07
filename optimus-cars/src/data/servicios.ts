@@ -623,13 +623,13 @@ export const servicios: Servicio[] = [
   {
     slug: "cambio-de-parabrisas",
     nombre: "Cambio de Parabrisas",
-    tagline: "Cambio de parabrisas y vidrios automotrices",
+    tagline: "Cambio y reemplazo de parabrisas en Santiago",
     h1: "Cambio de Parabrisas y Vidrios en Santiago – Optimus Cars SPA",
     metaTitle: "Cambio de Parabrisas en Santiago | Vidrios Automotrices | Optimus Cars",
     metaDescription:
-      "Cambio de parabrisas y vidrios automotrices en Santiago. Servicio profesional con garantía. Optimus Cars SPA, Eduardo Matte 1998. ¡Llámanos al WhatsApp!",
+      "Cambio de parabrisas en Santiago. Instalación y reposición de parabrisas y lunetas homologadas con sellado de uretano de curado rápido. Servicio a domicilio en Santiago y RM. Eduardo Matte 1998.",
     paragraphs: [
-      "Instalación y sustitución de parabrisas, lunetas y vidrios laterales dañados o trizados. Trabajamos con sellantes de alta resistencia que garantizan la hermeticidad y seguridad estructural del automóvil. El servicio de cambio de parabrisas y vidrios automotrices de Optimus Cars SPA es una solución integral para cualquier necesidad relacionada con los cristales de tu vehículo. Ya sea que tengas un parabrisas astillado, una ventana lateral rota, un vidrio trasero dañado o necesites reemplazar los espejos, nuestro equipo cuenta con la experiencia y los proveedores para ofrecer vidrios de calidad original o equivalente para todas las marcas y modelos. La seguridad de los vidrios no es negociable, y en Santiago nosotros garantizamos una instalación que cumple con los más altos estándares.",
+      "Instalación y reposición de parabrisas y lunetas homologadas con sellado de uretano de curado rápido y máxima adherencia. Atención directa con servicio a domicilio en Santiago, servicio a domicilio en la región metropolitana de Santiago o en el taller en Eduardo Matte 1998. El servicio de cambio de parabrisas y vidrios automotrices de Optimus Cars SPA es una solución integral para cualquier necesidad relacionada con los cristales de tu vehículo. Ya sea que tengas un parabrisas astillado, una ventana lateral rota, un vidrio trasero dañado o necesites reemplazar los espejos, nuestro equipo cuenta con la experiencia y los proveedores para ofrecer vidrios de calidad original o equivalente para todas las marcas y modelos.",
       "Un parabrisas dañado no es solo un problema estético, es un riesgo de seguridad activo. Las astillas y grietas pueden comprometer la integridad estructural del vidrio en caso de accidente, afectar la visibilidad del conductor y expandirse con los cambios de temperatura tan comunes en Santiago. En Optimus Cars SPA recomendamos no esperar a que el daño sea mayor: un cambio oportuno del parabrisas es más económico y rápido que lidiar con las consecuencias de un vidrio que falla en el momento más inoportuno mientras conduces por la Región Metropolitana.",
       "Nuestra ubicación en Eduardo Matte 1998, Santiago, nos permite atender de forma eficiente y rápida a clientes de toda la ciudad y alrededores. El proceso de cambio de parabrisas incluye la remoción cuidadosa del vidrio dañado, preparación del marco con selladores de grado automotriz, instalación precisa del nuevo vidrio y un tiempo de curado que garantiza la adherencia perfecta al chasis. Agenda tu servicio por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00. Tu seguridad y la de tu familia es nuestra máxima prioridad.",
     ],
@@ -659,16 +659,72 @@ export const servicios: Servicio[] = [
       },
     ],
     keywords: [
-      "cambio de parabrisas Santiago",
+      "cambio de parabrisas",
+      "cambio parabrisas santiago",
+      "reemplazo de parabrisas",
       "vidrios automotrices",
-      "reparación de parabrisas",
-      "cristales auto Chile",
       "optimus cars spa",
       "Eduardo Matte 1998",
       "parabrisas roto Santiago",
       "reemplazo de vidrios Región Metropolitana",
     ],
     relacionados: ["laminas-de-seguridad", "polarizado", "pulido-de-focos", "carroceria"],
+  },
+  {
+    slug: "cambio-de-vidrios-laterales",
+    nombre: "Cambio de Vidrios Laterales",
+    tagline: "Cambio de vidrios laterales y ventanillas de auto",
+    h1: "Cambio de Vidrios Laterales y Ventanillas de Auto en Santiago – Optimus Cars SPA",
+    metaTitle: "Cambio de Vidrios Laterales y Ventanillas de Auto | Optimus Cars SPA",
+    metaDescription:
+      "Cambio de vidrios laterales y ventanillas de auto en Santiago. Reposición técnica de aletas, vidrios de puertas y custodias rotas. Servicio a domicilio en Santiago y RM.",
+    paragraphs: [
+      "Reposición técnica de aletas, vidrios de puertas y custodias rotas por robo o impacto, con aspirado exhaustivo de esquirlas internas y calibración del alzacristales. Disponible con servicio a domicilio en Santiago, cobertura con servicio a domicilio en la región metropolitana de Santiago y atención directa en el taller. En Optimus Cars SPA entendemos que un vidrio lateral roto no es solo un problema estético: es una vulnerabilidad de seguridad que deja tu vehículo expuesto al robo y a la intemperie. Nuestro equipo se especializa en la reposición precisa de todo tipo de vidrios laterales, incluyendo ventanillas de puertas, aletas traseras, custodias y lunetas, utilizando cristales de calidad original o equivalente para todas las marcas y modelos disponibles en el mercado chileno.",
+      "El proceso de cambio de vidrios laterales incluye la remoción cuidadosa de los restos de vidrio del mecanismo del alzacristales, aspirado profundo de esquirlas internas que podrían dañar el mecanismo, instalación del nuevo cristal con selladores de grado automotriz, y calibración del sistema alzacristales para garantizar un funcionamiento suave y silencioso. Cada intervención se realiza con atención meticulosa a los detalles, asegurando que el mecanismo eléctrico o manual del vidrio quede en perfectas condiciones de operación.",
+      "Ubicados en Eduardo Matte 1998, Santiago, ofrecemos servicio a domicilio en toda la Región Metropolitana para que no tengas que mover tu vehículo con un vidrio roto. Agenda tu servicio por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00. Tu seguridad y la de tu vehículo es nuestra máxima prioridad.",
+    ],
+    beneficios: [
+      { title: "Aspirado de esquirlas", desc: "Remoción completa de fragmentos internos que podrían dañar el mecanismo." },
+      { title: "Calibración alzacristales", desc: "Ajuste preciso del sistema para funcionamiento suave y silencioso." },
+      { title: "Cristales homologados", desc: "Vidrios de calidad original o equivalente certificados." },
+      { title: "Servicio a domicilio", desc: "Atención en Santiago y toda la Región Metropolitana." },
+      { title: "Todas las marcas", desc: "Trabajamos con vidrios para todas las marcas y modelos del mercado." },
+    ],
+    faq: [
+      { q: "¿Cuánto tarda el cambio de un vidrio lateral?", a: "El tiempo promedio es de 1.5 a 2.5 horas, dependiendo del modelo del vehículo y del tipo de mecanismo del alzacristales. Incluye remoción de esquirlas, instalación y calibración." },
+      { q: "¿Tienen vidrios para todas las marcas?", a: "Sí, trabajamos con proveedores que nos permiten conseguir vidrios laterales para prácticamente todas las marcas y modelos del mercado chileno, tanto originales como equivalentes certificados." },
+      { q: "¿Pueden venir a mi casa a cambiar el vidrio?", a: "Sí, ofrecemos servicio a domicilio en Santiago y toda la Región Metropolitana. Es preferible no conducir el vehículo con un vidrio roto por seguridad." },
+    ],
+    keywords: ["cambio vidrio auto", "cambio de vidrios auto", "cambiar vidrio lateral auto", "vidrios para autos", "vidrios laterales santiago", "ventanilla auto rota"],
+    relacionados: ["cambio-de-parabrisas", "laminas-de-seguridad", "polarizado", "carroceria"],
+  },
+  {
+    slug: "pulido-de-vidrios",
+    nombre: "Pulido de Vidrios",
+    tagline: "Pulido y reparación de vidrios automotrices",
+    h1: "Pulido y Reparación de Vidrios Automotrices en Santiago – Optimus Cars SPA",
+    metaTitle: "Pulido de Vidrios Automotrices | Reparación de Piquetes | Optimus Cars",
+    metaDescription:
+      "Pulido y reparación de vidrios automotrices en Santiago. Restauración óptica, eliminación de rayas y detención de piquetes. Servicio a domicilio en Santiago y RM.",
+    paragraphs: [
+      "Restauración óptica para eliminar rayas de limpiaparabrisas, manchas de sarro o lluvia ácida y detención de piquetes leves antes de que se expandan. Realizamos este tratamiento mediante servicio a domicilio en Santiago, cobertura integral con servicio a domicilio en la región metropolitana de Santiago o cómodamente en el taller. El pulido de vidrios automotrices es un servicio especializado que permite recuperar la transparencia y claridad original de los cristales del vehículo sin necesidad de reemplazarlos. Mediante procesos de pulido mecánico con compuestos abrasivos de grano ultrafino, eliminamos las micro-rayas producidas por el uso prolongado de limpiaparabrisas desgastados, las manchas de sarro mineral que se acumulan con el tiempo, y las marcas dejadas por lluvia ácida o contaminantes ambientales.",
+      "Además del pulido estético, este servicio incluye la reparación de piquetes leves en el parabrisas. Los piquetes o impactos pequeños (menores a 2 cm de diámetro) que no están en el campo de visión directa del conductor pueden ser detenidos mediante inyección de resina, evitando que la grieta se expanda con los cambios de temperatura y vibraciones de la ruta. Esta intervención preventiva es significativamente más económica que un cambio completo de parabrisas y prolonga la vida útil del vidrio original.",
+      "Nuestro taller en Eduardo Matte 1998, Santiago, está equipado con herramientas profesionales de pulido de vidrio que garantizan resultados sin distorsiones ópticas. El proceso toma entre 1 y 3 horas según el grado de daño. Agenda por WhatsApp al 56945398710. Horarios: lunes a viernes 9:30-19:00, sábados 9:30-16:00, domingos 10:00-16:00.",
+    ],
+    beneficios: [
+      { title: "Eliminación de rayas", desc: "Desaparición de marcas de limpiaparabrisas y micro-rayas superficiales." },
+      { title: "Remoción de sarro", desc: "Limpieza de manchas minerales y residuos de lluvia ácida." },
+      { title: "Detención de piquetes", desc: "Reparación de impactos leves antes de que se expandan." },
+      { title: "Sin distorsión óptica", desc: "Pulido profesional que mantiene la transparencia del vidrio." },
+      { title: "Alternativa al cambio", desc: "Más económico que reemplazar el parabrisas completo." },
+    ],
+    faq: [
+      { q: "¿Se pueden pulir todos los vidrios del auto?", a: "El pulido se realiza principalmente en parabrisas y lunetas, que son los vidrios más expuestos a daños por limpiaparabrisas y contaminantes. Los vidrios laterales generalmente no requieren pulido porque no sufren el mismo tipo de desgaste." },
+      { q: "¿El pulido elimina rayas profundas?", a: "El pulido elimina rayas superficiales y medias. Las rayas profundas que se sienten al pasar la uña pueden reducirse pero no eliminarse por completo. En esos casos, evaluamos si es necesario el cambio del vidrio." },
+      { q: "¿Cuánto dura el tratamiento de pulido de vidrios?", a: "Entre 1 y 3 horas según el tamaño del vidrio y el grado de daño. El resultado es inmediato y el vidrio queda listo para usar." },
+    ],
+    keywords: ["reparacion de vidrios de autos", "pulido de vidrios", "reparacion piquetes parabrisas", "vidrio automotriz", "pulido parabrisas santiago", "restauracion vidrios auto"],
+    relacionados: ["cambio-de-parabrisas", "pulido-de-focos", "polarizado", "laminas-de-seguridad"],
   },
   {
     slug: "aire-acondicionado",
@@ -1021,5 +1077,50 @@ export const servicios: Servicio[] = [
       "reserva servicios automotrices",
     ],
     relacionados: ["optimus-cars-spa", "autolavado", "detailing", "polarizado", "car-wash"],
+  },
+  {
+    slug: "vidrios-y-parabrisas",
+    nombre: "Vidrios y Parabrisas",
+    tagline: "Cambio, reposición y pulido de cristales automotrices",
+    h1: "Vidrios y Parabrisas en Santiago – Optimus Cars SPA",
+    metaTitle: "Vidrios y Parabrisas en Santiago | Cambio, Pulido y Reposición | Optimus Cars SPA",
+    metaDescription:
+      "Servicio de vidrios y parabrisas en Santiago: cambio de parabrisas, vidrios laterales y pulido de cristales. Homologados, con servicio a domicilio en RM. Eduardo Matte 1998.",
+    paragraphs: [
+      "En Optimus Cars SPA ofrecemos el servicio integral de Vidrios y Parabrisas en Santiago, cubriendo el cambio y reposición de parabrisas, lunetas y vidrios laterales, así como el pulido y reparación de cristales automotrices. Trabajamos con cristales homologados y sellado de uretano de curado rápido para garantizar la máxima adherencia y seguridad. Atendemos en nuestro taller de Eduardo Matte 1998 y también con servicio a domicilio en Santiago y toda la Región Metropolitana.",
+      "Nuestro servicio de vidrios y parabrisas incluye tres especialidades: cambio de parabrisas y lunetas, cambio de vidrios laterales y ventanillas, y pulido y reparación de vidrios automotrices. Cada uno de estos servicios cuenta con personal técnico especializado, herramientas profesionales y materiales certificados. Si necesitas reemplazar un parabrisas dañado por un piquete, reponer un vidrio lateral roto por robo, o restaurar la visibilidad de tu parabrisas con pulido óptico, en Optimus Cars SPA tenemos la solución ideal.",
+    ],
+    beneficios: [
+      { title: "Cristales homologados", desc: "Usamos solo vidrios certificados que cumplen con normativa chilena de seguridad vehicular." },
+      { title: "Sellado de uretano", desc: "Adhesivos de curado rápido con máxima adherencia para instalación segura y permanente." },
+      { title: "Servicio a domicilio", desc: "Atendemos en Santiago y toda la RM a domicilio, o en taller Eduardo Matte 1998." },
+      { title: "Aspirado de esquirlas", desc: "En vidrios laterales, aspirado exhaustivo de esquirlas internas y calibración del alzacristales." },
+      { title: "Garantía escrita", desc: "Todos nuestros trabajos de vidrios y parabrisas incluyen garantía por escrito." },
+    ],
+    faq: [
+      {
+        q: "¿Hacen cambio de parabrisas a domicilio en Santiago?",
+        a: "Sí, realizamos cambio de parabrisas y lunetas con servicio a domicilio en Santiago y toda la Región Metropolitana, o en nuestro taller en Eduardo Matte 1998. Usamos cristales homologados con sellado de uretano de curado rápido.",
+      },
+      {
+        q: "¿Cuánto demora el cambio de un vidrio lateral?",
+        a: "El cambio de vidrios laterales (aletas, ventanillas, custodias) toma entre 60 y 90 minutos, incluyendo aspirado exhaustivo de esquirlas internas y calibración del alzacristales.",
+      },
+      {
+        q: "¿El pulido de vidrios elimina todos los rayones?",
+        a: "El pulido de vidrios elimina rayas superficiales de limpiaparabrisas, manchas de sarro y lluvia ácida. Para rayones profundos o piquetes muy grandes, generalmente se recomienda el cambio completo del parabrisas.",
+      },
+    ],
+    keywords: [
+      "vidrios y parabrisas santiago",
+      "cambio de parabrisas",
+      "cambio vidrios laterales",
+      "pulido de vidrios",
+      "vidrios automotrices",
+      "reparacion piquetes parabrisas",
+      "reemplazo parabrisas santiago",
+      "servicio a domicilio vidrios auto",
+    ],
+    relacionados: ["cambio-de-parabrisas", "cambio-de-vidrios-laterales", "pulido-de-vidrios", "laminas-de-seguridad"],
   },
 ];

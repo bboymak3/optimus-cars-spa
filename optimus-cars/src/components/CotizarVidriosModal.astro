@@ -1,0 +1,156 @@
+---
+---
+
+<div id="cotizar-vidrios-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-2 sm:p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);">
+  <div class="relative w-full max-w-lg max-h-[95vh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-5 border-b border-neutral-800">
+      <div>
+        <h3 class="text-lg font-bold text-white">Cotizar Vidrios y Parabrisas</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">Completa el formulario y te enviamos la cotización por WhatsApp</p>
+      </div>
+      <button onclick="document.getElementById('cotizar-vidrios-modal').classList.add('hidden');document.getElementById('cotizar-vidrios-modal').classList.remove('flex');document.body.style.overflow='';" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors" aria-label="Cerrar modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <!-- Form -->
+    <form id="cotizar-vidrios-form" class="p-5 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Patente del vehículo *</label>
+        <input type="text" id="cv-patente" required placeholder="Ej: ABCD12" maxlength="8" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 uppercase focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Tipo de vidrio *</label>
+        <select id="cv-tipo" required class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all">
+          <option value="" class="text-neutral-600">Selecciona el tipo de vidrio</option>
+          <option value="Parabrisas">Parabrisas</option>
+          <option value="Vidrio lateral">Vidrio lateral</option>
+          <option value="Luneta">Luneta (vidrio trasero)</option>
+          <option value="Pulido de vidrios">Pulido de vidrios</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Marca y modelo *</label>
+        <input type="text" id="cv-vehiculo" required placeholder="Ej: Toyota Corolla 2023" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Descripción del daño *</label>
+        <textarea id="cv-dano" rows="3" required placeholder="Ej: Parabrisa astillado del lado del pasajero, grieta de 5cm..." class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all resize-none"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Nombre *</label>
+        <input type="text" id="cv-nombre" required placeholder="Tu nombre" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wider">Teléfono *</label>
+        <input type="tel" id="cv-telefono" required placeholder="Ej: +56 9 1234 5678" class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/30 transition-all" />
+      </div>
+      <button type="submit" class="w-full btn-neon text-sm py-3.5 flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar Cotización por WhatsApp
+      </button>
+      <p class="text-[11px] text-neutral-600 text-center leading-relaxed pt-1">
+        Atendemos en Eduardo Matte 1998, Santiago. Servicio a domicilio en Santiago y toda la Región Metropolitana.
+      </p>
+    </form>
+  </div>
+</div>
+
+<script is:inline>
+(function() {
+  var modal = document.getElementById('cotizar-vidrios-modal');
+  var form = document.getElementById('cotizar-vidrios-form');
+
+  if (!modal || !form) return;
+
+  // Pre-fill tipo vidrio if provided via data attribute / global var
+  var preTipo = window.__cotizarVidriosTipo || '';
+  if (preTipo) {
+    var select = document.getElementById('cv-tipo');
+    if (select) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === preTipo) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  }
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  });
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var patente = document.getElementById('cv-patente').value.trim();
+    var tipo = document.getElementById('cv-tipo').value;
+    var vehiculo = document.getElementById('cv-vehiculo').value.trim();
+    var dano = document.getElementById('cv-dano').value.trim();
+    var nombre = document.getElementById('cv-nombre').value.trim();
+    var telefono = document.getElementById('cv-telefono').value.trim();
+
+    var msg = 'Hola! Quiero una *COTIZACIÓN DE VIDRIOS Y PARABRISAS* en Optimus Cars SPA.\n\n';
+    msg += '*Nombre:* ' + nombre + '\n';
+    msg += '*Teléfono:* ' + telefono + '\n';
+    msg += '*Patente:* ' + patente.toUpperCase() + '\n';
+    msg += '*Tipo de vidrio:* ' + tipo + '\n';
+    msg += '*Vehículo:* ' + vehiculo + '\n';
+    msg += '*Descripción del daño:* ' + dano + '\n';
+    msg += '\nGracias!';
+
+    var waUrl = 'https://wa.me/56945398710?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  });
+
+  // Global opener for buttons with data-cotizar-vidrios
+  window.openCotizarVidrios = function(tipo) {
+    window.__cotizarVidriosTipo = tipo || '';
+    if (tipo) {
+      var select = document.getElementById('cv-tipo');
+      if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === tipo) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+    // Close other open modals (e.g. info-vidrios-modal) to avoid overlap
+    var infoModal = document.getElementById('info-vidrios-modal');
+    if (infoModal && !infoModal.classList.contains('hidden')) {
+      infoModal.classList.add('hidden');
+      infoModal.classList.remove('flex');
+    }
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  document.querySelectorAll('[data-cotizar-vidrios]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var tipo = btn.getAttribute('data-cotizar-vidrios') || '';
+      window.openCotizarVidrios(tipo);
+    });
+  });
+})();
+</script>

@@ -1,40 +1,75 @@
 ---
-const services = [
+type Service = {
+  title: string;
+  description: string;
+  icon: string;
+  keywords: string[];
+  link?: string;
+};
+
+const services: Service[] = [
   {
     title: 'Detailing Premium',
     description: 'Restauración completa de pintura, corrección de defectos, pulido multi-etapa y protección cerámica de larga duración. Devolvemos a tu auto el brillo de fábrica.',
     icon: 'sparkle',
     keywords: ['detailing auto', 'pulido profesional', 'ceramic coating'],
+    link: '/detailing',
   },
   {
     title: 'Polarizado & Láminas de Seguridad',
     description: 'Láminas de seguridad con 10 años de garantía. Protección UV, rechazo de calor superior y privacidad total para tu vehículo. Instalación certificada.',
     icon: 'shield',
     keywords: ['polarizado', 'láminas de seguridad', 'protección UV'],
+    link: '/laminas-de-seguridad',
   },
   {
     title: 'Autolavado Premium',
     description: 'Lavado exterior e interior con productos de alta gama. Aspirado profundo, limpieza de tablero, tratamiento de llantas y encerado con protección duradera.',
     icon: 'droplets',
     keywords: ['autolavado', 'car wash', 'lavado premium'],
+    link: '/autolavado',
   },
   {
     title: 'Ceramic Coating',
     description: 'Recubrimiento cerámico nanotecnológico que crea una barrera protectora contra rayos UV, lluvia ácida, rayaduras y contaminantes ambientales.',
     icon: 'layers',
     keywords: ['ceramic coating', 'protección cerámica', 'nano tecnología'],
+    link: '/sellado-ceramico',
   },
   {
     title: 'Tratamiento de Interiores',
     description: 'Limpieza profunda de tapicería, cuero, plásticos y alfombras. Hidratación y protección antimicrobiana para un habitáculo impecable.',
     icon: 'armchair',
     keywords: ['limpieza interior', 'tapicería', 'cuero'],
+    link: '/limpieza-de-tapiz',
   },
   {
     title: 'Pulido & Restauración',
     description: 'Eliminación de rayaduras, marcas de remolino, hologramas y oxidación. Devolvemos la profundidad y el brillo original a tu pintura.',
     icon: 'sun',
     keywords: ['pulido', 'restauración de pintura', 'rayaduras'],
+    link: '/pulido-de-autos',
+  },
+  {
+    title: 'Cambio de Parabrisas',
+    description: 'Instalación y reposición de parabrisas y lunetas homologadas con sellado de uretano de curado rápido y máxima adherencia. Atención directa con servicio a domicilio en Santiago, servicio a domicilio en la región metropolitana de Santiago o en el taller en Eduardo Matte 1998.',
+    icon: 'shield',
+    keywords: ['cambio de parabrisas', 'vidrios automotrices', 'reemplazo parabrisas'],
+    link: '/cambio-de-parabrisas',
+  },
+  {
+    title: 'Cambio de Vidrios Laterales',
+    description: 'Reposición técnica de aletas, vidrios de puertas y custodias rotas por robo o impacto, con aspirado exhaustivo de esquirlas internas y calibración del alzacristales. Disponible con servicio a domicilio en Santiago, cobertura con servicio a domicilio en la región metropolitana de Santiago y atención directa en el taller.',
+    icon: 'shield',
+    keywords: ['cambio vidrio auto', 'vidrios laterales', 'ventanilla auto'],
+    link: '/cambio-de-vidrios-laterales',
+  },
+  {
+    title: 'Pulido de Vidrios',
+    description: 'Restauración óptica para eliminar rayas de limpiaparabrisas, manchas de sarro o lluvia ácida y detención de piquetes leves antes de que se expandan. Realizamos este tratamiento mediante servicio a domicilio en Santiago, cobertura integral con servicio a domicilio en la región metropolitana de Santiago o cómodamente en el taller.',
+    icon: 'sun',
+    keywords: ['pulido de vidrios', 'reparacion piquetes', 'vidrio automotriz'],
+    link: '/pulido-de-vidrios',
   },
 ];
 
@@ -79,7 +114,9 @@ const iconMap: Record<string, string> = {
 
           <!-- Title -->
           <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neon transition-colors duration-300">
-            {service.title}
+            <a href={service.link || '/'} class="hover:underline decoration-neon/40 underline-offset-4">
+              {service.title}
+            </a>
           </h3>
 
           <!-- Description -->
