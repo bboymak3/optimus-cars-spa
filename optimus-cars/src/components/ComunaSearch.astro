@@ -373,6 +373,15 @@ const comunasJSON = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c
     // Fit bounds
     var bounds = L.latLngBounds(comunasData.map(function(c) { return [c.lat, c.lng]; }));
     map.fitBounds(bounds, { padding: [30, 30] });
+
+    // Accesibilidad: agregar aria-label a los marcadores dinámicos de Leaflet
+    setTimeout(function() {
+      document.querySelectorAll('.leaflet-marker-icon').forEach(function(el) {
+        if (!el.getAttribute('aria-label')) {
+          el.setAttribute('aria-label', 'Marcador de comuna en el mapa');
+        }
+      });
+    }, 1000);
   }
 
   function updateMapMarkers(filteredComunas) {
