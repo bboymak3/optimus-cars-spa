@@ -729,23 +729,23 @@ export const servicios: Servicio[] = [
   {
     slug: "aire-acondicionado",
     nombre: "Aire Acondicionado y Calefacción",
-    tagline: "Recarga de gas, reparación y mantenimiento de climatización automotriz",
-    h1: "Aire Acondicionado y Calefacción de Autos en Santiago – Recarga de Gas | Optimus Cars SPA",
-    metaTitle: "Recarga de Aire Acondicionado en Santiago | Calefacción Auto | Optimus Cars",
+    tagline: "Recarga de gas R134a a domicilio en Santiago y toda la RM",
+    h1: "Recarga de Aire Acondicionado a Domicilio en Santiago – Gas R134a | Optimus Cars SPA",
+    metaTitle: "Recarga de Aire Acondicionado a Domicilio en Santiago | Gas R134a | Optimus Cars",
     metaDescription:
-      "Servicio de recarga de aire acondicionado y reparación de calefacción automotriz en Santiago. Diagnóstico de fugas, carga de gas refrigerante, mantenimiento. Servicio a domicilio en RM. Eduardo Matte 1998.",
+      "Recarga de aire acondicionado a domicilio en Santiago y RM. Gas refrigerante R134a certificado, diagnóstico de fugas con UV. 52 comunas. Eduardo Matte 1998. WhatsApp 56945398710.",
     paragraphs: [
-      "En Optimus Cars SPA ofrecemos un servicio integral de aire acondicionado y calefacción automotriz que cubre desde el diagnóstico computarizado de fugas hasta la recarga de gas refrigerante R134a, la reparación de compresores, la limpieza de conductos y el mantenimiento preventivo del sistema completo de climatización vehicular. Nuestros técnicos especializados cuentan con equipos de diagnóstico de última generación para detectar fugas con trazador UV, verificar presiones alta y baja, evaluar el compresor, el condensador, el evaporador, el filtro de polen y todos los componentes del circuito refrigerante. Cada intervención se realiza siguiendo los protocolos técnicos del fabricante del vehículo y utilizando refrigerante R134a certificado, garantizando un habitáculo fresco y confortable durante todo el año, especialmente en los calurosos meses de verano en Santiago y la Región Metropolitana.",
-      "El mantenimiento del aire acondicionado automotriz debe realizarse al menos una vez al año, preferentemente antes de la temporada de calor en Santiago, cuando las temperaturas en la capital pueden superar los 33°C y el sistema de climatización se convierte en un elemento esencial para la comodidad y seguridad del conductor. El proceso técnico incluye recuperación del gas residual, vacío profundo del sistema para eliminar humedad y aire, prueba de estanqueidad, carga exacta de gas refrigerante R134a según el peso recomendado por el fabricante, y verificación final de presiones y temperatura de salida. Cumplimos estrictamente con las normativas ambientales chilenas vigentes para la recuperación y reciclaje de gases refrigerantes, evitando la emisión de sustancias nocivas para la capa de ozono, y trabajamos con productos certificados que respetan las regulaciones del Ministerio del Medio Ambiente.",
-      "Brindamos servicio a domicilio en Santiago y toda la Región Metropolitana, lo que significa que puedes realizar la recarga de gas y el mantenimiento del aire acondicionado de tu vehículo sin salir de casa, en las 52 comunas de la RM con cobertura completa. También atendemos en nuestro taller ubicado en Eduardo Matte 1998, Santiago, donde contamos con infraestructura técnica completa, equipos de recuperación de gas y refrigerante certificado, y horarios amplios de atención: lunes a viernes de 9:30 a 19:00 horas, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00. Agenda tu servicio de aire acondicionado por WhatsApp al 56945398710 y recibe asesoría personalizada, cotización sin costo y coordinación inmediata de visita a domicilio o en taller.",
+      "¿Tu aire acondicionado no enfría lo suficiente? En Optimus Cars SPA nos especializamos en la recarga de gas refrigerante R134a para automóviles con servicio a domicilio en Santiago y toda la Región Metropolitana. No necesitas llevar tu auto al taller: nuestros técnicos se desplazan hasta tu casa, oficina o el lugar donde estés con equipos portátiles de recuperación y carga de gas refrigerante certificado. Atendemos las 52 comunas de la RM, desde Santiago Centro hasta Puente Alto, Maipú, Las Condes, Providencia, Ñuñoa y todas las comunas de la Región Metropolitana. La recarga de gas es el servicio más solicitado antes de la temporada de calor en Santiago, cuando las temperaturas superan los 33°C y un aire acondicionado que no enfría correctamente se convierte en un problema de comodidad y seguridad para el conductor y sus pasajeros.",
+      "Nuestro proceso técnico de recarga de gas R134a es completo y profesional. Comienza con un diagnóstico computarizado del sistema utilizando trazador UV para detectar fugas en mangueras, juntas, válvulas y conexiones del circuito refrigerante. Una vez descartadas las fugas, recuperamos el gas residual del sistema, realizamos un vacío profundo de 30 minutos para eliminar humedad y aire acumulados, hacemos una prueba de estanqueidad para confirmar que no hay pérdidas, y finalmente cargamos la cantidad exacta de gas refrigerante R134a según el peso recomendado por el fabricante del vehículo. El proceso termina con una verificación de presiones alta y baja, medición de temperatura de salida y control visual del funcionamiento del electroventilador. Todo este procedimiento toma entre 60 y 90 minutos y se realiza íntegramente en el lugar donde te encuentres, ya sea en tu domicilio, lugar de trabajo o en nuestro taller en Eduardo Matte 1998.",
+      "La recarga de gas refrigerante R134a tiene un valor desde $35.000, incluye diagnóstico de fugas con trazador UV, recuperación del gas residual, vacío del sistema, carga exacta de refrigerante nuevo y verificación completa de presiones. Trabajamos exclusivamente con gas R134a certificado, compatible con las normativas ambientales chilenas vigentes y con la mayoría de los vehículos del mercado nacional. Cumplimos estrictamente con las regulaciones del Ministerio del Medio Ambiente para la recuperación y reciclaje de gases refrigerantes, evitando la emisión de sustancias nocivas para la capa de ozono. Agenda tu recarga de aire acondicionado a domicilio por WhatsApp al 56945398710 y recibe cotización sin costo, asesoría personalizada y coordinación inmediata de visita. Horarios de atención: lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00 en la Región Metropolitana.",
     ],
     beneficios: [
-      { title: "Diagnóstico computarizado de fugas", desc: "Detectamos fugas con trazador UV, verificamos presiones alta y baja y evaluamos cada componente del circuito refrigerante." },
-      { title: "Recarga de gas R134a certificado", desc: "Cargamos refrigerante R134a de calidad certificada con la cantidad exacta recomendada por el fabricante del vehículo." },
-      { title: "Reparación de compresores y ventiladores", desc: "Reparamos o reemplazamos compresores, ventiladores, sensores y electrobombas con garantía escrita en todos los trabajos." },
-      { title: "Limpieza y desinfección de conductos", desc: "Eliminamos bacterias, hongos y olores del evaporador con desinfección profunda de conductos para un aire más saludable." },
-      { title: "Mantenimiento preventivo antes de verano", desc: "Preparamos tu sistema de climatización para la temporada de calor en Santiago con revisión completa antes del verano." },
-      { title: "Servicio a domicilio en Santiago y RM", desc: "Llevamos la recarga de gas y mantenimiento de climatización a tu domicilio en las 52 comunas de la Región Metropolitana." },
+      { title: "Recarga de gas R134a a domicilio", desc: "Vamos a tu casa u oficina en las 52 comunas de la RM con equipos portátiles de carga de gas refrigerante certificado." },
+      { title: "Diagnóstico de fugas con trazador UV", desc: "Detectamos fugas en mangueras, juntas y válvulas con tecnología UV antes de cargar gas nuevo." },
+      { title: "Gas refrigerante R134a certificado", desc: "Usamos exclusivamente R134a de calidad certificada, compatible con normativas ambientales chilenas." },
+      { title: "Vacio profundo y prueba de estanqueidad", desc: "Eliminamos humedad y aire del sistema antes de cargar gas, asegurando máxima durabilidad de la carga." },
+      { title: "Servicio en 60-90 minutos", desc: "Recuperación, vacío, carga y verificación completa en menos de 90 minutos, en tu domicilio o taller." },
+      { title: "52 comunas de la Región Metropolitana", desc: "Cobertura completa en toda la RM: Santiago Centro, Maipú, Las Condes, Providencia, Ñuñoa y más." },
     ],
     faq: [
       {
@@ -766,11 +766,11 @@ export const servicios: Servicio[] = [
       },
       {
         q: "¿El servicio incluye revisión de calefacción?",
-        a: "Sí, nuestro servicio de aire acondicionado incluye la revisión completa del sistema de climatización, lo que abarca tanto el aire frío como la calefacción. Evaluamos el compresor, el radiador de calefacción, las electroválvulas y los conductos para asegurar que el habitáculo tenga la temperatura ideal durante todo el año, en verano y en invierno.",
+        a: "Sí, nuestro servicio de recarga de aire acondicionado incluye la revisión completa del sistema de climatización, lo que abarca tanto el aire frío como la calefacción. Verificamos el radiador de calefacción, las electroválvulas y los conductos para asegurar que el habitáculo tenga la temperatura ideal durante todo el año, en verano y en invierno.",
       },
       {
         q: "¿Cuánto demora el servicio completo?",
-        a: "El servicio completo de diagnóstico, recuperación, vacío, carga de gas y verificación toma entre 60 y 90 minutos. Si se requiere reparación adicional de compresor, mangueras o electrobombas, el tiempo puede extenderse. Siempre informamos el tiempo estimado antes de iniciar el trabajo en taller o a domicilio.",
+        a: "El servicio completo de diagnóstico, recuperación, vacío, carga de gas y verificación toma entre 60 y 90 minutos. Siempre informamos el tiempo estimado antes de iniciar el trabajo en taller o a domicilio.",
       },
     ],
     keywords: [
