@@ -71,6 +71,59 @@ const laminasExtraFaq = [
   { q: "¿Qué es la tecnología Solar Gard – Saint Gobain?", a: "Solar Gard es una marca mundial de protección de vidrios, respaldada por Saint Gobain, líder global en materiales de construcción. Sus láminas están compuestas por hasta 11 capas de poliéster de alta resistencia, testeadas bajo estándares internacionales. En Optimus Cars SPA somos instaladores certificados de esta tecnología premium." },
 ];
 const allFaq = isLaminas ? [...servicio.faq, ...laminasExtraFaq] : servicio.faq;
+
+// Schema FAQPage: se emite para cualquier servicio que tenga FAQs (incluye aire-acondicionado)
+const faqSchema = allFaq.length > 0
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": allFaq.map((item: { q: string; a: string }) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a,
+        },
+      })),
+    }
+  : undefined;
+
+// Schema Service para servicios destacados como aire-acondicionado
+const isAC = servicio.slug === 'aire-acondicionado';
+const serviceSchema = isAC
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": servicio.nombre,
+      "serviceType": "Recarga de aire acondicionado y calefacción automotriz",
+      "description": servicio.metaDescription,
+      "url": `https://optimuscars.cl/${servicio.slug}`,
+      "provider": {
+        "@type": "AutoRepair",
+        "name": "Optimus Cars SPA",
+        "telephone": "+56945398710",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Eduardo Matte 1998",
+          "addressLocality": "Santiago",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        }
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Santiago y Región Metropolitana"
+      }
+    }
+  : undefined;
+
+// Combinar schemas si ambos existen (Service + FAQPage) usando @graph
+const combinedSchema = faqSchema && serviceSchema
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [serviceSchema, faqSchema]
+    }
+  : faqSchema || serviceSchema;
 ---
 
 <BaseLayout
@@ -80,22 +133,7 @@ const allFaq = isLaminas ? [...servicio.faq, ...laminasExtraFaq] : servicio.faq;
   geoPlacename="Santiago"
   geoLat="-33.4489"
   geoLng="-70.6693"
-  schema={
-    isLaminas
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": allFaq.map((item: { q: string; a: string }) => ({
-            "@type": "Question",
-            "name": item.q,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": item.a,
-            },
-          })),
-        }
-      : undefined
-  }
+  schema={combinedSchema}
 >
   <!-- Hero con banner de fondo para láminas -->
   {isLaminas ? (

@@ -302,6 +302,44 @@ const shopLocation = { lat: -33.4489, lng: -70.6693 }; // Eduardo Matte, Santiag
     </div>
   </section>
 
+  <!-- Aire Acondicionado y Calefaccion destacado por comuna -->
+  <section class="py-16 lg:py-20 bg-neutral-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="neon-glow-card rounded-2xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row items-start gap-6">
+          <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 shrink-0">
+            <svg class="w-7 h-7 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-6.75 7.5-6.75 11.25a6.75 6.75 0 0013.5 0C18.75 9.75 12 2.25 12 2.25z" /></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-3">Temporada de Calor en {comuna.nombre}</span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
+              Aire Acondicionado y <span class="neon-text">Calefacción</span> en {comuna.nombre}
+            </h2>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-5">
+              Recarga de gas R134a certificado, diagnóstico de fugas, reparación de compresores y limpieza de conductos con servicio a domicilio en <strong class="text-white">{comuna.nombre}</strong> y toda la Región Metropolitana. Prepara tu vehículo para el verano con mantenimiento preventivo del sistema de climatización, disponible también en nuestro taller de Eduardo Matte 1998, Santiago.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="/aire-acondicionado"
+                class="btn-neon-outline text-xs px-5 py-2.5"
+              >
+                Ver Servicio de Aire Acondicionado
+              </a>
+              <a
+                href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710'}?text=${encodeURIComponent(`Hola! Soy de ${comuna.nombre} y quiero cotizar recarga de aire acondicionado.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-neon text-xs px-5 py-2.5"
+              >
+                Cotizar Recarga de Gas en {comuna.nombre}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Servicio a Domicilio -->
   <section class="py-16 lg:py-24 bg-black carbon-texture">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

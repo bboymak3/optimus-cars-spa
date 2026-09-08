@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import BottomNav from '../components/BottomNav.astro';
 import CotizarVidriosModal from '../components/CotizarVidriosModal.astro';
 import InfoVidriosModal from '../components/InfoVidriosModal.astro';
+import InfoAireAcondicionadoModal from '../components/InfoAireAcondicionadoModal.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -70,6 +71,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
     <!-- Modals globales -->
     <CotizarVidriosModal />
     <InfoVidriosModal />
+    <InfoAireAcondicionadoModal />
 
     <!-- Toast para "presionar atrás para salir" -->
     <div id="exit-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 bg-white/95 text-black font-bold text-sm rounded-xl shadow-[0_0_20px_rgba(204,255,0,0.5),0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md pointer-events-none opacity-0 transition-all duration-300 translate-y-4 whitespace-nowrap border border-[#CCFF00]/30">
