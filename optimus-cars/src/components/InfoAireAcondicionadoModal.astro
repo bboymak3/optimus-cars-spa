@@ -1,19 +1,15 @@
 ---
 const serviciosAC = [
   {
-    titulo: 'Recarga de Gas Refrigerante',
-    descripcion: 'Recarga de gas R134a certificado con diagnóstico de fugas y verificación de presiones. Servicio a domicilio en Santiago y RM o en taller Eduardo Matte 1998.',
+    titulo: 'Recarga de Gas a Domicilio',
+    destacado: true,
+    descripcion: 'Recarga de gas refrigerante R134a con diagnóstico de fugas y verificación de presiones. Servicio a domicilio en Santiago y toda la Región Metropolitana. No tienes que moverte: vamos a tu casa u oficina. También en taller Eduardo Matte 1998.',
     tipoCotizacion: 'Recarga de gas AC',
     link: '/aire-acondicionado',
   },
   {
-    titulo: 'Reparación de Compresores',
-    descripcion: 'Diagnóstico y reparación de compresores, ventiladores, sensores y electrobombas del sistema de climatización. Garantía escrita en todos los trabajos.',
-    tipoCotizacion: 'Reparación compresor AC',
-    link: '/aire-acondicionado',
-  },
-  {
     titulo: 'Mantenimiento y Limpieza de Conductos',
+    destacado: false,
     descripcion: 'Limpieza profunda y desinfección de conductos de aire, eliminación de olores y bacterias. Preparación para temporada de calor en Santiago.',
     tipoCotizacion: 'Limpieza conductos AC',
     link: '/aire-acondicionado',
@@ -26,9 +22,9 @@ const serviciosAC = [
     <!-- Header -->
     <div class="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-neutral-800 bg-neutral-900/95 backdrop-blur-xl">
       <div>
-        <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-2">Recarga de Gas · Reparación · Mantenimiento</span>
+        <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-2">Recarga de Gas a Domicilio</span>
         <h3 class="text-xl font-bold text-white">Aire Acondicionado y Calefacción</h3>
-        <p class="text-xs text-neutral-500 mt-0.5">Recarga de gas, reparación y mantenimiento de climatización automotriz en Santiago y RM</p>
+        <p class="text-xs text-neutral-500 mt-0.5">Recarga de gas refrigerante R134a con servicio a domicilio en Santiago y RM</p>
       </div>
       <button onclick="document.getElementById('info-ac-modal').classList.add('hidden');document.getElementById('info-ac-modal').classList.remove('flex');document.body.style.overflow='';" class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors shrink-0" aria-label="Cerrar modal">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -38,15 +34,19 @@ const serviciosAC = [
     <!-- Body -->
     <div class="p-5 space-y-4">
       {serviciosAC.map((s) => (
-        <div class="neon-glow-card rounded-2xl p-5">
+        <div class={`neon-glow-card rounded-2xl p-5 ${s.destacado ? 'ring-2 ring-neon/40 bg-neon/5' : ''}`}>
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 shrink-0">
-              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-6.75 7.5-6.75 11.25a6.75 6.75 0 0013.5 0C18.75 9.75 12 2.25 12 2.25z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 4.5L7.5 2.25M14.25 4.5L16.5 2.25M12 2.25v0" />
-              </svg>
+              {s.destacado ? (
+                <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              ) : (
+                <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              )}
             </div>
             <div class="flex-1 min-w-0">
+              {s.destacado && (
+                <span class="inline-block px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase text-neon bg-neon/10 rounded-full mb-2">⭐ Servicio destacado</span>
+              )}
               <h4 class="text-base font-bold text-white mb-2">{s.titulo}</h4>
               <p class="text-neutral-400 text-sm leading-relaxed mb-4">{s.descripcion}</p>
               <div class="flex flex-wrap gap-2">
@@ -75,6 +75,7 @@ const serviciosAC = [
         <p class="text-xs text-neutral-300 leading-relaxed">
           <span class="font-bold text-neon">📍 Taller:</span> Eduardo Matte 1998, Santiago<br/>
           <span class="font-bold text-neon">📱 WhatsApp:</span> +56 9 4539 8710<br/>
+          <span class="font-bold text-neon">🏠 Domicilio:</span> Santiago y toda la Región Metropolitana<br/>
           <span class="font-bold text-neon">🕒 Horarios:</span> Lun-Vie 9:30-19:00 · Sáb 9:30-16:00 · Dom 10:00-16:00
         </p>
       </div>
@@ -122,17 +123,6 @@ const serviciosAC = [
     btn.addEventListener('click', function(e) {
       e.preventDefault();
       window.openInfoAC();
-    });
-  });
-
-  // Cotizar buttons: redirect to WhatsApp with pre-filled message
-  document.querySelectorAll('[data-cotizar-ac]').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      var tipo = btn.getAttribute('data-cotizar-ac') || 'Aire Acondicionado';
-      var msg = encodeURIComponent('Hola! Quiero cotizar ' + tipo + ' para mi vehículo en Optimus Cars SPA.');
-      var numero = '56945398710';
-      window.open('https://wa.me/' + numero + '?text=' + msg, '_blank', 'noopener,noreferrer');
     });
   });
 })();
