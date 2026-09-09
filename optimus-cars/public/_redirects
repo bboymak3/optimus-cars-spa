@@ -5,6 +5,10 @@ https://www.optimuscars.cl/* https://optimuscars.cl/:splat 301
 # Redirección del dominio antiguo de CF Pages al dominio propio
 https://autolavadopremiun.pages.dev/* https://optimuscars.cl/:splat 301
 
+# Redirección del dominio recargadeaireacondicionado.cl → landing AC
+https://recargadeaireacondicionado.cl/* https://optimuscars.cl/aire-acondicionado/ 301
+https://www.recargadeaireacondicionado.cl/* https://optimuscars.cl/aire-acondicionado/ 301
+
 # Redirección /carroceria → /desabolladura-y-pintura
 /carroceria /desabolladura-y-pintura 301
 /carroceria/ /desabolladura-y-pintura/ 301
