@@ -28,10 +28,10 @@ export const GET: APIRoute = async () => {
   ];
 
   // Páginas de servicios
-  const servicioPages = servicios.map((s) => `/servicio/${s.slug}`);
+  const servicioPages = servicios.map((s) => `/${s.slug}`);
 
-  // Subcategorías de servicios (ruta: /servicio/parentSlug/slug)
-  const subPages = subcategorias.map((s) => `/servicio/${s.parentSlug}/${s.slug}`);
+  // Subcategorías de servicios (ruta: /parentSlug/slug)
+  const subPages = subcategorias.map((s) => `/${s.parentSlug}/${s.slug}`);
 
   // Páginas de marcas
   const marcaPages = marcas.map((m) => `/vehiculos/${m.slug}`);
@@ -68,11 +68,63 @@ export const GET: APIRoute = async () => {
   ];
 
   // ========================================
+  // NUEVAS PÁGINAS — Vidrios y AC/calefacción
+  // ========================================
+  const newServicePages = [
+    '/aire-acondicionado',
+    '/cambio-de-parabrisas',
+    '/cambio-de-vidrios-laterales',
+    '/pulido-de-vidrios',
+    '/vidrios-y-parabrisas',
+  ];
+
+  // Agregar nuevas páginas que no estén ya en servicios
+  const existingSlugs = new Set(servicioPages);
+  newServicePages.forEach((p) => {
+    if (!existingSlugs.has(p)) {
+      allPaths.push(p);
+    }
+  });
+
+  // ========================================
+  // NUEVAS IMÁGENES — calefaccionsantiago y marcas-logos
+  // ========================================
+  const calefaccionImages: ImageEntry[] = [
+    { loc: `${SITE_URL}/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg`, title: 'Recarga de gas aire acondicionado y calefacción en Santiago' },
+    { loc: `${SITE_URL}/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg`, title: 'Cambio de parabrisas en Santiago - Optimus Cars SPA' },
+    { loc: `${SITE_URL}/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg`, title: 'Cambio de parabrisas a domicilio en Santiago - Optimus Cars SPA' },
+    { loc: `${SITE_URL}/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg`, title: 'Instalación profesional de parabrisas - Optimus Cars SPA' },
+  ];
+
+  // Asignar imágenes de calefacción a las páginas de AC y vidrios
+  ['/aire-acondicionado', '/aire-acondicionado/carga-gas', '/vidrios-y-parabrisas', '/cambio-de-parabrisas', '/cambio-de-vidrios-laterales', '/pulido-de-vidrios'].forEach((path) => {
+    const existing = imagesByPath.get(path) || [];
+    imagesByPath.set(path, [...existing, ...calefaccionImages]);
+  });
+
+  // Marcas logos
+  const marcaLogos: ImageEntry[] = [
+    'chevrolet.webp', 'toyota.webp', 'suzuki.webp', 'hyundai.webp', 'kia.webp',
+    'nissan.webp', 'mazda.webp', 'volkswagen.webp', 'bmw.webp', 'mercedes-benz.webp',
+    'ford.webp', 'peugeot.webp', 'renault.webp', 'mitsubishi.webp', 'jeep.webp',
+    'mg.jpg', 'citroen.webp', 'dodge.webp', 'land-rover.webp',
+  ].map((f) => ({
+    loc: `${SITE_URL}/imagen/marcas-logos/${f}`,
+    title: `Logo ${f.split('.')[0].replace(/-/g, ' ')} - Vidrios y Parabrisas Optimus Cars`,
+  }));
+
+  const vidriosExisting = imagesByPath.get('/vidrios-y-parabrisas') || [];
+  imagesByPath.set('/vidrios-y-parabrisas', [...vidriosExisting, ...marcaLogos]);
+
+  // ========================================
   // GALERÍA — mapear TODAS las imágenes
   // ========================================
+  // Galería: mapear por slug a ruta directa
   galeriaCategorias.forEach((cat) => {
-    // Todas las imágenes de esta categoría para su servicio
-    const servicePath = `/servicio/${cat.slug}`;
+    // Mapear slug de galería a ruta de servicio
+    const servicePath = cat.slug === 'calefaccionsantiago' ? '/aire-acondicionado'
+      : cat.slug === 'vidriosparabrisas' ? '/vidrios-y-parabrisas'
+      : `/${cat.slug}`;
     const serviceImages = cat.imagenes.map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
@@ -100,7 +152,7 @@ export const GET: APIRoute = async () => {
   // SUBCATEGORÍAS — heredar imágenes del padre
   // ========================================
   subcategorias.forEach((sub) => {
-    const subPath = `/servicio/${sub.parentSlug}/${sub.slug}`;
+    const subPath = `/${sub.parentSlug}/${sub.slug}`;
     const parentCat = galeriaCategorias.find((c) => c.slug === sub.parentSlug);
     if (parentCat) {
       const imgs = parentCat.imagenes.slice(0, 6).map((img) => ({
@@ -222,6 +274,11 @@ function getPriority(path: string): string {
   if (path === '/contacto') return '0.7';
   if (path === '/desabolladura-y-pintura') return '0.7';
   if (path.startsWith('/servicio/')) return '0.8';
+  if (path.startsWith('/aire-acondicionado')) return '0.8';
+  if (path.startsWith('/vidrios-y-parabrisas')) return '0.8';
+  if (path.startsWith('/cambio-de-parabrisas')) return '0.8';
+  if (path.startsWith('/cambio-de-vidrios-laterales')) return '0.8';
+  if (path.startsWith('/pulido-de-vidrios')) return '0.8';
   if (path.startsWith('/vehiculos/')) return '0.7';
   if (path.startsWith('/comunas/')) return '0.6';
   return '0.5';
@@ -230,6 +287,11 @@ function getPriority(path: string): string {
 function getChangefreq(path: string): string {
   if (path === '/') return 'daily';
   if (path.startsWith('/servicio/')) return 'weekly';
+  if (path.startsWith('/aire-acondicionado')) return 'weekly';
+  if (path.startsWith('/vidrios-y-parabrisas')) return 'weekly';
+  if (path.startsWith('/cambio-de-parabrisas')) return 'weekly';
+  if (path.startsWith('/cambio-de-vidrios-laterales')) return 'weekly';
+  if (path.startsWith('/pulido-de-vidrios')) return 'weekly';
   if (path.startsWith('/vehiculos/')) return 'weekly';
   if (path.startsWith('/comunas/')) return 'monthly';
   return 'monthly';
