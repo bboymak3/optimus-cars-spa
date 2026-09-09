@@ -189,4 +189,16 @@ export const galeriaCategorias: GaleriaCategoria[] = [
       { src: '/imagen/pintura/restauracion-pintura-estetica-auto-14.webp', alt: 'Restauración y pintura estética de auto' },
     ],
   },
+  {
+    slug: 'calefaccionsantiago',
+    nombre: 'Aire Acondicionado y Calefacción',
+    banner: '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
+    folder: 'calefaccionsantiago',
+    imagenes: [
+      { src: '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg', alt: 'Recarga de gas de aire acondicionado y calefacción vehicular en Santiago' },
+      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg', alt: 'Cambio de parabrisas en Santiago - Optimus Cars SPA' },
+      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg', alt: 'Cambio de parabrisas a domicilio en Santiago' },
+      { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de cambio de parabrisas' },
+    ],
+  },
 ];

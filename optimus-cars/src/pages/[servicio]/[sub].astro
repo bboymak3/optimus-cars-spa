@@ -29,6 +29,12 @@ const siblingSubs = subcategorias.filter((s) => s.parentSlug === parent.slug && 
 const serviceTestimonios = getTestimoniosByService(parent.slug).slice(0, 3);
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${subcategoria.nombre} (${parent.nombre}) en Optimus Cars SPA.`);
+
+// Banner por subcategoría (misma dinámica que la landing del servicio)
+const subBannerMap: Record<string, string> = {
+  'aire-acondicionado/carga-gas': '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
+};
+const subPoster = subBannerMap[`${parent.slug}/${subcategoria.slug}`] || null;
 ---
 
 <BaseLayout
@@ -42,6 +48,17 @@ const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${subcat
   <!-- Hero -->
   <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden carbon-texture">
     <div class="absolute top-20 left-0 w-[400px] h-[400px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    {subPoster && (
+      <div class="relative z-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+        <img
+          src={subPoster}
+          alt={`${subcategoria.nombre} en Santiago - Optimus Cars SPA`}
+          class="w-full aspect-[4/3] object-cover rounded-2xl"
+          loading="eager"
+          width="1920" height="1440"
+        />
+      </div>
+    )}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <nav class="mb-8" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 text-sm text-neutral-500 flex-wrap">

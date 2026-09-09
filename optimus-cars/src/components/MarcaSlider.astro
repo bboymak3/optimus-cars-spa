@@ -1,0 +1,107 @@
+---
+// Carrusel infinito de marcas (estilo referencia parabrisasvaldovinos.cl)
+// Adaptado al design system de Optimus Cars (neon/dark, CSS puro sin dependencias).
+// Marcas con landing propia enlazan a /vehiculos/[marca]; el resto cotiza por WhatsApp.
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const wa = (msg: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+const marcasSlider: { nombre: string; img: string; href: string; external?: boolean }[] = [
+  { nombre: 'Chevrolet', img: '/imagen/marcas-logos/chevrolet.webp', href: '/vehiculos/chevrolet' },
+  { nombre: 'Toyota', img: '/imagen/marcas-logos/toyota.webp', href: '/vehiculos/toyota' },
+  { nombre: 'Suzuki', img: '/imagen/marcas-logos/suzuki.webp', href: '/vehiculos/suzuki' },
+  { nombre: 'Hyundai', img: '/imagen/marcas-logos/hyundai.webp', href: '/vehiculos/hyundai' },
+  { nombre: 'Kia', img: '/imagen/marcas-logos/kia.webp', href: '/vehiculos/kia' },
+  { nombre: 'Nissan', img: '/imagen/marcas-logos/nissan.webp', href: '/vehiculos/nissan' },
+  { nombre: 'Mazda', img: '/imagen/marcas-logos/mazda.webp', href: '/vehiculos/mazda' },
+  { nombre: 'Volkswagen', img: '/imagen/marcas-logos/volkswagen.webp', href: '/vehiculos/volkswagen' },
+  { nombre: 'BMW', img: '/imagen/marcas-logos/bmw.webp', href: '/vehiculos/bmw' },
+  { nombre: 'Mercedes-Benz', img: '/imagen/marcas-logos/mercedes-benz.webp', href: '/vehiculos/mercedes-benz' },
+  { nombre: 'Ford', img: '/imagen/marcas-logos/ford.webp', href: '/vehiculos/ford' },
+  { nombre: 'Peugeot', img: '/imagen/marcas-logos/peugeot.webp', href: '/vehiculos/peugeot' },
+  { nombre: 'Renault', img: '/imagen/marcas-logos/renault.webp', href: '/vehiculos/renault' },
+  { nombre: 'Mitsubishi', img: '/imagen/marcas-logos/mitsubishi.webp', href: '/vehiculos/mitsubishi' },
+  { nombre: 'Jeep', img: '/imagen/marcas-logos/jeep.webp', href: '/vehiculos/jeep' },
+  { nombre: 'MG', img: '/imagen/marcas-logos/mg.jpg', href: wa('Hola! Quiero cotizar vidrios y parabrisas para MG en Santiago.'), external: true },
+  { nombre: 'Citroen', img: '/imagen/marcas-logos/citroen.webp', href: wa('Hola! Quiero cotizar vidrios y parabrisas para Citroen en Santiago.'), external: true },
+  { nombre: 'Dodge', img: '/imagen/marcas-logos/dodge.webp', href: wa('Hola! Quiero cotizar vidrios y parabrisas para Dodge en Santiago.'), external: true },
+  { nombre: 'Land Rover', img: '/imagen/marcas-logos/land-rover.webp', href: wa('Hola! Quiero cotizar vidrios y parabrisas para Land Rover en Santiago.'), external: true },
+];
+---
+
+<div class="marca-slider relative overflow-hidden py-2" role="region" aria-label="Marcas de vehículos atendidas por Optimus Cars">
+  <div class="marca-track flex w-max">
+    {[0, 1].map((dup: number) => (
+      <div class="marca-group flex shrink-0" aria-hidden={dup === 1 ? 'true' : undefined}>
+        {marcasSlider.map((m) => (
+          <a
+            href={m.href}
+            target={m.external ? '_blank' : undefined}
+            rel={m.external ? 'noopener noreferrer' : undefined}
+            tabindex={dup === 1 ? -1 : undefined}
+            aria-hidden={dup === 1 ? 'true' : undefined}
+            class="marca-card flex items-center justify-center shrink-0 mx-2.5 rounded-xl bg-white border border-neutral-200 hover:border-neon/60 hover:shadow-[0_0_18px_rgba(57,255,20,0.25)] transition-all w-[140px] h-[75px]"
+          >
+            <img
+              src={m.img}
+              alt={dup === 0 ? `Vidrios y parabrisas ${m.nombre} - Optimus Cars` : ''}
+              width="140"
+              height="75"
+              loading="lazy"
+              decoding="async"
+              class="max-w-[110px] max-h-[55px] w-auto h-auto object-contain"
+            />
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marca-track {
+    animation: marca-marquee 38s linear infinite;
+  }
+  .marca-slider:hover .marca-track,
+  .marca-slider:focus-within .marca-track {
+    animation-play-state: paused;
+  }
+  @keyframes marca-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Bordes difuminados a los costados */
+  .marca-slider::before,
+  .marca-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .marca-slider::before {
+    left: 0;
+    background: linear-gradient(to right, #000, transparent);
+  }
+  .marca-slider::after {
+    right: 0;
+    background: linear-gradient(to left, #000, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marca-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+    }
+    .marca-slider::before,
+    .marca-slider::after {
+      display: none;
+    }
+  }
+</style>
