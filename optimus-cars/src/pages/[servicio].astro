@@ -79,8 +79,20 @@ const bannerMap: Record<string, string> = {
   'carroceria': '/imagen/banner/pinturadepiezas.webp',
   'aire-acondicionado': '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
   'vidrios-y-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
+  'cambio-de-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
+  'cambio-de-vidrios-laterales': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
+  'pulido-de-vidrios': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
+
+// Foto completa después del banner (para páginas de vidrios)
+const afterBannerPhotoMap: Record<string, string> = {
+  'vidrios-y-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg',
+  'cambio-de-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg',
+  'cambio-de-vidrios-laterales': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg',
+  'pulido-de-vidrios': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg',
+};
+const afterBannerPhoto = afterBannerPhotoMap[servicio.slug] || null;
 
 // FAQ extra para láminas
 const laminasExtraFaq = [
@@ -254,6 +266,19 @@ const combinedSchema = faqSchema && serviceSchema
         </div>
       </div>
     </section>
+  )}
+
+  <!-- Foto completa después del banner (vidrios) -->
+  {afterBannerPhoto && (
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <img
+        src={afterBannerPhoto}
+        alt={`${servicio.nombre} - Servicio a domicilio en Santiago - Optimus Cars SPA`}
+        class="w-full aspect-[4/3] object-cover rounded-2xl"
+        loading="eager"
+        width="1920" height="1440"
+      />
+    </div>
   )}
 
   <!-- Contenido descriptivo -->
