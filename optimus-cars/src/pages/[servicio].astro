@@ -49,6 +49,10 @@ const galeriaSlugMap: Record<string, string> = {
   'wrapping': 'vinilos',
   'carroceria': 'pintura',
   'aire-acondicionado': 'calefaccionsantiago',
+  'cambio-de-parabrisas': 'vidriosparabrisas',
+  'cambio-de-vidrios-laterales': 'vidriosparabrisas',
+  'pulido-de-vidrios': 'vidriosparabrisas',
+  'vidrios-y-parabrisas': 'vidriosparabrisas',
 };
 const galCat = galeriaCategorias.find(c => c.slug === galeriaSlugMap[servicio.slug]);
 const servicioImagenes = galCat ? galCat.imagenes : [];

@@ -201,4 +201,15 @@ export const galeriaCategorias: GaleriaCategoria[] = [
       { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de cambio de parabrisas' },
     ],
   },
+  {
+    slug: 'vidriosparabrisas',
+    nombre: 'Vidrios y Parabrisas',
+    banner: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
+    folder: 'calefaccionsantiago',
+    imagenes: [
+      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg', alt: 'Cambio de parabrisas en Santiago - Optimus Cars SPA' },
+      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg', alt: 'Cambio de parabrisas a domicilio en Santiago - Optimus Cars SPA' },
+      { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de parabrisas - Optimus Cars SPA' },
+    ],
+  },
 ];
