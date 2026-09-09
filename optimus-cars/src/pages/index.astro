@@ -400,16 +400,32 @@ const posters = [
       <p class="text-neutral-400 max-w-3xl mx-auto text-center mb-12">Servicios técnicos automotrices profesionales: aire acondicionado, parabrisas, <span style="color:#c084fc">seguridad vehicular</span> y carrocería.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <!-- Servicio 11 -->
-        <a href="/aire-acondicionado" class="neon-glow-card rounded-xl p-6 group block">
-          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Reparación de aire acondicionado y calefacción</h2>
-          <p class="text-sm text-neutral-400 leading-relaxed">Diagnóstico de fugas con ultravioleta, reparación y reemplazo de compresores, limpieza de evaporadores y condensadores, recarga de gas refrigerante R134a/R1234yf y mantenimiento completo del sistema de climatización automotriz. Detectamos y corregimos obstrucciones en ductos, reparamos controles electrónicos y verificamos el funcionamiento del ventilador y resistencias de calefacción para garantizar la temperatura ideal del habitáculo en cualquier estación del año.</p>
-        </a>
-        <!-- Servicio 12 -->
-        <a href="/cambio-de-parabrisas" class="neon-glow-card rounded-xl p-6 group block">
-          <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Cambio de parabrisas y vidrios automotrices</h2>
-          <p class="text-sm text-neutral-400 leading-relaxed">Instalación y sustitución profesional de parabrisas, lunetas traseras y vidrios laterales dañados, trizados o con fisuras. Trabajamos con vidrios certificados de primera calidad y sellantes de poliuretano de alta resistencia que garantizan hermeticidad total y seguridad estructural del automóvil. Incluye calibración de sensores de lluvia (si aplica), reposicionamiento de molduras y tapetes, y verificación de que el sello cumpla con las normativas de revisión técnica vigentes.</p>
-        </a>
+        <!-- Servicio 11: Aire Acondicionado (con banner) -->
+        <div class="mb-16 md:col-span-2 relative rounded-2xl overflow-hidden">
+          <div class="absolute inset-0 z-0">
+            <img src="/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg" alt="Aire acondicionado y calefacción en Santiago - Optimus Cars SPA" class="w-full h-full object-cover" loading="lazy" width="1920" height="800" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+          </div>
+          <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Aire acondicionado y calefacción</h2>
+            <p class="text-neutral-200 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">Diagnóstico de fugas con ultravioleta, reparación y reemplazo de compresores, limpieza de evaporadores y condensadores, recarga de gas refrigerante R134a/R1234yf y mantenimiento completo del sistema de climatización automotriz. Detectamos y corregimos obstrucciones en ductos, reparamos controles electrónicos y verificamos el funcionamiento del ventilador y resistencias de calefacción para garantizar la temperatura ideal del habitáculo en cualquier estación del año.</p>
+            <a href="/aire-acondicionado" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+          </div>
+        </div>
+        <!-- Servicio 12: Vidrios y Parabrisas (con banner) -->
+        <div class="mb-16 md:col-span-2 relative rounded-2xl overflow-hidden">
+          <div class="absolute inset-0 z-0">
+            <img src="/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg" alt="Vidrios y parabrisas en Santiago - Optimus Cars SPA" class="w-full h-full object-cover" loading="lazy" width="1920" height="800" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+          </div>
+          <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Cambio de parabrisas y vidrios automotrices</h2>
+            <p class="text-neutral-200 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">Instalación y sustitución profesional de parabrisas, lunetas traseras y vidrios laterales dañados, trizados o con fisuras. Trabajamos con vidrios certificados de primera calidad y sellantes de poliuretano de alta resistencia que garantizan hermeticidad total y seguridad estructural del automóvil. Incluye calibración de sensores de lluvia (si aplica), reposicionamiento de molduras y tapetes, y verificación de que el sello cumpla con las normativas de revisión técnica vigentes.</p>
+            <a href="/cambio-de-parabrisas" class="btn-neon text-xs px-5 py-2.5 mt-1">Ver más →</a>
+          </div>
+        </div>
         <!-- Servicio 13 -->
         <a href="/laminas-de-seguridad" class="neon-glow-card rounded-xl p-6 group block">
           <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Instalación de sistemas de seguridad para automóviles</h2>
