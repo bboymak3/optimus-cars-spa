@@ -57,6 +57,7 @@ export const comunas: Comuna[] = [
   { nombre: 'Alhué', slug: 'alhue', lat: '-33.8300', lng: '-71.0000' },
   { nombre: 'San Pedro', slug: 'san-pedro', lat: '-33.7500', lng: '-71.0500' },
   { nombre: 'La Pintana', slug: 'la-pintana', lat: '-33.5670', lng: '-70.6330' },
+  { nombre: 'Tiltil', slug: 'tiltil', lat: '-33.0833', lng: '-70.9333' },
   { nombre: 'San Matías', slug: 'san-matias', lat: '-33.6100', lng: '-70.8000' },
   { nombre: 'Lo Chacón', slug: 'lo-chacon', lat: '-33.3300', lng: '-70.7000' },
 ];

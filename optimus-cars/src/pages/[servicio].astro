@@ -125,18 +125,20 @@ const faqSchema = allFaq.length > 0
     }
   : undefined;
 
-// Schema Service para servicios destacados como aire-acondicionado
+// Schema Service para todos los servicios (aire acondicionado con tipo de servicio específico)
 const isAC = servicio.slug === 'aire-acondicionado';
-const serviceSchema = isAC
+const serviceSchema = !['resenas', 'optimus-cars-spa', 'agendamiento'].includes(servicio.slug)
   ? {
       "@context": "https://schema.org",
       "@type": "Service",
       "name": servicio.nombre,
-      "serviceType": "Recarga de aire acondicionado y calefacción automotriz",
+      "serviceType": isAC ? "Recarga de aire acondicionado y calefacción automotriz" : servicio.nombre,
       "description": servicio.metaDescription,
       "url": `https://optimuscars.cl/${servicio.slug}`,
+      ...(servicioPoster ? { "image": `https://optimuscars.cl${servicioPoster}` } : {}),
       "provider": {
         "@type": "AutoRepair",
+        "@id": "https://optimuscars.cl/#negocio",
         "name": "Optimus Cars SPA",
         "telephone": "+56945398710",
         "address": {

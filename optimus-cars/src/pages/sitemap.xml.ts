@@ -6,6 +6,7 @@ import { subcategorias } from '../data/subcategorias';
 import { galeriaCategorias } from '../data/galeria';
 
 const SITE_URL = 'https://optimuscars.cl';
+const SERVICIO_PATHS = new Set(servicios.map((s) => `/${s.slug}`));
 
 interface ImageEntry {
   loc: string;
@@ -22,7 +23,6 @@ export const GET: APIRoute = async () => {
     '/contacto',
     '/quienes-somos',
     '/preguntas-frecuentes',
-    '/politicas-de-privacidad',
     '/servicio-a-domicilio',
     '/desabolladura-y-pintura',
   ];
@@ -31,7 +31,10 @@ export const GET: APIRoute = async () => {
   const servicioPages = servicios.map((s) => `/${s.slug}`);
 
   // Subcategorías de servicios (ruta: /parentSlug/slug)
-  const subPages = subcategorias.map((s) => `/${s.parentSlug}/${s.slug}`);
+  // Se excluyen las mismas que no genera [servicio]/[sub].astro para no enviar URLs 404
+  const subPages = subcategorias
+    .filter((s) => !['marcas', 'modelos'].includes(s.slug))
+    .map((s) => `/${s.parentSlug}/${s.slug}`);
 
   // Páginas de marcas
   const marcaPages = marcas.map((m) => `/vehiculos/${m.slug}`);
@@ -122,9 +125,16 @@ export const GET: APIRoute = async () => {
   // Galería: mapear por slug a ruta directa
   galeriaCategorias.forEach((cat) => {
     // Mapear slug de galería a ruta de servicio
-    const servicePath = cat.slug === 'calefaccionsantiago' ? '/aire-acondicionado'
-      : cat.slug === 'vidriosparabrisas' ? '/vidrios-y-parabrisas'
-      : `/${cat.slug}`;
+    const galeriaToPath: Record<string, string> = {
+      calefaccionsantiago: '/aire-acondicionado',
+      vidriosparabrisas: '/vidrios-y-parabrisas',
+      laminas: '/laminas-de-seguridad',
+      pulidos: '/pulido-de-autos',
+      scaliper: '/pintura-de-llantas',
+      vinilos: '/wrapping',
+      pintura: '/desabolladura-y-pintura',
+    };
+    const servicePath = galeriaToPath[cat.slug] || `/${cat.slug}`;
     const serviceImages = cat.imagenes.map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
@@ -223,9 +233,9 @@ export const GET: APIRoute = async () => {
   // OTRAS PÁGINAS ESTÁTICAS — logo
   // ========================================
   const logoImg = { loc: `${SITE_URL}/imagen/banner/logo.webp`, title: 'Optimus Cars SPA - Logo' };
-  const pagesWithLogo = ['/contacto', '/quienes-somos', '/preguntas-frecuentes', '/politicas-de-privacidad', '/servicio-a-domicilio', '/desabolladura-y-pintura'];
+  const pagesWithLogo = ['/contacto', '/quienes-somos', '/preguntas-frecuentes', '/servicio-a-domicilio', '/desabolladura-y-pintura'];
   pagesWithLogo.forEach((path) => {
-    imagesByPath.set(path, [logoImg]);
+    imagesByPath.set(path, [logoImg, ...(imagesByPath.get(path) || [])]);
   });
 
   const today = new Date().toISOString().split('T')[0];
@@ -273,7 +283,7 @@ function getPriority(path: string): string {
   if (path === '/galeria') return '0.8';
   if (path === '/contacto') return '0.7';
   if (path === '/desabolladura-y-pintura') return '0.7';
-  if (path.startsWith('/servicio/')) return '0.8';
+  if (SERVICIO_PATHS.has(path)) return '0.8';
   if (path.startsWith('/aire-acondicionado')) return '0.8';
   if (path.startsWith('/vidrios-y-parabrisas')) return '0.8';
   if (path.startsWith('/cambio-de-parabrisas')) return '0.8';
@@ -286,7 +296,7 @@ function getPriority(path: string): string {
 
 function getChangefreq(path: string): string {
   if (path === '/') return 'daily';
-  if (path.startsWith('/servicio/')) return 'weekly';
+  if (SERVICIO_PATHS.has(path)) return 'weekly';
   if (path.startsWith('/aire-acondicionado')) return 'weekly';
   if (path.startsWith('/vidrios-y-parabrisas')) return 'weekly';
   if (path.startsWith('/cambio-de-parabrisas')) return 'weekly';

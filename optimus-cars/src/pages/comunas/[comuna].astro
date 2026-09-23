@@ -13,8 +13,8 @@ export function getStaticPaths() {
 
 const { comuna } = Astro.props;
 
-const title = `Instalación de Láminas de Seguridad Certificadas en ${comuna.nombre} | Optimus Cars`;
-const description = `Láminas de Seguridad Certificadas en ${comuna.nombre}. Instalación profesional con certificación PRT, 10 años de garantía, protección contra impactos y rayos UV. Polarizado, detailing, ceramic coating, autolavado premium. Optimus Cars SPA, Eduardo Matte 1998, Santiago.`;
+const title = `Láminas de Seguridad en ${comuna.nombre} | Optimus Cars SPA`;
+const description = `Láminas de seguridad certificadas en ${comuna.nombre}: certificación PRT, 10 años de garantía y filtro UV. Polarizado, detailing y autolavado.`;
 
 const comunaSchema = {
   "@context": "https://schema.org",
@@ -76,7 +76,7 @@ const serviciosDescripciones: Record<string, string> = {
 // JSON data for map and FAQ
 const allComunasJson = JSON.stringify(comunas.map(c => ({ nombre: c.nombre, slug: c.slug, lat: parseFloat(c.lat), lng: parseFloat(c.lng) })));
 const currentComunaJson = JSON.stringify({ nombre: comuna.nombre, slug: comuna.slug, lat: parseFloat(comuna.lat), lng: parseFloat(comuna.lng) });
-const shopLocation = { lat: -33.4489, lng: -70.6693 }; // Eduardo Matte, Santiago
+const shopLocation = { lat: -33.4713548, lng: -70.6384554 }; // Eduardo Matte 1998, Santiago (Google Maps)
 ---
 
 <BaseLayout
