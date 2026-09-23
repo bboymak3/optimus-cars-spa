@@ -25,7 +25,7 @@ src/
 │   ├── CotizarVidriosModal.astro  # Modal de cotización de vidrios por WhatsApp
 │   └── InfoAireAcondicionadoModal.astro # Modal informativo de aire acondicionado
 ├── data/              # Datos estáticos (TypeScript)
-│   ├── comunas.ts         # 53 comunas de la Región Metropolitana
+│   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
 │   ├── marcas.ts          # 20 marcas de vehículos
 │   ├── servicios.ts       # 23 servicios principales con SEO
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
@@ -40,12 +40,13 @@ src/
 │   ├── contacto.astro          # Página de contacto
 │   ├── quienes-somos.astro     # Sobre nosotros
 │   ├── preguntas-frecuentes.astro  # FAQ
-│   ├── politicas-de-privacidad.astro
+│   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
+│   ├── 404.astro               # Página de error 404 (noindex)
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
 │   ├── desabolladura-y-pintura.astro # Landing desabolladura y pintura
 │   ├── [servicio].astro        # Landing de servicio (23 páginas)
 │   ├── [servicio]/[sub].astro  # Subcategoría de servicio (18 páginas)
-│   ├── comunas/[comuna].astro  # 53 landings locales SEO
+│   ├── comunas/[comuna].astro  # 54 landings locales SEO
 │   └── vehiculos/[brand].astro # 20 landings por marca de auto
 ├── styles/
 │   └── global.css          # Tailwind + clases custom (neon-glow, btn-neon, wa-pulse)
@@ -77,24 +78,27 @@ scripts/
 └── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ```
 
-## Páginas generadas (123 HTML + sitemap)
+## Páginas generadas (125 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 9 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura` |
+| Home + estáticas | 10 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/404` |
 | Servicios | 23 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
-| Comunas | 53 | `/comunas/:comuna` |
+| Comunas | 54 | `/comunas/:comuna` |
 | Sitemap | 1 | `/sitemap.xml` |
 
 ## SEO y Herramientas
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289) en todas las páginas
-- **Schema.org:** AutoRepair JSON-LD con horarios, servicios, rating
+- **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating, medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
-- **Sitemap:** `/sitemap.xml` dinámico — 125 URLs con imágenes
+- **Meta descripciones:** todas entre 70 y 160 caracteres; la marca no se repite en el `<title>`
+- **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
+- **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
+- **Sitemap:** `/sitemap.xml` dinámico — 123 URLs indexables con imágenes (excluye `/politicas-de-privacidad` y `/404`, ambas noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -105,7 +109,7 @@ scripts/
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (123 páginas)
+npm run build      # Genera dist/ estático (125 páginas)
 npm run preview    # Previsualiza el build local
 ```
 
@@ -148,4 +152,6 @@ npm run preview    # Previsualiza el build local
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (123 páginas, 125 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (125 páginas, 123 URLs en el sitemap).
+- Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
+- `npx astro check` reporta 8 errores de tipos previos en `Header.astro`, `galeria.astro`, `desabolladura-y-pintura.astro` y `[servicio].astro`; no impiden el build.

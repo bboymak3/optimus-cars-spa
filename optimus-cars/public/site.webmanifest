@@ -1,11 +1,17 @@
 {
-  "name": "Optimus Cars",
+  "id": "/",
+  "name": "Optimus Cars SPA - Estética Automotriz Premium en Santiago",
   "short_name": "Optimus Cars",
-  "description": "Detailing automotriz premium en Santiago - Láminas de seguridad, pulido, vinilos y más",
+  "description": "Centro automotriz en Santiago: láminas de seguridad, polarizado, autolavado, detailing, recarga de aire acondicionado, vidrios y parabrisas, con servicio a domicilio en la Región Metropolitana.",
+  "lang": "es-CL",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#CCFF00",
+  "categories": ["business", "lifestyle", "shopping"],
   "icons": [
     {
       "src": "/favicon-16x16.png",
@@ -18,14 +24,47 @@
       "type": "image/png"
     },
     {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Recarga de Aire Acondicionado",
+      "short_name": "Aire acondicionado",
+      "url": "/aire-acondicionado",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Vidrios y Parabrisas",
+      "short_name": "Parabrisas",
+      "url": "/vidrios-y-parabrisas",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Láminas de Seguridad",
+      "short_name": "Láminas",
+      "url": "/laminas-de-seguridad",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Servicio a Domicilio",
+      "short_name": "A domicilio",
+      "url": "/servicio-a-domicilio",
+      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
     }
   ]
 }

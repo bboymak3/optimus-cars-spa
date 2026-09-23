@@ -9,6 +9,7 @@ export interface Props {
   geoLng?: string;
   noindex?: boolean;
   schema?: object;
+  breadcrumbs?: { name: string; path: string }[];
 }
 
 const {
@@ -21,11 +22,67 @@ const {
   geoLng,
   noindex = false,
   schema,
+  breadcrumbs,
 } = Astro.props;
+
+import { comunas } from '../data/comunas';
+import { servicios } from '../data/servicios';
+import { subcategorias } from '../data/subcategorias';
+import { marcas } from '../data/marcas';
 
 const siteUrl = 'https://optimuscars.cl';
 const canonicalURL = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
-const fullTitle = `${title} | Optimus Cars SPA`;
+// Evita repetir la marca cuando el título ya la incluye
+const fullTitle = /optimus cars/i.test(title) ? title : `${title} | Optimus Cars SPA`;
+
+// Migas de pan (BreadcrumbList): se usan las recibidas o se generan desde la URL
+// Nombres legibles por segmento de URL; los listados sin página propia apuntan a su índice real
+const crumbNames: Record<string, string> = {
+  auto: 'Vehículos',
+  galeria: 'Galería',
+  contacto: 'Contacto',
+  'quienes-somos': 'Quiénes Somos',
+  'preguntas-frecuentes': 'Preguntas Frecuentes',
+  'servicio-a-domicilio': 'Servicio a Domicilio',
+  'desabolladura-y-pintura': 'Desabolladura y Pintura',
+  ...Object.fromEntries(servicios.map((sv) => [sv.slug, sv.nombre])),
+};
+const sectionIndex: Record<string, { name: string; path: string }> = {
+  vehiculos: { name: 'Vehículos', path: '/auto' },
+  comunas: { name: 'Servicio a Domicilio', path: '/servicio-a-domicilio' },
+};
+const humanize = (slug: string) => {
+  const text = decodeURIComponent(slug).replace(/-/g, ' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+const segmentName = (seg: string, parent?: string) => {
+  if (parent === 'comunas') return comunas.find((c) => c.slug === seg)?.nombre;
+  if (parent === 'vehiculos') return marcas.find((m) => m.slug === seg)?.nombre;
+  if (parent) return subcategorias.find((sc) => sc.parentSlug === parent && sc.slug === seg)?.nombre;
+  return crumbNames[seg];
+};
+const pathForCrumbs = (canonical || Astro.url.pathname).replace(/\/+$/, '');
+const autoCrumbs = pathForCrumbs
+  .split('/')
+  .filter(Boolean)
+  .map((seg, i, arr) => {
+    const path = '/' + arr.slice(0, i + 1).join('/');
+    if (i === 0 && arr.length > 1 && sectionIndex[seg]) return sectionIndex[seg];
+    return { name: segmentName(seg, i > 0 ? arr[i - 1] : undefined) || humanize(seg), path };
+  });
+const crumbs = [{ name: 'Inicio', path: '/' }, ...(breadcrumbs || autoCrumbs)];
+const breadcrumbSchema = crumbs.length > 1 && !noindex
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": crumbs.map((c, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": c.name,
+        "item": `${siteUrl}${c.path === '/' ? '/' : c.path}`,
+      })),
+    }
+  : undefined;
 ---
 
 <!-- Google Search Console Verification -->
@@ -70,8 +127,11 @@ const fullTitle = `${title} | Optimus Cars SPA`;
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "AutoRepair",
+    "@id": "https://optimuscars.cl/#negocio",
     "name": "Optimus Cars SPA",
+    "description": "Centro automotriz integral en Santiago: láminas de seguridad, polarizado, autolavado, detailing, recarga de aire acondicionado, vidrios y parabrisas, con servicio a domicilio en la Región Metropolitana.",
     "image": "https://optimuscars.cl/imagen/banner/logo.webp",
+    "logo": "https://optimuscars.cl/imagen/banner/logo.png",
     "url": "https://optimuscars.cl",
     "telephone": import.meta.env.PUBLIC_PHONE || "+56945398710",
     "address": {
@@ -84,15 +144,20 @@ const fullTitle = `${title} | Optimus Cars SPA`;
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": -33.4489,
-      "longitude": -70.6693
+      "latitude": -33.4713548,
+      "longitude": -70.6384554
     },
+    "hasMap": "https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,17z",
     "openingHoursSpecification": [
       {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00"},
       {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:30", "closes": "16:00"},
       {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "10:00", "closes": "16:00"}
     ],
     "priceRange": "$$",
+    "paymentAccepted": "Efectivo, Transferencia, Tarjeta de débito, Tarjeta de crédito",
+    "currenciesAccepted": "CLP",
+    "sameAs": ["https://www.instagram.com/optimuscars/"],
+    "areaServed": comunas.map((c) => ({ "@type": "City", "name": c.nombre })),
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Servicios Automotrices",
@@ -103,7 +168,11 @@ const fullTitle = `${title} | Optimus Cars SPA`;
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Láminas de Seguridad"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sellado Cerámico"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wrapping"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aire Acondicionado"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Recarga de Aire Acondicionado a Domicilio", "url": "https://optimuscars.cl/aire-acondicionado"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vidrios y Parabrisas", "url": "https://optimuscars.cl/vidrios-y-parabrisas"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cambio de Parabrisas", "url": "https://optimuscars.cl/cambio-de-parabrisas"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Desabolladura y Pintura", "url": "https://optimuscars.cl/desabolladura-y-pintura"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Servicio a Domicilio", "url": "https://optimuscars.cl/servicio-a-domicilio"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mecánica Ligera"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Carrocería"}}
       ]
@@ -111,9 +180,13 @@ const fullTitle = `${title} | Optimus Cars SPA`;
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
-      "reviewCount": "40"
+      "reviewCount": "387",
+      "bestRating": "5"
     }
   })} />
 )}
 
 {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+<!-- BreadcrumbList Schema -->
+{breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
