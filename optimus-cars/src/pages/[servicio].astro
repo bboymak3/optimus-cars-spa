@@ -9,6 +9,7 @@ import { comunas } from '../data/comunas';
 import ComunaSearch from '../components/ComunaSearch.astro';
 import { marcas } from '../data/marcas';
 import MarcaSlider from '../components/MarcaSlider.astro';
+import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -276,15 +277,7 @@ const combinedSchema = faqSchema && serviceSchema
 
   <!-- Foto completa después del banner (vidrios) -->
   {afterBannerPhoto && (
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <img
-        src={afterBannerPhoto}
-        alt={`${servicio.nombre} - Servicio a domicilio en Santiago - Optimus Cars SPA`}
-        class="w-full aspect-[4/3] object-cover rounded-2xl"
-        loading="eager"
-        width="1920" height="1440"
-      />
-    </div>
+    <VidriosInteractivo alt={`${servicio.nombre} - Servicio a domicilio en Santiago - Optimus Cars SPA`} />
   )}
 
   <!-- Contenido descriptivo -->
