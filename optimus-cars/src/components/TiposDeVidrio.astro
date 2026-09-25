@@ -1,53 +1,12 @@
 ---
 // Selector interactivo de tipos de vidrio con visor y modal a pantalla completa.
 // "Cotizar" reutiliza el modal global CotizarVidriosModal (window.openCotizarVidrios).
-const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
-const dir = '/imagen/tipos-de-vidrio';
+import { tiposVidrio, fotoTipoVidrio } from '../data/tiposVidrio';
 
-const tipos = [
-  {
-    id: 'parabrisas-delantero',
-    nombre: 'Parabrisas delantero',
-    desc: 'Parabrisas homologado instalado con sellado de uretano de curado rápido.',
-    cotizar: 'Parabrisas',
-    fotos: ['parabrisas-delantero-1', 'parabrisas-delantero-2'],
-  },
-  {
-    id: 'aleta-delantera',
-    nombre: 'Aleta delantera',
-    desc: 'Vidrio fijo triangular junto al espejo lateral.',
-    cotizar: 'Vidrio lateral',
-    fotos: ['aleta-delantera'],
-  },
-  {
-    id: 'vidrio-puerta-delantero',
-    nombre: 'Vidrio de puerta delantero',
-    desc: 'Vidrio móvil de la puerta del conductor o del copiloto.',
-    cotizar: 'Vidrio lateral',
-    fotos: ['vidrio-puerta-delantero-1', 'vidrio-puerta-delantero-2'],
-  },
-  {
-    id: 'vidrio-puerta-trasero',
-    nombre: 'Vidrio de puerta trasero',
-    desc: 'Vidrio móvil de las puertas traseras.',
-    cotizar: 'Vidrio lateral',
-    fotos: ['vidrio-puerta-trasero'],
-  },
-  {
-    id: 'vidrio-aleta-trasero',
-    nombre: 'Vidrio de aleta trasero',
-    desc: 'Vidrio fijo de la puerta trasera, junto al pilar.',
-    cotizar: 'Vidrio lateral',
-    fotos: ['vidrio-aleta-trasero'],
-  },
-  {
-    id: 'vidrio-lateral-trasero',
-    nombre: 'Vidrio lateral trasero',
-    desc: 'Vidrio fijo de la carrocería (custodia), detrás de la puerta trasera.',
-    cotizar: 'Vidrio lateral',
-    fotos: ['vidrio-lateral-trasero'],
-  },
-];
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+
+// Solo los tipos que tienen fotos propias
+const tipos = tiposVidrio.filter((t) => t.fotos.length > 0);
 
 // Lista plana de las 8 fotos en orden, cada una con su tipo
 const slides = tipos.flatMap((t) =>
@@ -56,7 +15,7 @@ const slides = tipos.flatMap((t) =>
     nombre: t.nombre,
     desc: t.desc,
     cotizar: t.cotizar,
-    src: `${dir}/${f}-optimuscars-santiago.webp`,
+    src: fotoTipoVidrio(f),
     alt: `${t.nombre} marcado en una Toyota RAV4 - cambio de vidrios en Santiago, Optimus Cars SPA${t.fotos.length > 1 ? ` (foto ${i + 1})` : ''}`,
   }))
 );

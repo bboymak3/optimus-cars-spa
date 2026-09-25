@@ -1,0 +1,225 @@
+---
+// Imagen interactiva de vidrios: al tocar (o pasar el mouse por) un vidrio verde se resalta;
+// al tocar el vidrio resaltado se abre su ficha. "Cotizar" reutiliza CotizarVidriosModal.
+import { getTipoVidrio, fotoTipoVidrio } from '../data/tiposVidrio';
+
+export interface Props {
+  alt?: string;
+}
+const { alt = 'Tipos de vidrio que cambiamos en Santiago: parabrisas, aletas y vidrios de puerta - Optimus Cars SPA' } = Astro.props;
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const imagen = '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg';
+
+// Zonas en coordenadas de la imagen original (1536x1024): contorno del vidrio y su etiqueta
+const zonas = [
+  { tipo: 'parabrisa-trasero', label: 'Parabrisa trasero', poly: '78,462 118,392 285,378 292,392 248,468 96,474', tag: [90, 283, 178, 65] },
+  { tipo: 'vidrio-lateral-trasero', label: 'Aleta trasera', poly: '268,484 350,412 368,418 340,514 322,516', tag: [333, 303, 150, 59] },
+  { tipo: 'vidrio-puerta-trasero', label: 'Vidrio de puerta trasero', poly: '414,532 432,442 592,432 572,540', tag: [567, 318, 168, 57] },
+  { tipo: 'vidrio-puerta-delantero', label: 'Vidrio de puerta delantero', poly: '626,548 630,440 662,436 718,470 770,550', tag: null },
+  { tipo: 'aleta-delantera', label: 'Aleta delantera', poly: '842,478 852,480 942,548 852,568', tag: [826, 332, 172, 58] },
+  { tipo: 'parabrisas-delantero', label: 'Parabrisas delantero', poly: '940,406 1162,420 1272,528 1036,530', tag: [1138, 305, 194, 60] },
+];
+
+const fichas = Object.fromEntries(
+  zonas.map((z) => {
+    const t = getTipoVidrio(z.tipo)!;
+    return [z.tipo, {
+      label: z.label,
+      nombre: t.nombre,
+      desc: t.desc,
+      detalle: t.detalle,
+      cotizar: t.cotizar,
+      pagina: t.pagina,
+      foto: t.fotos.length ? fotoTipoVidrio(t.fotos[0]) : imagen,
+    }];
+  })
+);
+---
+
+<div class="vi-root max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6" data-wa={whatsappNumber}>
+  <div class="relative rounded-2xl overflow-hidden bg-black">
+    <img src={imagen} alt={alt} class="w-full aspect-[3/2] object-cover select-none" loading="eager" width="1536" height="1024" draggable="false" />
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Vidrios del vehículo: elige uno para ver su ficha">
+      <defs>
+        <filter id="vi-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      {zonas.map((z) => (
+        <g class="vi-zona" data-vi-tipo={z.tipo} role="button" tabindex="0" aria-label={`${z.label}: ver ficha`}>
+          <polygon class="vi-vidrio" points={z.poly} />
+          {z.tag && <rect class="vi-tag" x={z.tag[0]} y={z.tag[1]} width={z.tag[2]} height={z.tag[3]} rx="10" />}
+        </g>
+      ))}
+    </svg>
+    <span class="vi-pista absolute left-1/2 -translate-x-1/2 bottom-3 px-3 py-1.5 rounded-full bg-black/75 border border-neon/30 text-[11px] sm:text-xs font-bold text-neutral-200 pointer-events-none whitespace-nowrap">
+      Toca un vidrio verde para ver su ficha
+    </span>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-3">
+    <p class="text-sm text-neutral-400" aria-live="polite">
+      <span class="vi-sel font-bold text-neon"></span>
+      <span class="vi-sel-ayuda">Toca o pasa el mouse sobre un vidrio para resaltarlo.</span>
+    </p>
+    <button type="button" class="vi-ver hidden btn-neon text-sm inline-flex items-center justify-center gap-2 shrink-0">Ver ficha</button>
+  </div>
+
+  <script type="application/json" class="vi-data" set:html={JSON.stringify(fichas)} />
+
+  <!-- Ficha del vidrio -->
+  <div class="vi-modal fixed inset-0 z-[998] hidden items-center justify-center p-3 sm:p-6" style="background:rgba(0,0,0,0.9);backdrop-filter:blur(8px);" role="dialog" aria-modal="true" aria-labelledby="vi-ficha-titulo">
+    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl">
+      <button type="button" class="vi-cerrar absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors z-10" aria-label="Cerrar ficha">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <img class="vi-f-foto w-full aspect-[3/2] object-cover" src={imagen} alt="" width="1536" height="1024" loading="lazy" />
+      <div class="p-5">
+        <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Ficha del vidrio</span>
+        <h3 id="vi-ficha-titulo" class="vi-f-titulo text-xl font-black text-white"></h3>
+        <p class="vi-f-alias text-xs text-neutral-500 mt-0.5"></p>
+        <p class="vi-f-desc text-sm text-neutral-300 mt-3"></p>
+        <ul class="vi-f-detalle mt-4 space-y-2"></ul>
+        <div class="flex flex-col sm:flex-row gap-3 mt-6">
+          <button type="button" class="vi-f-cotizar btn-neon text-sm inline-flex items-center justify-center gap-2 flex-1">Cotizar este vidrio</button>
+          <a class="vi-f-pagina btn-neon-outline text-sm inline-flex items-center justify-center gap-2 flex-1" href="/vidrios-y-parabrisas">Ver servicio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vi-zona { cursor: pointer; outline: none; }
+  .vi-vidrio {
+    fill: rgba(204, 255, 0, 0);
+    stroke: rgba(204, 255, 0, 0);
+    stroke-width: 5;
+    stroke-linejoin: round;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+  .vi-tag { fill: transparent; }
+  .vi-zona.is-activa .vi-vidrio,
+  .vi-zona:focus-visible .vi-vidrio {
+    fill: rgba(204, 255, 0, 0.5);
+    stroke: #ccff00;
+    stroke-width: 8;
+    filter: url(#vi-glow);
+    animation: vi-pulso 1.4s ease-in-out infinite;
+  }
+  .vi-zona.is-activa .vi-tag,
+  .vi-zona:focus-visible .vi-tag { fill: rgba(255, 255, 255, 0.18); stroke: #fff; stroke-width: 3; }
+  @keyframes vi-pulso { 50% { fill: rgba(204, 255, 0, 0.25); } }
+  @media (prefers-reduced-motion: reduce) {
+    .vi-zona.is-activa .vi-vidrio { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.vi-root').forEach((root) => {
+    const dataEl = root.querySelector('.vi-data');
+    const modal = root.querySelector<HTMLElement>('.vi-modal');
+    if (!dataEl || !modal) return;
+
+    type Ficha = { label: string; nombre: string; desc: string; detalle: string[]; cotizar: string; pagina: string; foto: string };
+    const fichas: Record<string, Ficha> = JSON.parse(dataEl.textContent || '{}');
+    const wa = root.dataset.wa || '56945398710';
+    const zonas = Array.from(root.querySelectorAll<SVGGElement>('.vi-zona'));
+    const sel = root.querySelector('.vi-sel')!;
+    const ayuda = root.querySelector('.vi-sel-ayuda')!;
+    const ver = root.querySelector<HTMLButtonElement>('.vi-ver')!;
+    const pista = root.querySelector<HTMLElement>('.vi-pista');
+    let activa: string | null = null;
+    let actual: string | null = null;
+
+    // El modal se mueve a <body> para que ningún contenedor lo recorte
+    document.body.appendChild(modal);
+
+    const resaltar = (tipo: string | null) => {
+      activa = tipo;
+      zonas.forEach((z) => z.classList.toggle('is-activa', z.dataset.viTipo === tipo));
+      if (tipo) {
+        sel.textContent = fichas[tipo].label;
+        ayuda.textContent = ' — toca de nuevo el vidrio o "Ver ficha".';
+        ver.classList.remove('hidden');
+        pista?.classList.add('hidden');
+      }
+    };
+
+    // Precarga la foto de la ficha al resaltar para que abra sin espera
+    const precarga = (tipo: string) => { const i = new Image(); i.src = fichas[tipo].foto; };
+
+    let lastFocus: HTMLElement | null = null;
+    const abrir = (tipo: string) => {
+      const f = fichas[tipo];
+      actual = tipo;
+      lastFocus = document.activeElement as HTMLElement | null;
+      const foto = modal.querySelector<HTMLImageElement>('.vi-f-foto')!;
+      foto.src = f.foto;
+      foto.alt = `${f.label} - cambio de vidrios en Santiago - Optimus Cars SPA`;
+      modal.querySelector('.vi-f-titulo')!.textContent = f.label;
+      modal.querySelector('.vi-f-alias')!.textContent = f.label.toLowerCase() !== f.nombre.toLowerCase() ? `También llamado: ${f.nombre}` : '';
+      modal.querySelector('.vi-f-desc')!.textContent = f.desc;
+      const ul = modal.querySelector('.vi-f-detalle')!;
+      ul.innerHTML = '';
+      f.detalle.forEach((d) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2 text-sm text-neutral-300';
+        li.innerHTML = '<svg class="w-4 h-4 mt-0.5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
+        li.append(document.createTextNode(d));
+        ul.append(li);
+      });
+      modal.querySelector<HTMLAnchorElement>('.vi-f-pagina')!.href = f.pagina;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector<HTMLButtonElement>('.vi-cerrar')?.focus();
+    };
+    const cerrar = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      lastFocus?.focus();
+    };
+
+    zonas.forEach((z) => {
+      const tipo = z.dataset.viTipo!;
+      // Mouse: resalta al pasar; el clic abre directo
+      z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { resaltar(tipo); precarga(tipo); } });
+      // Toque: primer toque resalta, segundo toque sobre el resaltado abre la ficha
+      z.addEventListener('click', () => {
+        if (activa === tipo) abrir(tipo);
+        else { resaltar(tipo); precarga(tipo); }
+      });
+      // Teclado (Tab): resalta al enfocar; el foco por toque/clic no cuenta para no abrir al primer toque
+      z.addEventListener('focus', () => { if (z.matches(':focus-visible')) resaltar(tipo); });
+      z.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(tipo); }
+      });
+    });
+    ver.addEventListener('click', () => { if (activa) abrir(activa); });
+
+    modal.querySelector('.vi-cerrar')?.addEventListener('click', cerrar);
+    modal.addEventListener('click', (e) => { if (e.target === modal) cerrar(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrar();
+    });
+
+    modal.querySelector('.vi-f-cotizar')?.addEventListener('click', () => {
+      if (!actual) return;
+      const f = fichas[actual];
+      cerrar();
+      const w = window as unknown as { openCotizarVidrios?: (tipo: string) => void };
+      if (typeof w.openCotizarVidrios === 'function') {
+        w.openCotizarVidrios(f.cotizar);
+        const dano = document.getElementById('cv-dano') as HTMLTextAreaElement | null;
+        if (dano && !dano.value) dano.value = `${f.label}: `;
+      } else {
+        const msg = encodeURIComponent(`Hola! Quiero cotizar el ${f.label.toLowerCase()} de mi vehículo en Optimus Cars SPA.`);
+        window.open(`https://wa.me/${wa}?text=${msg}`, '_blank', 'noopener');
+      }
+    });
+  });
+</script>
