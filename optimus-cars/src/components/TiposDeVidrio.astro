@@ -1,0 +1,273 @@
+---
+// Selector interactivo de tipos de vidrio con visor y modal a pantalla completa.
+// "Cotizar" reutiliza el modal global CotizarVidriosModal (window.openCotizarVidrios).
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const dir = '/imagen/tipos-de-vidrio';
+
+const tipos = [
+  {
+    id: 'parabrisas-delantero',
+    nombre: 'Parabrisas delantero',
+    desc: 'Parabrisas homologado instalado con sellado de uretano de curado rápido.',
+    cotizar: 'Parabrisas',
+    fotos: ['parabrisas-delantero-1', 'parabrisas-delantero-2'],
+  },
+  {
+    id: 'aleta-delantera',
+    nombre: 'Aleta delantera',
+    desc: 'Vidrio fijo triangular junto al espejo lateral.',
+    cotizar: 'Vidrio lateral',
+    fotos: ['aleta-delantera'],
+  },
+  {
+    id: 'vidrio-puerta-delantero',
+    nombre: 'Vidrio de puerta delantero',
+    desc: 'Vidrio móvil de la puerta del conductor o del copiloto.',
+    cotizar: 'Vidrio lateral',
+    fotos: ['vidrio-puerta-delantero-1', 'vidrio-puerta-delantero-2'],
+  },
+  {
+    id: 'vidrio-puerta-trasero',
+    nombre: 'Vidrio de puerta trasero',
+    desc: 'Vidrio móvil de las puertas traseras.',
+    cotizar: 'Vidrio lateral',
+    fotos: ['vidrio-puerta-trasero'],
+  },
+  {
+    id: 'vidrio-aleta-trasero',
+    nombre: 'Vidrio de aleta trasero',
+    desc: 'Vidrio fijo de la puerta trasera, junto al pilar.',
+    cotizar: 'Vidrio lateral',
+    fotos: ['vidrio-aleta-trasero'],
+  },
+  {
+    id: 'vidrio-lateral-trasero',
+    nombre: 'Vidrio lateral trasero',
+    desc: 'Vidrio fijo de la carrocería (custodia), detrás de la puerta trasera.',
+    cotizar: 'Vidrio lateral',
+    fotos: ['vidrio-lateral-trasero'],
+  },
+];
+
+// Lista plana de las 8 fotos en orden, cada una con su tipo
+const slides = tipos.flatMap((t) =>
+  t.fotos.map((f, i) => ({
+    tipoId: t.id,
+    nombre: t.nombre,
+    desc: t.desc,
+    cotizar: t.cotizar,
+    src: `${dir}/${f}-optimuscars-santiago.webp`,
+    alt: `${t.nombre} marcado en una Toyota RAV4 - cambio de vidrios en Santiago, Optimus Cars SPA${t.fotos.length > 1 ? ` (foto ${i + 1})` : ''}`,
+  }))
+);
+const first = slides[0];
+---
+
+<div id="tipos-vidrio" class="max-w-5xl mx-auto mb-12" data-wa={whatsappNumber}>
+  <div class="neon-glow-card rounded-2xl p-4 sm:p-6 bg-black/60 backdrop-blur-md">
+    <div class="text-center mb-5">
+      <h2 class="text-xl sm:text-2xl font-black text-white mb-1">Elige el vidrio de tu auto</h2>
+      <p class="text-sm text-neutral-400">Toca un vidrio para verlo marcado. Toca la foto para ampliarla.</p>
+    </div>
+
+    <!-- Botones por tipo de vidrio -->
+    <div class="flex gap-2 overflow-x-auto pb-2 mb-4 sm:flex-wrap sm:justify-center sm:overflow-visible" role="tablist" aria-label="Tipos de vidrio">
+      {tipos.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls="tv-visor"
+          data-tv-tipo={t.id}
+          class:list={[
+            'tv-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap',
+            i === 0 ? 'bg-neon text-black border-neon' : 'bg-neutral-900 text-neutral-300 border-neutral-700 hover:border-neon/60 hover:text-neon',
+          ]}
+        >{t.nombre}</button>
+      ))}
+    </div>
+
+    <!-- Visor -->
+    <div id="tv-visor" role="tabpanel" class="relative rounded-xl overflow-hidden bg-black">
+      <button type="button" id="tv-abrir" class="block w-full cursor-zoom-in" aria-label="Ampliar foto">
+        <img
+          id="tv-img"
+          src={first.src}
+          alt={first.alt}
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+          class="w-full aspect-[3/2] object-cover"
+        />
+      </button>
+      <button type="button" data-tv-prev class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-700 text-white hover:text-neon hover:border-neon/60 transition-colors" aria-label="Foto anterior">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" data-tv-next class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-700 text-white hover:text-neon hover:border-neon/60 transition-colors" aria-label="Foto siguiente">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <span data-tv-contador class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-[11px] font-bold text-neutral-200">1 / {slides.length}</span>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4">
+      <div>
+        <p data-tv-nombre class="text-base font-bold text-neon">{first.nombre}</p>
+        <p data-tv-desc class="text-sm text-neutral-400">{first.desc}</p>
+      </div>
+      <button type="button" data-tv-cotizar class="btn-neon text-sm inline-flex items-center justify-center gap-2 shrink-0">Cotizar este vidrio</button>
+    </div>
+  </div>
+
+  <!-- Datos de las fotos para el script -->
+  <script type="application/json" id="tv-data" set:html={JSON.stringify(slides)} />
+</div>
+
+<!-- Modal a pantalla completa -->
+<div id="tv-modal" class="fixed inset-0 z-[998] hidden flex-col items-center justify-center p-3 sm:p-6" style="background:rgba(0,0,0,0.94);backdrop-filter:blur(8px);" role="dialog" aria-modal="true" aria-label="Galería de tipos de vidrio">
+  <button type="button" data-tv-cerrar class="absolute top-3 right-3 w-11 h-11 flex items-center justify-center rounded-full bg-neutral-800 border border-neutral-700 text-white hover:text-neon hover:border-neon/40 transition-colors z-10" aria-label="Cerrar">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <div class="relative w-full max-w-5xl">
+    <img id="tv-modal-img" src={first.src} alt={first.alt} width="1536" height="1024" class="w-full max-h-[70vh] object-contain rounded-xl select-none" draggable="false" />
+    <button type="button" data-tv-prev class="absolute left-1 sm:-left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/60 transition-colors" aria-label="Foto anterior">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button type="button" data-tv-next class="absolute right-1 sm:-right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/80 border border-neutral-700 text-white hover:text-neon hover:border-neon/60 transition-colors" aria-label="Foto siguiente">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="w-full max-w-5xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4 text-center sm:text-left">
+    <div>
+      <p class="text-lg font-bold text-neon"><span data-tv-nombre>{first.nombre}</span> <span data-tv-contador class="ml-2 text-xs font-bold text-neutral-400">1 / {slides.length}</span></p>
+      <p data-tv-desc class="text-sm text-neutral-400">{first.desc}</p>
+    </div>
+    <button type="button" data-tv-cotizar class="btn-neon text-sm inline-flex items-center justify-center gap-2 shrink-0">Cotizar este vidrio</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById('tipos-vidrio');
+    const modal = document.getElementById('tv-modal');
+    const dataEl = document.getElementById('tv-data');
+    if (!root || !modal || !dataEl) return;
+    // El modal se mueve a <body> para que ningún contenedor con z-index o blur lo recorte
+    document.body.appendChild(modal);
+
+    type Slide = { tipoId: string; nombre: string; desc: string; cotizar: string; src: string; alt: string };
+    const slides: Slide[] = JSON.parse(dataEl.textContent || '[]');
+    const wa = root.dataset.wa || '56945398710';
+    const img = document.getElementById('tv-img') as HTMLImageElement;
+    const modalImg = document.getElementById('tv-modal-img') as HTMLImageElement;
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tv-tipo]'));
+    let index = 0;
+
+    // Precarga las fotos al acercarse la sección para que el cambio sea instantáneo
+    let preloaded = false;
+    const preload = () => {
+      if (preloaded) return;
+      preloaded = true;
+      slides.forEach((s) => { const i = new Image(); i.src = s.src; });
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) { preload(); obs.disconnect(); }
+      }, { rootMargin: '300px' }).observe(root);
+    }
+
+    const setText = (sel: string, text: string) => {
+      document.querySelectorAll<HTMLElement>(sel).forEach((el) => { el.textContent = text; });
+    };
+
+    const render = () => {
+      const s = slides[index];
+      img.src = s.src; img.alt = s.alt;
+      modalImg.src = s.src; modalImg.alt = s.alt;
+      setText('[data-tv-nombre]', s.nombre);
+      setText('[data-tv-desc]', s.desc);
+      setText('[data-tv-contador]', `${index + 1} / ${slides.length}`);
+      chips.forEach((c) => {
+        const active = c.dataset.tvTipo === s.tipoId;
+        c.setAttribute('aria-selected', active ? 'true' : 'false');
+        c.classList.toggle('bg-neon', active);
+        c.classList.toggle('text-black', active);
+        c.classList.toggle('border-neon', active);
+        c.classList.toggle('bg-neutral-900', !active);
+        c.classList.toggle('text-neutral-300', !active);
+        c.classList.toggle('border-neutral-700', !active);
+        if (active && c.parentElement) {
+          const p = c.parentElement;
+          p.scrollTo({ left: c.offsetLeft - (p.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+        }
+      });
+    };
+
+    const go = (i: number) => { index = (i + slides.length) % slides.length; render(); };
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      preload();
+      const i = slides.findIndex((s) => s.tipoId === c.dataset.tvTipo);
+      if (i >= 0) go(i);
+    }));
+    document.querySelectorAll('[data-tv-prev]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); go(index - 1); }));
+    document.querySelectorAll('[data-tv-next]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); go(index + 1); }));
+
+    let lastFocus: HTMLElement | null = null;
+    const isOpen = () => !modal.classList.contains('hidden');
+    const open = () => {
+      preload();
+      lastFocus = document.activeElement as HTMLElement | null;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector<HTMLButtonElement>('[data-tv-cerrar]')?.focus();
+    };
+    const close = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      lastFocus?.focus();
+    };
+
+    document.getElementById('tv-abrir')?.addEventListener('click', open);
+    modal.querySelector('[data-tv-cerrar]')?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') go(index - 1);
+      else if (e.key === 'ArrowRight') go(index + 1);
+    });
+
+    // Deslizar con el dedo en el visor y en el modal
+    const swipe = (el: HTMLElement) => {
+      let x0: number | null = null;
+      el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
+        x0 = null;
+      });
+    };
+    const visor = document.getElementById('tv-visor');
+    if (visor) swipe(visor);
+    swipe(modal);
+
+    // Cotizar: usa el modal de cotización existente o, si no está, WhatsApp directo
+    document.querySelectorAll('[data-tv-cotizar]').forEach((b) => b.addEventListener('click', () => {
+      const s = slides[index];
+      if (isOpen()) close();
+      const w = window as unknown as { openCotizarVidrios?: (tipo: string) => void };
+      if (typeof w.openCotizarVidrios === 'function') {
+        w.openCotizarVidrios(s.cotizar);
+        const dano = document.getElementById('cv-dano') as HTMLTextAreaElement | null;
+        if (dano && !dano.value) dano.value = `${s.nombre}: `;
+      } else {
+        const msg = encodeURIComponent(`Hola! Quiero cotizar el ${s.nombre.toLowerCase()} de mi vehículo en Optimus Cars SPA.`);
+        window.open(`https://wa.me/${wa}?text=${msg}`, '_blank', 'noopener');
+      }
+    }));
+  })();
+</script>

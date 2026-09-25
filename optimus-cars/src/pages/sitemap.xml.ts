@@ -116,6 +116,24 @@ export const GET: APIRoute = async () => {
     title: `Logo ${f.split('.')[0].replace(/-/g, ' ')} - Vidrios y Parabrisas Optimus Cars`,
   }));
 
+  // Tipos de vidrio (selector interactivo del home)
+  const tiposVidrio: ImageEntry[] = [
+    ['parabrisas-delantero-1', 'Parabrisas delantero'],
+    ['parabrisas-delantero-2', 'Parabrisas delantero'],
+    ['aleta-delantera', 'Aleta delantera'],
+    ['vidrio-puerta-delantero-1', 'Vidrio de puerta delantero'],
+    ['vidrio-puerta-delantero-2', 'Vidrio de puerta delantero'],
+    ['vidrio-puerta-trasero', 'Vidrio de puerta trasero'],
+    ['vidrio-aleta-trasero', 'Vidrio de aleta trasero'],
+    ['vidrio-lateral-trasero', 'Vidrio lateral trasero'],
+  ].map(([f, nombre]) => ({
+    loc: `${SITE_URL}/imagen/tipos-de-vidrio/${f}-optimuscars-santiago.webp`,
+    title: `${nombre} - Cambio de vidrios en Santiago - Optimus Cars SPA`,
+  }));
+  ['/', '/vidrios-y-parabrisas', '/cambio-de-parabrisas', '/cambio-de-vidrios-laterales'].forEach((path) => {
+    imagesByPath.set(path, [...(imagesByPath.get(path) || []), ...tiposVidrio]);
+  });
+
   const vidriosExisting = imagesByPath.get('/vidrios-y-parabrisas') || [];
   imagesByPath.set('/vidrios-y-parabrisas', [...vidriosExisting, ...marcaLogos]);
 
