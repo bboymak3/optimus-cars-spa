@@ -7,6 +7,7 @@ import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 
 import { galeriaCategorias } from '../data/galeria';
+import TiposDeVidrio from '../components/TiposDeVidrio.astro';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -158,6 +159,9 @@ const posters = [
       <p class="text-neutral-200 max-w-4xl mx-auto text-center mb-10 text-sm sm:text-base leading-relaxed">
         Instalación de láminas de seguridad de alto micraje para protección contra impactos y robos, con filtrado UV. Servicio certificado con hasta <strong class="text-white">10 años de garantía</strong> conforme a las normativas vigentes.
       </p>
+
+      <!-- Selector interactivo de tipos de vidrio -->
+      <TiposDeVidrio />
 
       <!-- Contexto enriquecido -->
       <div class="max-w-5xl mx-auto mb-12">
