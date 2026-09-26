@@ -116,7 +116,7 @@ export const GET: APIRoute = async () => {
     title: `Logo ${f.split('.')[0].replace(/-/g, ' ')} - Vidrios y Parabrisas Optimus Cars`,
   }));
 
-  // Tipos de vidrio (selector interactivo del home)
+  // Tipos de vidrio (fotos de las fichas de la imagen interactiva)
   const tiposVidrio: ImageEntry[] = [
     ['parabrisas-delantero-1', 'Parabrisas delantero'],
     ['parabrisas-delantero-2', 'Parabrisas delantero'],
