@@ -5,8 +5,10 @@ import { getTipoVidrio, fotoTipoVidrio } from '../data/tiposVidrio';
 
 export interface Props {
   alt?: string;
+  /** Sin márgenes laterales propios, para usarlo dentro de un contenedor que ya los tiene */
+  compacto?: boolean;
 }
-const { alt = 'Tipos de vidrio que cambiamos en Santiago: parabrisas, aletas y vidrios de puerta - Optimus Cars SPA' } = Astro.props;
+const { compacto = false, alt = 'Tipos de vidrio que cambiamos en Santiago: parabrisas, aletas y vidrios de puerta - Optimus Cars SPA' } = Astro.props;
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const imagen = '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg';
@@ -37,7 +39,7 @@ const fichas = Object.fromEntries(
 );
 ---
 
-<div class="vi-root max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6" data-wa={whatsappNumber}>
+<div class:list={["vi-root", compacto ? "pt-4" : "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6"]} data-wa={whatsappNumber}>
   <div class="relative rounded-2xl overflow-hidden bg-black">
     <img src={imagen} alt={alt} class="w-full aspect-[3/2] object-cover select-none" loading="eager" width="1536" height="1024" draggable="false" />
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Vidrios del vehículo: elige uno para ver su ficha">
