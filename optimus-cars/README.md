@@ -15,7 +15,8 @@ src/
 │   ├── BottomNav.astro            # Barra inferior fija (Llamar / Galería / WhatsApp)
 │   ├── Footer.astro               # Pie de página
 │   ├── Hero.astro                 # Hero principal del home
-│   ├── Testimonials.astro         # Grid de reseñas compactas
+│   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
+│   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
 │   ├── ComunaSearch.astro         # Buscador de comunas desplegable
 │   ├── AgendarDomicilioModal.astro # Modal de agendamiento servicio a domicilio
@@ -23,16 +24,19 @@ src/
 │   ├── MarcaSlider.astro          # Carrusel de logos de marcas (vidrios y parabrisas)
 │   ├── InfoVidriosModal.astro     # Modal informativo de vidrios y parabrisas
 │   ├── CotizarVidriosModal.astro  # Modal de cotización de vidrios por WhatsApp
-│   └── InfoAireAcondicionadoModal.astro # Modal informativo de aire acondicionado
+│   ├── InfoAireAcondicionadoModal.astro # Modal informativo de aire acondicionado
+│   ├── VidriosInteractivo.astro   # Imagen interactiva de vidrios con fichas (home y páginas de vidrios)
+│   └── TiposDeVidrio.astro        # Selector de fotos por tipo de vidrio (sin uso hoy; se conserva)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
 │   ├── marcas.ts          # 20 marcas de vehículos
 │   ├── servicios.ts       # 23 servicios principales con SEO
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 8 categorías y fotos de galería
-│   └── testimonios.ts     # 46 reseñas de clientes
+│   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
+│   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
-│   └── BaseLayout.astro   # Layout global + Google Analytics + exit-toast
+│   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
 ├── pages/             # Rutas
 │   ├── index.astro             # Home
 │   ├── auto.astro              # Selector de vehículos (32 autos)
@@ -70,6 +74,7 @@ public/
 │   ├── vehiculos/          # Fotos por marca de vehículo (.webp)
 │   ├── marcas-logos/       # Logos de marcas para el carrusel (.webp)
 │   ├── calefaccionsantiago/ # Fotos de aire acondicionado y parabrisas (.jpeg)
+│   ├── tipos-de-vidrio/    # 8 fotos de la RAV4 con cada tipo de vidrio marcado (.webp)
 │   └── icon.webp           # Favicon
 └── ...
 database/
@@ -92,8 +97,10 @@ scripts/
 ## SEO y Herramientas
 
 - **Google Search Console:** verificación por meta tag
-- **Google Analytics:** gtag.js (G-ZRBD102289) en todas las páginas
-- **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating, medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
+- **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
+- **Eventos de conversión (GA4):** `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
+- **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
 - **Meta descripciones:** todas entre 70 y 160 caracteres; la marca no se repite en el `<title>`
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
@@ -147,6 +154,8 @@ npm run preview    # Previsualiza el build local
 - **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
 - **Modal de domicilio:** formulario de agendamiento con envío por WhatsApp, campo de vehículo pre-llenado por marca
 - **Modales de vidrios y aire acondicionado:** información y cotización por WhatsApp
+- **Imagen interactiva de vidrios:** en el home (bajo "Láminas de Seguridad") y en las 4 páginas de vidrios; el primer toque resalta el vidrio y el segundo abre su ficha con "Cotizar este vidrio" (usa el modal de cotización existente) y "Ver servicio"
+- **Reseñas:** reales del perfil de Google; en el home se muestran 12 al azar por build y en cada servicio las de ese servicio. Las que Google corta con "… más" quedan con el texto visible y las que no tienen texto no se muestran
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
 
 ## Notas de mantenimiento
@@ -154,4 +163,7 @@ npm run preview    # Previsualiza el build local
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
 - Las cifras de este README se verificaron con `npm run build` (125 páginas, 123 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
+- Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.
+- Zonas de la imagen interactiva: están en `VidriosInteractivo.astro` en coordenadas de la foto original (1536×1024); si se cambia la foto, hay que volver a trazarlas.
+- Teléfono: los enlaces de llamada usan `tel:+56945398710` (con código de país).
 - `npx astro check` reporta 8 errores de tipos previos en `Header.astro`, `galeria.astro`, `desabolladura-y-pintura.astro` y `[servicio].astro`; no impiden el build.
