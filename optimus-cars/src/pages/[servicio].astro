@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { servicios } from '../data/servicios';
 import { subcategorias } from '../data/subcategorias';
-import { testimonios, getTestimoniosByService } from '../data/testimonios';
+import { testimoniosVisibles, getTestimoniosByService } from '../data/testimonios';
+import ResenasGoogle from '../components/ResenasGoogle.astro';
 import { galeriaCategorias } from '../data/galeria';
 import { comunas } from '../data/comunas';
 import ComunaSearch from '../components/ComunaSearch.astro';
@@ -30,10 +31,10 @@ const allLaminasReviews = [...laminasTestimonios, ...polarizadoTestimonios];
 const serviceTestimonios = isLaminas
   ? allLaminasReviews.slice(0, 9)
   : servicio.slug === 'resenas'
-  ? testimonios.filter((t) => t.text.trim().length > 0)
+  ? testimoniosVisibles
   : getTestimoniosByService(servicio.slug).slice(0, 4);
 const fallbackTestimonios = !isLaminas && serviceTestimonios.length < 3
-  ? [...serviceTestimonios, ...testimonios.filter(t => t.text.trim().length > 0 && !serviceTestimonios.includes(t)).slice(0, 3 - serviceTestimonios.length)]
+  ? [...serviceTestimonios, ...testimoniosVisibles.filter(t => !serviceTestimonios.includes(t)).slice(0, 3 - serviceTestimonios.length)]
   : serviceTestimonios;
 const relatedServices = servicios.filter((s) =>
   servicio.relacionados.includes(s.slug) && s.slug !== servicio.slug
@@ -631,15 +632,15 @@ const combinedSchema = faqSchema && serviceSchema
   )}
 
   <!-- Testimonios -->
-  {(isLaminas ? fallbackTestimonios : fallbackTestimonios).length > 0 && (
-    <section class="py-16 lg:py-24 bg-black">
+  <section class="py-16 lg:py-24 bg-black">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl font-black text-white mb-4 text-center">
           Lo que dicen nuestros clientes sobre <span class="neon-text">{servicio.nombre}</span>
         </h2>
         {isLaminas && (
-          <p class="text-neutral-500 text-sm text-center mb-10">Reseñas reales de Google de clientes que instalaron láminas de seguridad y polarizado en Optimus Cars SPA. Calificación promedio: <strong class="text-neon">4.9/5 estrellas</strong> con más de 70 reseñas.</p>
+          <p class="text-neutral-500 text-sm text-center mb-10">Clientes que instalaron láminas de seguridad y polarizado en Optimus Cars SPA nos califican con <strong class="text-neon">4.9/5 estrellas</strong> en Google, con más de 70 reseñas y aumentando.</p>
         )}
+        {fallbackTestimonios.length > 0 && (
         <div class={`grid grid-cols-1 ${isLaminas ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-3'} gap-5`}>
           {fallbackTestimonios.map((t) => (
             <article class="neon-glow-card rounded-xl p-6">
@@ -661,9 +662,12 @@ const combinedSchema = faqSchema && serviceSchema
             </article>
           ))}
         </div>
+        )}
+        <div class="mt-8">
+          <ResenasGoogle />
+        </div>
       </div>
     </section>
-  )}
 
   <!-- ===== SERVICIO A DOMICILIO ===== -->
   <section class="py-16 lg:py-24 bg-black carbon-texture">

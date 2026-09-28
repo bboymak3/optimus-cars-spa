@@ -383,8 +383,15 @@ export const testimonios: Testimonio[] = [
   },
 ];
 
+// Mientras no se confirme que estas reseñas son las del perfil de Google, no se muestran en el sitio.
+// Para volver a mostrarlas (con las reseñas originales cargadas), cambiar a true.
+export const MOSTRAR_RESENAS = false;
+
 // Reseñas con texto (en Google se puede dejar solo estrellas; esas no se muestran como tarjeta)
-const conTexto = (t: Testimonio) => t.text.trim().length > 0;
+const conTexto = (t: Testimonio) => MOSTRAR_RESENAS && t.text.trim().length > 0;
+
+/** Reseñas que se pueden mostrar en el sitio (vacío si MOSTRAR_RESENAS es false) */
+export const testimoniosVisibles = testimonios.filter(conTexto);
 
 export function getTestimoniosByService(serviceSlug: string): Testimonio[] {
   return testimonios.filter((t) => t.service === serviceSlug && conTexto(t));
