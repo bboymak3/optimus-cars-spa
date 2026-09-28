@@ -1014,7 +1014,7 @@ export const servicios: Servicio[] = [
     faq: [
       {
         q: "¿Cuál es la calificación promedio de Optimus Cars en Google?",
-        a: "Optimus Cars SPA mantiene una calificación de 4.9 sobre 5 estrellas en Google, basada en más de 70 reseñas verificadas de clientes reales. Esta valoración nos posiciona como uno de los centros automotrices mejor evaluados de Santiago y la Región Metropolitana.",
+        a: "Optimus Cars SPA mantiene una calificación de 4.9 sobre 5 estrellas en Google, basada en más de 70 reseñas verificadas de clientes reales, y siguen aumentando. Esta valoración nos posiciona como uno de los centros automotrices mejor evaluados de Santiago y la Región Metropolitana.",
       },
       {
         q: "¿Puedo dejar mi reseña si ya fui cliente?",

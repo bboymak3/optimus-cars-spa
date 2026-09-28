@@ -383,11 +383,14 @@ export const testimonios: Testimonio[] = [
   },
 ];
 
+// Reseñas con texto (en Google se puede dejar solo estrellas; esas no se muestran como tarjeta)
+const conTexto = (t: Testimonio) => t.text.trim().length > 0;
+
 export function getTestimoniosByService(serviceSlug: string): Testimonio[] {
-  return testimonios.filter((t) => t.service === serviceSlug);
+  return testimonios.filter((t) => t.service === serviceSlug && conTexto(t));
 }
 
 export function getTestimoniosRandom(count: number): Testimonio[] {
-  const shuffled = [...testimonios].sort(() => Math.random() - 0.5);
+  const shuffled = testimonios.filter(conTexto).sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 }
