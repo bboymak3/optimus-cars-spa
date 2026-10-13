@@ -2,6 +2,8 @@
 
 export interface Env {
   DB: D1Database;
+  /** Bucket R2 con las fotos subidas desde el panel (carpeta "tienda/") */
+  IMAGENES: R2Bucket;
   /** Contraseña del panel admin (secreto en Cloudflare). Si no está, se usa el hash de respaldo. */
   ADMIN_PASSWORD?: string;
   /** Clave para firmar la cookie de sesión (secreto en Cloudflare). Recomendado configurarla. */
