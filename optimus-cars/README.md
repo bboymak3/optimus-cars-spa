@@ -14,7 +14,7 @@ src/
 │   ├── Header.astro               # Navegación fija superior
 │   ├── BottomNav.astro            # Barra inferior fija (Llamar / Galería / WhatsApp)
 │   ├── Footer.astro               # Pie de página
-│   ├── Hero.astro                 # Hero principal del home
+│   ├── Hero.astro                 # Hero principal del home (Agendar cita, Ver servicios, Tienda en línea)
 │   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
 │   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
@@ -128,7 +128,7 @@ scripts/
 
 ## Tienda en línea
 
-- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el modal del home y el botón flotante.
+- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el modal del home y el botón flotante.
 - **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos del PDF *Lista de productos Calce Perfecto (Trexon)*.
 - **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. Las fotos se indican por URL (`https://...` o `/imagen/...`).
 - **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
