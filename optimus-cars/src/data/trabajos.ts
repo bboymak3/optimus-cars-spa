@@ -34,6 +34,35 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'kia-rio-5-laminas-seguridad-polarizadas-domicilio-conchali',
+    vehiculo: 'Kia Rio 5',
+    marca: 'Kia',
+    modelo: 'Rio 5',
+    servicio: 'Instalación de láminas de seguridad polarizadas',
+    servicioUrl: '/laminas-de-seguridad',
+    modalidad: 'domicilio',
+    comuna: 'Conchalí',
+    resumen:
+      'Instalación de láminas de seguridad polarizadas en un Kia Rio 5, hecha a domicilio en la comuna de Conchalí, frente a la casa del cliente.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Conchalí para instalar láminas de seguridad polarizadas en este Kia Rio 5. El trabajo se hizo en la calle, frente a la casa del cliente, sin que tuviera que mover el auto ni ir al taller.',
+      'Trabajamos los vidrios laterales con las puertas abiertas y aplicamos la lámina también en la luneta trasera. El auto quedó con todos sus vidrios polarizados y protegidos: más privacidad, menos calor en la cabina y mayor resistencia ante impactos y portonazos.',
+    ],
+    detalles: [
+      'Láminas de seguridad polarizadas en vidrios laterales y luneta trasera',
+      'Instalación hecha en la calle, frente a la casa del cliente',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado a domicilio · Conchalí',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/instalacion-laminas-seguridad-polarizadas-kia-rio-5-domicilio-conchali.webp', alt: 'Kia Rio 5 con láminas de seguridad polarizadas instaladas a domicilio en Conchalí' },
+      { src: '/imagen/trabajos/kia-rio-5-vista-lateral-laminas-polarizadas-servicio-domicilio-conchali.webp', alt: 'Vista lateral del Kia Rio 5 con láminas polarizadas, servicio a domicilio en Conchalí' },
+      { src: '/imagen/trabajos/kia-rio-5-vista-trasera-laminas-seguridad-polarizadas-conchali.webp', alt: 'Vista trasera del Kia Rio 5 con láminas de seguridad polarizadas, Conchalí' },
+      { src: '/imagen/trabajos/luneta-trasera-kia-rio-5-lamina-polarizada-conchali.webp', alt: 'Luneta trasera del Kia Rio 5 con lámina polarizada, Conchalí' },
+      { src: '/imagen/trabajos/instalacion-lamina-seguridad-puertas-kia-rio-5-a-domicilio-conchali.webp', alt: 'Instalación de lámina de seguridad con las puertas del Kia Rio 5 abiertas, a domicilio en Conchalí' },
+    ],
+  },
+  {
     slug: 'jeep-wrangler-unlimited-rubicon-laminas-seguridad-polarizadas-santiago',
     vehiculo: 'Jeep Wrangler Unlimited Rubicon 4x4',
     marca: 'Jeep',

@@ -18,8 +18,9 @@ la categoría "Nuestros Trabajos" de `/galeria`, el sitemap con las fotos y las 
   - Si las fotos muestran el taller (logo Optimus en la pared, techo con luces hexagonales), es
     `taller` y la comuna es **Santiago** (Eduardo Matte 1998). Igual confirmarlo con el usuario.
   - Si es a domicilio y no dice la comuna, preguntarla: va en el nombre de cada foto.
-- Ejemplo real ya publicado: Jeep Wrangler Unlimited Rubicon 4x4 – Instalación de láminas de
-  seguridad polarizadas, en taller, Santiago (8 fotos).
+- Ejemplos ya publicados: Jeep Wrangler Unlimited Rubicon 4x4 (láminas de seguridad
+  polarizadas, en taller, Santiago, 8 fotos) y Kia Rio 5 (láminas de seguridad polarizadas,
+  a domicilio, Conchalí, 5 fotos con patentes difuminadas).
 
 ## 2. Fotos
 
@@ -35,7 +36,10 @@ la categoría "Nuestros Trabajos" de `/galeria`, el sitemap con las fotos y las 
    python3 -I scripts/foto-trabajo.py <origen.jpg> <nombre-seo-comuna> [<origen2.jpg> <nombre2> ...]
    ```
    Queda en `public/imagen/trabajos/<nombre>.webp`.
-4. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero.
+4. **Patentes:** si en alguna foto se lee una patente (del cliente o de otro auto), difuminarla
+   en el WebP ya convertido (pixelado + desenfoque con PIL sobre el recuadro) y revisar un recorte
+   ampliado para confirmar que no se lee. Avisarle al usuario que se difuminó.
+5. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero.
 
 ## 3. Datos en `src/data/trabajos.ts`
 
