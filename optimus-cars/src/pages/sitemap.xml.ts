@@ -5,6 +5,7 @@ import { comunas } from '../data/comunas';
 import { subcategorias } from '../data/subcategorias';
 import { galeriaCategorias } from '../data/galeria';
 import { productosIniciales, FOTO_PRODUCTO } from '../data/productosTienda';
+import { trabajos } from '../data/trabajos';
 
 const SITE_URL = 'https://optimuscars.cl';
 const SERVICIO_PATHS = new Set(servicios.map((s) => `/${s.slug}`));
@@ -28,6 +29,7 @@ export const GET: APIRoute = async () => {
     '/desabolladura-y-pintura',
     '/productos',
     '/tienda',
+    '/nuestros-trabajos',
   ];
 
   // Páginas de servicios
@@ -45,9 +47,13 @@ export const GET: APIRoute = async () => {
   // Páginas de comunas
   const comunaPages = comunas.map((c) => `/comunas/${c.slug}`);
 
+  // Fichas de vehículos de Nuestros Trabajos
+  const trabajoPages = trabajos.map((t) => `/nuestros-trabajos/${t.slug}`);
+
   // Combinar todas las URLs
   const allPaths = [
     ...staticPages,
+    ...trabajoPages,
     ...servicioPages,
     ...subPages,
     ...marcaPages,
@@ -154,6 +160,7 @@ export const GET: APIRoute = async () => {
       scaliper: '/pintura-de-llantas',
       vinilos: '/wrapping',
       pintura: '/desabolladura-y-pintura',
+      trabajos: '/nuestros-trabajos',
     };
     const servicePath = galeriaToPath[cat.slug] || `/${cat.slug}`;
     const serviceImages = cat.imagenes.map((img) => ({
@@ -269,6 +276,13 @@ export const GET: APIRoute = async () => {
     ...productosIniciales.filter((p) => p.imagen_url).map((p) => ({ loc: `${SITE_URL}${p.imagen_url}`, title: p.nombre })),
   ]);
 
+  // ========================================
+  // NUESTROS TRABAJOS — fotos de cada ficha de vehículo
+  // ========================================
+  trabajos.forEach((t) => {
+    imagesByPath.set(`/nuestros-trabajos/${t.slug}`, t.fotos.map((f) => ({ loc: `${SITE_URL}${f.src}`, title: f.alt })));
+  });
+
   const today = new Date().toISOString().split('T')[0];
 
   const urls = allPaths.map((path) => {
@@ -313,6 +327,8 @@ function getPriority(path: string): string {
   if (path === '/auto') return '0.9';
   if (path === '/galeria') return '0.8';
   if (path === '/productos' || path === '/tienda') return '0.8';
+  if (path === '/nuestros-trabajos') return '0.8';
+  if (path.startsWith('/nuestros-trabajos/')) return '0.7';
   if (path === '/contacto') return '0.7';
   if (path === '/desabolladura-y-pintura') return '0.7';
   if (SERVICIO_PATHS.has(path)) return '0.8';
@@ -335,6 +351,7 @@ function getChangefreq(path: string): string {
   if (path.startsWith('/cambio-de-vidrios-laterales')) return 'weekly';
   if (path.startsWith('/pulido-de-vidrios')) return 'weekly';
   if (path.startsWith('/vehiculos/')) return 'weekly';
+  if (path === '/nuestros-trabajos') return 'weekly';
   if (path.startsWith('/comunas/')) return 'monthly';
   return 'monthly';
 }

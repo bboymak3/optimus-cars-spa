@@ -1,0 +1,71 @@
+// Nuestros Trabajos: vehículos reales atendidos por Optimus Cars SPA (en taller o a domicilio).
+// Para agregar un vehículo nuevo:
+//   1. Guarda sus fotos en /public/imagen/trabajos/ en WebP, con nombre de palabras clave separadas
+//      con guiones y terminado en la comuna (ej: instalacion-laminas-seguridad-polarizadas-santiago.webp).
+//   2. Agrega un objeto al inicio del arreglo `trabajos` (el primero se muestra primero).
+// Cada vehículo genera su página /nuestros-trabajos/<slug>, entra al sitemap y a la Galería.
+
+export interface FotoTrabajo {
+  src: string;
+  alt: string;
+}
+
+export interface Trabajo {
+  slug: string;
+  /** Nombre completo del vehículo tal como se muestra en la ficha */
+  vehiculo: string;
+  marca: string;
+  modelo: string;
+  /** Servicio realizado (título corto) */
+  servicio: string;
+  /** Página del servicio en el sitio */
+  servicioUrl: string;
+  modalidad: 'taller' | 'domicilio';
+  comuna: string;
+  /** Resumen de 1–2 líneas para tarjetas y meta description */
+  resumen: string;
+  /** Párrafos de la ficha del vehículo */
+  descripcion: string[];
+  /** Puntos destacados del trabajo */
+  detalles: string[];
+  /** La primera foto es la portada */
+  fotos: FotoTrabajo[];
+}
+
+export const trabajos: Trabajo[] = [
+  {
+    slug: 'jeep-wrangler-unlimited-rubicon-laminas-seguridad-polarizadas-santiago',
+    vehiculo: 'Jeep Wrangler Unlimited Rubicon 4x4',
+    marca: 'Jeep',
+    modelo: 'Wrangler Unlimited Rubicon 4x4',
+    servicio: 'Instalación de láminas de seguridad polarizadas',
+    servicioUrl: '/laminas-de-seguridad',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Instalación de láminas de seguridad polarizadas en todos los vidrios de un Jeep Wrangler Unlimited Rubicon 4x4, realizada en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Jeep Wrangler Unlimited Rubicon 4x4 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para la instalación de láminas de seguridad polarizadas. El objetivo: sumar protección contra impactos y portonazos, más privacidad para los ocupantes y menos calor dentro de la cabina.',
+      'Desarmamos los paneles de puerta para trabajar el vidrio completo, cortamos cada lámina a la medida exacta de los vidrios del Wrangler y la aplicamos a mano, incluida la luneta trasera del portalón. El resultado es un acabado limpio, sin burbujas y con el vidrio protegido de borde a borde.',
+    ],
+    detalles: [
+      'Láminas de seguridad polarizadas en vidrios laterales y luneta trasera',
+      'Desarme de paneles de puerta para una instalación completa',
+      'Corte de lámina a medida de cada vidrio del Wrangler',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp', alt: 'Jeep Wrangler Unlimited Rubicon con láminas de seguridad polarizadas instaladas en Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/jeep-wrangler-rubicon-4x4-laminas-polarizadas-frontal-santiago.webp', alt: 'Vista frontal del Jeep Wrangler Rubicon 4x4 con láminas polarizadas en el taller de Santiago' },
+      { src: '/imagen/trabajos/jeep-wrangler-unlimited-laminas-seguridad-instaladas-taller-santiago.webp', alt: 'Jeep Wrangler Unlimited con láminas de seguridad instaladas en el taller Optimus Cars de Santiago' },
+      { src: '/imagen/trabajos/puerta-jeep-wrangler-unlimited-lamina-seguridad-polarizada-santiago.webp', alt: 'Puerta del Jeep Wrangler Unlimited con lámina de seguridad polarizada, Santiago' },
+      { src: '/imagen/trabajos/desarme-panel-puerta-instalacion-lamina-seguridad-jeep-santiago.webp', alt: 'Desarme del panel de puerta del Jeep para instalar la lámina de seguridad, Santiago' },
+      { src: '/imagen/trabajos/corte-lamina-seguridad-polarizada-medida-jeep-wrangler-santiago.webp', alt: 'Corte a medida de la lámina de seguridad polarizada para el Jeep Wrangler, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-lamina-polarizada-luneta-trasera-jeep-wrangler-santiago.webp', alt: 'Técnico aplicando lámina polarizada en la luneta trasera del Jeep Wrangler, Santiago' },
+      { src: '/imagen/trabajos/jeep-rubicon-vista-lateral-laminas-seguridad-polarizadas-santiago.webp', alt: 'Vista lateral del Jeep Rubicon con láminas de seguridad polarizadas terminadas, Santiago' },
+    ],
+  },
+];
+
+export const modalidadTexto = (m: Trabajo['modalidad']) => (m === 'taller' ? 'En taller' : 'A domicilio');

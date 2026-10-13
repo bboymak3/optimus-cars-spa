@@ -1,3 +1,5 @@
+import { trabajos } from './trabajos';
+
 export interface GaleriaCategoria {
   slug: string;
   nombre: string;
@@ -211,5 +213,13 @@ export const galeriaCategorias: GaleriaCategoria[] = [
       { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg', alt: 'Cambio de parabrisas a domicilio en Santiago - Optimus Cars SPA' },
       { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de parabrisas - Optimus Cars SPA' },
     ],
+  },
+  // Fotos de los vehículos de Nuestros Trabajos (se agregan solas al sumar un vehículo en trabajos.ts)
+  {
+    slug: 'trabajos',
+    nombre: 'Nuestros Trabajos',
+    banner: trabajos[0].fotos[0].src,
+    folder: 'trabajos',
+    imagenes: trabajos.flatMap((t) => t.fotos),
   },
 ];

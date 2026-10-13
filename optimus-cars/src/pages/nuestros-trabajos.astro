@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import { trabajos, modalidadTexto } from '../data/trabajos';
+
+const title = 'Nuestros Trabajos: Vehículos Reales Atendidos en Santiago';
+const description = `Fichas de vehículos reales trabajados por Optimus Cars SPA en taller y a domicilio: láminas de seguridad, polarizado, detailing y más. ${trabajos.length} ${trabajos.length === 1 ? 'trabajo publicado' : 'trabajos publicados'} con fotos.`;
+const whatsappNumber = '56945398710';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Nuestros Trabajos - Optimus Cars SPA',
+  url: 'https://optimuscars.cl/nuestros-trabajos',
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: trabajos.map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://optimuscars.cl/nuestros-trabajos/${t.slug}`,
+      name: `${t.vehiculo} – ${t.servicio}`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/nuestros-trabajos"
+  ogImage={trabajos[0]?.fotos[0]?.src}
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+  schema={schema}
+>
+  <section class="relative pt-32 pb-10 lg:pt-40 lg:pb-14 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">Nuestros Trabajos</li>
+        </ol>
+      </nav>
+      <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Taller y domicilio</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mb-4">
+        Nuestros <span class="neon-text">Trabajos</span>
+      </h1>
+      <p class="text-neutral-400 max-w-2xl leading-relaxed">
+        Vehículos reales que pasaron por <strong class="text-white">Optimus Cars SPA</strong>, en nuestro taller de Eduardo Matte 1998 o a domicilio.
+        Cada ficha muestra el vehículo, el servicio realizado, la comuna y las fotos del proceso.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {trabajos.map((t) => (
+          <a href={`/nuestros-trabajos/${t.slug}`} data-evento="trabajo_ficha" class="neon-glow-card rounded-2xl overflow-hidden group block">
+            <div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
+              <img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+              <div class="absolute top-3 left-3 flex gap-1.5">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{modalidadTexto(t.modalidad)}</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-black/70 text-white rounded-md">{t.comuna}</span>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h2 class="text-base font-bold text-white leading-tight"><span class="text-[#CCFF00]">{t.marca}</span> {t.modelo}</h2>
+                <p class="text-xs text-neutral-300 mt-1">{t.servicio}</p>
+              </div>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <p class="text-xs text-neutral-500 line-clamp-2">{t.resumen}</p>
+              <span class="shrink-0 text-xs font-bold text-neon group-hover:translate-x-1 transition-transform">Ver ficha →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-12 neon-glow-card rounded-2xl p-6 sm:p-8 text-center">
+        <h2 class="text-xl sm:text-2xl font-black text-white mb-2">¿Quieres que tu auto sea el próximo?</h2>
+        <p class="text-sm text-neutral-400 mb-5">Cotiza por WhatsApp. Atendemos en el taller o a domicilio en 52 comunas de la Región Metropolitana.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Vi sus trabajos en la web y quiero cotizar para mi auto.')}`} target="_blank" rel="noopener noreferrer" data-evento="trabajos_whatsapp" class="btn-neon text-sm">Cotizar por WhatsApp</a>
+          <a href="/galeria" class="btn-neon-outline text-sm">Ver Galería</a>
+          <a href="/servicio-a-domicilio" class="btn-neon-outline text-sm">Servicio a Domicilio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>
