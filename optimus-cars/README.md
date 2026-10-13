@@ -113,7 +113,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`) y `descargar_pdf`, con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `tienda_hero`, `tienda_hero_foto` o `footer`; `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -137,6 +137,63 @@ scripts/
 - **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
 - **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, total, nombre, comuna y comentario. No hay pago en línea.
 - **Productos "Próximamente":** se muestran con el botón deshabilitado (hoy, Kia Sorento 2026: molde no disponible).
+
+### Rastreo e indexación de la tienda (SEO)
+
+Lo que permite que Google y otros buscadores encuentren e indexen la tienda (verificado en el build):
+
+| Elemento | `/tienda` | `/productos` |
+|----------|-----------|--------------|
+| URL canónica | `https://optimuscars.cl/tienda` | `https://optimuscars.cl/productos` |
+| Meta robots | `index, follow` | `index, follow` |
+| Título | Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Pisos Calce Perfecto 5D Ultra a la Medida de tu Auto |
+| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` con `AggregateOffer` ($110.000–$130.000, marca Trexon) + `BreadcrumbList` |
+| Sitemap | Prioridad 0.8, 29 imágenes (foto principal + miniaturas) | Prioridad 0.8, foto principal |
+| HTML inicial | Los 29 productos ya vienen en el HTML (no dependen de JavaScript) | Modelos disponibles por marca |
+| Imagen al compartir (Open Graph) | `/imagen/productos/pisos-calce-perfecto-5d-ultra-og.jpg` (1200×630) | La misma |
+
+- **`robots.txt`:** permite todo el sitio, bloquea `/admin` y `/api/` e indica el sitemap.
+- **`llms.txt`:** describe `/productos` y `/tienda` para asistentes de IA.
+- **`/admin`:** `noindex, nofollow` y fuera del sitemap.
+- **Enlaces internos hacia la tienda:** menú, hero del home, bloque de productos del home, modal de productos, botón flotante (todas las páginas) y landing `/productos`.
+- **Ojo:** los cambios hechos en el panel admin (precios, nombres, productos nuevos) se ven en la tienda al instante, pero el HTML que lee Google y el schema salen de `src/data/productosTienda.ts`. Si se cambia el catálogo de forma permanente, actualizar también ese archivo para que Google vea los mismos datos.
+- **Después de publicar:** en Google Search Console, enviar `https://optimuscars.cl/sitemap.xml` y usar "Inspeccionar URL" → "Solicitar indexación" en `/tienda` y `/productos`.
+
+### Catálogo inicial (lista Calce Perfecto, modelos 2026)
+
+| Código | Modelo | Categoría | Precio | Estado |
+|--------|--------|-----------|--------|--------|
+| CP-01 | Toyota Yaris | Pisos 5 asientos | $110.000 | Disponible |
+| CP-02 | Toyota Corolla Sedan | Pisos 5 asientos | $110.000 | Disponible |
+| CP-03 | Toyota Hilux | Pisos 5 asientos | $110.000 | Disponible |
+| CP-04 | Toyota RAV4 | Pisos 5 asientos | $110.000 | Disponible |
+| CP-05 | Toyota Corolla Cross | Pisos 5 asientos | $110.000 | Disponible |
+| CP-06 | Toyota Fortuner | Pisos 7 asientos | $130.000 | Disponible |
+| CP-07 | Toyota 4Runner | Pisos 7 asientos | $130.000 | Disponible |
+| CP-08 | Hyundai Tucson | Pisos 5 asientos | $110.000 | Disponible |
+| CP-09 | Hyundai Santa Fe | Pisos 7 asientos | $130.000 | Disponible |
+| CP-10 | Nissan Kicks | Pisos 5 asientos | $110.000 | Disponible |
+| CP-11 | Nissan Versa | Pisos 5 asientos | $110.000 | Disponible |
+| CP-12 | Mitsubishi L200 | Pisos 5 asientos | $110.000 | Disponible |
+| CP-13 | Mitsubishi Montero | Pisos 7 asientos | $130.000 | Disponible |
+| CP-14 | Jetour X70 | Pisos 7 asientos | $130.000 | Disponible |
+| CP-15 | Jetour X70 Plus | Pisos 7 asientos | $130.000 | Disponible |
+| CP-16 | Ford Ranger | Pisos 5 asientos | $110.000 | Disponible |
+| CP-17 | Ford F-150 | Pisos 5 asientos | $110.000 | Disponible |
+| CP-18 | Ford Territory | Pisos 5 asientos | $110.000 | Disponible |
+| CP-19 | Kia Sportage | Pisos 5 asientos | $110.000 | Disponible |
+| CP-20 | Kia Sorento | Pisos 7 asientos | $130.000 | Próximamente |
+| CP-21 | Kia Soluto | Pisos 5 asientos | $110.000 | Disponible |
+| CP-22 | Citroen C-Elysée | Pisos 5 asientos | $110.000 | Disponible |
+| CP-23 | Peugeot 5008 | Pisos 5 asientos | $110.000 | Disponible |
+| CP-24 | Peugeot 3008 | Pisos 5 asientos | $110.000 | Disponible |
+| CP-25 | Chery Tiggo 8 Pro | Pisos 7 asientos | $130.000 | Disponible |
+| CP-26 | Toyota Prado | Pisos 7 asientos | $130.000 | Disponible |
+| CP-27 | Chevrolet Silverado | Pisos 5 asientos | $110.000 | Disponible |
+| CP-28 | Toyota Hilux | Protector de cabina | $110.000 | Disponible |
+| CP-29 | Mitsubishi L200 | Protector de cabina | $110.000 | Disponible |
+
+Precios del PDF `public/descargas/lista-productos-calce-perfecto-trexon.pdf`. Los precios vigentes son los del panel `/admin`.
 
 ### API (Cloudflare Pages Functions)
 

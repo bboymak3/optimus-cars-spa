@@ -48,14 +48,16 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
       gtag('js', new Date());
       gtag('config', 'G-ZRBD102289');
     </script>
-    <!-- Eventos de conversión (GA4): WhatsApp, llamadas, cotizaciones, perfil de Google y formularios -->
+    <!-- Eventos de conversión (GA4): WhatsApp, llamadas, cotizaciones, perfil de Google, tienda, PDF y formularios -->
     <script is:inline>
       (function () {
         function enviar(nombre, el, extra) {
           if (typeof gtag !== 'function') return;
           var seccion = el && el.closest ? el.closest('[id]') : null;
+          // Ubicación del clic: etiqueta data-evento, o menú/footer, o la sección donde está el enlace
+          var zona = el && el.closest ? (el.closest('header') ? 'menu' : el.closest('footer') ? 'footer' : '') : '';
           var params = {
-            ubicacion: (el && el.getAttribute && el.getAttribute('data-evento')) || (seccion ? seccion.id : 'pagina'),
+            ubicacion: (el && el.getAttribute && el.getAttribute('data-evento')) || zona || (seccion ? seccion.id : 'pagina'),
             texto: el && el.tagName !== 'FORM' ? (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '',
             pagina: location.pathname
           };
@@ -66,7 +68,12 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
           if (!el) return;
           var href = el.getAttribute('href') || '';
-          if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
+          // Ruta interna sin dominio, parámetros ni barra final (para detectar enlaces a la tienda)
+          var ruta = href.split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?optimuscars\.cl/, '').replace(/\/$/, '');
+          if (ruta === '/tienda') enviar('click_tienda', el, { destino: '/tienda' });
+          else if (ruta === '/productos') enviar('click_productos', el, { destino: '/productos' });
+          else if (/\.pdf$/i.test(ruta)) enviar('descargar_pdf', el, { archivo: ruta.split('/').pop() });
+          else if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
           else if (href.indexOf('tel:') === 0) enviar('click_llamar', el);
           else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) enviar(el.getAttribute('data-evento') === 'perfil_google' ? 'click_perfil_google' : 'click_mapa', el, { link_url: href });
           else if (/en-santiago\.com/.test(href)) enviar('click_directorio', el, { link_url: href });

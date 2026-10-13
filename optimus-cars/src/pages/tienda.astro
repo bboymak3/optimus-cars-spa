@@ -59,14 +59,14 @@ const schema = {
         Elige el modelo de tu auto, agrégalo al carrito y envíanos el pedido por WhatsApp. Te confirmamos stock, instalación y forma de pago.
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="/productos" class="btn-neon-outline text-sm inline-flex items-center gap-2">Ver detalles del producto</a>
-        <a href={PDF_LISTA} download data-evento="descargar_pdf" class="btn-neon-outline text-sm inline-flex items-center gap-2">
+        <a href="/productos" data-evento="tienda_hero" class="btn-neon-outline text-sm inline-flex items-center gap-2">Ver detalles del producto</a>
+        <a href={PDF_LISTA} download data-evento="tienda_hero" class="btn-neon-outline text-sm inline-flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
           Descargar lista de precios (PDF)
         </a>
       </div>
       </div>
-      <a href="/productos" class="block order-first lg:order-none" aria-label="Ver detalles de los Pisos Calce Perfecto 5D Ultra">
+      <a href="/productos" data-evento="tienda_hero_foto" class="block order-first lg:order-none" aria-label="Ver detalles de los Pisos Calce Perfecto 5D Ultra">
         <img src={FOTO_PRODUCTO} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Tienda Optimus Cars SPA" width="1254" height="1254" class="w-full max-w-md lg:max-w-none mx-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]" loading="eager" />
       </a>
     </div>
