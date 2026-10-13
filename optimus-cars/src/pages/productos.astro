@@ -1,17 +1,93 @@
 ---
-// Landing de productos: Pisos Calce Perfecto 5D Ultra, con descarga de la lista de precios (PDF).
+// Landing de productos: Alfombras 5D Ultra (Pisos Calce Perfecto), con beneficios, comparativa,
+// modelos disponibles y descarga de la lista de precios (PDF).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { productosIniciales, PDF_LISTA, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const clp = (n: number) => '$' + n.toLocaleString('es-CL');
+const waConsulta = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Quiero consultar por Alfombras 5D Ultra para mi vehículo. Marca, modelo y año: ')}`;
+const PERFIL_GOOGLE = 'https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6';
+
+// Resumen rápido (iconos del producto)
+const destacados = ['Máxima protección', 'Resistentes al agua', 'Fáciles de limpiar', 'Alta durabilidad', 'Ajuste a la medida'];
 
 const beneficios = [
-  { titulo: 'Ajuste total', desc: 'Moldeados a la medida exacta de cada modelo, cubren piso y bordes sin dejar espacios.' },
-  { titulo: 'Máxima protección', desc: 'Protegen la alfombra original del barro, la arena y el desgaste diario.' },
-  { titulo: 'Resistentes al agua', desc: 'Bordes elevados que retienen el agua y los líquidos derramados dentro del auto.' },
-  { titulo: 'Fáciles de limpiar', desc: 'Se retiran, se lavan con agua y quedan como nuevos.' },
-  { titulo: 'Alta durabilidad', desc: 'Material resistente pensado para el uso intensivo de todos los días.' },
+  {
+    titulo: 'Protección integral del piso',
+    texto: ['Su diseño envolvente con bordes elevados permite cubrir una mayor superficie del piso del vehículo, incluyendo zonas laterales que normalmente quedan expuestas con las alfombras convencionales.'],
+    puntos: [
+      'Ayudan a evitar que el agua, el barro y la suciedad lleguen a la alfombra original.',
+      'Protegen contra manchas y el desgaste cotidiano.',
+      'Facilitan la conservación del interior del vehículo.',
+      'Ayudan a mantener el piso original en mejores condiciones.',
+    ],
+  },
+  {
+    titulo: 'Ajuste personalizado para cada vehículo',
+    texto: ['Las Alfombras 5D Ultra están diseñadas para adaptarse a la forma del piso de cada modelo compatible, proporcionando una terminación más precisa y estética.'],
+    puntos: [
+      'Diseño que se adapta a los contornos del vehículo.',
+      'Cobertura de las zonas delanteras y traseras, según el modelo.',
+      'Acabado integrado con el diseño interior.',
+      'Mayor protección en comparación con alfombras planas convencionales.',
+    ],
+  },
+  {
+    titulo: 'Resistentes al agua y la humedad',
+    texto: [
+      'Su superficie resistente al agua ayuda a impedir que los líquidos entren en contacto directo con el revestimiento original del piso.',
+      'Esto resulta especialmente útil durante los días de lluvia, viajes, actividades al aire libre o cuando ingresamos al vehículo con zapatos mojados.',
+      'Los bordes elevados ayudan a contener pequeñas cantidades de agua y suciedad, facilitando su posterior limpieza.',
+    ],
+    puntos: [],
+  },
+  {
+    titulo: 'Limpieza rápida y sencilla',
+    texto: [
+      'Una de sus principales ventajas es su fácil mantenimiento.',
+      'A diferencia de las alfombras textiles tradicionales, su superficie permite retirar la suciedad de manera práctica.',
+    ],
+    puntos: [
+      'Fácil eliminación de polvo, arena y barro.',
+      'Limpieza con agua y productos adecuados.',
+      'Menor acumulación de suciedad en el revestimiento original.',
+      'Mantenimiento sencillo para conservar una apariencia impecable.',
+    ],
+  },
+  {
+    titulo: 'Alta durabilidad y resistencia al uso diario',
+    texto: [
+      'Están diseñadas para soportar el uso frecuente y el contacto constante con el calzado.',
+      'Su estructura reforzada y superficie texturizada ayudan a reducir el desgaste habitual, manteniendo su funcionalidad y presentación con el cuidado adecuado.',
+      'Son ideales tanto para vehículos particulares como para automóviles familiares y de uso frecuente.',
+    ],
+    puntos: [],
+  },
+  {
+    titulo: 'Diseño elegante y acabado premium',
+    texto: [
+      'Además de proteger, las Alfombras 5D Ultra mejoran la presentación del habitáculo.',
+      'Su diseño moderno, textura y terminaciones aportan una apariencia más ordenada, uniforme y sofisticada al interior del automóvil.',
+    ],
+    puntos: [],
+  },
+  {
+    titulo: 'Ayudan a conservar el valor de tu vehículo',
+    texto: [
+      'Mantener el piso original protegido puede contribuir a conservar el buen estado del interior del automóvil.',
+      'Esto representa una ventaja importante al momento de venderlo o renovarlo, ya que el estado de la tapicería y los revestimientos interiores influye en su presentación general.',
+    ],
+    puntos: [],
+  },
+];
+
+const comparativa = [
+  ['Cobertura principalmente plana', 'Cobertura envolvente con bordes elevados'],
+  ['Mayor exposición de zonas laterales', 'Mayor protección de los contornos'],
+  ['Pueden absorber humedad si son textiles', 'Superficie resistente al agua'],
+  ['La suciedad puede llegar al piso original', 'Ayudan a contener agua y suciedad'],
+  ['Ajuste generalmente universal', 'Ajuste específico según compatibilidad'],
 ];
 
 const precios = [
@@ -32,10 +108,13 @@ for (const p of productosIniciales) {
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'Pisos Calce Perfecto 5D Ultra',
-  description: 'Pisos de calce perfecto 5D hechos a la medida de cada vehículo: máxima protección, resistentes al agua, fáciles de limpiar y de alta durabilidad.',
+  name: 'Alfombras 5D Ultra',
+  alternateName: 'Pisos Calce Perfecto 5D Ultra',
+  description:
+    'Alfombras 5D Ultra a la medida de cada vehículo: diseño tridimensional con bordes elevados que protege el piso original contra la suciedad, el agua, el barro, el polvo y el desgaste diario. Resistentes al agua, fáciles de limpiar y de alta durabilidad.',
   image: `https://optimuscars.cl${FOTO_PRODUCTO}`,
   brand: { '@type': 'Brand', name: 'Trexon' },
+  category: 'Accesorios para autos > Alfombras y pisos',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'CLP',
@@ -49,12 +128,13 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Pisos Calce Perfecto 5D Ultra a la Medida de tu Auto | Optimus Cars SPA"
-  description="Pisos calce perfecto 5D Ultra para Toyota, Hyundai, Nissan, Ford, Kia y más: ajuste total, resistentes al agua. Desde $110.000. Descarga la lista de precios."
+  title="Alfombras 5D Ultra a la Medida – Pisos Calce Perfecto | Optimus Cars SPA"
+  description="Alfombras 5D Ultra a la medida de tu auto: bordes elevados, resistentes al agua y fáciles de limpiar. Toyota, Hyundai, Kia y más. Desde $110.000."
   canonical="/productos"
   ogImage={OG_PRODUCTO}
   schema={schema}
 >
+  <!-- 1. Hero -->
   <section class="relative pt-28 pb-12 lg:pt-36 lg:pb-16 bg-black carbon-texture overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
       <div>
@@ -65,12 +145,13 @@ const schema = {
             <li class="text-neon font-medium">Productos</li>
           </ol>
         </nav>
-        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-4">Nuevo producto</span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-          Pisos <span class="neon-text">Calce Perfecto 5D Ultra</span>
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-4">Protección premium para tu vehículo</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-2">
+          Alfombras <span class="neon-text">5D Ultra</span>
         </h1>
-        <p class="text-lg text-neutral-300 leading-relaxed mb-6">
-          Protección premium hecha a la medida de tu vehículo. Cubren todo el piso y los bordes, retienen agua y barro, y se limpian en minutos.
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-neutral-400 mb-4">Pisos Calce Perfecto</p>
+        <p class="text-lg text-neutral-200 leading-relaxed mb-6">
+          Máxima protección, ajuste a medida y elegancia para el interior de tu auto.
         </p>
         <ul class="flex flex-wrap gap-2 mb-8">
           {precios.map((p) => (
@@ -85,28 +166,92 @@ const schema = {
           </a>
         </div>
       </div>
-      <img src={FOTO_PRODUCTO} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Optimus Cars SPA" width="1254" height="1254" class="w-full rounded-2xl order-first lg:order-none" loading="eager" />
+      <img src={FOTO_PRODUCTO} alt="Alfombras 5D Ultra (Pisos Calce Perfecto) - protección premium para tu auto - Optimus Cars SPA" width="1254" height="1254" class="w-full rounded-2xl order-first lg:order-none" loading="eager" />
     </div>
   </section>
 
+  <!-- 2. Introducción -->
   <section class="py-16 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-8">Transforma y protege el <span class="neon-text">interior de tu vehículo</span></h2>
+      <div class="space-y-5 text-neutral-300 text-base sm:text-lg leading-relaxed">
+        <p>Transforma y protege el interior de tu vehículo con nuestras <strong class="text-white">Alfombras 5D Ultra</strong>, diseñadas para ofrecer una cobertura superior, comodidad y un acabado moderno.</p>
+        <p>Gracias a su <strong class="text-white">diseño tridimensional con bordes elevados</strong>, estas alfombras ayudan a proteger el piso original del vehículo contra la suciedad, el agua, el barro, el polvo y el desgaste provocado por el uso diario.</p>
+        <p>Son una excelente alternativa para quienes buscan mantener su vehículo limpio, protegido y en óptimas condiciones durante más tiempo.</p>
+      </div>
+      <ul class="flex flex-wrap justify-center gap-2 mt-8" aria-label="Características principales">
+        {destacados.map((d) => (
+          <li class="px-4 py-2 rounded-full border border-neon/30 bg-neon/5 text-neon text-xs font-bold uppercase tracking-wider">{d}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Beneficios -->
+  <section class="py-16 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-10">¿Por qué <span class="neon-text">5D Ultra</span>?</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {beneficios.map((b) => (
-          <div class="neon-glow-card rounded-xl p-5">
-            <h3 class="text-base font-bold text-white mb-2">{b.titulo}</h3>
-            <p class="text-sm text-neutral-400 leading-relaxed">{b.desc}</p>
-          </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-10">Principales beneficios de las <span class="neon-text">Alfombras 5D Ultra</span></h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {beneficios.map((b, i) => (
+          <article class:list={['neon-glow-card rounded-xl p-6 flex flex-col', i === beneficios.length - 1 && 'lg:col-start-2']}>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-neon text-black font-black flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+              <h3 class="text-lg font-bold text-white leading-snug">{b.titulo}</h3>
+            </div>
+            <div class="space-y-3">
+              {b.texto.map((t) => <p class="text-sm text-neutral-300 leading-relaxed">{t}</p>)}
+            </div>
+            {b.puntos.length > 0 && (
+              <ul class="mt-4 space-y-2">
+                {b.puntos.map((pt) => (
+                  <li class="flex items-start gap-2 text-sm text-neutral-300">
+                    <svg class="w-4 h-4 mt-0.5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- 4. Comparativa -->
+  <section class="py-16 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-10">¿Por qué elegir <span class="neon-text">Alfombras 5D Ultra</span> en lugar de alfombras tradicionales?</h2>
+      <div class="overflow-hidden rounded-2xl border border-neutral-800">
+        <table class="w-full text-sm sm:text-base">
+          <caption class="sr-only">Comparación entre alfombras tradicionales y Alfombras 5D Ultra</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="w-1/2 p-4 text-left bg-neutral-900 text-neutral-400 font-bold">Alfombras tradicionales</th>
+              <th scope="col" class="w-1/2 p-4 text-left bg-neon/10 text-neon font-black">Alfombras 5D Ultra</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparativa.map(([trad, ultra]) => (
+              <tr class="border-t border-neutral-800">
+                <td class="p-4 text-neutral-400 align-top">
+                  <span class="inline-flex items-start gap-2"><span class="text-red-400 font-bold" aria-hidden="true">✕</span>{trad}</span>
+                </td>
+                <td class="p-4 text-white align-top bg-neon/[0.03]">
+                  <span class="inline-flex items-start gap-2"><span class="text-neon font-bold" aria-hidden="true">✓</span>{ultra}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Modelos disponibles -->
   <section class="py-16 bg-black">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-3">Modelos disponibles</h2>
-      <p class="text-center text-neutral-400 mb-10">Modelos 2026. ¿No ves el tuyo? <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! ¿Tienen pisos calce perfecto para mi auto? Es un: ')}`} target="_blank" rel="noopener" class="text-neon underline">Pregúntanos por WhatsApp</a>.</p>
+      <p class="text-center text-neutral-400 mb-10">Modelos 2026. ¿No ves el tuyo? <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! ¿Tienen Alfombras 5D Ultra (pisos calce perfecto) para mi auto? Es un: ')}`} target="_blank" rel="noopener" class="text-neon underline">Pregúntanos por WhatsApp</a>.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {[...porMarca.entries()].map(([marca, modelos]) => (
           <div class="neon-glow-card rounded-xl p-5">
@@ -121,6 +266,27 @@ const schema = {
         <a href="/tienda" data-evento="productos_modelos" class="btn-neon text-sm inline-flex items-center justify-center">Ir a la tienda</a>
         <a href={PDF_LISTA} download data-evento="productos_modelos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Descargar PDF</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 6. Cierre -->
+  <section class="py-16 lg:py-20 bg-neutral-950 carbon-texture">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-6">Dale a tu vehículo la <span class="neon-text">protección que merece</span></h2>
+      <p class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-4">En Optimus Cars sabemos que cada detalle cuenta. Por eso ofrecemos soluciones que combinan protección, funcionalidad y estética para mantener tu automóvil en excelentes condiciones.</p>
+      <p class="text-white font-semibold text-base sm:text-lg mb-8">Consulta por la disponibilidad de Alfombras 5D Ultra para la marca, modelo y año de tu vehículo.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href={waConsulta} target="_blank" rel="noopener" data-evento="productos_cierre" class="btn-neon text-sm inline-flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultar por mi vehículo
+        </a>
+        <a href="/tienda" data-evento="productos_cierre" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ver la tienda</a>
+        <a href={PDF_LISTA} download data-evento="productos_cierre" class="btn-neon-outline text-sm inline-flex items-center justify-center">Lista de precios (PDF)</a>
+      </div>
+      <p class="mt-10 text-neutral-300">
+        <span aria-hidden="true">📍</span> Visítanos: <a href={PERFIL_GOOGLE} target="_blank" rel="noopener" data-evento="perfil_google" class="text-white font-semibold hover:text-neon underline-offset-4 hover:underline">Eduardo Matte 1998, Santiago Centro</a>.
+      </p>
+      <p class="mt-6 text-lg sm:text-xl font-black tracking-wider text-white">OPTIMUS CARS – <span class="neon-text">Haz que cada detalle cuente.</span></p>
     </div>
   </section>
 </BaseLayout>

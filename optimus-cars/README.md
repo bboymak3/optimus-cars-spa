@@ -49,7 +49,7 @@ src/
 │   ├── preguntas-frecuentes.astro  # FAQ
 │   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
 │   ├── 404.astro               # Página de error 404 (noindex)
-│   ├── productos.astro         # Landing Pisos Calce Perfecto 5D Ultra + descarga del PDF
+│   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa, modelos y PDF
 │   ├── tienda.astro            # Tienda en línea: catálogo, carrito y pedido por WhatsApp
 │   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
@@ -128,7 +128,7 @@ scripts/
 
 ## Tienda en línea
 
-- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
+- **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp y PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
 - **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos del PDF *Lista de productos Calce Perfecto (Trexon)*.
 - **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. Las fotos se indican por URL (`https://...` o `/imagen/...`).
 - **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
@@ -146,8 +146,8 @@ Lo que permite que Google y otros buscadores encuentren e indexen la tienda (ver
 |----------|-----------|--------------|
 | URL canónica | `https://optimuscars.cl/tienda` | `https://optimuscars.cl/productos` |
 | Meta robots | `index, follow` | `index, follow` |
-| Título | Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Pisos Calce Perfecto 5D Ultra a la Medida de tu Auto |
-| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` con `AggregateOffer` ($110.000–$130.000, marca Trexon) + `BreadcrumbList` |
+| Título | Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Alfombras 5D Ultra a la Medida – Pisos Calce Perfecto |
+| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` "Alfombras 5D Ultra" (alias "Pisos Calce Perfecto 5D Ultra") con `AggregateOffer` ($110.000–$130.000, marca Trexon) + `BreadcrumbList` |
 | Sitemap | Prioridad 0.8, 29 imágenes (foto principal + miniaturas) | Prioridad 0.8, foto principal |
 | HTML inicial | Los 29 productos ya vienen en el HTML (no dependen de JavaScript) | Modelos disponibles por marca |
 | Imagen al compartir (Open Graph) | `/imagen/productos/pisos-calce-perfecto-5d-ultra-og.jpg` (1200×630) | La misma |
