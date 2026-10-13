@@ -1,0 +1,310 @@
+---
+// Tienda en línea: catálogo desde /api/productos (editable en /admin), carrito y pedido por WhatsApp.
+// El HTML inicial se genera con el catálogo base (src/data/productosTienda.ts) para que Google lo indexe
+// y para que la tienda funcione aunque la API no responda; luego se reemplaza por los datos en vivo.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { productosIniciales, PDF_LISTA, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const clp = (n: number) => '$' + n.toLocaleString('es-CL');
+const categorias = [...new Set(productosIniciales.map((p) => p.categoria))];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tienda Optimus Cars SPA',
+  itemListElement: productosIniciales.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: p.nombre,
+      description: p.descripcion,
+      sku: p.codigo,
+      ...(p.imagen_url ? { image: `https://optimuscars.cl${p.imagen_url}` } : {}),
+      offers: {
+        '@type': 'Offer',
+        price: p.precio,
+        priceCurrency: 'CLP',
+        availability: p.disponible ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+        seller: { '@type': 'AutoRepair', '@id': 'https://optimuscars.cl/#negocio', name: 'Optimus Cars SPA' },
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Optimus Cars SPA"
+  description="Compra pisos calce perfecto 5D a la medida de tu auto (5 y 7 asientos) y protectores de cabina en Santiago. Arma tu pedido y envíalo por WhatsApp."
+  canonical="/tienda"
+  ogImage={OG_PRODUCTO}
+  schema={schema}
+>
+  <section class="relative pt-28 pb-10 lg:pt-36 bg-black carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-12 items-center">
+      <div>
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-400">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-600">/</li>
+          <li class="text-neon font-medium">Tienda</li>
+        </ol>
+      </nav>
+      <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-4">Tienda en línea</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
+        Pisos <span class="neon-text">Calce Perfecto 5D</span> y protectores
+      </h1>
+      <p class="text-neutral-300 max-w-3xl leading-relaxed mb-6">
+        Elige el modelo de tu auto, agrégalo al carrito y envíanos el pedido por WhatsApp. Te confirmamos stock, instalación y forma de pago.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/productos" class="btn-neon-outline text-sm inline-flex items-center gap-2">Ver detalles del producto</a>
+        <a href={PDF_LISTA} download data-evento="descargar_pdf" class="btn-neon-outline text-sm inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          Descargar lista de precios (PDF)
+        </a>
+      </div>
+      </div>
+      <a href="/productos" class="block order-first lg:order-none" aria-label="Ver detalles de los Pisos Calce Perfecto 5D Ultra">
+        <img src={FOTO_PRODUCTO} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Tienda Optimus Cars SPA" width="1254" height="1254" class="w-full max-w-md lg:max-w-none mx-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]" loading="eager" />
+      </a>
+    </div>
+  </section>
+
+  <section class="py-8 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Filtros -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <label class="relative flex-1">
+          <span class="sr-only">Buscar por marca o modelo</span>
+          <input id="t-buscar" type="search" placeholder="Busca tu auto: Toyota, Hilux, RAV4..." class="w-full px-4 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-neon/60" />
+        </label>
+        <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Categorías">
+          <button type="button" data-cat="" class="t-cat shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neon text-black border-neon">Todos</button>
+          {categorias.map((c) => (
+            <button type="button" data-cat={c} class="t-cat shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neutral-900 text-neutral-300 border-neutral-700">{c}</button>
+          ))}
+        </div>
+      </div>
+      <p id="t-estado" class="text-xs text-neutral-500 mb-4" aria-live="polite"></p>
+
+      <!-- Grilla de productos (HTML inicial con el catálogo base; el script la reemplaza con datos en vivo) -->
+      <div id="t-grilla" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        {productosIniciales.map((p) => (
+          <article class="neon-glow-card rounded-xl overflow-hidden flex flex-col">
+            <div class="aspect-square bg-white/95 flex items-center justify-center">
+              {p.imagen_url ? <img src={p.imagen_url} alt={p.nombre} loading="lazy" width="480" height="480" class="w-full h-full object-contain p-2" /> : <span class="text-neutral-500 text-xs">Sin foto</span>}
+            </div>
+            <div class="p-3 sm:p-4 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-wider text-neon/80 font-bold">{p.categoria}</p>
+              <h2 class="text-sm font-bold text-white leading-snug mt-1 flex-1">{p.nombre}</h2>
+              <p class="text-lg font-black text-white mt-2">{clp(p.precio)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Botón del carrito -->
+  <button id="t-abrir-carrito" type="button" class="fixed z-[56] bottom-24 left-4 sm:left-6 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-neon text-black font-black text-sm shadow-[0_0_20px_rgba(204,255,0,0.5)]" aria-label="Ver carrito">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+    Carrito <span id="t-contador" class="min-w-[1.5rem] h-6 px-1.5 rounded-full bg-black text-neon text-xs inline-flex items-center justify-center">0</span>
+  </button>
+
+  <!-- Panel del carrito -->
+  <div id="t-carrito" class="fixed inset-0 z-[998] hidden" role="dialog" aria-modal="true" aria-labelledby="t-carrito-titulo">
+    <div data-cerrar class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-neutral-950 border-l border-neutral-800 flex flex-col">
+      <div class="flex items-center justify-between p-5 border-b border-neutral-800">
+        <h2 id="t-carrito-titulo" class="text-lg font-black text-white">Tu pedido</h2>
+        <button type="button" data-cerrar class="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 text-white hover:text-neon" aria-label="Cerrar carrito">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <ul id="t-items" class="flex-1 overflow-y-auto p-5 space-y-3"></ul>
+      <form id="t-form" class="p-5 border-t border-neutral-800 space-y-3">
+        <div class="flex justify-between text-white font-black text-lg"><span>Total</span><span id="t-total">$0</span></div>
+        <input id="t-nombre" required placeholder="Tu nombre *" class="w-full px-4 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-neon/60" />
+        <input id="t-comuna" placeholder="Comuna (para instalación o despacho)" class="w-full px-4 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-neon/60" />
+        <textarea id="t-nota" rows="2" placeholder="Comentario (año exacto, color, etc.)" class="w-full px-4 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-neon/60 resize-none"></textarea>
+        <button type="submit" class="w-full btn-neon text-sm py-3.5">Enviar pedido por WhatsApp</button>
+        <p class="text-[11px] text-neutral-500 text-center">Te confirmamos stock, instalación y pago por WhatsApp. Precios en pesos chilenos.</p>
+      </form>
+    </div>
+  </div>
+  <div id="t-aviso" class="fixed z-[999] left-1/2 -translate-x-1/2 bottom-40 px-5 py-3 rounded-xl bg-white text-black text-sm font-bold opacity-0 pointer-events-none transition-opacity" role="status"></div>
+
+  <script type="application/json" id="t-iniciales" set:html={JSON.stringify(productosIniciales)} />
+  <div id="t-config" data-wa={whatsappNumber} hidden></div>
+</BaseLayout>
+
+<script>
+  type P = { id?: number; codigo: string; nombre: string; categoria: string; descripcion: string; presentacion: string; precio: number; precio_oferta?: number | null; imagen_url: string; disponible: number };
+  type Item = { codigo: string; nombre: string; precio: number; cantidad: number };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
+  const wa = $('t-config').dataset.wa || '56945398710';
+  const grilla = $('t-grilla');
+  const estado = $('t-estado');
+  let productos: P[] = JSON.parse($('t-iniciales').textContent || '[]');
+  let categoria = '';
+  let texto = '';
+
+  // ---------- Carrito (guardado en este navegador) ----------
+  const CLAVE = 'optimus_carrito';
+  let carrito: Item[] = [];
+  try { carrito = JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch { carrito = []; }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch { /* sin almacenamiento */ } };
+  const precioDe = (p: P) => (p.precio_oferta && p.precio_oferta > 0 ? p.precio_oferta : p.precio);
+
+  const aviso = (msg: string) => {
+    const el = $('t-aviso');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    setTimeout(() => { el.style.opacity = '0'; }, 1800);
+  };
+
+  const pintarCarrito = () => {
+    const ul = $('t-items');
+    ul.innerHTML = '';
+    if (!carrito.length) {
+      ul.innerHTML = '<li class="text-sm text-neutral-400 text-center py-10">Tu carrito está vacío.</li>';
+    }
+    carrito.forEach((it, i) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center gap-3 p-3 rounded-xl bg-neutral-900 border border-neutral-800';
+      const info = document.createElement('div');
+      info.className = 'flex-1 min-w-0';
+      const n = document.createElement('p'); n.className = 'text-sm font-bold text-white leading-snug'; n.textContent = it.nombre;
+      const pr = document.createElement('p'); pr.className = 'text-xs text-neutral-400'; pr.textContent = `${clp(it.precio)} c/u`;
+      info.append(n, pr);
+      const ctrl = document.createElement('div');
+      ctrl.className = 'flex items-center gap-2';
+      const btn = (t: string, label: string, fn: () => void) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', label);
+        b.className = 'w-8 h-8 rounded-lg bg-neutral-800 text-white font-bold hover:text-neon';
+        b.addEventListener('click', fn); return b;
+      };
+      const q = document.createElement('span'); q.className = 'w-6 text-center text-white font-bold'; q.textContent = String(it.cantidad);
+      ctrl.append(
+        btn('−', 'Quitar uno', () => { it.cantidad--; if (it.cantidad <= 0) carrito.splice(i, 1); actualizar(); }),
+        q,
+        btn('+', 'Agregar uno', () => { it.cantidad++; actualizar(); }),
+      );
+      li.append(info, ctrl);
+      ul.append(li);
+    });
+    $('t-total').textContent = clp(carrito.reduce((s, it) => s + it.precio * it.cantidad, 0));
+    $('t-contador').textContent = String(carrito.reduce((s, it) => s + it.cantidad, 0));
+  };
+  const actualizar = () => { guardar(); pintarCarrito(); };
+
+  const agregar = (p: P) => {
+    const ex = carrito.find((it) => it.codigo === p.codigo && it.nombre === p.nombre);
+    if (ex) ex.cantidad++;
+    else carrito.push({ codigo: p.codigo, nombre: p.nombre, precio: precioDe(p), cantidad: 1 });
+    actualizar();
+    aviso('Agregado al carrito');
+    if (typeof (window as any).gtag === 'function') (window as any).gtag('event', 'add_to_cart', { currency: 'CLP', value: precioDe(p), items: [{ item_id: p.codigo, item_name: p.nombre, price: precioDe(p) }] });
+  };
+
+  // ---------- Catálogo ----------
+  const pintar = () => {
+    const t = texto.toLowerCase();
+    const lista = productos.filter((p) => (!categoria || p.categoria === categoria) && (!t || `${p.nombre} ${p.codigo} ${p.categoria}`.toLowerCase().includes(t)));
+    grilla.innerHTML = '';
+    estado.textContent = `${lista.length} producto${lista.length === 1 ? '' : 's'}`;
+    if (!lista.length) {
+      grilla.innerHTML = '<p class="col-span-full text-center text-neutral-400 py-10">No encontramos ese modelo. <a class="text-neon underline" href="https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola! Busco pisos calce perfecto para mi auto: ') + '" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.</p>';
+      return;
+    }
+    lista.forEach((p) => {
+      const art = document.createElement('article');
+      art.className = 'neon-glow-card rounded-xl overflow-hidden flex flex-col';
+      const media = document.createElement('div');
+      media.className = 'aspect-square bg-white/95 flex items-center justify-center';
+      if (p.imagen_url) {
+        const img = document.createElement('img');
+        img.src = p.imagen_url; img.alt = p.nombre; img.loading = 'lazy'; img.width = 480; img.height = 480;
+        img.className = 'w-full h-full object-contain p-2';
+        media.append(img);
+      } else {
+        media.innerHTML = '<svg class="w-14 h-14 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>';
+      }
+      const body = document.createElement('div');
+      body.className = 'p-3 sm:p-4 flex flex-col flex-1';
+      const cat = document.createElement('p'); cat.className = 'text-[10px] uppercase tracking-wider text-neon/80 font-bold'; cat.textContent = p.categoria;
+      const h = document.createElement('h2'); h.className = 'text-sm font-bold text-white leading-snug mt-1 flex-1'; h.textContent = p.nombre;
+      const pr = document.createElement('p'); pr.className = 'text-lg font-black text-white mt-2';
+      if (p.precio_oferta && p.precio_oferta > 0 && p.precio_oferta < p.precio) {
+        pr.innerHTML = `<span class="text-neon">${clp(p.precio_oferta)}</span> <s class="text-xs text-neutral-500 font-normal">${clp(p.precio)}</s>`;
+      } else pr.textContent = clp(p.precio);
+      const b = document.createElement('button');
+      b.type = 'button';
+      if (p.disponible) {
+        b.className = 'mt-3 w-full btn-neon text-xs py-2.5';
+        b.textContent = 'Agregar';
+        b.setAttribute('aria-label', `Agregar ${p.nombre} al carrito`);
+        b.addEventListener('click', () => agregar(p));
+      } else {
+        b.className = 'mt-3 w-full px-3 py-2.5 rounded-xl border border-neutral-700 text-neutral-400 text-xs font-bold cursor-not-allowed';
+        b.textContent = 'Próximamente'; b.disabled = true;
+      }
+      body.append(cat, h, pr, b);
+      art.append(media, body);
+      grilla.append(art);
+    });
+  };
+
+  // Filtros
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.t-cat'));
+  const pintarChips = () => chips.forEach((c) => {
+    const on = c.dataset.cat === categoria;
+    c.classList.toggle('bg-neon', on); c.classList.toggle('text-black', on); c.classList.toggle('border-neon', on);
+    c.classList.toggle('bg-neutral-900', !on); c.classList.toggle('text-neutral-300', !on); c.classList.toggle('border-neutral-700', !on);
+  });
+  chips.forEach((c) => c.addEventListener('click', () => { categoria = c.dataset.cat || ''; pintarChips(); pintar(); }));
+  $<HTMLInputElement>('t-buscar').addEventListener('input', (e) => { texto = (e.target as HTMLInputElement).value.trim(); pintar(); });
+
+  pintar();
+  pintarCarrito();
+
+  // Datos en vivo desde el panel admin
+  fetch('/api/productos')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d: { productos: P[] }) => { if (Array.isArray(d.productos) && d.productos.length) { productos = d.productos; pintar(); } })
+    .catch(() => { /* se mantiene el catálogo base */ });
+
+  // ---------- Panel del carrito ----------
+  const panel = $('t-carrito');
+  const abrir = () => { panel.classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+  const cerrar = () => { panel.classList.add('hidden'); document.body.style.overflow = ''; };
+  $('t-abrir-carrito').addEventListener('click', abrir);
+  panel.querySelectorAll('[data-cerrar]').forEach((el) => el.addEventListener('click', cerrar));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.classList.contains('hidden')) cerrar(); });
+
+  $('t-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!carrito.length) { aviso('Agrega al menos un producto'); return; }
+    const total = carrito.reduce((s, it) => s + it.precio * it.cantidad, 0);
+    const lineas = carrito.map((it) => `• ${it.cantidad} x ${it.nombre} (${it.codigo}) — ${clp(it.precio * it.cantidad)}`);
+    const nombre = $<HTMLInputElement>('t-nombre').value.trim();
+    const comuna = $<HTMLInputElement>('t-comuna').value.trim();
+    const nota = $<HTMLTextAreaElement>('t-nota').value.trim();
+    const msg = [
+      'Hola! Quiero hacer este pedido en la tienda de Optimus Cars SPA:',
+      '',
+      ...lineas,
+      '',
+      `Total: ${clp(total)}`,
+      `Nombre: ${nombre}`,
+      ...(comuna ? [`Comuna: ${comuna}`] : []),
+      ...(nota ? [`Comentario: ${nota}`] : []),
+    ].join('\n');
+    if (typeof (window as any).gtag === 'function') (window as any).gtag('event', 'generate_lead', { formulario: 'pedido_tienda', value: total, currency: 'CLP' });
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+</script>

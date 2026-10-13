@@ -1,3 +1,9 @@
 name = "autolavadopremiun"
 compatibility_date = "2024-09-01"
 pages_build_output_dir = "./dist"
+
+# Base de datos D1 (compartida; las tablas de este sitio usan el prefijo "optimus_")
+[[d1_databases]]
+binding = "DB"
+database_name = "generico_db"
+database_id = "38dd85ba-03dc-4937-af19-4d1c41a18f27"

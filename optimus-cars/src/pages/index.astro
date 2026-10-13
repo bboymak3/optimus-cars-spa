@@ -8,6 +8,7 @@ import { servicios } from '../data/servicios';
 
 import { galeriaCategorias } from '../data/galeria';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
+import ProductosModal from '../components/ProductosModal.astro';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -1143,6 +1144,8 @@ const posters = [
   <ComunaSearch servicioNombre="Láminas de Seguridad - Polarizado y Autolavado Premium" />
 
   <WhatsAppCTA />
+  <!-- Modal de productos (Pisos Calce Perfecto 5D Ultra) -->
+  <ProductosModal />
 </BaseLayout>
 
 <script is:inline>
