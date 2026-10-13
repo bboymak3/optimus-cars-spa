@@ -1,5 +1,5 @@
-// Catálogo inicial de la tienda, tomado de la lista de productos Calce Perfecto (Trexon), PDF en
-// public/descargas/lista-productos-calce-perfecto-trexon.pdf. Sirve para: cargar la base de datos la
+// Catálogo inicial de la tienda, tomado de la lista de productos Calce Perfecto (Trexon; precios de
+// proveedor, el PDF no se publica). Sirve para: cargar la base de datos la
 // primera vez, mostrar los productos aunque la base de datos no responda y que Google pueda indexarlos.
 // Los cambios del día a día se hacen en el panel /admin (base de datos D1), no aquí.
 
@@ -15,7 +15,6 @@ export interface ProductoTienda {
   orden: number;
 }
 
-export const PDF_LISTA = '/descargas/lista-productos-calce-perfecto-trexon.pdf';
 export const FOTO_PRODUCTO = '/imagen/productos/pisos-calce-perfecto-5d-ultra-optimuscars.webp';
 export const FOTO_PRODUCTO_640 = '/imagen/productos/pisos-calce-perfecto-5d-ultra-optimuscars-640.webp';
 /** Recorte 1200x630 de la foto para compartir en redes (Open Graph) */

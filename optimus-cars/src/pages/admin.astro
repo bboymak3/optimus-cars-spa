@@ -78,13 +78,25 @@ import '../styles/global.css';
           <label class="block"><span class="a-lbl">Presentación</span><input name="presentacion" maxlength="80" class="a-in" placeholder="5 asientos" /></label>
           <label class="block"><span class="a-lbl">Orden</span><input name="orden" type="number" min="0" step="1" class="a-in" /></label>
           <label class="sm:col-span-2 block"><span class="a-lbl">Descripción</span><textarea name="descripcion" rows="3" maxlength="2000" class="a-in resize-y"></textarea></label>
-          <label class="sm:col-span-2 block">
-            <span class="a-lbl">Foto (URL https:// o ruta /imagen/...)</span>
-            <div class="flex gap-3 items-center">
-              <input name="imagen_url" maxlength="500" class="a-in flex-1" placeholder="/imagen/tienda/... o https://..." />
-              <img id="a-preview" alt="" class="w-14 h-14 rounded-lg bg-white object-contain hidden" />
+          <div class="sm:col-span-2">
+            <span class="a-lbl">Foto del producto</span>
+            <div class="flex gap-3 items-start">
+              <img id="a-preview" alt="" class="w-24 h-24 rounded-lg bg-white object-contain hidden shrink-0" />
+              <div class="flex-1 space-y-2">
+                <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neon text-black text-sm font-bold cursor-pointer hover:brightness-110">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4-4 4M12 4v12"/></svg>
+                  Subir foto
+                  <input id="a-archivo" type="file" accept="image/*" class="sr-only" />
+                </label>
+                <button type="button" id="a-quitar-foto" class="ml-2 text-xs text-neutral-400 hover:text-red-400 underline">Quitar foto</button>
+                <p id="a-foto-estado" class="text-xs text-neutral-500" aria-live="polite">JPG, PNG o WebP. Se achica sola antes de subirla.</p>
+                <details class="text-xs text-neutral-500">
+                  <summary class="cursor-pointer hover:text-neutral-300">Usar un enlace en vez de subir</summary>
+                  <input name="imagen_url" maxlength="500" class="a-in mt-2" placeholder="https://... o /imagen/..." />
+                </details>
+              </div>
             </div>
-          </label>
+          </div>
         </div>
         <div class="flex flex-wrap gap-5 text-sm">
           <label class="inline-flex items-center gap-2"><input type="checkbox" name="activo" class="w-4 h-4 accent-[#CCFF00]" /> Visible en la tienda</label>
@@ -183,6 +195,47 @@ import '../styles/global.css';
       };
       campo('imagen_url').addEventListener('input', preview);
 
+      // ---------- Subir foto (se achica en el navegador y se guarda en R2) ----------
+      const estadoFoto = $('a-foto-estado');
+      const LADO_MAX = 1200;
+      async function achicar(archivo: File): Promise<Blob> {
+        const bmp = await createImageBitmap(archivo);
+        const escala = Math.min(1, LADO_MAX / Math.max(bmp.width, bmp.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bmp.width * escala);
+        canvas.height = Math.round(bmp.height * escala);
+        canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        const aBlob = (tipo: string) => new Promise<Blob | null>((ok) => canvas.toBlob(ok, tipo, 0.85));
+        // WebP si el navegador lo soporta; si no (algunos Safari), JPG
+        const webp = await aBlob('image/webp');
+        if (webp && webp.type === 'image/webp') return webp;
+        const jpg = await aBlob('image/jpeg');
+        if (!jpg) throw new Error('No se pudo procesar la foto.');
+        return jpg;
+      }
+      $<HTMLInputElement>('a-archivo').addEventListener('change', async (e) => {
+        const input = e.target as HTMLInputElement;
+        const archivo = input.files?.[0];
+        if (!archivo) return;
+        if (!archivo.type.startsWith('image/')) { estadoFoto.textContent = 'Ese archivo no es una imagen.'; return; }
+        estadoFoto.textContent = 'Subiendo foto…';
+        try {
+          const blob = await achicar(archivo);
+          const r = await fetch('/api/admin/imagenes', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, credentials: 'same-origin' });
+          const d = await r.json().catch(() => ({}));
+          if (r.status === 401) { mostrarLogin(); throw new Error('Sesión expirada. Vuelve a ingresar.'); }
+          if (!r.ok) throw new Error(d.error || `Error ${r.status}`);
+          campo('imagen_url').value = d.url;
+          preview();
+          estadoFoto.textContent = `Foto subida (${Math.round(blob.size / 1024)} KB). Recuerda presionar "Guardar".`;
+        } catch (err) {
+          estadoFoto.textContent = (err as Error).message;
+        } finally {
+          input.value = '';
+        }
+      });
+      $('a-quitar-foto').addEventListener('click', () => { campo('imagen_url').value = ''; preview(); estadoFoto.textContent = 'Sin foto. Recuerda presionar "Guardar".'; });
+
       function abrir(p: P | null) {
         editando = p;
         $('a-modal-titulo').textContent = p ? 'Editar producto' : 'Nuevo producto';
@@ -194,6 +247,7 @@ import '../styles/global.css';
         campo('orden').value = String(v.orden ?? 0);
         campo('activo').checked = !!v.activo; campo('disponible').checked = !!v.disponible; campo('destacado').checked = !!v.destacado;
         preview();
+        estadoFoto.textContent = 'JPG, PNG o WebP. Se achica sola antes de subirla.';
         $('a-form-error').classList.add('hidden');
         $('a-modal').classList.remove('hidden'); $('a-modal').classList.add('flex');
         campo('nombre').focus();

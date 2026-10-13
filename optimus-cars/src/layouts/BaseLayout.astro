@@ -48,7 +48,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
       gtag('js', new Date());
       gtag('config', 'G-ZRBD102289');
     </script>
-    <!-- Eventos de conversión (GA4): WhatsApp, llamadas, cotizaciones, perfil de Google, tienda, PDF y formularios -->
+    <!-- Eventos de conversión (GA4): WhatsApp, llamadas, cotizaciones, perfil de Google, tienda y formularios -->
     <script is:inline>
       (function () {
         function enviar(nombre, el, extra) {
@@ -72,7 +72,6 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           var ruta = href.split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?optimuscars\.cl/, '').replace(/\/$/, '');
           if (ruta === '/tienda') enviar('click_tienda', el, { destino: '/tienda' });
           else if (ruta === '/productos') enviar('click_productos', el, { destino: '/productos' });
-          else if (/\.pdf$/i.test(ruta)) enviar('descargar_pdf', el, { archivo: ruta.split('/').pop() });
           else if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
           else if (href.indexOf('tel:') === 0) enviar('click_llamar', el);
           else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) enviar(el.getAttribute('data-evento') === 'perfil_google' ? 'click_perfil_google' : 'click_mapa', el, { link_url: href });

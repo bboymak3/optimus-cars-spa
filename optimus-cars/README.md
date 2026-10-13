@@ -36,7 +36,7 @@ src/
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 8 categorías y fotos de galería
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
-│   ├── productosTienda.ts # Catálogo base de la tienda (29 productos del PDF Calce Perfecto)
+│   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -49,7 +49,7 @@ src/
 │   ├── preguntas-frecuentes.astro  # FAQ
 │   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
 │   ├── 404.astro               # Página de error 404 (noindex)
-│   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa, modelos y PDF
+│   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa y modelos
 │   ├── tienda.astro            # Tienda en línea: catálogo, carrito y pedido por WhatsApp
 │   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
@@ -68,7 +68,6 @@ public/
 ├── _headers                # Cabeceras HTTP (X-Robots-Tag para bots de IA)
 ├── llms.txt                # Resumen del negocio para LLMs
 ├── site.webmanifest        # Manifest PWA + favicons/android-chrome
-├── descargas/              # Lista de precios Calce Perfecto (PDF descargable)
 ├── imagen/                 # Imágenes en formato WebP
 │   ├── banner/             # Banners, logo, OG images (.webp, .png)
 │   ├── galerila/           # Fotos de trabajos realizados (.jpg)
@@ -83,7 +82,7 @@ public/
 │   ├── calefaccionsantiago/ # Fotos de aire acondicionado y parabrisas (.jpeg)
 │   ├── tipos-de-vidrio/    # 8 fotos de la RAV4 con cada tipo de vidrio marcado (.webp)
 │   ├── productos/          # Foto principal Pisos Calce Perfecto 5D Ultra (+ versión 640 y OG)
-│   ├── tienda/             # 28 miniaturas de productos extraídas del PDF (.webp)
+│   ├── tienda/             # 28 miniaturas iniciales de productos (.webp); las fotos nuevas se suben desde el panel a R2
 │   └── icon.webp           # Favicon
 └── ...
 database/
@@ -113,7 +112,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`) y `descargar_pdf`, con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `tienda_hero`, `tienda_hero_foto` o `footer`; `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -128,9 +127,10 @@ scripts/
 
 ## Tienda en línea
 
-- **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp y PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
-- **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos del PDF *Lista de productos Calce Perfecto (Trexon)*.
-- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. Las fotos se indican por URL (`https://...` o `/imagen/...`).
+- **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
+- **Lista de precios del proveedor (PDF):** no se publica. Se retiró del sitio (`/descargas/` también bloqueado en `robots.txt`).
+- **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos de la lista *Calce Perfecto (Trexon)* del proveedor.
+- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. **Fotos:** botón "Subir foto" (en el celular permite usar la cámara); la foto se achica en el navegador a máx. 1200 px en WebP (o JPG) y se guarda en R2. También se puede pegar un enlace (`https://...` o `/imagen/...`).
 - **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
 - **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
 - **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
@@ -152,7 +152,7 @@ Lo que permite que Google y otros buscadores encuentren e indexen la tienda (ver
 | HTML inicial | Los 29 productos ya vienen en el HTML (no dependen de JavaScript) | Modelos disponibles por marca |
 | Imagen al compartir (Open Graph) | `/imagen/productos/pisos-calce-perfecto-5d-ultra-og.jpg` (1200×630) | La misma |
 
-- **`robots.txt`:** permite todo el sitio, bloquea `/admin` y `/api/` e indica el sitemap.
+- **`robots.txt`:** permite todo el sitio, bloquea `/admin`, `/api/` y `/descargas/` e indica el sitemap. Las fotos subidas (`/imagenes-tienda/...`) sí se pueden rastrear.
 - **`llms.txt`:** describe `/productos` y `/tienda` para asistentes de IA.
 - **`/admin`:** `noindex, nofollow` y fuera del sitemap.
 - **Enlaces internos hacia la tienda:** menú, hero del home, bloque de productos del home, modal de productos, botón flotante (todas las páginas) y landing `/productos`.
@@ -193,7 +193,7 @@ Lo que permite que Google y otros buscadores encuentren e indexen la tienda (ver
 | CP-28 | Toyota Hilux | Protector de cabina | $110.000 | Disponible |
 | CP-29 | Mitsubishi L200 | Protector de cabina | $110.000 | Disponible |
 
-Precios del PDF `public/descargas/lista-productos-calce-perfecto-trexon.pdf`. Los precios vigentes son los del panel `/admin`.
+Precios cargados inicialmente desde la lista del proveedor (el PDF no se publica). Los precios vigentes son los del panel `/admin`.
 
 ### API (Cloudflare Pages Functions)
 
@@ -206,6 +206,8 @@ Precios del PDF `public/descargas/lista-productos-calce-perfecto-trexon.pdf`. Lo
 | `POST` | `/api/admin/productos` | Sesión | Crea un producto |
 | `PUT` | `/api/admin/productos/:id` | Sesión | Edita un producto |
 | `DELETE` | `/api/admin/productos/:id` | Sesión | Elimina un producto |
+| `POST` | `/api/admin/imagenes` | Sesión | Sube una foto (cuerpo = archivo JPG/PNG/WebP, máx. 4 MB); responde `{ url }` |
+| `GET` | `/imagenes-tienda/:nombre` | Público (caché 1 año) | Entrega una foto guardada en R2 |
 
 Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `presentacion`, `precio` y `precio_oferta` (pesos sin decimales; acepta "99.990"), `imagen_url`, `activo`, `disponible`, `destacado`, `orden`.
 
@@ -229,7 +231,8 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 5. Proyecto Pages: `autolavadopremiun` (ver `wrangler.toml`)
 6. Functions: carpeta `functions/` (se publica junto al sitio)
 7. Base de datos: D1 `generico_db` con binding `DB`, definido en `wrangler.toml`
-8. Secretos del panel: `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en Settings → Variables and Secrets
+8. Fotos de la tienda: bucket R2 `optimus` con binding `IMAGENES` (carpeta `tienda/`), definido en `wrangler.toml`
+9. Secretos del panel: `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en Settings → Variables and Secrets
 
 ## Redirecciones (`public/_redirects`)
 
@@ -262,7 +265,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 - **Imagen interactiva de vidrios:** en el home (bajo "Láminas de Seguridad") y en las 4 páginas de vidrios; el primer toque resalta el vidrio y el segundo abre su ficha con "Cotizar este vidrio" (usa el modal de cotización existente) y "Ver servicio"
 - **Reseñas:** reales del perfil de Google; en el home se muestran 12 al azar por build y en cada servicio las de ese servicio. Las que Google corta con "… más" quedan con el texto visible y las que no tienen texto no se muestran
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
-- **Bloque de productos (home):** tarjeta fija antes de "Nuestras Redes / Síguenos en Instagram", con la foto de Pisos Calce Perfecto 5D Ultra y enlaces a `/productos`, `/tienda` y al PDF (sección `#productos-destacados` en `index.astro`)
+- **Bloque de productos (home):** tarjeta fija antes de "Nuestras Redes / Síguenos en Instagram", con la foto de Pisos Calce Perfecto 5D Ultra y enlaces a `/productos` y `/tienda` (sección `#productos-destacados` en `index.astro`)
 - **Modal de productos (home):** foto de Pisos Calce Perfecto 5D Ultra; se abre solo una vez al día a los 6 segundos (también con cualquier elemento `data-abrir-productos`)
 - **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); oculto en `/tienda`, donde está el botón del carrito
 

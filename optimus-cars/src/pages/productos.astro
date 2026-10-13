@@ -1,8 +1,8 @@
 ---
 // Landing de productos: Alfombras 5D Ultra (Pisos Calce Perfecto), con beneficios, comparativa,
-// modelos disponibles y descarga de la lista de precios (PDF).
+// modelos disponibles y cierre con consulta por WhatsApp.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { productosIniciales, PDF_LISTA, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
+import { productosIniciales, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const clp = (n: number) => '$' + n.toLocaleString('es-CL');
@@ -160,10 +160,6 @@ const schema = {
         </ul>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/tienda" data-evento="productos_hero" class="btn-neon text-sm inline-flex items-center justify-center gap-2">Comprar en la tienda</a>
-          <a href={PDF_LISTA} download data-evento="productos_hero" class="btn-neon-outline text-sm inline-flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-            Descargar lista de precios (PDF)
-          </a>
         </div>
       </div>
       <img src={FOTO_PRODUCTO} alt="Alfombras 5D Ultra (Pisos Calce Perfecto) - protección premium para tu auto - Optimus Cars SPA" width="1254" height="1254" class="w-full rounded-2xl order-first lg:order-none" loading="eager" />
@@ -264,7 +260,6 @@ const schema = {
       </div>
       <div class="flex flex-col sm:flex-row gap-3 justify-center mt-10">
         <a href="/tienda" data-evento="productos_modelos" class="btn-neon text-sm inline-flex items-center justify-center">Ir a la tienda</a>
-        <a href={PDF_LISTA} download data-evento="productos_modelos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Descargar PDF</a>
       </div>
     </div>
   </section>
@@ -281,7 +276,6 @@ const schema = {
           Consultar por mi vehículo
         </a>
         <a href="/tienda" data-evento="productos_cierre" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ver la tienda</a>
-        <a href={PDF_LISTA} download data-evento="productos_cierre" class="btn-neon-outline text-sm inline-flex items-center justify-center">Lista de precios (PDF)</a>
       </div>
       <p class="mt-10 text-neutral-300">
         <span aria-hidden="true">📍</span> Visítanos: <a href={PERFIL_GOOGLE} target="_blank" rel="noopener" data-evento="perfil_google" class="text-white font-semibold hover:text-neon underline-offset-4 hover:underline">Eduardo Matte 1998, Santiago Centro</a>.

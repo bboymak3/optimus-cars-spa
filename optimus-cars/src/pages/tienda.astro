@@ -3,7 +3,7 @@
 // El HTML inicial se genera con el catálogo base (src/data/productosTienda.ts) para que Google lo indexe
 // y para que la tienda funcione aunque la API no responda; luego se reemplaza por los datos en vivo.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { productosIniciales, PDF_LISTA, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
+import { productosIniciales, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const clp = (n: number) => '$' + n.toLocaleString('es-CL');
@@ -60,10 +60,6 @@ const schema = {
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="/productos" data-evento="tienda_hero" class="btn-neon-outline text-sm inline-flex items-center gap-2">Ver detalles del producto</a>
-        <a href={PDF_LISTA} download data-evento="tienda_hero" class="btn-neon-outline text-sm inline-flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-          Descargar lista de precios (PDF)
-        </a>
       </div>
       </div>
       <a href="/productos" data-evento="tienda_hero_foto" class="block order-first lg:order-none" aria-label="Ver detalles de los Pisos Calce Perfecto 5D Ultra">

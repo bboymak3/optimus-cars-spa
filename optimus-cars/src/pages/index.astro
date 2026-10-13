@@ -9,7 +9,7 @@ import { servicios } from '../data/servicios';
 import { galeriaCategorias } from '../data/galeria';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosModal from '../components/ProductosModal.astro';
-import { FOTO_PRODUCTO_640, PDF_LISTA } from '../data/productosTienda';
+import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -504,7 +504,6 @@ const posters = [
           <div class="flex flex-col gap-2.5 mt-6">
             <a href="/productos" data-evento="seccion_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
             <a href="/tienda" data-evento="seccion_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
-            <a href={PDF_LISTA} download data-evento="seccion_productos" class="text-xs text-neutral-400 hover:text-neon underline mt-1">Descargar lista de precios (PDF)</a>
           </div>
         </div>
       </div>

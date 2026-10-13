@@ -1,7 +1,7 @@
 ---
 // Modal de productos del home: se abre solo una vez al día (a los pocos segundos) y lleva a /productos y /tienda.
 // También se puede abrir con cualquier elemento que tenga data-abrir-productos.
-import { FOTO_PRODUCTO_640, PDF_LISTA } from '../data/productosTienda';
+import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 ---
 
 <div id="productos-modal" class="fixed inset-0 z-[997] hidden items-center justify-center p-3 sm:p-6" style="background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);" role="dialog" aria-modal="true" aria-labelledby="pm-titulo">
@@ -19,7 +19,6 @@ import { FOTO_PRODUCTO_640, PDF_LISTA } from '../data/productosTienda';
       <div class="flex flex-col gap-2.5 mt-5">
         <a href="/productos" data-evento="modal_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
         <a href="/tienda" data-evento="modal_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
-        <a href={PDF_LISTA} download data-evento="modal_productos" class="text-xs text-neutral-400 hover:text-neon underline mt-1">Descargar lista de precios (PDF)</a>
       </div>
     </div>
   </div>
