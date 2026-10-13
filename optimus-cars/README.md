@@ -147,7 +147,7 @@ Lo que permite que Google y otros buscadores encuentren e indexen la tienda (ver
 | URL canónica | `https://optimuscars.cl/tienda` | `https://optimuscars.cl/productos` |
 | Meta robots | `index, follow` | `index, follow` |
 | Título | Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Alfombras 5D Ultra a la Medida – Pisos Calce Perfecto |
-| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` "Alfombras 5D Ultra" (alias "Pisos Calce Perfecto 5D Ultra") con `AggregateOffer` ($110.000–$130.000, marca Trexon) + `BreadcrumbList` |
+| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` "Alfombras 5D Ultra" (alias "Pisos Calce Perfecto 5D Ultra") con `AggregateOffer` ($143.000–$169.000, marca Trexon) + `BreadcrumbList` |
 | Sitemap | Prioridad 0.8, 29 imágenes (foto principal + miniaturas) | Prioridad 0.8, foto principal |
 | HTML inicial | Los 29 productos ya vienen en el HTML (no dependen de JavaScript) | Modelos disponibles por marca |
 | Imagen al compartir (Open Graph) | `/imagen/productos/pisos-calce-perfecto-5d-ultra-og.jpg` (1200×630) | La misma |
@@ -163,37 +163,37 @@ Lo que permite que Google y otros buscadores encuentren e indexen la tienda (ver
 
 | Código | Modelo | Categoría | Precio | Estado |
 |--------|--------|-----------|--------|--------|
-| CP-01 | Toyota Yaris | Pisos 5 asientos | $110.000 | Disponible |
-| CP-02 | Toyota Corolla Sedan | Pisos 5 asientos | $110.000 | Disponible |
-| CP-03 | Toyota Hilux | Pisos 5 asientos | $110.000 | Disponible |
-| CP-04 | Toyota RAV4 | Pisos 5 asientos | $110.000 | Disponible |
-| CP-05 | Toyota Corolla Cross | Pisos 5 asientos | $110.000 | Disponible |
-| CP-06 | Toyota Fortuner | Pisos 7 asientos | $130.000 | Disponible |
-| CP-07 | Toyota 4Runner | Pisos 7 asientos | $130.000 | Disponible |
-| CP-08 | Hyundai Tucson | Pisos 5 asientos | $110.000 | Disponible |
-| CP-09 | Hyundai Santa Fe | Pisos 7 asientos | $130.000 | Disponible |
-| CP-10 | Nissan Kicks | Pisos 5 asientos | $110.000 | Disponible |
-| CP-11 | Nissan Versa | Pisos 5 asientos | $110.000 | Disponible |
-| CP-12 | Mitsubishi L200 | Pisos 5 asientos | $110.000 | Disponible |
-| CP-13 | Mitsubishi Montero | Pisos 7 asientos | $130.000 | Disponible |
-| CP-14 | Jetour X70 | Pisos 7 asientos | $130.000 | Disponible |
-| CP-15 | Jetour X70 Plus | Pisos 7 asientos | $130.000 | Disponible |
-| CP-16 | Ford Ranger | Pisos 5 asientos | $110.000 | Disponible |
-| CP-17 | Ford F-150 | Pisos 5 asientos | $110.000 | Disponible |
-| CP-18 | Ford Territory | Pisos 5 asientos | $110.000 | Disponible |
-| CP-19 | Kia Sportage | Pisos 5 asientos | $110.000 | Disponible |
-| CP-20 | Kia Sorento | Pisos 7 asientos | $130.000 | Próximamente |
-| CP-21 | Kia Soluto | Pisos 5 asientos | $110.000 | Disponible |
-| CP-22 | Citroen C-Elysée | Pisos 5 asientos | $110.000 | Disponible |
-| CP-23 | Peugeot 5008 | Pisos 5 asientos | $110.000 | Disponible |
-| CP-24 | Peugeot 3008 | Pisos 5 asientos | $110.000 | Disponible |
-| CP-25 | Chery Tiggo 8 Pro | Pisos 7 asientos | $130.000 | Disponible |
-| CP-26 | Toyota Prado | Pisos 7 asientos | $130.000 | Disponible |
-| CP-27 | Chevrolet Silverado | Pisos 5 asientos | $110.000 | Disponible |
-| CP-28 | Toyota Hilux | Protector de cabina | $110.000 | Disponible |
-| CP-29 | Mitsubishi L200 | Protector de cabina | $110.000 | Disponible |
+| CP-01 | Toyota Yaris | Pisos 5 asientos | $143.000 | Disponible |
+| CP-02 | Toyota Corolla Sedan | Pisos 5 asientos | $143.000 | Disponible |
+| CP-03 | Toyota Hilux | Pisos 5 asientos | $143.000 | Disponible |
+| CP-04 | Toyota RAV4 | Pisos 5 asientos | $143.000 | Disponible |
+| CP-05 | Toyota Corolla Cross | Pisos 5 asientos | $143.000 | Disponible |
+| CP-06 | Toyota Fortuner | Pisos 7 asientos | $169.000 | Disponible |
+| CP-07 | Toyota 4Runner | Pisos 7 asientos | $169.000 | Disponible |
+| CP-08 | Hyundai Tucson | Pisos 5 asientos | $143.000 | Disponible |
+| CP-09 | Hyundai Santa Fe | Pisos 7 asientos | $169.000 | Disponible |
+| CP-10 | Nissan Kicks | Pisos 5 asientos | $143.000 | Disponible |
+| CP-11 | Nissan Versa | Pisos 5 asientos | $143.000 | Disponible |
+| CP-12 | Mitsubishi L200 | Pisos 5 asientos | $143.000 | Disponible |
+| CP-13 | Mitsubishi Montero | Pisos 7 asientos | $169.000 | Disponible |
+| CP-14 | Jetour X70 | Pisos 7 asientos | $169.000 | Disponible |
+| CP-15 | Jetour X70 Plus | Pisos 7 asientos | $169.000 | Disponible |
+| CP-16 | Ford Ranger | Pisos 5 asientos | $143.000 | Disponible |
+| CP-17 | Ford F-150 | Pisos 5 asientos | $143.000 | Disponible |
+| CP-18 | Ford Territory | Pisos 5 asientos | $143.000 | Disponible |
+| CP-19 | Kia Sportage | Pisos 5 asientos | $143.000 | Disponible |
+| CP-20 | Kia Sorento | Pisos 7 asientos | $169.000 | Próximamente |
+| CP-21 | Kia Soluto | Pisos 5 asientos | $143.000 | Disponible |
+| CP-22 | Citroen C-Elysée | Pisos 5 asientos | $143.000 | Disponible |
+| CP-23 | Peugeot 5008 | Pisos 5 asientos | $143.000 | Disponible |
+| CP-24 | Peugeot 3008 | Pisos 5 asientos | $143.000 | Disponible |
+| CP-25 | Chery Tiggo 8 Pro | Pisos 7 asientos | $169.000 | Disponible |
+| CP-26 | Toyota Prado | Pisos 7 asientos | $169.000 | Disponible |
+| CP-27 | Chevrolet Silverado | Pisos 5 asientos | $143.000 | Disponible |
+| CP-28 | Toyota Hilux | Protector de cabina | $143.000 | Disponible |
+| CP-29 | Mitsubishi L200 | Protector de cabina | $143.000 | Disponible |
 
-Precios cargados inicialmente desde la lista del proveedor (el PDF no se publica). Los precios vigentes son los del panel `/admin`.
+Precios de venta = lista del proveedor + 30% (5 asientos y protector de cabina $143.000, 7 asientos $169.000). El PDF del proveedor no se publica. Los precios vigentes son los del panel `/admin`.
 
 ### API (Cloudflare Pages Functions)
 

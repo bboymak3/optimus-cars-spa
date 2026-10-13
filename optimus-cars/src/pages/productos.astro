@@ -91,9 +91,9 @@ const comparativa = [
 ];
 
 const precios = [
-  { label: 'Pisos 5 asientos', precio: 110000 },
-  { label: 'Pisos 7 asientos', precio: 130000 },
-  { label: 'Protector de cabina', precio: 110000 },
+  { label: 'Pisos 5 asientos', precio: 143000 },
+  { label: 'Pisos 7 asientos', precio: 169000 },
+  { label: 'Protector de cabina', precio: 143000 },
 ];
 
 // Modelos agrupados por marca (del catálogo base)
@@ -118,8 +118,8 @@ const schema = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'CLP',
-    lowPrice: 110000,
-    highPrice: 130000,
+    lowPrice: 143000,
+    highPrice: 169000,
     offerCount: productosIniciales.length,
     url: 'https://optimuscars.cl/tienda',
     seller: { '@type': 'AutoRepair', '@id': 'https://optimuscars.cl/#negocio', name: 'Optimus Cars SPA' },
@@ -129,7 +129,7 @@ const schema = {
 
 <BaseLayout
   title="Alfombras 5D Ultra a la Medida – Pisos Calce Perfecto | Optimus Cars SPA"
-  description="Alfombras 5D Ultra a la medida de tu auto: bordes elevados, resistentes al agua y fáciles de limpiar. Toyota, Hyundai, Kia y más. Desde $110.000."
+  description="Alfombras 5D Ultra a la medida de tu auto: bordes elevados, resistentes al agua y fáciles de limpiar. Toyota, Hyundai, Kia y más. Desde $143.000."
   canonical="/productos"
   ogImage={OG_PRODUCTO}
   schema={schema}
