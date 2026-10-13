@@ -89,9 +89,14 @@ database/
 ├── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
 └── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
 functions/                  # Cloudflare Pages Functions (API de la tienda)
-├── _lib/tienda.ts          # D1, validación y sesión del panel admin
+├── _lib/tienda.ts          # D1, R2, validación y sesión del panel admin
 ├── api/productos.ts        # GET catálogo público
-└── api/admin/              # Login y CRUD de productos (protegido)
+├── api/admin/              # Login, CRUD de productos y subida de fotos (protegido)
+│   ├── login.ts
+│   ├── _middleware.ts      # Exige sesión en /api/admin/*
+│   ├── imagenes.ts         # POST foto → R2 (carpeta tienda/)
+│   └── productos/          # GET/POST y PUT/DELETE :id
+└── imagenes-tienda/[nombre].ts  # GET foto desde R2 (público)
 scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 └── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
