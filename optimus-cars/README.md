@@ -26,7 +26,9 @@ src/
 │   ├── CotizarVidriosModal.astro  # Modal de cotización de vidrios por WhatsApp
 │   ├── InfoAireAcondicionadoModal.astro # Modal informativo de aire acondicionado
 │   ├── VidriosInteractivo.astro   # Imagen interactiva de vidrios con fichas (home y páginas de vidrios)
-│   └── TiposDeVidrio.astro        # Selector de fotos por tipo de vidrio (sin uso hoy; se conserva)
+│   ├── TiposDeVidrio.astro        # Selector de fotos por tipo de vidrio (sin uso hoy; se conserva)
+│   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y /tienda
+│   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia /tienda (todas las páginas salvo la tienda)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
 │   ├── marcas.ts          # 20 marcas de vehículos
@@ -34,6 +36,7 @@ src/
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 8 categorías y fotos de galería
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
+│   ├── productosTienda.ts # Catálogo base de la tienda (29 productos del PDF Calce Perfecto)
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -46,6 +49,9 @@ src/
 │   ├── preguntas-frecuentes.astro  # FAQ
 │   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
 │   ├── 404.astro               # Página de error 404 (noindex)
+│   ├── productos.astro         # Landing Pisos Calce Perfecto 5D Ultra + descarga del PDF
+│   ├── tienda.astro            # Tienda en línea: catálogo, carrito y pedido por WhatsApp
+│   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
 │   ├── desabolladura-y-pintura.astro # Landing desabolladura y pintura
 │   ├── [servicio].astro        # Landing de servicio (23 páginas)
@@ -62,6 +68,7 @@ public/
 ├── _headers                # Cabeceras HTTP (X-Robots-Tag para bots de IA)
 ├── llms.txt                # Resumen del negocio para LLMs
 ├── site.webmanifest        # Manifest PWA + favicons/android-chrome
+├── descargas/              # Lista de precios Calce Perfecto (PDF descargable)
 ├── imagen/                 # Imágenes en formato WebP
 │   ├── banner/             # Banners, logo, OG images (.webp, .png)
 │   ├── galerila/           # Fotos de trabajos realizados (.jpg)
@@ -75,19 +82,27 @@ public/
 │   ├── marcas-logos/       # Logos de marcas para el carrusel (.webp)
 │   ├── calefaccionsantiago/ # Fotos de aire acondicionado y parabrisas (.jpeg)
 │   ├── tipos-de-vidrio/    # 8 fotos de la RAV4 con cada tipo de vidrio marcado (.webp)
+│   ├── productos/          # Foto principal Pisos Calce Perfecto 5D Ultra (+ versión 640 y OG)
+│   ├── tienda/             # 28 miniaturas de productos extraídas del PDF (.webp)
 │   └── icon.webp           # Favicon
 └── ...
 database/
-└── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
+├── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
+└── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
+functions/                  # Cloudflare Pages Functions (API de la tienda)
+├── _lib/tienda.ts          # D1, validación y sesión del panel admin
+├── api/productos.ts        # GET catálogo público
+└── api/admin/              # Login y CRUD de productos (protegido)
 scripts/
-└── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
+├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
+└── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
 ```
 
-## Páginas generadas (125 HTML + sitemap)
+## Páginas generadas (128 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 10 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/404` |
+| Home + estáticas | 13 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/tienda`, `/admin`, `/404` |
 | Servicios | 23 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
@@ -98,25 +113,35 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
 - **Meta descripciones:** todas entre 70 y 160 caracteres; la marca no se repite en el `<title>`
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
-- **Sitemap:** `/sitemap.xml` dinámico — 123 URLs indexables con imágenes (excluye `/politicas-de-privacidad` y `/404`, ambas noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 125 URLs indexables con imágenes (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
 - **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
+
+## Tienda en línea
+
+- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el modal del home y el botón flotante.
+- **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos del PDF *Lista de productos Calce Perfecto (Trexon)*.
+- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. Las fotos se indican por URL (`https://...` o `/imagen/...`).
+- **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
+- **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
+- **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
+- **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (125 páginas)
+npm run build      # Genera dist/ estático (128 páginas)
 npm run preview    # Previsualiza el build local
 ```
 
@@ -161,7 +186,7 @@ npm run preview    # Previsualiza el build local
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (125 páginas, 123 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (128 páginas, 125 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.
 - Zonas de la imagen interactiva: están en `VidriosInteractivo.astro` en coordenadas de la foto original (1536×1024); si se cambia la foto, hay que volver a trazarlas.

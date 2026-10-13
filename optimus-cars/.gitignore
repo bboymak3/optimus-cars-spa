@@ -30,3 +30,5 @@ yarn-error.log*
 # Temp
 *.tmp
 .cache/
+# Wrangler (pruebas locales de Cloudflare)
+.wrangler/

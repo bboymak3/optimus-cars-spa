@@ -1,6 +1,8 @@
 # Optimus Cars SPA — https://optimuscars.cl
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Crawl-delay: 1
 
 # Sitemap
