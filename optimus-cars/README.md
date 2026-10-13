@@ -135,6 +135,22 @@ scripts/
 - **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
 - **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
 - **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
+- **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, total, nombre, comuna y comentario. No hay pago en línea.
+- **Productos "Próximamente":** se muestran con el botón deshabilitado (hoy, Kia Sorento 2026: molde no disponible).
+
+### API (Cloudflare Pages Functions)
+
+| Método | Ruta | Acceso | Uso |
+|--------|------|--------|-----|
+| `GET` | `/api/productos` | Público (caché 30 s) | Productos visibles de la tienda |
+| `POST` | `/api/admin/login` | Público | Inicia sesión con `{ "clave": "..." }` (cookie de 12 h) |
+| `DELETE` | `/api/admin/login` | Público | Cierra la sesión |
+| `GET` | `/api/admin/productos` | Sesión | Todos los productos, incluidos los ocultos |
+| `POST` | `/api/admin/productos` | Sesión | Crea un producto |
+| `PUT` | `/api/admin/productos/:id` | Sesión | Edita un producto |
+| `DELETE` | `/api/admin/productos/:id` | Sesión | Elimina un producto |
+
+Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `presentacion`, `precio` y `precio_oferta` (pesos sin decimales; acepta "99.990"), `imagen_url`, `activo`, `disponible`, `destacado`, `orden`.
 
 ## Desarrollo
 
@@ -142,7 +158,9 @@ scripts/
 npm install
 npm run dev        # Servidor local en localhost:4321
 npm run build      # Genera dist/ estático (128 páginas)
-npm run preview    # Previsualiza el build local
+npm run preview    # Previsualiza el build local (sin API de la tienda)
+npx wrangler pages dev dist   # Build + API de la tienda con D1 local
+npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 ```
 
 ## Deploy en Cloudflare Pages
@@ -152,6 +170,9 @@ npm run preview    # Previsualiza el build local
 3. Output directory: `dist`
 4. Deploy automático al push a `main`
 5. Proyecto Pages: `autolavadopremiun` (ver `wrangler.toml`)
+6. Functions: carpeta `functions/` (se publica junto al sitio)
+7. Base de datos: D1 `generico_db` con binding `DB`, definido en `wrangler.toml`
+8. Secretos del panel: `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en Settings → Variables and Secrets
 
 ## Redirecciones (`public/_redirects`)
 
@@ -169,6 +190,8 @@ npm run preview    # Previsualiza el build local
 | `PUBLIC_WHATSAPP_NUMBER` | Número WhatsApp sin + | `56945398710` |
 | `PUBLIC_PHONE` | Teléfono para Schema.org | `+56945398710` |
 | `PUBLIC_SITE_URL` | URL del sitio | `https://optimuscars.cl` |
+| `ADMIN_PASSWORD` | Secreto en Cloudflare: contraseña del panel `/admin` | Hash de respaldo en `functions/_lib/tienda.ts` |
+| `ADMIN_SESSION_SECRET` | Secreto en Cloudflare: clave para firmar la sesión del panel | Se deriva de la contraseña |
 
 ## Diseño
 
@@ -182,6 +205,8 @@ npm run preview    # Previsualiza el build local
 - **Imagen interactiva de vidrios:** en el home (bajo "Láminas de Seguridad") y en las 4 páginas de vidrios; el primer toque resalta el vidrio y el segundo abre su ficha con "Cotizar este vidrio" (usa el modal de cotización existente) y "Ver servicio"
 - **Reseñas:** reales del perfil de Google; en el home se muestran 12 al azar por build y en cada servicio las de ese servicio. Las que Google corta con "… más" quedan con el texto visible y las que no tienen texto no se muestran
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
+- **Modal de productos (home):** foto de Pisos Calce Perfecto 5D Ultra; se abre solo una vez al día a los 6 segundos (también con cualquier elemento `data-abrir-productos`)
+- **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); oculto en `/tienda`, donde está el botón del carrito
 
 ## Notas de mantenimiento
 
