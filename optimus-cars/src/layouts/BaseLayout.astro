@@ -72,6 +72,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           var ruta = href.split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?optimuscars\.cl/, '').replace(/\/$/, '');
           if (ruta === '/tienda') enviar('click_tienda', el, { destino: '/tienda' });
           else if (ruta === '/productos') enviar('click_productos', el, { destino: '/productos' });
+          else if (ruta.indexOf('/nuestros-trabajos') === 0) enviar('click_trabajos', el, { destino: ruta });
           else if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
           else if (href.indexOf('tel:') === 0) enviar('click_llamar', el);
           else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) enviar(el.getAttribute('data-evento') === 'perfil_google' ? 'click_perfil_google' : 'click_mapa', el, { link_url: href });

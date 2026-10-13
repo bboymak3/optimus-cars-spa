@@ -1,2 +1,4 @@
 skills/
 node_modules/
+# Skills del proyecto para Claude Code (sí se versionan)
+!.claude/skills/

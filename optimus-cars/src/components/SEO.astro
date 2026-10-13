@@ -29,6 +29,7 @@ import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 import { subcategorias } from '../data/subcategorias';
 import { marcas } from '../data/marcas';
+import { trabajos } from '../data/trabajos';
 
 const siteUrl = 'https://optimuscars.cl';
 const canonicalURL = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
@@ -45,6 +46,7 @@ const crumbNames: Record<string, string> = {
   'preguntas-frecuentes': 'Preguntas Frecuentes',
   'servicio-a-domicilio': 'Servicio a Domicilio',
   'desabolladura-y-pintura': 'Desabolladura y Pintura',
+  'nuestros-trabajos': 'Nuestros Trabajos',
   ...Object.fromEntries(servicios.map((sv) => [sv.slug, sv.nombre])),
 };
 const sectionIndex: Record<string, { name: string; path: string }> = {
@@ -58,6 +60,7 @@ const humanize = (slug: string) => {
 const segmentName = (seg: string, parent?: string) => {
   if (parent === 'comunas') return comunas.find((c) => c.slug === seg)?.nombre;
   if (parent === 'vehiculos') return marcas.find((m) => m.slug === seg)?.nombre;
+  if (parent === 'nuestros-trabajos') return trabajos.find((t) => t.slug === seg)?.vehiculo;
   if (parent) return subcategorias.find((sc) => sc.parentSlug === parent && sc.slug === seg)?.nombre;
   return crumbNames[seg];
 };

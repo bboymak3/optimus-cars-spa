@@ -1,0 +1,85 @@
+---
+// Asistente virtual de la tienda: botón flotante con robot que abre el chat dentro de la misma página.
+// El iframe se carga recién al abrir el panel para no frenar la carga de la tienda.
+const CHAT_URL = 'https://sgc-saas.pages.dev/chat?t=audit-presentacion';
+---
+
+<button id="cb-abrir" type="button" class="cb-boton fixed z-[56] bottom-24 right-4 sm:right-6 w-14 h-14 rounded-full bg-neon text-black flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.5)]" aria-label="Abrir asistente virtual" aria-controls="cb-panel" aria-expanded="false">
+  <span class="cb-onda" aria-hidden="true"></span>
+  <!-- Robot con varita -->
+  <svg class="w-8 h-8 relative" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 5v3" /><circle cx="12" cy="4" r="1.3" fill="currentColor" />
+    <rect x="4" y="8" width="16" height="12" rx="3.5" />
+    <circle cx="9" cy="13.5" r="1.5" fill="currentColor" /><circle cx="15" cy="13.5" r="1.5" fill="currentColor" />
+    <path d="M9.5 17h5" />
+    <path d="M2 12.5v3M22 12.5v3" />
+    <path d="M8 20v4h8v-4" />
+    <path d="M18 24l9-9" stroke-width="2.4" />
+    <path d="M27.5 9.5v3M26 11h3M23 7v2M22 8h2M29 16v2M28 17h2" stroke-width="1.6" />
+  </svg>
+</button>
+
+<div id="cb-panel" class="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-[999] hidden sm:w-[400px] sm:h-[min(640px,calc(100vh-3rem))] flex-col bg-neutral-950 sm:rounded-2xl border border-neon/30 shadow-[0_0_40px_rgba(204,255,0,0.15)] overflow-hidden" role="dialog" aria-modal="false" aria-labelledby="cb-titulo">
+  <div class="flex items-center gap-3 px-4 py-3 border-b border-neutral-800 bg-black">
+    <span class="w-9 h-9 rounded-full bg-neon/15 border border-neon/40 flex items-center justify-center text-neon shrink-0">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" /><path d="M12 3v4" /><circle cx="9" cy="13" r="1" fill="currentColor" /><circle cx="15" cy="13" r="1" fill="currentColor" /></svg>
+    </span>
+    <div class="min-w-0 flex-1">
+      <h2 id="cb-titulo" class="text-sm font-black text-white leading-tight">Asistente Optimus</h2>
+      <p class="text-[11px] text-neutral-500">Resuelve tus dudas de la tienda</p>
+    </div>
+    <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" class="w-9 h-9 flex items-center justify-center rounded-full text-neutral-400 hover:text-neon hover:bg-neutral-800" aria-label="Abrir el asistente en una pestaña nueva" title="Abrir en pestaña nueva">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" /></svg>
+    </a>
+    <button id="cb-cerrar" type="button" class="w-9 h-9 flex items-center justify-center rounded-full bg-neutral-800 text-white hover:text-neon" aria-label="Cerrar asistente">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+  </div>
+  <iframe id="cb-iframe" data-src={CHAT_URL} title="Asistente virtual Optimus Cars" class="flex-1 w-full bg-white" allow="clipboard-write; microphone" loading="lazy"></iframe>
+</div>
+
+<style>
+  .cb-onda {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid #ccff00;
+    animation: cb-onda 2.2s ease-out infinite;
+  }
+  @keyframes cb-onda {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cb-onda { animation: none; display: none; }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  var boton = document.getElementById('cb-abrir');
+  var panel = document.getElementById('cb-panel');
+  var iframe = document.getElementById('cb-iframe');
+  if (!boton || !panel || !iframe) return;
+  function abrir() {
+    if (!iframe.getAttribute('src')) iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    panel.classList.remove('hidden');
+    panel.classList.add('flex');
+    boton.classList.add('hidden');
+    boton.setAttribute('aria-expanded', 'true');
+    if (typeof gtag === 'function') gtag('event', 'abrir_chatbot', { ubicacion: 'tienda', pagina: location.pathname });
+  }
+  function cerrar() {
+    panel.classList.add('hidden');
+    panel.classList.remove('flex');
+    boton.classList.remove('hidden');
+    boton.setAttribute('aria-expanded', 'false');
+    boton.focus();
+  }
+  boton.addEventListener('click', abrir);
+  document.getElementById('cb-cerrar').addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.classList.contains('hidden')) cerrar();
+  });
+})();
+</script>

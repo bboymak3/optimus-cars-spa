@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { trabajos, modalidadTexto, type Trabajo } from '../../data/trabajos';
+
+export function getStaticPaths() {
+  return trabajos.map((t) => ({ params: { slug: t.slug }, props: { trabajo: t } }));
+}
+
+const { trabajo } = Astro.props as { trabajo: Trabajo };
+const t = trabajo;
+const siteUrl = 'https://optimuscars.cl';
+const whatsappNumber = '56945398710';
+const otros = trabajos.filter((o) => o.slug !== t.slug).slice(0, 3);
+
+const title = `${t.vehiculo}: ${t.servicio} en ${t.comuna}`;
+const description = t.resumen;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${t.vehiculo} – ${t.servicio}`,
+  url: `${siteUrl}/nuestros-trabajos/${t.slug}`,
+  description,
+  primaryImageOfPage: `${siteUrl}${t.fotos[0].src}`,
+  image: t.fotos.map((f) => `${siteUrl}${f.src}`),
+  about: {
+    '@type': 'Service',
+    name: t.servicio,
+    url: `${siteUrl}${t.servicioUrl}`,
+    areaServed: { '@type': 'City', name: t.comuna },
+    provider: {
+      '@type': 'AutoRepair',
+      name: 'Optimus Cars SPA',
+      url: siteUrl,
+      telephone: '+56945398710',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Eduardo Matte 1998',
+        addressLocality: 'Santiago',
+        addressRegion: 'Región Metropolitana',
+        addressCountry: 'CL',
+      },
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/nuestros-trabajos/${t.slug}`}
+  ogImage={t.fotos[0].src}
+  geoPlacename={t.comuna}
+  schema={schema}
+>
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li><a href="/nuestros-trabajos" class="hover:text-neon transition-colors">Nuestros Trabajos</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">{t.vehiculo}</li>
+        </ol>
+      </nav>
+
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{modalidadTexto(t.modalidad)}</span>
+            <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider border border-neon/30 text-neon rounded-md">{t.comuna}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mb-3">
+            <span class="neon-text">{t.marca}</span> {t.modelo}
+          </h1>
+          <p class="text-lg font-semibold text-white mb-5">{t.servicio}</p>
+          {t.descripcion.map((p) => <p class="text-neutral-400 leading-relaxed mb-4">{p}</p>)}
+
+          <ul class="space-y-2 my-6">
+            {t.detalles.map((d) => (
+              <li class="flex items-start gap-2 text-sm text-neutral-300">
+                <svg class="w-4 h-4 text-neon mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                {d}
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap gap-3">
+            <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Vi el trabajo del ${t.vehiculo} (${t.servicio}) y quiero cotizar para mi auto.`)}`} target="_blank" rel="noopener noreferrer" data-evento="trabajo_whatsapp" class="btn-neon text-sm">Cotizar este servicio</a>
+            <a href={t.servicioUrl} class="btn-neon-outline text-sm">Ver servicio</a>
+            <a href="/nuestros-trabajos" class="btn-neon-outline text-sm">Más trabajos</a>
+          </div>
+        </div>
+
+        <button type="button" class="trabajo-foto block w-full neon-glow-card rounded-2xl overflow-hidden" data-idx="0" aria-label="Ampliar foto principal">
+          <img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-full max-h-[560px] object-cover" loading="eager" fetchpriority="high" width="900" height="1200" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-6">Fotos del <span class="neon-text">trabajo</span></h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {t.fotos.map((f, i) => (
+          <button type="button" class="trabajo-foto neon-glow-card rounded-xl overflow-hidden group aspect-[3/4]" data-idx={i} aria-label={`Ampliar foto ${i + 1}`}>
+            <img src={f.src} alt={f.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {otros.length > 0 && (
+    <section class="py-12 lg:py-16 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl sm:text-2xl font-black text-white mb-6">Otros trabajos</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          {otros.map((o) => (
+            <a href={`/nuestros-trabajos/${o.slug}`} class="neon-glow-card rounded-xl overflow-hidden group block">
+              <div class="aspect-[4/3] overflow-hidden"><img src={o.fotos[0].src} alt={o.fotos[0].alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" /></div>
+              <div class="p-3">
+                <p class="text-sm font-bold text-white leading-tight"><span class="text-[#CCFF00]">{o.marca}</span> {o.modelo}</p>
+                <p class="text-xs text-neutral-500 mt-0.5">{o.servicio} · {o.comuna}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Visor de fotos -->
+  <div id="trabajo-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="trabajo-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Cerrar">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="trabajo-modal-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Foto anterior">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="trabajo-modal-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Foto siguiente">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <img id="trabajo-modal-img" class="max-w-full max-h-[88vh] object-contain rounded-lg" src={t.fotos[0].src} alt={t.fotos[0].alt} width="900" height="1200" />
+  </div>
+
+  <WhatsAppCTA />
+</BaseLayout>
+
+<script is:inline define:vars={{ fotos: t.fotos }}>
+(function () {
+  var modal = document.getElementById('trabajo-modal');
+  var img = document.getElementById('trabajo-modal-img');
+  var idx = 0;
+  function mostrar(i) {
+    idx = (i + fotos.length) % fotos.length;
+    img.src = fotos[idx].src;
+    img.alt = fotos[idx].alt;
+  }
+  function abrir(i) { mostrar(i); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+  function cerrar() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.trabajo-foto').forEach(function (b) {
+    b.addEventListener('click', function () { abrir(Number(b.getAttribute('data-idx'))); });
+  });
+  document.getElementById('trabajo-modal-close').addEventListener('click', cerrar);
+  document.getElementById('trabajo-modal-prev').addEventListener('click', function (e) { e.stopPropagation(); mostrar(idx - 1); });
+  document.getElementById('trabajo-modal-next').addEventListener('click', function (e) { e.stopPropagation(); mostrar(idx + 1); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'ArrowLeft') mostrar(idx - 1);
+    if (e.key === 'ArrowRight') mostrar(idx + 1);
+  });
+})();
+</script>
