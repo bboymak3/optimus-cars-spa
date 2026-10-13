@@ -9,6 +9,7 @@ import { servicios } from '../data/servicios';
 import { galeriaCategorias } from '../data/galeria';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosModal from '../components/ProductosModal.astro';
+import { FOTO_PRODUCTO_640, PDF_LISTA } from '../data/productosTienda';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -483,6 +484,29 @@ const posters = [
           <h2 class="text-lg font-bold text-white group-hover:text-neon transition-colors mb-2">Mecánica ligera, frenos, pastillas y afinamiento</h2>
           <p class="text-sm text-neutral-400 leading-relaxed">Servicios de mantenimiento preventivo y correctivo rápido: cambio de aceite y filtros, reemplazo de pastillas y discos de freno, afinamiento de motor (sincronización electrónica), revisión y reemplazo de bujías, correas, amortiguadores y baterías. Diagnóstico computarizado con escáner OBD-II para detectar fallas electrónicas. También realizamos cambio de neumáticos, balanceo, alineación y revisión general de suspensión para garantizar la seguridad y el rendimiento óptimo de tu vehículo en Santiago.</p>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- PRODUCTOS: PISOS CALCE PERFECTO 5D ULTRA  -->
+  <!-- ========================================= -->
+  <section id="productos-destacados" class="py-16 lg:py-20 bg-black">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="neon-glow-card rounded-2xl overflow-hidden bg-neutral-950 border border-neon/30 shadow-[0_0_40px_rgba(204,255,0,0.12)] grid md:grid-cols-2 items-center">
+        <a href="/productos" data-evento="seccion_productos" class="block" aria-label="Ver Pisos Calce Perfecto 5D Ultra">
+          <img src={FOTO_PRODUCTO_640} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Optimus Cars SPA" width="640" height="640" loading="lazy" class="w-full aspect-square object-cover" />
+        </a>
+        <div class="p-6 sm:p-8 text-center md:text-left">
+          <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Nuevo en Optimus Cars</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">Pisos Calce Perfecto <span class="neon-text">5D Ultra</span></h2>
+          <p class="text-sm sm:text-base text-neutral-300 mt-3 leading-relaxed">A la medida de tu auto, resistentes al agua y fáciles de limpiar. Modelos 2026 de Toyota, Hyundai, Nissan, Ford, Kia y más. <strong class="text-white">Desde $110.000.</strong></p>
+          <div class="flex flex-col gap-2.5 mt-6">
+            <a href="/productos" data-evento="seccion_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
+            <a href="/tienda" data-evento="seccion_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
+            <a href={PDF_LISTA} download data-evento="descargar_pdf" class="text-xs text-neutral-400 hover:text-neon underline mt-1">Descargar lista de precios (PDF)</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

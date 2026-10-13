@@ -14,7 +14,7 @@ src/
 │   ├── Header.astro               # Navegación fija superior
 │   ├── BottomNav.astro            # Barra inferior fija (Llamar / Galería / WhatsApp)
 │   ├── Footer.astro               # Pie de página
-│   ├── Hero.astro                 # Hero principal del home
+│   ├── Hero.astro                 # Hero principal del home (Agendar cita, Ver servicios, Tienda en línea)
 │   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
 │   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
@@ -128,7 +128,7 @@ scripts/
 
 ## Tienda en línea
 
-- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el modal del home y el botón flotante.
+- **Páginas:** `/productos` (landing + PDF), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
 - **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos del PDF *Lista de productos Calce Perfecto (Trexon)*.
 - **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. Las fotos se indican por URL (`https://...` o `/imagen/...`).
 - **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
@@ -205,6 +205,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 - **Imagen interactiva de vidrios:** en el home (bajo "Láminas de Seguridad") y en las 4 páginas de vidrios; el primer toque resalta el vidrio y el segundo abre su ficha con "Cotizar este vidrio" (usa el modal de cotización existente) y "Ver servicio"
 - **Reseñas:** reales del perfil de Google; en el home se muestran 12 al azar por build y en cada servicio las de ese servicio. Las que Google corta con "… más" quedan con el texto visible y las que no tienen texto no se muestran
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
+- **Bloque de productos (home):** tarjeta fija antes de "Nuestras Redes / Síguenos en Instagram", con la foto de Pisos Calce Perfecto 5D Ultra y enlaces a `/productos`, `/tienda` y al PDF (sección `#productos-destacados` en `index.astro`)
 - **Modal de productos (home):** foto de Pisos Calce Perfecto 5D Ultra; se abre solo una vez al día a los 6 segundos (también con cualquier elemento `data-abrir-productos`)
 - **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); oculto en `/tienda`, donde está el botón del carrito
 
