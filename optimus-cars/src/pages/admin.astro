@@ -97,6 +97,16 @@ import '../styles/global.css';
               </div>
             </div>
           </div>
+          <div class="sm:col-span-2">
+            <span class="a-lbl">Más fotos de la ficha (galería, hasta 9)</span>
+            <div id="a-galeria" class="flex flex-wrap gap-2 mb-2"></div>
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-neon/60 text-neon text-sm font-bold cursor-pointer hover:bg-neon/10">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Agregar fotos
+              <input id="a-archivos" type="file" accept="image/*" multiple class="sr-only" />
+            </label>
+            <p id="a-galeria-estado" class="text-xs text-neutral-500 mt-1" aria-live="polite">Puedes elegir varias a la vez. La foto principal es la portada; estas aparecen después en la ficha.</p>
+          </div>
         </div>
         <div class="flex flex-wrap gap-5 text-sm">
           <label class="inline-flex items-center gap-2"><input type="checkbox" name="activo" class="w-4 h-4 accent-[#CCFF00]" /> Visible en la tienda</label>
@@ -120,7 +130,7 @@ import '../styles/global.css';
     </style>
 
     <script>
-      type P = { id: number; codigo: string; nombre: string; categoria: string; descripcion: string; presentacion: string; precio: number; precio_oferta: number | null; imagen_url: string; activo: number; disponible: number; destacado: number; orden: number };
+      type P = { id: number; codigo: string; nombre: string; categoria: string; descripcion: string; presentacion: string; precio: number; precio_oferta: number | null; imagen_url: string; imagenes?: string; activo: number; disponible: number; destacado: number; orden: number };
       const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
       let productos: P[] = [];
@@ -234,6 +244,57 @@ import '../styles/global.css';
           input.value = '';
         }
       });
+      // ---------- Galería de la ficha (fotos adicionales) ----------
+      const MAX_GALERIA = 9;
+      let galeria: string[] = [];
+      const estadoGaleria = $('a-galeria-estado');
+      function pintarGaleria() {
+        const box = $('a-galeria');
+        box.innerHTML = '';
+        galeria.forEach((url, i) => {
+          const d = document.createElement('div');
+          d.className = 'relative w-20 h-20 rounded-lg bg-white overflow-hidden border border-neutral-700';
+          const im = document.createElement('img'); im.src = url; im.alt = `Foto ${i + 2}`; im.className = 'w-full h-full object-contain';
+          const quitar = document.createElement('button');
+          quitar.type = 'button'; quitar.textContent = '✕'; quitar.setAttribute('aria-label', `Quitar foto ${i + 2}`);
+          quitar.className = 'absolute top-0.5 right-0.5 w-6 h-6 rounded-full bg-black/80 text-white text-xs hover:text-red-400';
+          quitar.addEventListener('click', () => { galeria.splice(i, 1); pintarGaleria(); });
+          d.append(im, quitar);
+          if (i > 0) {
+            const antes = document.createElement('button');
+            antes.type = 'button'; antes.textContent = '←'; antes.setAttribute('aria-label', `Mover foto ${i + 2} antes`);
+            antes.className = 'absolute bottom-0.5 left-0.5 w-6 h-6 rounded-full bg-black/80 text-white text-xs hover:text-neon';
+            antes.addEventListener('click', () => { [galeria[i - 1], galeria[i]] = [galeria[i], galeria[i - 1]]; pintarGaleria(); });
+            d.append(antes);
+          }
+          box.append(d);
+        });
+      }
+      const subir = async (archivo: File) => {
+        const blob = await achicar(archivo);
+        const r = await fetch('/api/admin/imagenes', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, credentials: 'same-origin' });
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 401) { mostrarLogin(); throw new Error('Sesión expirada. Vuelve a ingresar.'); }
+        if (!r.ok) throw new Error(d.error || `Error ${r.status}`);
+        return d.url as string;
+      };
+      $<HTMLInputElement>('a-archivos').addEventListener('change', async (e) => {
+        const input = e.target as HTMLInputElement;
+        const archivos = Array.from(input.files || []).filter((f) => f.type.startsWith('image/'));
+        const cupo = MAX_GALERIA - galeria.length;
+        if (!archivos.length) return;
+        if (cupo <= 0) { estadoGaleria.textContent = `Máximo ${MAX_GALERIA} fotos en la galería.`; input.value = ''; return; }
+        const lote = archivos.slice(0, cupo);
+        let ok = 0;
+        for (const [i, f] of lote.entries()) {
+          estadoGaleria.textContent = `Subiendo foto ${i + 1} de ${lote.length}…`;
+          try { galeria.push(await subir(f)); ok++; pintarGaleria(); }
+          catch (err) { estadoGaleria.textContent = (err as Error).message; break; }
+        }
+        if (ok) estadoGaleria.textContent = `${ok} foto${ok === 1 ? '' : 's'} subida${ok === 1 ? '' : 's'}${archivos.length > cupo ? ` (máximo ${MAX_GALERIA})` : ''}. Recuerda presionar "Guardar".`;
+        input.value = '';
+      });
+
       $('a-quitar-foto').addEventListener('click', () => { campo('imagen_url').value = ''; preview(); estadoFoto.textContent = 'Sin foto. Recuerda presionar "Guardar".'; });
 
       function abrir(p: P | null) {
@@ -247,6 +308,9 @@ import '../styles/global.css';
         campo('orden').value = String(v.orden ?? 0);
         campo('activo').checked = !!v.activo; campo('disponible').checked = !!v.disponible; campo('destacado').checked = !!v.destacado;
         preview();
+        try { const g = JSON.parse((v as any).imagenes || '[]'); galeria = Array.isArray(g) ? g.filter((u: unknown) => typeof u === 'string') : []; } catch { galeria = []; }
+        pintarGaleria();
+        estadoGaleria.textContent = 'Puedes elegir varias a la vez. La foto principal es la portada; estas aparecen después en la ficha.';
         estadoFoto.textContent = 'JPG, PNG o WebP. Se achica sola antes de subirla.';
         $('a-form-error').classList.add('hidden');
         $('a-modal').classList.remove('hidden'); $('a-modal').classList.add('flex');
@@ -261,7 +325,7 @@ import '../styles/global.css';
         const body = {
           codigo: campo('codigo').value, nombre: campo('nombre').value, categoria: campo('categoria').value,
           descripcion: campo('descripcion').value, presentacion: campo('presentacion').value,
-          precio: campo('precio').value, precio_oferta: campo('precio_oferta').value, imagen_url: campo('imagen_url').value,
+          precio: campo('precio').value, precio_oferta: campo('precio_oferta').value, imagen_url: campo('imagen_url').value, imagenes: galeria,
           orden: campo('orden').value, activo: campo('activo').checked, disponible: campo('disponible').checked, destacado: campo('destacado').checked,
         };
         try {

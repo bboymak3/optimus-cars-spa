@@ -11,6 +11,8 @@ export interface ProductoTienda {
   presentacion: string;
   precio: number;
   imagen_url: string;
+  /** Fotos adicionales de la ficha (la portada es imagen_url) */
+  imagenes?: string[];
   disponible: number;
   orden: number;
 }

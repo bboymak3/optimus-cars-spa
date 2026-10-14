@@ -20,6 +20,8 @@ export interface Producto {
   precio: number;
   precio_oferta: number | null;
   imagen_url: string;
+  /** Fotos adicionales de la ficha (JSON con un arreglo de URLs); imagen_url es la portada */
+  imagenes: string;
   activo: number;
   /** 0 = se muestra como "Próximamente" y no se puede agregar al carrito */
   disponible: number;
@@ -31,9 +33,13 @@ export interface Producto {
 // Tabla con prefijo "optimus_" porque la base de datos es compartida con otros proyectos.
 export const TABLA = 'optimus_productos';
 
-export const COLUMNAS = ['codigo', 'nombre', 'categoria', 'descripcion', 'presentacion', 'precio', 'precio_oferta', 'imagen_url', 'activo', 'disponible', 'destacado', 'orden'] as const;
+export const COLUMNAS = ['codigo', 'nombre', 'categoria', 'descripcion', 'presentacion', 'precio', 'precio_oferta', 'imagen_url', 'imagenes', 'activo', 'disponible', 'destacado', 'orden'] as const;
+
+// Evita repetir la revisión del esquema en cada petición mientras el worker siga vivo
+let tablaLista = false;
 
 export async function asegurarTabla(db: D1Database) {
+  if (tablaLista) return;
   await db
     .prepare(
       `CREATE TABLE IF NOT EXISTS ${TABLA} (
@@ -46,6 +52,7 @@ export async function asegurarTabla(db: D1Database) {
         precio INTEGER NOT NULL DEFAULT 0,
         precio_oferta INTEGER,
         imagen_url TEXT NOT NULL DEFAULT '',
+        imagenes TEXT NOT NULL DEFAULT '[]',
         activo INTEGER NOT NULL DEFAULT 1,
         disponible INTEGER NOT NULL DEFAULT 1,
         destacado INTEGER NOT NULL DEFAULT 0,
@@ -55,6 +62,12 @@ export async function asegurarTabla(db: D1Database) {
       )`
     )
     .run();
+  // Migración: tablas creadas antes de la galería de fotos no tienen la columna "imagenes"
+  const { results } = await db.prepare(`PRAGMA table_info(${TABLA})`).all<{ name: string }>();
+  if (!results.some((c) => c.name === 'imagenes')) {
+    await db.prepare(`ALTER TABLE ${TABLA} ADD COLUMN imagenes TEXT NOT NULL DEFAULT '[]'`).run();
+  }
+  tablaLista = true;
 }
 
 export const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
@@ -64,6 +77,21 @@ export const json = (data: unknown, status = 200, extra: Record<string, string> 
   });
 
 const texto = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
+const urlValida = (u: string) => /^(https:\/\/|\/)/.test(u);
+export const MAX_FOTOS = 10;
+/** Acepta un arreglo de URLs o su JSON; devuelve las válidas, sin repetir. */
+function listaFotos(v: unknown): string[] | null {
+  let lista: unknown = v;
+  if (typeof v === 'string') {
+    if (!v.trim()) return [];
+    try { lista = JSON.parse(v); } catch { return null; }
+  }
+  if (lista == null) return [];
+  if (!Array.isArray(lista)) return null;
+  const urls = lista.map((u) => texto(u, 500)).filter(Boolean);
+  if (urls.some((u) => !urlValida(u))) return null;
+  return [...new Set(urls)].slice(0, MAX_FOTOS);
+}
 // Pesos chilenos sin decimales: "99.990", "$99.990" o 99990 → 99990 (el punto es separador de miles)
 const entero = (v: unknown) => {
   if (typeof v === 'number') return Number.isFinite(v) && v >= 0 ? Math.round(v) : 0;
@@ -77,7 +105,9 @@ export function limpiarProducto(body: Record<string, unknown>) {
   if (!nombre) return { error: 'El nombre es obligatorio.' } as const;
   const oferta = body.precio_oferta === '' || body.precio_oferta == null ? null : entero(body.precio_oferta);
   const imagen = texto(body.imagen_url, 500);
-  if (imagen && !/^(https:\/\/|\/)/.test(imagen)) return { error: 'La imagen debe ser una URL https:// o una ruta /imagen/...' } as const;
+  if (imagen && !urlValida(imagen)) return { error: 'La imagen debe ser una URL https:// o una ruta /imagen/...' } as const;
+  const fotos = listaFotos(body.imagenes);
+  if (!fotos) return { error: 'Las fotos de la galería deben ser URLs https:// o rutas /imagen/...' } as const;
   return {
     data: {
       codigo: texto(body.codigo, 40),
@@ -88,6 +118,7 @@ export function limpiarProducto(body: Record<string, unknown>) {
       precio: entero(body.precio),
       precio_oferta: oferta && oferta > 0 ? oferta : null,
       imagen_url: imagen,
+      imagenes: JSON.stringify(fotos.filter((u) => u !== imagen)),
       activo: body.activo === false || body.activo === 0 || body.activo === '0' ? 0 : 1,
       disponible: body.disponible === false || body.disponible === 0 || body.disponible === '0' ? 0 : 1,
       destacado: body.destacado === true || body.destacado === 1 || body.destacado === '1' ? 1 : 0,
