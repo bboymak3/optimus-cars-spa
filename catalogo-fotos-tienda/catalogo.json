@@ -1,0 +1,768 @@
+{
+ "catalogo": "Optimus Cars SPA - Tienda (Pisos Calce Perfecto 5D Ultra y protectores de cabina Trexon)",
+ "tienda": "https://optimuscars.cl/tienda",
+ "productos": [
+  {
+   "carpeta": "01_Toyota_Yaris_2026",
+   "codigo": "CP-01",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Yaris 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-01",
+   "fotos": [
+    {
+     "archivo": "01_Toyota_Yaris_2026/toyota_yaris_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "01_Toyota_Yaris_2026/toyota_yaris_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "01_Toyota_Yaris_2026/toyota_yaris_2026_3_diagonal.jpg",
+     "vista": "Vista diagonal",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-vista-diagonal.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "02_Toyota_Corolla_Sedan_2026",
+   "codigo": "CP-02",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Sedan 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-02",
+   "fotos": [
+    {
+     "archivo": "02_Toyota_Corolla_Sedan_2026/toyota_corolla_sedan_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "02_Toyota_Corolla_Sedan_2026/toyota_corolla_sedan_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "02_Toyota_Corolla_Sedan_2026/toyota_corolla_sedan_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "03_Toyota_Hilux_2026",
+   "codigo": "CP-03",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Hilux 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-03",
+   "fotos": [
+    {
+     "archivo": "03_Toyota_Hilux_2026/toyota_hilux_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "03_Toyota_Hilux_2026/toyota_hilux_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "03_Toyota_Hilux_2026/toyota_hilux_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "04_Toyota_RAV4_2026",
+   "codigo": "CP-04",
+   "nombre": "Pisos Calce Perfecto 5D Toyota RAV4 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-04",
+   "fotos": [
+    {
+     "archivo": "04_Toyota_RAV4_2026/toyota_rav4_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "04_Toyota_RAV4_2026/toyota_rav4_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "04_Toyota_RAV4_2026/toyota_rav4_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "05_Toyota_Corolla_Cross_2026",
+   "codigo": "CP-05",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Cross 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-05",
+   "fotos": [
+    {
+     "archivo": "05_Toyota_Corolla_Cross_2026/toyota_corolla_cross_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "05_Toyota_Corolla_Cross_2026/toyota_corolla_cross_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "05_Toyota_Corolla_Cross_2026/toyota_corolla_cross_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "06_Toyota_Fortuner_2026",
+   "codigo": "CP-06",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Fortuner 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-06",
+   "fotos": [
+    {
+     "archivo": "06_Toyota_Fortuner_2026/toyota_fortuner_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "06_Toyota_Fortuner_2026/toyota_fortuner_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "06_Toyota_Fortuner_2026/toyota_fortuner_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "07_Toyota_4Runner_2026",
+   "codigo": "CP-07",
+   "nombre": "Pisos Calce Perfecto 5D Toyota 4Runner 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-07",
+   "fotos": [
+    {
+     "archivo": "07_Toyota_4Runner_2026/toyota_4runner_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "07_Toyota_4Runner_2026/toyota_4runner_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "07_Toyota_4Runner_2026/toyota_4runner_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "08_Hyundai_Tucson_2026",
+   "codigo": "CP-08",
+   "nombre": "Pisos Calce Perfecto 5D Hyundai Tucson 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-08",
+   "fotos": [
+    {
+     "archivo": "08_Hyundai_Tucson_2026/hyundai_tucson_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "08_Hyundai_Tucson_2026/hyundai_tucson_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "08_Hyundai_Tucson_2026/hyundai_tucson_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "09_Hyundai_Santa_Fe_2026",
+   "codigo": "CP-09",
+   "nombre": "Pisos Calce Perfecto 5D Hyundai Santa Fe 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-09",
+   "fotos": [
+    {
+     "archivo": "09_Hyundai_Santa_Fe_2026/hyundai_santa_fe_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "09_Hyundai_Santa_Fe_2026/hyundai_santa_fe_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "09_Hyundai_Santa_Fe_2026/hyundai_santa_fe_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "10_Nissan_Kicks_2026",
+   "codigo": "CP-10",
+   "nombre": "Pisos Calce Perfecto 5D Nissan Kicks 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-10",
+   "fotos": [
+    {
+     "archivo": "10_Nissan_Kicks_2026/nissan_kicks_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "10_Nissan_Kicks_2026/nissan_kicks_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "10_Nissan_Kicks_2026/nissan_kicks_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "11_Nissan_Versa_2026",
+   "codigo": "CP-11",
+   "nombre": "Pisos Calce Perfecto 5D Nissan Versa 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-11",
+   "fotos": [
+    {
+     "archivo": "11_Nissan_Versa_2026/nissan_versa_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "11_Nissan_Versa_2026/nissan_versa_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "11_Nissan_Versa_2026/nissan_versa_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "12_Mitsubishi_L200_2026",
+   "codigo": "CP-12",
+   "nombre": "Pisos Calce Perfecto 5D Mitsubishi L200 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-12",
+   "fotos": [
+    {
+     "archivo": "12_Mitsubishi_L200_2026/mitsubishi_l200_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "12_Mitsubishi_L200_2026/mitsubishi_l200_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "12_Mitsubishi_L200_2026/mitsubishi_l200_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "13_Mitsubishi_Montero_2026",
+   "codigo": "CP-13",
+   "nombre": "Pisos Calce Perfecto 5D Mitsubishi Montero 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-13",
+   "fotos": [
+    {
+     "archivo": "13_Mitsubishi_Montero_2026/mitsubishi_montero_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "13_Mitsubishi_Montero_2026/mitsubishi_montero_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "13_Mitsubishi_Montero_2026/mitsubishi_montero_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "14_Jetour_X70_2026",
+   "codigo": "CP-14",
+   "nombre": "Pisos Calce Perfecto 5D Jetour X70 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-14",
+   "fotos": [
+    {
+     "archivo": "14_Jetour_X70_2026/jetour_x70_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "14_Jetour_X70_2026/jetour_x70_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "14_Jetour_X70_2026/jetour_x70_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "15_Jetour_X70_Plus_2026",
+   "codigo": "CP-15",
+   "nombre": "Pisos Calce Perfecto 5D Jetour X70 Plus 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-15",
+   "fotos": [
+    {
+     "archivo": "15_Jetour_X70_Plus_2026/jetour_x70_plus_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "15_Jetour_X70_Plus_2026/jetour_x70_plus_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "15_Jetour_X70_Plus_2026/jetour_x70_plus_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "16_Ford_Ranger_2026",
+   "codigo": "CP-16",
+   "nombre": "Pisos Calce Perfecto 5D Ford Ranger 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-16",
+   "fotos": [
+    {
+     "archivo": "16_Ford_Ranger_2026/ford_ranger_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "16_Ford_Ranger_2026/ford_ranger_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "16_Ford_Ranger_2026/ford_ranger_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "17_Ford_F150_2026",
+   "codigo": "CP-17",
+   "nombre": "Pisos Calce Perfecto 5D Ford F-150 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-17",
+   "fotos": [
+    {
+     "archivo": "17_Ford_F150_2026/ford_f150_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "17_Ford_F150_2026/ford_f150_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "17_Ford_F150_2026/ford_f150_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "18_Ford_Territory_2026",
+   "codigo": "CP-18",
+   "nombre": "Pisos Calce Perfecto 5D Ford Territory 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-18",
+   "fotos": [
+    {
+     "archivo": "18_Ford_Territory_2026/ford_territory_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-territory-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "18_Ford_Territory_2026/ford_territory_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-territory-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "18_Ford_Territory_2026/ford_territory_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-territory-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "19_Kia_Sportage_2026",
+   "codigo": "CP-19",
+   "nombre": "Pisos Calce Perfecto 5D Kia Sportage 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-19",
+   "fotos": [
+    {
+     "archivo": "19_Kia_Sportage_2026/kia_sportage_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "19_Kia_Sportage_2026/kia_sportage_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "19_Kia_Sportage_2026/kia_sportage_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "20_Kia_Soluto_2026",
+   "codigo": "CP-21",
+   "nombre": "Pisos Calce Perfecto 5D Kia Soluto 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-21",
+   "fotos": [
+    {
+     "archivo": "20_Kia_Soluto_2026/kia_soluto_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "20_Kia_Soluto_2026/kia_soluto_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "20_Kia_Soluto_2026/kia_soluto_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "21_Citroen_CElysee_2026",
+   "codigo": "CP-22",
+   "nombre": "Pisos Calce Perfecto 5D Citroen C-Elysée 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-22",
+   "fotos": [
+    {
+     "archivo": "21_Citroen_CElysee_2026/citroen_celysee_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "21_Citroen_CElysee_2026/citroen_celysee_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "21_Citroen_CElysee_2026/citroen_celysee_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "22_Peugeot_5008_2026",
+   "codigo": "CP-23",
+   "nombre": "Pisos Calce Perfecto 5D Peugeot 5008 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-23",
+   "fotos": [
+    {
+     "archivo": "22_Peugeot_5008_2026/peugeot_5008_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "22_Peugeot_5008_2026/peugeot_5008_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "22_Peugeot_5008_2026/peugeot_5008_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "23_Peugeot_3008_2026",
+   "codigo": "CP-24",
+   "nombre": "Pisos Calce Perfecto 5D Peugeot 3008 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-24",
+   "fotos": [
+    {
+     "archivo": "23_Peugeot_3008_2026/peugeot_3008_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "23_Peugeot_3008_2026/peugeot_3008_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "23_Peugeot_3008_2026/peugeot_3008_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "24_Chery_Tiggo_8_Pro_2026",
+   "codigo": "CP-25",
+   "nombre": "Pisos Calce Perfecto 5D Chery Tiggo 8 Pro 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-25",
+   "fotos": [
+    {
+     "archivo": "24_Chery_Tiggo_8_Pro_2026/chery_tiggo_8_pro_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "24_Chery_Tiggo_8_Pro_2026/chery_tiggo_8_pro_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "24_Chery_Tiggo_8_Pro_2026/chery_tiggo_8_pro_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "25_Toyota_Prado_2026",
+   "codigo": "CP-26",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Prado 2026",
+   "categoria": "Pisos 7 asientos",
+   "presentacion": "7 asientos",
+   "precio_clp": 169000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-26",
+   "fotos": [
+    {
+     "archivo": "25_Toyota_Prado_2026/toyota_prado_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "25_Toyota_Prado_2026/toyota_prado_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "25_Toyota_Prado_2026/toyota_prado_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "26_Chevrolet_Silverado_2026",
+   "codigo": "CP-27",
+   "nombre": "Pisos Calce Perfecto 5D Chevrolet Silverado 2026",
+   "categoria": "Pisos 5 asientos",
+   "presentacion": "5 asientos",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-27",
+   "fotos": [
+    {
+     "archivo": "26_Chevrolet_Silverado_2026/chevrolet_silverado_2026_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-juego-completo.webp"
+    },
+    {
+     "archivo": "26_Chevrolet_Silverado_2026/chevrolet_silverado_2026_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-detalle-piso-delantero.webp"
+    },
+    {
+     "archivo": "26_Chevrolet_Silverado_2026/chevrolet_silverado_2026_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-vista-asientos-traseros.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "27_Toyota_Hilux_2026_Protector_Cabina",
+   "codigo": "CP-28",
+   "nombre": "Protector de cabina Toyota Hilux 2026",
+   "categoria": "Protector de cabina",
+   "presentacion": "Protector de cabina",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-28",
+   "fotos": [
+    {
+     "archivo": "27_Toyota_Hilux_2026_Protector_Cabina/toyota_hilux_2026_protector_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-toyota-hilux-2026-vista-completa.webp"
+    },
+    {
+     "archivo": "27_Toyota_Hilux_2026_Protector_Cabina/toyota_hilux_2026_protector_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-toyota-hilux-2026-vista-superior.webp"
+    },
+    {
+     "archivo": "27_Toyota_Hilux_2026_Protector_Cabina/toyota_hilux_2026_protector_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-toyota-hilux-2026-detalle-borde.webp"
+    }
+   ]
+  },
+  {
+   "carpeta": "28_Mitsubishi_L200_2026_Protector_Cabina",
+   "codigo": "CP-29",
+   "nombre": "Protector de cabina Mitsubishi L200 2026",
+   "categoria": "Protector de cabina",
+   "presentacion": "Protector de cabina",
+   "precio_clp": 143000,
+   "disponible": true,
+   "ficha_tienda": "https://optimuscars.cl/tienda?p=CP-29",
+   "fotos": [
+    {
+     "archivo": "28_Mitsubishi_L200_2026_Protector_Cabina/mitsubishi_l200_2026_protector_1_completa.jpg",
+     "vista": "Juego completo",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-mitsubishi-l200-2026-vista-completa.webp"
+    },
+    {
+     "archivo": "28_Mitsubishi_L200_2026_Protector_Cabina/mitsubishi_l200_2026_protector_2_detalle.jpg",
+     "vista": "Detalle",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-mitsubishi-l200-2026-vista-superior.webp"
+    },
+    {
+     "archivo": "28_Mitsubishi_L200_2026_Protector_Cabina/mitsubishi_l200_2026_protector_3_encuadre.jpg",
+     "vista": "Vista de asientos traseros / encuadre",
+     "url_web": "https://optimuscars.cl/imagen/tienda/fotos/protector-de-cabina-mitsubishi-l200-2026-detalle-borde.webp"
+    }
+   ]
+  }
+ ],
+ "sin_fotos": [
+  {
+   "codigo": "CP-20",
+   "nombre": "Pisos Calce Perfecto 5D Kia Sorento 2026"
+  }
+ ]
+}
