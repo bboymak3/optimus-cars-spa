@@ -87,12 +87,14 @@ public/
 │   ├── tipos-de-vidrio/    # 8 fotos de la RAV4 con cada tipo de vidrio marcado (.webp)
 │   ├── productos/          # Foto principal Pisos Calce Perfecto 5D Ultra (+ versión 640 y OG)
 │   ├── trabajos/           # Fotos de Nuestros Trabajos (.webp, nombre con palabras clave y la comuna al final)
-│   ├── tienda/             # 28 miniaturas iniciales de productos (.webp); las fotos nuevas se suben desde el panel a R2
+│   ├── tienda/             # 28 miniaturas antiguas de productos (.webp, ya sin uso en el catálogo); las fotos nuevas se suben desde el panel a R2
+│   │   └── fotos/          # 84 fotos del catálogo Optimus Trexon (3 por producto, 1000×1000 WebP, con banda Optimus, modelo y año)
 │   └── icon.webp           # Favicon
 └── ...
 database/
 ├── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
-└── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
+├── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
+└── fotos-tienda-catalogo-trexon.sql # Pone las 84 fotos nuevas en D1 (portada + galería); aplicar una vez tras publicar
 functions/                  # Cloudflare Pages Functions (API de la tienda)
 ├── _lib/tienda.ts          # D1, R2, validación y sesión del panel admin
 ├── api/productos.ts        # GET catálogo público
@@ -161,6 +163,7 @@ scripts/
 - **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
 - **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
 - **Ficha del producto:** al tocar la foto, el nombre o "Ver ficha" de una tarjeta se abre la ficha (pantalla completa en móvil, ventana de dos columnas en escritorio) con: galería de fotos (miniaturas, flechas, deslizar con el dedo y teclado; la tarjeta muestra "N fotos" cuando hay más de una), categoría, nombre, año (sale del nombre, ej. "2026"), precio (con oferta tachada si hay), aviso de disponibilidad, opción de instalación (solo el producto, en taller o a domicilio; el valor se confirma por WhatsApp), botones Comprar ahora (agrega y abre el carrito), Agregar al carrito, Cotizar y Agendar (WhatsApp con el producto y la instalación elegida), Compartir (menú del teléfono o copia el enlace), sellos y descripción. Abajo, "También para tu {vehículo}" con los otros productos del mismo auto (o de la misma marca). Cada ficha tiene enlace directo: `/tienda?p=CODIGO` (ej. `/tienda?p=CP-03`). Las fotos que no cargan se sacan solas de la galería.
+- **Fotos del catálogo:** 3 por producto (juego completo, detalle del piso delantero y asientos traseros o vista diagonal; en los protectores de cabina: vista completa, superior y detalle del borde), en `public/imagen/tienda/fotos/` con nombre SEO (`pisos-calce-perfecto-5d-ultra-{marca-modelo}-2026-{vista}.webp`). La primera es la portada (`imagen_url`) y las otras dos van en `imagenes`. Kia Sorento 2026 no tiene fotos (sigue "Próximamente"). En producción se cargan en D1 con `npx wrangler d1 execute generico_db --remote --file=database/fotos-tienda-catalogo-trexon.sql`, **después** de publicar el sitio; solo cambia `imagen_url` e `imagenes`.
 - **Datos de la galería:** columna `imagenes` de `optimus_productos` (JSON con las URLs; la portada sigue en `imagen_url`). La columna se agrega sola la primera vez que la API arranca con la versión nueva (migración en `asegurarTabla`), sin borrar datos.
 - **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, instalación elegida (si la hay, con valor a confirmar), total, nombre, comuna y comentario. No hay pago en línea.
 - **Productos "Próximamente":** se muestran con el botón deshabilitado (hoy, Kia Sorento 2026: molde no disponible).

@@ -22,7 +22,7 @@ const schema = {
       name: p.nombre,
       description: p.descripcion,
       sku: p.codigo,
-      ...(p.imagen_url ? { image: `https://optimuscars.cl${p.imagen_url}` } : {}),
+      ...(p.imagen_url ? { image: [p.imagen_url, ...(p.imagenes || [])].map((u) => `https://optimuscars.cl${u}`) } : {}),
       offers: {
         '@type': 'Offer',
         price: p.precio,
@@ -316,7 +316,7 @@ const schema = {
       const nFotos = fotosDe(p).length;
       if (nFotos > 1) {
         const tag = document.createElement('span');
-        tag.className = 'absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-bold';
+        tag.className = 'absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-bold';
         tag.textContent = `${nFotos} fotos`;
         media.append(tag);
       }
