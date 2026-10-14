@@ -22,7 +22,7 @@ const schema = {
       name: p.nombre,
       description: p.descripcion,
       sku: p.codigo,
-      ...(p.imagen_url ? { image: `https://optimuscars.cl${p.imagen_url}` } : {}),
+      ...(p.imagen_url ? { image: [p.imagen_url, ...(p.imagenes || [])].map((u) => `https://optimuscars.cl${u}`) } : {}),
       offers: {
         '@type': 'Offer',
         price: p.precio,
@@ -134,6 +134,88 @@ const schema = {
       </form>
     </div>
   </div>
+  <!-- Ficha del producto: galería de fotos, precio, instalación opcional y acciones -->
+  <div id="t-ficha" class="fixed inset-0 z-[997] hidden" role="dialog" aria-modal="true" aria-labelledby="f-nombre">
+    <div data-cerrar-ficha class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div class="relative h-full sm:h-auto sm:max-h-[92vh] sm:mt-[4vh] mx-auto w-full sm:max-w-5xl bg-neutral-950 sm:rounded-2xl sm:border border-neutral-800 overflow-y-auto overscroll-contain">
+      <button type="button" data-cerrar-ficha class="sticky top-3 float-right mr-3 mt-3 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/90 border border-neutral-700 text-white hover:text-neon" aria-label="Cerrar ficha">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="grid md:grid-cols-2 gap-0 md:gap-6 clear-both md:clear-none">
+        <!-- Galería -->
+        <div class="p-4 sm:p-6 md:pr-0 md:sticky md:top-0 self-start">
+          <div id="f-visor" class="relative aspect-square bg-white rounded-xl overflow-hidden select-none">
+            <img id="f-foto" src={FOTO_PRODUCTO} alt="" width="900" height="900" class="w-full h-full object-contain" />
+            <button type="button" id="f-prev" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 text-white hover:text-neon" aria-label="Foto anterior">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" id="f-next" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 text-white hover:text-neon" aria-label="Foto siguiente">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span id="f-contador" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[11px] font-bold"></span>
+          </div>
+          <div id="f-miniaturas" class="flex gap-2 overflow-x-auto mt-3 pb-1" role="tablist" aria-label="Fotos del producto"></div>
+        </div>
+
+        <!-- Información -->
+        <div class="px-4 pb-6 sm:px-6 md:pt-6 md:pl-0 space-y-4">
+          <span id="f-cat" class="inline-block px-3 py-1 rounded-lg bg-neon/15 text-neon text-xs font-bold"></span>
+          <h2 id="f-nombre" class="text-2xl sm:text-3xl font-black text-white leading-tight"></h2>
+          <p id="f-anio" class="hidden items-center gap-2 text-sm text-neutral-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 21h14a1 1 0 001-1V7a1 1 0 00-1-1H5a1 1 0 00-1 1v13a1 1 0 001 1z"/></svg>
+            <span></span>
+          </p>
+          <div id="f-precio" class="text-4xl font-black text-white"></div>
+          <p class="text-xs text-neutral-400 flex gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Precio del producto, <strong class="text-neutral-200">sin instalación</strong>. Puedes agregarla abajo y la coordinamos por WhatsApp.</span>
+          </p>
+          <p id="f-stock" class="flex gap-2 items-start px-4 py-3 rounded-xl text-sm"></p>
+
+          <div class="rounded-xl border border-neutral-800 p-4" role="radiogroup" aria-labelledby="f-inst-titulo">
+            <p id="f-inst-titulo" class="text-sm font-bold text-white mb-3">¿Quieres que te lo instalemos? <span class="font-normal text-neutral-500">(opcional · Región Metropolitana)</span></p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 text-sm text-neutral-200 cursor-pointer"><input type="radio" name="f-inst" value="" checked class="w-4 h-4 accent-[#CCFF00]" /> Solo el producto</label>
+              <label class="flex items-center gap-3 text-sm text-neutral-200 cursor-pointer"><input type="radio" name="f-inst" value="Instalación en taller (Eduardo Matte 1998, Santiago)" class="w-4 h-4 accent-[#CCFF00]" /> Instalación en nuestro taller (Santiago)</label>
+              <label class="flex items-center gap-3 text-sm text-neutral-200 cursor-pointer"><input type="radio" name="f-inst" value="Instalación a domicilio" class="w-4 h-4 accent-[#CCFF00]" /> Instalación a domicilio</label>
+            </div>
+            <p class="text-[11px] text-neutral-500 mt-2">El valor de la instalación te lo confirmamos por WhatsApp.</p>
+          </div>
+
+          <div class="grid gap-2.5">
+            <button type="button" id="f-comprar" class="btn-neon text-sm py-3.5 w-full">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.2 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              Comprar ahora
+            </button>
+            <button type="button" id="f-agregar" class="btn-neon-outline text-sm py-3 w-full">+ Agregar al carrito</button>
+            <div class="grid grid-cols-3 gap-2.5">
+              <a id="f-cotizar" href="#" target="_blank" rel="noopener noreferrer" data-evento="ficha_cotizar" class="btn-neon-outline text-xs py-3 px-2 w-full">Cotizar</a>
+              <a id="f-agendar" href="#" target="_blank" rel="noopener noreferrer" data-evento="ficha_agendar" class="btn-neon-outline text-xs py-3 px-2 w-full">Agendar</a>
+              <button type="button" id="f-compartir" class="btn-neon-outline text-xs py-3 px-2 w-full">Compartir</button>
+            </div>
+          </div>
+
+          <ul class="flex flex-wrap gap-2 text-xs font-bold text-neon">
+            <li class="px-3 py-2 rounded-lg bg-neon/10">A la medida de tu auto</li>
+            <li class="px-3 py-2 rounded-lg bg-neon/10">Instalación a domicilio</li>
+            <li class="px-3 py-2 rounded-lg bg-neon/10">Retiro en taller · Santiago</li>
+          </ul>
+
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1">Descripción</h3>
+            <p id="f-desc" class="text-sm text-neutral-400 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos para el mismo vehículo -->
+      <div id="f-rel-bloque" class="hidden border-t border-neutral-800 p-4 sm:p-6">
+        <h3 id="f-rel-titulo" class="text-lg font-black text-white mb-3"></h3>
+        <div id="f-relacionados" class="flex gap-3 overflow-x-auto pb-2"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="t-aviso" class="fixed z-[999] left-1/2 -translate-x-1/2 bottom-40 px-5 py-3 rounded-xl bg-white text-black text-sm font-bold opacity-0 pointer-events-none transition-opacity" role="status"></div>
 
   <script type="application/json" id="t-iniciales" set:html={JSON.stringify(productosIniciales)} />
@@ -141,8 +223,9 @@ const schema = {
 </BaseLayout>
 
 <script>
-  type P = { id?: number; codigo: string; nombre: string; categoria: string; descripcion: string; presentacion: string; precio: number; precio_oferta?: number | null; imagen_url: string; disponible: number };
-  type Item = { codigo: string; nombre: string; precio: number; cantidad: number };
+  type P = { id?: number; codigo: string; nombre: string; categoria: string; descripcion: string; presentacion: string; precio: number; precio_oferta?: number | null; imagen_url: string; imagenes?: string | string[]; disponible: number };
+  /** opcion: instalación elegida en la ficha (vacío = solo el producto) */
+  type Item = { codigo: string; nombre: string; precio: number; cantidad: number; opcion?: string };
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
@@ -181,6 +264,7 @@ const schema = {
       const n = document.createElement('p'); n.className = 'text-sm font-bold text-white leading-snug'; n.textContent = it.nombre;
       const pr = document.createElement('p'); pr.className = 'text-xs text-neutral-400'; pr.textContent = `${clp(it.precio)} c/u`;
       info.append(n, pr);
+      if (it.opcion) { const op = document.createElement('p'); op.className = 'text-xs text-neon/80'; op.textContent = `+ ${it.opcion}`; info.append(op); }
       const ctrl = document.createElement('div');
       ctrl.className = 'flex items-center gap-2';
       const btn = (t: string, label: string, fn: () => void) => {
@@ -202,10 +286,10 @@ const schema = {
   };
   const actualizar = () => { guardar(); pintarCarrito(); };
 
-  const agregar = (p: P) => {
-    const ex = carrito.find((it) => it.codigo === p.codigo && it.nombre === p.nombre);
+  const agregar = (p: P, opcion = '') => {
+    const ex = carrito.find((it) => it.codigo === p.codigo && it.nombre === p.nombre && (it.opcion || '') === opcion);
     if (ex) ex.cantidad++;
-    else carrito.push({ codigo: p.codigo, nombre: p.nombre, precio: precioDe(p), cantidad: 1 });
+    else carrito.push({ codigo: p.codigo, nombre: p.nombre, precio: precioDe(p), cantidad: 1, ...(opcion ? { opcion } : {}) });
     actualizar();
     aviso('Agregado al carrito');
     if (typeof (window as any).gtag === 'function') (window as any).gtag('event', 'add_to_cart', { currency: 'CLP', value: precioDe(p), items: [{ item_id: p.codigo, item_name: p.nombre, price: precioDe(p) }] });
@@ -224,20 +308,33 @@ const schema = {
     lista.forEach((p) => {
       const art = document.createElement('article');
       art.className = 'neon-glow-card rounded-xl overflow-hidden flex flex-col';
-      const media = document.createElement('div');
-      media.className = 'aspect-square bg-white/95 flex items-center justify-center';
+      const media = document.createElement('button');
+      media.type = 'button';
+      media.className = 'aspect-square bg-white/95 flex items-center justify-center relative group';
+      media.setAttribute('aria-label', `Ver ficha de ${p.nombre}`);
+      media.addEventListener('click', () => abrirFicha(p));
+      const nFotos = fotosDe(p).length;
+      if (nFotos > 1) {
+        const tag = document.createElement('span');
+        tag.className = 'absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-bold';
+        tag.textContent = `${nFotos} fotos`;
+        media.append(tag);
+      }
       if (p.imagen_url) {
         const img = document.createElement('img');
         img.src = p.imagen_url; img.alt = p.nombre; img.loading = 'lazy'; img.width = 480; img.height = 480;
-        img.className = 'w-full h-full object-contain p-2';
-        media.append(img);
+        img.className = 'w-full h-full object-contain p-2 group-hover:scale-105 transition-transform';
+        media.prepend(img);
       } else {
         media.innerHTML = '<svg class="w-14 h-14 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>';
       }
       const body = document.createElement('div');
       body.className = 'p-3 sm:p-4 flex flex-col flex-1';
       const cat = document.createElement('p'); cat.className = 'text-[10px] uppercase tracking-wider text-neon/80 font-bold'; cat.textContent = p.categoria;
-      const h = document.createElement('h2'); h.className = 'text-sm font-bold text-white leading-snug mt-1 flex-1'; h.textContent = p.nombre;
+      const h = document.createElement('h2'); h.className = 'text-sm font-bold text-white leading-snug mt-1 flex-1';
+      const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'text-left hover:text-neon transition-colors'; hb.textContent = p.nombre;
+      hb.addEventListener('click', () => abrirFicha(p));
+      h.append(hb);
       const pr = document.createElement('p'); pr.className = 'text-lg font-black text-white mt-2';
       if (p.precio_oferta && p.precio_oferta > 0 && p.precio_oferta < p.precio) {
         pr.innerHTML = `<span class="text-neon">${clp(p.precio_oferta)}</span> <s class="text-xs text-neutral-500 font-normal">${clp(p.precio)}</s>`;
@@ -253,7 +350,10 @@ const schema = {
         b.className = 'mt-3 w-full px-3 py-2.5 rounded-xl border border-neutral-700 text-neutral-400 text-xs font-bold cursor-not-allowed';
         b.textContent = 'Próximamente'; b.disabled = true;
       }
-      body.append(cat, h, pr, b);
+      const ver = document.createElement('button');
+      ver.type = 'button'; ver.className = 'mt-2 text-xs text-neutral-400 hover:text-neon underline underline-offset-2'; ver.textContent = 'Ver ficha';
+      ver.addEventListener('click', () => abrirFicha(p));
+      body.append(cat, h, pr, b, ver);
       art.append(media, body);
       grilla.append(art);
     });
@@ -269,13 +369,215 @@ const schema = {
   chips.forEach((c) => c.addEventListener('click', () => { categoria = c.dataset.cat || ''; pintarChips(); pintar(); }));
   $<HTMLInputElement>('t-buscar').addEventListener('input', (e) => { texto = (e.target as HTMLInputElement).value.trim(); pintar(); });
 
+  // ---------- Ficha del producto ----------
+  /** Portada + fotos adicionales del panel, sin repetir */
+  function fotosDe(p: P): string[] {
+    let extra: unknown = p.imagenes || [];
+    if (typeof extra === 'string') { try { extra = JSON.parse(extra); } catch { extra = []; } }
+    const lista = [p.imagen_url, ...(Array.isArray(extra) ? extra : [])].filter((u): u is string => typeof u === 'string' && !!u);
+    return [...new Set(lista)];
+  }
+  const MARCAS = /\b(Toyota|Hyundai|Nissan|Mitsubishi|Jetour|Ford|Kia|Citro[eë]n|Peugeot|Chery|Chevrolet|Suzuki|Mazda|Honda|Subaru|Volkswagen|MG|Renault|BMW|Mercedes[- ]Benz|Audi|Jeep|RAM|Great Wall|Haval|JAC|Changan|Geely|BYD|Maxus|DFSK|Fiat|SsangYong|Mahindra|Volvo|Lexus|Dodge|Opel)\b/i;
+  const RE_ANIO = /\b((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2,4}))?\b/;
+  /** Vehículo del nombre del producto, sin el año. Ej.: "Toyota Hilux" */
+  const vehiculoDe = (p: P) => {
+    const m = p.nombre.match(MARCAS);
+    if (!m || m.index === undefined) return '';
+    return p.nombre.slice(m.index).replace(/\s*\b(?:19|20)\d{2}\b.*$/, '').trim();
+  };
+  const anioDe = (p: P) => { const m = p.nombre.match(RE_ANIO); return m ? m[0].replace(/\s*[-–]\s*/, '-') : ''; };
+  const buscar = (codigo: string) => productos.find((x) => x.codigo === codigo || String(x.id) === codigo);
+
+  const ficha = $('t-ficha');
+  const fFoto = $<HTMLImageElement>('f-foto');
+  const fMinis = $('f-miniaturas');
+  let actual: P | null = null;
+  let fotos: string[] = [];
+  let fotoIdx = 0;
+  const instalacion = () => (document.querySelector<HTMLInputElement>('input[name="f-inst"]:checked')?.value || '');
+  const enlaceProducto = (p: P) => `${location.origin}/tienda?p=${encodeURIComponent(p.codigo || String(p.id || ''))}`;
+
+  const verFoto = (i: number) => {
+    if (!fotos.length) return;
+    fotoIdx = (i + fotos.length) % fotos.length;
+    fFoto.src = fotos[fotoIdx];
+    fFoto.alt = `${actual?.nombre || 'Producto'} - foto ${fotoIdx + 1} de ${fotos.length}`;
+    $('f-contador').textContent = fotos.length > 1 ? `${fotoIdx + 1} / ${fotos.length}` : '';
+    fMinis.querySelectorAll('button').forEach((b, j) => {
+      const on = j === fotoIdx;
+      b.classList.toggle('border-neon', on); b.classList.toggle('border-transparent', !on);
+      b.setAttribute('aria-selected', String(on));
+    });
+  };
+
+  const tarjetaRelacionada = (p: P) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'shrink-0 w-40 text-left rounded-xl border border-neutral-800 hover:border-neon/50 overflow-hidden bg-neutral-900';
+    const img = document.createElement('img');
+    img.src = p.imagen_url || fotosDe(p)[0] || ''; img.alt = p.nombre; img.loading = 'lazy'; img.width = 160; img.height = 160;
+    img.className = 'w-full aspect-square object-contain bg-white p-1';
+    const t = document.createElement('p'); t.className = 'p-2 text-xs font-bold text-white leading-snug'; t.textContent = p.nombre;
+    const pr = document.createElement('p'); pr.className = 'px-2 pb-2 text-sm font-black text-neon'; pr.textContent = clp(precioDe(p));
+    b.append(img, t, pr);
+    b.addEventListener('click', () => abrirFicha(p));
+    return b;
+  };
+
+  function abrirFicha(p: P, registrar = true) {
+    actual = p;
+    fotos = fotosDe(p);
+    if (!fotos.length) fotos = [];
+    $('f-cat').textContent = p.categoria;
+    $('f-nombre').textContent = p.nombre;
+    const anio = anioDe(p);
+    const fAnio = $('f-anio');
+    fAnio.classList.toggle('hidden', !anio); fAnio.classList.toggle('flex', !!anio);
+    fAnio.querySelector('span')!.textContent = anio;
+    const fPrecio = $('f-precio');
+    if (p.precio_oferta && p.precio_oferta > 0 && p.precio_oferta < p.precio) {
+      fPrecio.innerHTML = `<span class="text-neon">${clp(p.precio_oferta)}</span> <s class="text-lg text-neutral-500 font-bold">${clp(p.precio)}</s>`;
+    } else fPrecio.textContent = clp(p.precio);
+    const stock = $('f-stock');
+    stock.className = 'flex gap-2 items-start px-4 py-3 rounded-xl text-sm ' + (p.disponible ? 'bg-neon/10 text-neutral-200' : 'bg-neutral-900 text-neutral-400');
+    stock.textContent = p.disponible
+      ? '✓ Disponible. Te confirmamos stock y entrega por WhatsApp.'
+      : 'Próximamente. Escríbenos por WhatsApp y te avisamos cuando llegue.';
+    $('f-desc').textContent = p.descripcion || '';
+    const inst = document.querySelector<HTMLInputElement>('input[name="f-inst"][value=""]'); if (inst) inst.checked = true;
+
+    // Galería
+    fMinis.innerHTML = '';
+    fotos.forEach((src, j) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `Ver foto ${j + 1}`);
+      b.className = 'shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-white overflow-hidden border-2 border-transparent';
+      const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.className = 'w-full h-full object-contain';
+      // Si una foto no existe, se saca de la galería para no mostrar una imagen rota
+      im.addEventListener('error', () => {
+        const k = fotos.indexOf(src);
+        if (k < 0 || fotos.length <= 1) return;
+        fotos.splice(k, 1); b.remove();
+        const varias = fotos.length > 1;
+        fMinis.classList.toggle('hidden', !varias); $('f-prev').classList.toggle('hidden', !varias); $('f-next').classList.toggle('hidden', !varias);
+        verFoto(Math.min(fotoIdx, fotos.length - 1));
+      }, { once: true });
+      b.append(im); b.addEventListener('click', () => verFoto(j));
+      fMinis.append(b);
+    });
+    const variasFotos = fotos.length > 1;
+    fMinis.classList.toggle('hidden', !variasFotos);
+    $('f-prev').classList.toggle('hidden', !variasFotos);
+    $('f-next').classList.toggle('hidden', !variasFotos);
+    if (fotos.length) { fFoto.classList.remove('hidden'); verFoto(0); }
+    else { fFoto.classList.add('hidden'); $('f-contador').textContent = ''; }
+
+    // Acciones
+    const comprar = $<HTMLButtonElement>('f-comprar');
+    const agregarBtn = $<HTMLButtonElement>('f-agregar');
+    comprar.disabled = agregarBtn.disabled = !p.disponible;
+    comprar.classList.toggle('opacity-40', !p.disponible); agregarBtn.classList.toggle('opacity-40', !p.disponible);
+    actualizarEnlaces();
+
+    // Productos para el mismo vehículo (o la misma marca)
+    const veh = vehiculoDe(p);
+    const marca = veh.split(' ')[0] || '';
+    let rel = veh ? productos.filter((x) => x !== p && x.codigo !== p.codigo && vehiculoDe(x).toLowerCase() === veh.toLowerCase()) : [];
+    let titulo = `También para tu ${veh}`;
+    if (!rel.length && marca) {
+      rel = productos.filter((x) => x.codigo !== p.codigo && vehiculoDe(x).toLowerCase().startsWith(marca.toLowerCase() + ' '));
+      titulo = `Más productos para ${marca}`;
+    }
+    const relBox = $('f-relacionados');
+    relBox.innerHTML = '';
+    rel.slice(0, 8).forEach((x) => relBox.append(tarjetaRelacionada(x)));
+    $('f-rel-titulo').textContent = titulo;
+    $('f-rel-bloque').classList.toggle('hidden', !rel.length);
+
+    if (ficha.classList.contains('hidden')) {
+      ficha.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    ficha.firstElementChild?.nextElementSibling?.scrollTo({ top: 0 });
+    try { history.replaceState(null, '', `/tienda?p=${encodeURIComponent(p.codigo || String(p.id || ''))}`); } catch { /* sin historial */ }
+    if (registrar && typeof (window as any).gtag === 'function') (window as any).gtag('event', 'view_item', { currency: 'CLP', value: precioDe(p), items: [{ item_id: p.codigo, item_name: p.nombre, item_category: p.categoria, price: precioDe(p) }] });
+  }
+
+  function actualizarEnlaces() {
+    if (!actual) return;
+    const op = instalacion();
+    const extra = op ? ` con ${op.toLowerCase()}` : '';
+    $<HTMLAnchorElement>('f-cotizar').href = `https://wa.me/${wa}?text=${encodeURIComponent(`Hola! Quiero cotizar ${actual.nombre} (${actual.codigo})${extra}.\n${enlaceProducto(actual)}`)}`;
+    $<HTMLAnchorElement>('f-agendar').href = `https://wa.me/${wa}?text=${encodeURIComponent(`Hola! Quiero agendar la compra${op ? ' e instalación' : ''} de ${actual.nombre} (${actual.codigo})${extra}. ¿Qué días tienen disponibles?\n${enlaceProducto(actual)}`)}`;
+  }
+
+  const cerrarFicha = () => {
+    if (ficha.classList.contains('hidden')) return;
+    ficha.classList.add('hidden');
+    document.body.style.overflow = '';
+    actual = null;
+    try { history.replaceState(null, '', '/tienda'); } catch { /* sin historial */ }
+  };
+
+  ficha.querySelectorAll('[data-cerrar-ficha]').forEach((el) => el.addEventListener('click', cerrarFicha));
+  $('f-prev').addEventListener('click', () => verFoto(fotoIdx - 1));
+  $('f-next').addEventListener('click', () => verFoto(fotoIdx + 1));
+  document.querySelectorAll<HTMLInputElement>('input[name="f-inst"]').forEach((r) => r.addEventListener('change', actualizarEnlaces));
+  // Deslizar la foto con el dedo
+  let x0: number | null = null;
+  $('f-visor').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('f-visor').addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) verFoto(fotoIdx + (dx < 0 ? 1 : -1));
+  });
+  $('f-agregar').addEventListener('click', () => { if (actual) agregar(actual, instalacion()); });
+  $('f-comprar').addEventListener('click', () => {
+    if (!actual) return;
+    agregar(actual, instalacion());
+    cerrarFicha();
+    abrir();
+  });
+  $('f-compartir').addEventListener('click', async () => {
+    if (!actual) return;
+    const url = enlaceProducto(actual);
+    try {
+      if (navigator.share) { await navigator.share({ title: actual.nombre, text: `${actual.nombre} — Optimus Cars`, url }); return; }
+      await navigator.clipboard.writeText(url);
+      aviso('Enlace copiado');
+    } catch { /* el usuario canceló */ }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (ficha.classList.contains('hidden') || !panel.classList.contains('hidden')) return;
+    if (e.key === 'Escape') cerrarFicha();
+    if (e.key === 'ArrowLeft') verFoto(fotoIdx - 1);
+    if (e.key === 'ArrowRight') verFoto(fotoIdx + 1);
+  });
+
+  /** Abre la ficha si la URL trae ?p=CODIGO (enlace compartido) */
+  function abrirDesdeEnlace() {
+    const codigo = new URLSearchParams(location.search).get('p');
+    if (!codigo || actual) return;
+    const p = buscar(codigo);
+    if (p) abrirFicha(p);
+  }
+
   pintar();
   pintarCarrito();
+  abrirDesdeEnlace();
 
   // Datos en vivo desde el panel admin
   fetch('/api/productos')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d: { productos: P[] }) => { if (Array.isArray(d.productos) && d.productos.length) { productos = d.productos; pintar(); } })
+    .then((d: { productos: P[] }) => {
+      if (Array.isArray(d.productos) && d.productos.length) {
+        productos = d.productos;
+        pintar();
+        // Si la ficha está abierta, se vuelve a mostrar con los datos en vivo (fotos y precio del panel)
+        if (actual) { const vivo = buscar(actual.codigo); if (vivo) abrirFicha(vivo, false); }
+        else abrirDesdeEnlace();
+      }
+    })
     .catch(() => { /* se mantiene el catálogo base */ });
 
   // ---------- Panel del carrito ----------
@@ -290,7 +592,7 @@ const schema = {
     e.preventDefault();
     if (!carrito.length) { aviso('Agrega al menos un producto'); return; }
     const total = carrito.reduce((s, it) => s + it.precio * it.cantidad, 0);
-    const lineas = carrito.map((it) => `• ${it.cantidad} x ${it.nombre} (${it.codigo}) — ${clp(it.precio * it.cantidad)}`);
+    const lineas = carrito.map((it) => `• ${it.cantidad} x ${it.nombre} (${it.codigo}) — ${clp(it.precio * it.cantidad)}${it.opcion ? `\n   + ${it.opcion} (valor a confirmar)` : ''}`);
     const nombre = $<HTMLInputElement>('t-nombre').value.trim();
     const comuna = $<HTMLInputElement>('t-comuna').value.trim();
     const nota = $<HTMLTextAreaElement>('t-nota').value.trim();

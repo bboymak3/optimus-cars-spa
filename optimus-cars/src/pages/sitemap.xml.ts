@@ -273,7 +273,7 @@ export const GET: APIRoute = async () => {
   imagesByPath.set('/productos', [fotoProducto]);
   imagesByPath.set('/tienda', [
     fotoProducto,
-    ...productosIniciales.filter((p) => p.imagen_url).map((p) => ({ loc: `${SITE_URL}${p.imagen_url}`, title: p.nombre })),
+    ...productosIniciales.flatMap((p) => [p.imagen_url, ...(p.imagenes || [])].filter(Boolean).map((u) => ({ loc: `${SITE_URL}${u}`, title: p.nombre }))),
   ]);
 
   // ========================================

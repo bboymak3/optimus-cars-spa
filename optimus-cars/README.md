@@ -52,7 +52,7 @@ src/
 │   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
 │   ├── 404.astro               # Página de error 404 (noindex)
 │   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa y modelos
-│   ├── tienda.astro            # Tienda en línea: catálogo, carrito y pedido por WhatsApp
+│   ├── tienda.astro            # Tienda en línea: catálogo, ficha de producto con galería, carrito y pedido por WhatsApp
 │   ├── nuestros-trabajos.astro # Landing Nuestros Trabajos: fichas de los vehículos trabajados
 │   ├── nuestros-trabajos/[slug].astro # Ficha de cada vehículo: fotos con visor, descripción, servicio, modalidad y comuna
 │   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
@@ -87,12 +87,14 @@ public/
 │   ├── tipos-de-vidrio/    # 8 fotos de la RAV4 con cada tipo de vidrio marcado (.webp)
 │   ├── productos/          # Foto principal Pisos Calce Perfecto 5D Ultra (+ versión 640 y OG)
 │   ├── trabajos/           # Fotos de Nuestros Trabajos (.webp, nombre con palabras clave y la comuna al final)
-│   ├── tienda/             # 28 miniaturas iniciales de productos (.webp); las fotos nuevas se suben desde el panel a R2
+│   ├── tienda/             # 28 miniaturas antiguas de productos (.webp, ya sin uso en el catálogo); las fotos nuevas se suben desde el panel a R2
+│   │   └── fotos/          # 84 fotos del catálogo Optimus Trexon (3 por producto, 1000×1000 WebP, con banda Optimus, modelo y año)
 │   └── icon.webp           # Favicon
 └── ...
 database/
 ├── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
-└── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
+├── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
+└── fotos-tienda-catalogo-trexon.sql # Pone las 84 fotos nuevas en D1 (portada + galería); aplicar una vez tras publicar
 functions/                  # Cloudflare Pages Functions (API de la tienda)
 ├── _lib/tienda.ts          # D1, R2, validación y sesión del panel admin
 ├── api/productos.ts        # GET catálogo público
@@ -124,7 +126,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -155,12 +157,15 @@ scripts/
 - **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
 - **Lista de precios del proveedor (PDF):** no se publica. Se retiró del sitio (`/descargas/` también bloqueado en `robots.txt`).
 - **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos de la lista *Calce Perfecto (Trexon)* del proveedor.
-- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. **Fotos:** botón "Subir foto" (en el celular permite usar la cámara); la foto se achica en el navegador a máx. 1200 px en WebP (o JPG) y se guarda en R2. También se puede pegar un enlace (`https://...` o `/imagen/...`).
+- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. **Fotos:** botón "Subir foto" para la foto principal (portada; en el celular permite usar la cámara) y "Agregar fotos" para la galería de la ficha (varias a la vez, hasta 9 más, con botones para quitar ✕ y mover ←). Cada foto se achica en el navegador a máx. 1200 px en WebP (o JPG) y se guarda en R2. También se puede pegar un enlace (`https://...` o `/imagen/...`) para la portada.
 - **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
 - **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
 - **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
 - **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
-- **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, total, nombre, comuna y comentario. No hay pago en línea.
+- **Ficha del producto:** al tocar la foto, el nombre o "Ver ficha" de una tarjeta se abre la ficha (pantalla completa en móvil, ventana de dos columnas en escritorio) con: galería de fotos (miniaturas, flechas, deslizar con el dedo y teclado; la tarjeta muestra "N fotos" cuando hay más de una), categoría, nombre, año (sale del nombre, ej. "2026"), precio (con oferta tachada si hay), aviso de disponibilidad, opción de instalación (solo el producto, en taller o a domicilio; el valor se confirma por WhatsApp), botones Comprar ahora (agrega y abre el carrito), Agregar al carrito, Cotizar y Agendar (WhatsApp con el producto y la instalación elegida), Compartir (menú del teléfono o copia el enlace), sellos y descripción. Abajo, "También para tu {vehículo}" con los otros productos del mismo auto (o de la misma marca). Cada ficha tiene enlace directo: `/tienda?p=CODIGO` (ej. `/tienda?p=CP-03`). Las fotos que no cargan se sacan solas de la galería.
+- **Fotos del catálogo:** 3 por producto (juego completo, detalle del piso delantero y asientos traseros o vista diagonal; en los protectores de cabina: vista completa, superior y detalle del borde), en `public/imagen/tienda/fotos/` con nombre SEO (`pisos-calce-perfecto-5d-ultra-{marca-modelo}-2026-{vista}.webp`). La primera es la portada (`imagen_url`) y las otras dos van en `imagenes`. Kia Sorento 2026 no tiene fotos (sigue "Próximamente"). En producción se cargan en D1 con `npx wrangler d1 execute generico_db --remote --file=database/fotos-tienda-catalogo-trexon.sql`, **después** de publicar el sitio; solo cambia `imagen_url` e `imagenes`.
+- **Datos de la galería:** columna `imagenes` de `optimus_productos` (JSON con las URLs; la portada sigue en `imagen_url`). La columna se agrega sola la primera vez que la API arranca con la versión nueva (migración en `asegurarTabla`), sin borrar datos.
+- **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, instalación elegida (si la hay, con valor a confirmar), total, nombre, comuna y comentario. No hay pago en línea.
 - **Productos "Próximamente":** se muestran con el botón deshabilitado (hoy, Kia Sorento 2026: molde no disponible).
 
 ### Rastreo e indexación de la tienda (SEO)
@@ -229,7 +234,7 @@ Precios de venta = lista del proveedor + 30% (5 asientos y protector de cabina $
 | `DELETE` | `/api/admin/login` | Público | Cierra la sesión |
 | `GET` | `/api/admin/productos` | Sesión | Todos los productos, incluidos los ocultos |
 | `POST` | `/api/admin/productos` | Sesión | Crea un producto |
-| `PUT` | `/api/admin/productos/:id` | Sesión | Edita un producto |
+| `PUT` | `/api/admin/productos/:id` | Sesión | Edita un producto (incluye `imagenes`: arreglo de URLs de la galería) |
 | `DELETE` | `/api/admin/productos/:id` | Sesión | Elimina un producto |
 | `POST` | `/api/admin/imagenes` | Sesión | Sube una foto (cuerpo = archivo JPG/PNG/WebP, máx. 4 MB); responde `{ url }` |
 | `GET` | `/imagenes-tienda/:nombre` | Público (caché 1 año) | Entrega una foto guardada en R2 |

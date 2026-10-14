@@ -6,8 +6,8 @@ import { writeFileSync } from 'node:fs';
 import { productosIniciales } from '../src/data/productosTienda.ts';
 
 const q = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
-const cols = ['codigo', 'nombre', 'categoria', 'descripcion', 'presentacion', 'precio', 'imagen_url', 'activo', 'disponible', 'destacado', 'orden'];
-const filas = productosIniciales.map((p) => `(${[p.codigo, p.nombre, p.categoria, p.descripcion, p.presentacion, p.precio, p.imagen_url, 1, p.disponible, 0, p.orden].map(q).join(', ')})`);
+const cols = ['codigo', 'nombre', 'categoria', 'descripcion', 'presentacion', 'precio', 'imagen_url', 'imagenes', 'activo', 'disponible', 'destacado', 'orden'];
+const filas = productosIniciales.map((p) => `(${[p.codigo, p.nombre, p.categoria, p.descripcion, p.presentacion, p.precio, p.imagen_url, JSON.stringify(p.imagenes || []), 1, p.disponible, 0, p.orden].map(q).join(', ')})`);
 
 const sql = `-- Catálogo inicial de la tienda (generado por scripts/seed-tienda.mjs; no editar a mano).
 -- Crea la tabla si no existe e inserta los productos solo si la tabla está vacía,
@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS optimus_productos (
   precio INTEGER NOT NULL DEFAULT 0,
   precio_oferta INTEGER,
   imagen_url TEXT NOT NULL DEFAULT '',
+  imagenes TEXT NOT NULL DEFAULT '[]',
   activo INTEGER NOT NULL DEFAULT 1,
   disponible INTEGER NOT NULL DEFAULT 1,
   destacado INTEGER NOT NULL DEFAULT 0,
