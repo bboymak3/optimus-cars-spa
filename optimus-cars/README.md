@@ -292,7 +292,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
 - **Bloque de productos (home):** tarjeta fija antes de "Nuestras Redes / Síguenos en Instagram", con la foto de Pisos Calce Perfecto 5D Ultra y enlaces a `/productos` y `/tienda` (sección `#productos-destacados` en `index.astro`)
 - **Modal de productos (home):** foto de Pisos Calce Perfecto 5D Ultra; se abre solo una vez al día a los 6 segundos (también con cualquier elemento `data-abrir-productos`)
-- **Asistente virtual (chatbot):** en `/tienda`, botón flotante con un robot con varita (abajo a la derecha, frente al carrito). Abre el chat `https://sgc-saas.pages.dev/chat?t=audit-presentacion` en un panel dentro de la misma página (pantalla completa en móvil, 400×640 px en escritorio). El iframe se carga solo al abrirlo y el panel trae un enlace para abrirlo en una pestaña nueva por si el chat no se deja incrustar. Se cierra con la X o Esc. La URL está en `src/components/ChatBotTienda.astro`
+- **Asistente virtual (chatbot):** en `/tienda`, botón flotante con un robot con varita (abajo a la derecha, frente al carrito). Abre el chat `https://sgc-tienda.pages.dev/chat?t=1` en un panel dentro de la misma página (pantalla completa en móvil, 400×640 px en escritorio). El iframe se carga solo al abrirlo y el panel trae un enlace para abrirlo en una pestaña nueva por si el chat no se deja incrustar. Se cierra con la X o Esc. La URL está en `src/components/ChatBotTienda.astro`
 - **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); oculto en `/tienda`, donde está el botón del carrito
 
 ## Notas de mantenimiento
