@@ -34,6 +34,41 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'suzuki-jimny-5-puertas-vinilos-decorativos-terraventura-santiago',
+    vehiculo: 'Suzuki Jimny 5 puertas 4x4',
+    marca: 'Suzuki',
+    modelo: 'Jimny 5 puertas 4x4',
+    servicio: 'Diseño e instalación de vinilos decorativos',
+    servicioUrl: '/wrapping',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Diseño a medida e instalación de vinilos decorativos "Terraventura" con montañas y franjas en un Suzuki Jimny 5 puertas 4x4, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Suzuki Jimny 5 puertas 4x4 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para darle una gráfica aventurera. Diseñamos en el computador una decoración a la medida de su carrocería: la palabra "Terraventura", una silueta de montañas, franjas en amarillo y negro, una textura de piedras y el logo Jimny 4x4.',
+      'Luego marcamos la posición con cinta guía, aplicamos cada pieza de vinilo con espátula y retiramos el papel de transferencia, haciendo calzar las líneas de una puerta a la otra. La gráfica quedó instalada en ambos costados, siguiendo las líneas de las puertas y los tapabarros.',
+    ],
+    detalles: [
+      'Diseño de la gráfica hecho a medida para el Jimny',
+      'Vinilos decorativos en ambos costados: franjas, montañas, "Terraventura" y logo Jimny 4x4',
+      'Instalación con cinta guía, espátula y papel de transferencia',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/wrapping-vinilos-decorativos-suzuki-jimny-5-puertas-santiago.webp', alt: 'Suzuki Jimny 5 puertas con vinilos decorativos Terraventura instalados en Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-franjas-vinilo-amarillo-negro-vista-lateral-santiago.webp', alt: 'Suzuki Jimny con franjas de vinilo amarillo y negro y gráfica de montañas, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-4x4-wrapping-vinilo-vista-frontal-santiago.webp', alt: 'Vista frontal del Suzuki Jimny 4x4 con wrapping decorativo frente al taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-5-puertas-vinilos-decorativos-terraventura-santiago.webp', alt: 'Suzuki Jimny 5 puertas con vinilos decorativos Terraventura en la entrada del taller, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-4x4-grafica-vinilo-terraventura-taller-optimus-santiago.webp', alt: 'Suzuki Jimny 4x4 con gráfica de vinilo Terraventura frente al taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/detalle-vinilo-montanas-terraventura-puertas-suzuki-jimny-santiago.webp', alt: 'Detalle del vinilo de montañas y la palabra Terraventura en las puertas del Suzuki Jimny, Santiago' },
+      { src: '/imagen/trabajos/diseno-grafica-vinilo-terraventura-suzuki-jimny-computador-santiago.webp', alt: 'Diseño en computador de la gráfica de vinilo Terraventura para el Suzuki Jimny, Santiago' },
+      { src: '/imagen/trabajos/preparacion-cinta-guia-vinilo-lateral-suzuki-jimny-taller-santiago.webp', alt: 'Técnico marcando con cinta guía la posición del vinilo lateral del Suzuki Jimny en el taller, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-vinilo-terraventura-espatula-suzuki-jimny-taller-santiago.webp', alt: 'Aplicación del vinilo Terraventura con espátula en el costado del Suzuki Jimny, Santiago' },
+      { src: '/imagen/trabajos/instalacion-vinilo-decorativo-montanas-puerta-suzuki-jimny-santiago.webp', alt: 'Dos técnicos instalando el vinilo de montañas en la puerta del Suzuki Jimny, Santiago' },
+      { src: '/imagen/trabajos/retiro-papel-transfer-vinilo-puerta-suzuki-jimny-santiago.webp', alt: 'Retiro del papel de transferencia del vinilo en la puerta del Suzuki Jimny, Santiago' },
+    ],
+  },
+  {
     slug: 'kia-rio-5-laminas-seguridad-polarizadas-domicilio-conchali',
     vehiculo: 'Kia Rio 5',
     marca: 'Kia',
