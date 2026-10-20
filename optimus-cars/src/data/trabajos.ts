@@ -54,6 +54,43 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-rav4-2027-laminas-seguridad-8-micras-pisos-calce-perfecto-5d-santiago',
+    vehiculo: 'Toyota RAV4 2027',
+    marca: 'Toyota',
+    modelo: 'RAV4 2027',
+    servicio: 'Láminas de seguridad 8 micras y Pisos Calce Perfecto 5D',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Instalación de láminas de seguridad de 8 micras y Pisos Calce Perfecto 5D en una Toyota RAV4 2027, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Toyota RAV4 2027 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para la instalación de láminas de seguridad de 8 micras y de Pisos Calce Perfecto 5D. Antes de empezar protegimos el tablero, los asientos, la maleta y los paneles de las puertas con toallas y plástico.',
+      'Instalamos la lámina de seguridad en el parabrisas, los vidrios de las puertas y la luneta trasera del portalón, aplicándola con solución de montaje y espátula para que quede sin burbujas. Para completar la protección del interior, instalamos los Pisos Calce Perfecto 5D hechos a la medida de la RAV4.',
+    ],
+    detalles: [
+      'Láminas de seguridad de 8 micras en parabrisas, vidrios laterales y luneta trasera',
+      'Protección del tablero, asientos y paneles de puerta durante la instalación',
+      'Pisos Calce Perfecto 5D a la medida de la RAV4',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/toyota-rav4-2027-laminas-seguridad-8-micras-taller-santiago.webp', alt: 'Toyota RAV4 2027 con láminas de seguridad de 8 micras instaladas en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/toyota-rav4-2027-parabrisas-lamina-seguridad-taller-optimus-santiago.webp', alt: 'Parabrisas de la Toyota RAV4 2027 con lámina de seguridad, en el taller Optimus Cars de Santiago' },
+      { src: '/imagen/trabajos/luneta-trasera-toyota-rav4-2027-lamina-seguridad-santiago.webp', alt: 'Luneta trasera de la Toyota RAV4 2027 con lámina de seguridad, Santiago' },
+      { src: '/imagen/trabajos/toyota-rav4-2027-puerta-trasera-lamina-seguridad-instalada-santiago.webp', alt: 'Vidrios traseros de la Toyota RAV4 2027 con lámina de seguridad instalada, Santiago' },
+      { src: '/imagen/trabajos/pisos-calce-perfecto-5d-instalados-toyota-rav4-2027-santiago.webp', alt: 'Pisos Calce Perfecto 5D instalados en la parte trasera de la Toyota RAV4 2027, Santiago' },
+      { src: '/imagen/trabajos/proteccion-tablero-instalacion-lamina-parabrisas-toyota-rav4-santiago.webp', alt: 'Tablero de la Toyota RAV4 protegido con toallas antes de instalar la lámina del parabrisas, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-lamina-seguridad-parabrisas-toyota-rav4-santiago.webp', alt: 'Aplicación de la lámina de seguridad con solución de montaje en el parabrisas de la Toyota RAV4, Santiago' },
+      { src: '/imagen/trabajos/tecnico-instalando-lamina-seguridad-parabrisas-toyota-rav4-santiago.webp', alt: 'Técnico de Optimus Cars instalando la lámina de seguridad en el parabrisas de la Toyota RAV4, Santiago' },
+      { src: '/imagen/trabajos/instalacion-lamina-seguridad-parabrisas-exterior-toyota-rav4-santiago.webp', alt: 'Parabrisas de la Toyota RAV4 durante la instalación de la lámina de seguridad, Santiago' },
+      { src: '/imagen/trabajos/proteccion-panel-puerta-lamina-seguridad-toyota-rav4-santiago.webp', alt: 'Panel de puerta de la Toyota RAV4 cubierto con plástico durante la instalación de la lámina, Santiago' },
+      { src: '/imagen/trabajos/tecnico-aplicando-lamina-seguridad-ventana-toyota-rav4-santiago.webp', alt: 'Técnico aplicando la lámina de seguridad en la ventana de la puerta de la Toyota RAV4, Santiago' },
+      { src: '/imagen/trabajos/instalacion-lamina-luneta-trasera-portalon-toyota-rav4-santiago.webp', alt: 'Instalación de la lámina de seguridad en la luneta trasera del portalón de la Toyota RAV4, Santiago' },
+    ],
+  },
+  {
     slug: 'exeed-lx-2023-cambio-optico-delantero-domicilio-lo-barnechea',
     vehiculo: 'Exeed LX 2023',
     marca: 'Exeed',
