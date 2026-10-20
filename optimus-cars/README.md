@@ -147,7 +147,7 @@ scripts/
 - **SEO:** schema `CollectionPage`/`ItemList` en la landing y `WebPage` + `Service` en cada ficha; migas de pan con el nombre del vehículo; sitemap con las fotos de cada ficha.
 - **Agregar un vehículo:** seguir la skill **Fichas vehículos** (`.claude/skills/fichas-vehiculos/SKILL.md`, en la raíz del repositorio). En resumen: convertir las fotos con `python3 -I scripts/foto-trabajo.py <foto> <nombre-seo-comuna>`, que las deja en `public/imagen/trabajos/` en WebP (máx. 1200 px), con nombre de palabras clave separadas con guiones y la comuna al final (ej. `instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp`) y agregar un objeto al inicio de `trabajos` en `src/data/trabajos.ts`. La ficha, la tarjeta del home, la galería, el sitemap y las migas se actualizan solos; sumar la línea en `public/llms.txt`.
 - **Vehículos publicados:**
-  - Suzuki Jimny 5 puertas 4x4 — diseño e instalación de vinilos decorativos "Terraventura", en taller, Santiago (11 fotos; patente difuminada).
+  - Suzuki Jimny 2026 — diseño e instalación de gráficas personalizadas "Terraventura", en taller, Santiago (11 fotos; patente difuminada).
   - Kia Rio 5 — instalación de láminas de seguridad polarizadas, a domicilio, Conchalí (5 fotos; patentes difuminadas).
   - Jeep Wrangler Unlimited Rubicon 4x4 — instalación de láminas de seguridad polarizadas, en taller, Santiago (8 fotos).
 - **Privacidad:** antes de publicar, difuminar las patentes legibles (del cliente o de autos vecinos).

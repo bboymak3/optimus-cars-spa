@@ -34,31 +34,31 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
-    slug: 'suzuki-jimny-5-puertas-vinilos-decorativos-terraventura-santiago',
-    vehiculo: 'Suzuki Jimny 5 puertas 4x4',
+    slug: 'suzuki-jimny-2026-diseno-instalacion-graficas-personalizadas-santiago',
+    vehiculo: 'Suzuki Jimny 2026',
     marca: 'Suzuki',
-    modelo: 'Jimny 5 puertas 4x4',
-    servicio: 'Diseño e instalación de vinilos decorativos',
+    modelo: 'Jimny 2026',
+    servicio: 'Diseño e instalación de gráficas personalizadas',
     servicioUrl: '/wrapping',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
-      'Diseño a medida e instalación de vinilos decorativos "Terraventura" con montañas y franjas en un Suzuki Jimny 5 puertas 4x4, en nuestro taller de Santiago.',
+      'Diseño e instalación de gráficas personalizadas "Terraventura", con montañas y franjas, en un Suzuki Jimny 2026, en nuestro taller de Santiago.',
     descripcion: [
-      'Este Suzuki Jimny 5 puertas 4x4 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para darle una gráfica aventurera. Diseñamos en el computador una decoración a la medida de su carrocería: la palabra "Terraventura", una silueta de montañas, franjas en amarillo y negro, una textura de piedras y el logo Jimny 4x4.',
+      'Este Suzuki Jimny 2026 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para llevar gráficas personalizadas. Diseñamos en el computador una gráfica a la medida de su carrocería: la palabra "Terraventura", una silueta de montañas, franjas en amarillo y negro, una textura de piedras y el logo Jimny 4x4.',
       'Luego marcamos la posición con cinta guía, aplicamos cada pieza de vinilo con espátula y retiramos el papel de transferencia, haciendo calzar las líneas de una puerta a la otra. La gráfica quedó instalada en ambos costados, siguiendo las líneas de las puertas y los tapabarros.',
     ],
     detalles: [
-      'Diseño de la gráfica hecho a medida para el Jimny',
-      'Vinilos decorativos en ambos costados: franjas, montañas, "Terraventura" y logo Jimny 4x4',
+      'Diseño de gráficas personalizadas hecho a medida para el Jimny 2026',
+      'Gráficas en vinilo en ambos costados: franjas, montañas, "Terraventura" y logo Jimny 4x4',
       'Instalación con cinta guía, espátula y papel de transferencia',
       'Trabajo realizado en taller · Santiago',
     ],
     fotos: [
-      { src: '/imagen/trabajos/wrapping-vinilos-decorativos-suzuki-jimny-5-puertas-santiago.webp', alt: 'Suzuki Jimny 5 puertas con vinilos decorativos Terraventura instalados en Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/diseno-instalacion-graficas-personalizadas-suzuki-jimny-2026-santiago.webp', alt: 'Suzuki Jimny 2026 con gráficas personalizadas Terraventura instaladas en Optimus Cars, Santiago' },
       { src: '/imagen/trabajos/suzuki-jimny-franjas-vinilo-amarillo-negro-vista-lateral-santiago.webp', alt: 'Suzuki Jimny con franjas de vinilo amarillo y negro y gráfica de montañas, Santiago' },
       { src: '/imagen/trabajos/suzuki-jimny-4x4-wrapping-vinilo-vista-frontal-santiago.webp', alt: 'Vista frontal del Suzuki Jimny 4x4 con wrapping decorativo frente al taller Optimus Cars, Santiago' },
-      { src: '/imagen/trabajos/suzuki-jimny-5-puertas-vinilos-decorativos-terraventura-santiago.webp', alt: 'Suzuki Jimny 5 puertas con vinilos decorativos Terraventura en la entrada del taller, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-2026-graficas-personalizadas-terraventura-santiago.webp', alt: 'Suzuki Jimny 2026 con gráficas personalizadas Terraventura en la entrada del taller, Santiago' },
       { src: '/imagen/trabajos/suzuki-jimny-4x4-grafica-vinilo-terraventura-taller-optimus-santiago.webp', alt: 'Suzuki Jimny 4x4 con gráfica de vinilo Terraventura frente al taller Optimus Cars, Santiago' },
       { src: '/imagen/trabajos/detalle-vinilo-montanas-terraventura-puertas-suzuki-jimny-santiago.webp', alt: 'Detalle del vinilo de montañas y la palabra Terraventura en las puertas del Suzuki Jimny, Santiago' },
       { src: '/imagen/trabajos/diseno-grafica-vinilo-terraventura-suzuki-jimny-computador-santiago.webp', alt: 'Diseño en computador de la gráfica de vinilo Terraventura para el Suzuki Jimny, Santiago' },
