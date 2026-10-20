@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
-import { trabajos, modalidadTexto, type Trabajo } from '../../data/trabajos';
+import { trabajos, modalidadTexto, CATEGORIAS_TRABAJO, type Trabajo } from '../../data/trabajos';
 
 export function getStaticPaths() {
   return trabajos.map((t) => ({ params: { slug: t.slug }, props: { trabajo: t } }));
@@ -72,6 +72,7 @@ const schema = {
           <div class="flex flex-wrap gap-2 mb-4">
             <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{modalidadTexto(t.modalidad)}</span>
             <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider border border-neon/30 text-neon rounded-md">{t.comuna}</span>
+            <a href={CATEGORIAS_TRABAJO[t.categoria].url} class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-200 rounded-md hover:text-neon">{CATEGORIAS_TRABAJO[t.categoria].nombre}</a>
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mb-3">
             <span class="neon-text">{t.marca}</span> {t.modelo}

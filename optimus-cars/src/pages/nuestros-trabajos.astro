@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
-import { trabajos, modalidadTexto } from '../data/trabajos';
+import { trabajos, modalidadTexto, categoriaTexto, CATEGORIAS_TRABAJO, type CategoriaTrabajo } from '../data/trabajos';
+
+// Categorías de servicio con al menos un trabajo, en el orden de CATEGORIAS_TRABAJO
+const categorias = (Object.keys(CATEGORIAS_TRABAJO) as CategoriaTrabajo[])
+  .map((c) => ({ slug: c, nombre: CATEGORIAS_TRABAJO[c].nombre, total: trabajos.filter((t) => t.categoria === c).length }))
+  .filter((c) => c.total > 0);
 
 const title = 'Nuestros Trabajos: Vehículos Reales Atendidos en Santiago';
 const description = `Fichas de vehículos reales trabajados por Optimus Cars SPA en taller y a domicilio: láminas de seguridad, polarizado, detailing y más. ${trabajos.length} ${trabajos.length === 1 ? 'trabajo publicado' : 'trabajos publicados'} con fotos.`;
@@ -58,9 +63,15 @@ const schema = {
 
   <section class="pb-16 lg:pb-24 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-6" role="group" aria-label="Filtrar por categoría de servicio">
+        <button type="button" data-filtro="" class="nt-filtro shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neon text-black border-neon">Todos ({trabajos.length})</button>
+        {categorias.map((c) => (
+          <button type="button" data-filtro={c.slug} class="nt-filtro shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neutral-900 text-neutral-300 border-neutral-700">{c.nombre} ({c.total})</button>
+        ))}
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {trabajos.map((t) => (
-          <a href={`/nuestros-trabajos/${t.slug}`} data-evento="trabajo_ficha" class="neon-glow-card rounded-2xl overflow-hidden group block">
+          <a href={`/nuestros-trabajos/${t.slug}`} data-evento="trabajo_ficha" data-cat={t.categoria} class="nt-card neon-glow-card rounded-2xl overflow-hidden group block">
             <div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
               <img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
@@ -69,6 +80,7 @@ const schema = {
                 <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-black/70 text-white rounded-md">{t.comuna}</span>
               </div>
               <div class="absolute bottom-0 left-0 right-0 p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-neon mb-1">{categoriaTexto(t.categoria)}</p>
                 <h2 class="text-base font-bold text-white leading-tight"><span class="text-[#CCFF00]">{t.marca}</span> {t.modelo}</h2>
                 <p class="text-xs text-neutral-300 mt-1">{t.servicio}</p>
               </div>
@@ -95,3 +107,21 @@ const schema = {
 
   <WhatsAppCTA />
 </BaseLayout>
+
+<script is:inline>
+(function () {
+  var botones = document.querySelectorAll('.nt-filtro');
+  var cards = document.querySelectorAll('.nt-card');
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.getAttribute('data-filtro');
+      botones.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('bg-neon', on); x.classList.toggle('text-black', on); x.classList.toggle('border-neon', on);
+        x.classList.toggle('bg-neutral-900', !on); x.classList.toggle('text-neutral-300', !on); x.classList.toggle('border-neutral-700', !on);
+      });
+      cards.forEach(function (c) { c.classList.toggle('hidden', !!cat && c.getAttribute('data-cat') !== cat); });
+    });
+  });
+})();
+</script>

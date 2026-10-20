@@ -57,7 +57,8 @@ const galeriaSlugMap: Record<string, string> = {
   'vidrios-y-parabrisas': 'vidriosparabrisas',
 };
 const galCat = galeriaCategorias.find(c => c.slug === galeriaSlugMap[servicio.slug]);
-const servicioImagenes = galCat ? galCat.imagenes : [];
+// Primero las fotos de vehículos reales de Nuestros Trabajos de esta categoría
+const servicioImagenes = galCat ? [...(galCat.trabajos || []), ...galCat.imagenes] : [];
 
 // Servicios de vidrios y parabrisas (menu estilo referencia parabrisasvaldovinos.cl)
 const wa = (msg: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;

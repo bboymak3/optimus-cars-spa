@@ -10,6 +10,22 @@ export interface FotoTrabajo {
   alt: string;
 }
 
+/**
+ * Categoría de servicio del trabajo = slug de una categoría de la Galería (src/data/galeria.ts).
+ * Las fotos del vehículo se suman a esa categoría en /galeria y en la galería de la página del servicio.
+ */
+export const CATEGORIAS_TRABAJO = {
+  laminas: { nombre: 'Láminas de seguridad y polarizado', url: '/laminas-de-seguridad' },
+  vinilos: { nombre: 'Wrapping y vinilos', url: '/wrapping' },
+  pulidos: { nombre: 'Pulido y sellado cerámico', url: '/pulido-de-autos' },
+  autolavado: { nombre: 'Autolavado y detailing', url: '/autolavado' },
+  scaliper: { nombre: 'Pintura de llantas y calipers', url: '/pintura-de-llantas' },
+  pintura: { nombre: 'Desabolladura y pintura', url: '/desabolladura-y-pintura' },
+  calefaccionsantiago: { nombre: 'Aire acondicionado', url: '/aire-acondicionado' },
+  vidriosparabrisas: { nombre: 'Vidrios y parabrisas', url: '/vidrios-y-parabrisas' },
+} as const;
+export type CategoriaTrabajo = keyof typeof CATEGORIAS_TRABAJO;
+
 export interface Trabajo {
   slug: string;
   /** Nombre completo del vehículo tal como se muestra en la ficha */
@@ -20,6 +36,8 @@ export interface Trabajo {
   servicio: string;
   /** Página del servicio en el sitio */
   servicioUrl: string;
+  /** Categoría de servicio (obligatoria): agrupa el trabajo en Nuestros Trabajos y en la Galería */
+  categoria: CategoriaTrabajo;
   modalidad: 'taller' | 'domicilio';
   comuna: string;
   /** Resumen de 1–2 líneas para tarjetas y meta description */
@@ -40,6 +58,7 @@ export const trabajos: Trabajo[] = [
     modelo: 'Jimny 2026',
     servicio: 'Diseño e instalación de gráficas personalizadas',
     servicioUrl: '/wrapping',
+    categoria: 'vinilos',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
@@ -75,6 +94,7 @@ export const trabajos: Trabajo[] = [
     modelo: 'Rio 5',
     servicio: 'Instalación de láminas de seguridad polarizadas',
     servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
     modalidad: 'domicilio',
     comuna: 'Conchalí',
     resumen:
@@ -104,6 +124,7 @@ export const trabajos: Trabajo[] = [
     modelo: 'Wrangler Unlimited Rubicon 4x4',
     servicio: 'Instalación de láminas de seguridad polarizadas',
     servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
@@ -131,5 +152,7 @@ export const trabajos: Trabajo[] = [
     ],
   },
 ];
+
+export const categoriaTexto = (c: CategoriaTrabajo) => CATEGORIAS_TRABAJO[c].nombre;
 
 export const modalidadTexto = (m: Trabajo['modalidad']) => (m === 'taller' ? 'En taller' : 'A domicilio');
