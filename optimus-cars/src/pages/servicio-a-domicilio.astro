@@ -65,6 +65,7 @@ const serviceGalleryData = galeriaCategorias.map(cat => ({
     calefaccionsantiago: '/aire-acondicionado',
     vidriosparabrisas: '/vidrios-y-parabrisas',
     focos: '/pulido-de-focos',
+    humedad: '/extraccion-de-humedad',
     trabajos: '/nuestros-trabajos',
   } as Record<string, string>)[cat.slug] || '/' + cat.slug,
   imagenes: cat.imagenes.slice(0, 4),

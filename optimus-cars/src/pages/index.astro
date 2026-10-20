@@ -8,10 +8,13 @@ import { servicios } from '../data/servicios';
 
 import { galeriaCategorias } from '../data/galeria';
 import { trabajos, modalidadTexto, categoriaTexto } from '../data/trabajos';
+// Servicios del grid "Todo lo que tu auto necesita" (el contador del título se calcula solo)
+const serviciosGrid = servicios.filter(s => !['optimus-cars-spa', 'resenas', 'agendamiento', 'comunas', 'vehiculos'].includes(s.slug));
 // Portadas de los vehículos de Nuestros Trabajos: van primero en la grilla de fotos de la sección
 const portadasTrabajos = trabajos.map((t) => t.fotos[0].src);
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosModal from '../components/ProductosModal.astro';
+import HumedadModal from '../components/HumedadModal.astro';
 import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
@@ -162,6 +165,9 @@ const posters = [
         <p class="text-sm text-neutral-300 text-center">Toca un vidrio verde para resaltarlo y vuelve a tocarlo para ver su ficha.</p>
         <VidriosInteractivo compacto alt="Vidrios que cambiamos en Santiago: parabrisas, aletas y vidrios de puerta - Optimus Cars SPA" />
       </div>
+
+      <!-- Nuevo servicio: extracción de humedad y secado de piso (tarjeta + modal con fotos) -->
+      <HumedadModal />
 
       <!-- Contexto enriquecido -->
       <div class="max-w-5xl mx-auto mb-12">
@@ -761,13 +767,13 @@ const posters = [
   <section class="py-16 lg:py-20 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase border rounded-full bg-neon/5 mb-4" style="color:#c084fc; border-color: rgba(192,132,252,0.3);">20 Servicios</span>
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase border rounded-full bg-neon/5 mb-4" style="color:#c084fc; border-color: rgba(192,132,252,0.3);">{serviciosGrid.length} Servicios</span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
           Todo lo que tu auto <span class="neon-text">necesita</span> en un solo lugar
         </h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {servicios.filter(s => !['optimus-cars-spa', 'resenas', 'agendamiento', 'comunas', 'vehiculos'].includes(s.slug)).map((s) => (
+        {serviciosGrid.map((s) => (
           <a href={`/${s.slug}`} class="neon-glow-card rounded-xl p-5 group">
             <span class="text-sm font-bold text-neutral-200 group-hover:text-neon transition-colors duration-300 block mb-1">{s.nombre}</span>
             <span class="text-xs text-neutral-500 line-clamp-2">{s.tagline}</span>

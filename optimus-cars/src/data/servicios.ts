@@ -521,6 +521,56 @@ export const servicios: Servicio[] = [
     relacionados: ["limpieza-de-tapiz", "detailing", "aire-acondicionado", "car-wash"],
   },
   {
+    slug: "extraccion-de-humedad",
+    nombre: "Extracción de Humedad y Secado de Piso",
+    tagline: "Extracción de humedad del piso y secado completo bajando la alfombra",
+    h1: "Extracción de Humedad y Secado de Piso del Auto en Santiago – Optimus Cars SPA",
+    metaTitle: "Extracción de Humedad del Piso del Auto en Santiago | Optimus Cars",
+    metaDescription:
+      "Extracción de humedad del piso del auto en Santiago: bajamos la alfombra, secamos por completo el piso y la alfombra y reinstalamos todo. Optimus Cars SPA.",
+    paragraphs: [
+      "Cuando entra agua al interior del auto —por una lluvia fuerte, un lavado, un burlete gastado o un desagüe tapado— el agua no se queda a la vista: la absorben la alfombra y el aislante que lleva debajo, y se acumula sobre el piso de chapa. Desde arriba el auto puede parecer seco, pero abajo la humedad sigue ahí: produce mal olor, empaña los vidrios y, con el tiempo, oxida el piso. Es lo que muestran las fotos de este servicio: pisos con manchas de agua y óxido escondidos bajo una alfombra que parecía normal.",
+      "En Optimus Cars SPA hacemos la extracción de humedad completa: desarmamos lo necesario del interior, bajamos la alfombra y el aislante, extraemos el agua acumulada y dejamos el piso limpio y totalmente seco. La alfombra se seca por completo fuera del auto, en nuestro taller, y recién cuando todo está seco volvemos a instalar la alfombra, los asientos y las piezas del interior. Así eliminamos la humedad de raíz, no solo la superficie.",
+      "El tiempo del trabajo depende de cuánta agua haya acumulada y de cuánto demore en secarse la alfombra; te lo confirmamos al revisar el auto. Te recomendamos revisar también por dónde entra el agua, para que la humedad no vuelva después del secado. Estamos en Eduardo Matte 1998, Santiago. Escríbenos por WhatsApp al +56 9 4539 8710 y envíanos fotos del piso o de la alfombra mojada para cotizar.",
+    ],
+    beneficios: [
+      { title: "Fin del mal olor", desc: "Al sacar la humedad del piso y de la alfombra se elimina la causa del olor a humedad del habitáculo." },
+      { title: "Menos vidrios empañados", desc: "Un interior seco reduce el empañamiento de los vidrios en días fríos o de lluvia." },
+      { title: "Piso protegido del óxido", desc: "El agua que queda bajo la alfombra oxida la chapa del piso; secarla a tiempo evita que el daño avance." },
+      { title: "Secado completo", desc: "Bajamos la alfombra y el aislante para secar el piso por completo, no solo la superficie." },
+      { title: "Interior armado como estaba", desc: "Volvemos a instalar la alfombra, los asientos y las piezas del interior cuando todo está seco." },
+    ],
+    faq: [
+      {
+        q: "¿Cómo sé si mi auto tiene humedad bajo la alfombra?",
+        a: "Las señales más comunes son olor a humedad o a encierro, vidrios que se empañan con facilidad, la alfombra húmeda al tacto o con manchas. A veces la alfombra se ve seca por arriba, pero el agua está acumulada debajo, en el aislante y sobre el piso. La forma de confirmarlo es levantar la alfombra.",
+      },
+      {
+        q: "¿Por qué hay que bajar la alfombra?",
+        a: "Porque la alfombra y el aislante que lleva debajo funcionan como una esponja: retienen el agua contra el piso. Si solo se seca la superficie, la humedad queda atrapada y el mal olor y el óxido vuelven. Al bajar la alfombra podemos extraer el agua, secar el piso y secar la alfombra por completo antes de volver a instalarla.",
+      },
+      {
+        q: "¿Por dónde entra el agua al interior del auto?",
+        a: "Las causas más frecuentes son burletes de puertas gastados, desagües tapados (por ejemplo, del techo solar o del aire acondicionado), sellos del parabrisas o tapones del piso en mal estado. Conviene revisar y corregir la entrada de agua para que la humedad no vuelva después del secado.",
+      },
+      {
+        q: "¿Cuánto demora el servicio?",
+        a: "Depende de cuánta agua haya acumulada y del tiempo que tarde en secarse la alfombra. Te damos un tiempo estimado después de revisar el auto. Escríbenos por WhatsApp con fotos del piso o de la alfombra para orientarte.",
+      },
+    ],
+    keywords: [
+      "extracción de humedad auto Santiago",
+      "secado de alfombra de auto",
+      "humedad en el piso del auto",
+      "alfombra mojada auto",
+      "olor a humedad en el auto",
+      "óxido en el piso del auto",
+      "optimus cars spa",
+      "Eduardo Matte 1998",
+    ],
+    relacionados: ["estetica-interior", "limpieza-de-tapiz", "detailing", "cambio-de-parabrisas", "autolavado"],
+  },
+  {
     slug: "pulido-de-focos",
     nombre: "Pulido de Focos",
     tagline: "Pulido de focos y restauracion optica",
