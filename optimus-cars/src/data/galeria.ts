@@ -228,6 +228,25 @@ const categoriasBase: GaleriaCategoria[] = [
       { src: '/imagen/pulidos/pulido-focos-restauracion-premium-13.webp', alt: 'Pulido de focos restauración premium - Optimus Cars SPA' },
     ],
   },
+  {
+    slug: 'humedad',
+    nombre: 'Extracción de Humedad y Secado de Piso',
+    banner: '/imagen/humedad/secado-completo-alfombra-auto-taller-optimus-santiago.webp',
+    folder: 'humedad',
+    imagenes: [
+      { src: '/imagen/humedad/piso-auto-con-humedad-y-oxido-sin-alfombra-santiago.webp', alt: 'Piso del auto con humedad y óxido bajo la alfombra - Optimus Cars Santiago' },
+      { src: '/imagen/humedad/humedad-y-oxido-piso-delantero-bajo-alfombra-auto-santiago.webp', alt: 'Humedad y óxido en el piso delantero del auto, bajo la alfombra - Optimus Cars' },
+      { src: '/imagen/humedad/retiro-alfombra-piso-mojado-interior-auto-santiago.webp', alt: 'Interior del auto sin alfombra para extraer la humedad del piso - Optimus Cars' },
+      { src: '/imagen/humedad/retiro-alfombra-y-aislante-humedo-piso-auto-santiago.webp', alt: 'Retiro de la alfombra y del aislante húmedo del piso del auto - Optimus Cars' },
+      { src: '/imagen/humedad/desarme-interior-alfombra-humeda-piso-auto-santiago.webp', alt: 'Desarme del interior para bajar la alfombra húmeda del auto - Optimus Cars' },
+      { src: '/imagen/humedad/secado-completo-alfombra-auto-taller-optimus-santiago.webp', alt: 'Secado completo de la alfombra del auto en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/humedad/piso-auto-seco-y-limpio-sin-alfombra-santiago.webp', alt: 'Piso del auto seco y limpio antes de volver a instalar la alfombra - Optimus Cars' },
+      { src: '/imagen/humedad/piso-auto-seco-antes-de-reinstalar-alfombra-santiago.webp', alt: 'Piso del auto seco y limpio, listo para reinstalar la alfombra - Optimus Cars' },
+      { src: '/imagen/humedad/reinstalacion-alfombra-seca-piso-auto-santiago.webp', alt: 'Reinstalación de la alfombra seca en el piso del auto - Optimus Cars Santiago' },
+      { src: '/imagen/humedad/alfombra-seca-reinstalada-piso-delantero-auto-santiago.webp', alt: 'Alfombra seca reinstalada en el piso delantero del auto - Optimus Cars' },
+      { src: '/imagen/humedad/alfombra-seca-reinstalada-piso-trasero-auto-santiago.webp', alt: 'Alfombra seca reinstalada en el piso trasero del auto - Optimus Cars' },
+    ],
+  },
   // Fotos de los vehículos de Nuestros Trabajos (se agregan solas al sumar un vehículo en trabajos.ts)
   {
     slug: 'trabajos',

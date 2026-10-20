@@ -156,6 +156,7 @@ export const GET: APIRoute = async () => {
       calefaccionsantiago: '/aire-acondicionado',
       vidriosparabrisas: '/vidrios-y-parabrisas',
       focos: '/pulido-de-focos',
+      humedad: '/extraccion-de-humedad',
       laminas: '/laminas-de-seguridad',
       pulidos: '/pulido-de-autos',
       scaliper: '/pintura-de-llantas',
