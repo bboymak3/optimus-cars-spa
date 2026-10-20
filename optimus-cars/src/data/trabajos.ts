@@ -52,6 +52,40 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'bmw-218-2022-cambio-de-parabrisas-santiago',
+    vehiculo: 'BMW 218 2022',
+    marca: 'BMW',
+    modelo: '218 2022',
+    servicio: 'Cambio de parabrisas',
+    servicioUrl: '/cambio-de-parabrisas',
+    categoria: 'vidriosparabrisas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Cambio de parabrisas en un BMW 218 2022: retiro del vidrio, limpieza del marco, adhesivo nuevo y montaje del parabrisas en nuestro taller de Santiago.',
+    descripcion: [
+      'Este BMW 218 2022 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para el cambio de parabrisas. Retiramos el vidrio anterior y dejamos limpio el marco, protegiendo el tablero y los asientos durante todo el trabajo.',
+      'Aplicamos un cordón de adhesivo de poliuretano en todo el marco y montamos el parabrisas nuevo con ventosas, centrándolo y fijándolo con cinta mientras el adhesivo cura. El resultado: un parabrisas nuevo, bien asentado y con la visibilidad original desde la cabina.',
+    ],
+    detalles: [
+      'Retiro del parabrisas anterior y limpieza del marco',
+      'Protección del tablero y los asientos durante el trabajo',
+      'Adhesivo de poliuretano aplicado en todo el contorno',
+      'Montaje del parabrisas nuevo con ventosas y fijación con cinta durante el curado',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/cambio-parabrisas-bmw-218-2022-taller-santiago.webp', alt: 'BMW 218 2022 con parabrisas nuevo instalado en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/parabrisas-nuevo-instalado-cinta-fijacion-bmw-218-santiago.webp', alt: 'Parabrisas nuevo del BMW 218 fijado con cinta mientras cura el adhesivo, Santiago' },
+      { src: '/imagen/trabajos/retiro-parabrisas-marco-limpio-bmw-218-taller-santiago.webp', alt: 'BMW 218 sin parabrisas, con el marco limpio antes del montaje, en el taller de Santiago' },
+      { src: '/imagen/trabajos/aplicacion-adhesivo-poliuretano-marco-parabrisas-bmw-218-santiago.webp', alt: 'Técnico aplicando adhesivo de poliuretano en el marco del parabrisas del BMW 218, Santiago' },
+      { src: '/imagen/trabajos/parabrisas-nuevo-ventosas-antes-montaje-bmw-218-santiago.webp', alt: 'Parabrisas nuevo con ventosas listo para montar en el BMW 218, Santiago' },
+      { src: '/imagen/trabajos/montaje-parabrisas-nuevo-ventosas-bmw-218-santiago.webp', alt: 'Montaje del parabrisas nuevo con ventosas en el BMW 218, Santiago' },
+      { src: '/imagen/trabajos/vista-interior-parabrisas-nuevo-espejo-retrovisor-bmw-218-santiago.webp', alt: 'Vista desde la cabina del parabrisas nuevo y el espejo retrovisor del BMW 218, Santiago' },
+      { src: '/imagen/trabajos/vista-interior-cabina-parabrisas-instalado-bmw-218-santiago.webp', alt: 'Cabina del BMW 218 con el parabrisas nuevo instalado, Santiago' },
+    ],
+  },
+  {
     slug: 'suzuki-jimny-2026-diseno-instalacion-graficas-personalizadas-santiago',
     vehiculo: 'Suzuki Jimny 2026',
     marca: 'Suzuki',
