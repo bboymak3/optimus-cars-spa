@@ -23,6 +23,7 @@ export const CATEGORIAS_TRABAJO = {
   pintura: { nombre: 'Desabolladura y pintura', url: '/desabolladura-y-pintura' },
   calefaccionsantiago: { nombre: 'Aire acondicionado', url: '/aire-acondicionado' },
   vidriosparabrisas: { nombre: 'Vidrios y parabrisas', url: '/vidrios-y-parabrisas' },
+  focos: { nombre: 'Ópticos y focos', url: '/pulido-de-focos' },
 } as const;
 export type CategoriaTrabajo = keyof typeof CATEGORIAS_TRABAJO;
 
@@ -51,6 +52,35 @@ export interface Trabajo {
 }
 
 export const trabajos: Trabajo[] = [
+  {
+    slug: 'exeed-lx-2023-cambio-optico-delantero-domicilio-lo-barnechea',
+    vehiculo: 'Exeed LX 2023',
+    marca: 'Exeed',
+    modelo: 'LX 2023',
+    servicio: 'Cambio de óptico delantero',
+    servicioUrl: '/pulido-de-focos',
+    categoria: 'focos',
+    modalidad: 'domicilio',
+    comuna: 'Lo Barnechea',
+    resumen:
+      'Cambio de óptico delantero en un Exeed LX 2023, hecho a domicilio en Lo Barnechea: retiro del parachoques y del óptico dañado y montaje del óptico nuevo.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Lo Barnechea para cambiar el óptico delantero de este Exeed LX 2023. El óptico original tenía el lente roto y le había entrado humedad, lo que afecta la iluminación y deja pasar agua y polvo al interior del foco.',
+      'Trabajamos en la entrada de la casa del cliente: retiramos el parachoques delantero para llegar al óptico, lo cambiamos por uno nuevo y volvimos a armar todo. El Exeed quedó con su óptico delantero nuevo, sin que el cliente tuviera que llevar el auto al taller.',
+    ],
+    detalles: [
+      'Retiro del parachoques delantero para acceder al óptico',
+      'Cambio del óptico dañado (lente roto y con humedad) por uno nuevo',
+      'Armado completo del frontal',
+      'Trabajo realizado a domicilio · Lo Barnechea',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/cambio-optico-delantero-exeed-lx-2023-domicilio-lo-barnechea.webp', alt: 'Exeed LX 2023 con el óptico delantero nuevo instalado a domicilio en Lo Barnechea' },
+      { src: '/imagen/trabajos/retiro-parachoques-optico-delantero-exeed-lx-a-domicilio-lo-barnechea.webp', alt: 'Exeed LX con el parachoques retirado para cambiar el óptico delantero a domicilio, Lo Barnechea' },
+      { src: '/imagen/trabajos/optico-nuevo-y-optico-danado-exeed-lx-servicio-domicilio-lo-barnechea.webp', alt: 'Óptico nuevo y óptico dañado del Exeed LX durante el servicio a domicilio en Lo Barnechea' },
+      { src: '/imagen/trabajos/optico-delantero-danado-humedad-exeed-lx-lo-barnechea.webp', alt: 'Óptico delantero del Exeed LX con el lente roto y humedad en su interior, Lo Barnechea' },
+    ],
+  },
   {
     slug: 'bmw-218-2022-cambio-de-parabrisas-santiago',
     vehiculo: 'BMW 218 2022',

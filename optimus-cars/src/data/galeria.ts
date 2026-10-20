@@ -216,6 +216,18 @@ const categoriasBase: GaleriaCategoria[] = [
       { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de parabrisas - Optimus Cars SPA' },
     ],
   },
+  {
+    slug: 'focos',
+    nombre: 'Ópticos y Focos',
+    banner: '/imagen/pulidos/pulido-focos-antes-despues-17.webp',
+    folder: 'pulidos',
+    imagenes: [
+      { src: '/imagen/pulidos/pulido-focos-antes-despues-17.webp', alt: 'Pulido de focos antes y después - Optimus Cars SPA' },
+      { src: '/imagen/pulidos/pulido-focos-restauracion-optica-3.webp', alt: 'Pulido de focos y restauración óptica - Optimus Cars SPA' },
+      { src: '/imagen/pulidos/restauracion-focos-amarillos-6.webp', alt: 'Restauración de focos amarillos a transparente - Optimus Cars SPA' },
+      { src: '/imagen/pulidos/pulido-focos-restauracion-premium-13.webp', alt: 'Pulido de focos restauración premium - Optimus Cars SPA' },
+    ],
+  },
   // Fotos de los vehículos de Nuestros Trabajos (se agregan solas al sumar un vehículo en trabajos.ts)
   {
     slug: 'trabajos',
