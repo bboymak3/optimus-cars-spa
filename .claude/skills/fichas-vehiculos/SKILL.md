@@ -40,7 +40,8 @@ y en la galería de la página del servicio** (fotos primero), el sitemap con la
    python3 -I scripts/foto-trabajo.py <origen.jpg> <nombre-seo-comuna> [<origen2.jpg> <nombre2> ...]
    ```
    Queda en `public/imagen/trabajos/<nombre>.webp`.
-4. **Patentes:** si en alguna foto se lee una patente (del cliente o de otro auto), difuminarla
+4. **Patentes y datos personales:** si en alguna foto se lee una patente (del cliente o de otro auto),
+   el número de la casa del cliente (trabajos a domicilio) o un nombre en pantalla, difuminarlo
    en el WebP ya convertido (pixelado + desenfoque con PIL sobre el recuadro) y revisar un recorte
    ampliado para confirmar que no se lee. Avisarle al usuario que se difuminó.
 5. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero.
@@ -83,11 +84,15 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 | `pintura` | Desabolladura y pintura | desabolladura, pintura de piezas |
 | `calefaccionsantiago` | Aire acondicionado | carga de gas, calefacción |
 | `vidriosparabrisas` | Vidrios y parabrisas | parabrisas, vidrios |
+| `focos` | Ópticos y focos | cambio de ópticos, pulido o restauración de focos |
 
 Si un trabajo junta dos servicios, usar la categoría del servicio principal (el del campo
 `servicio`). Si no calza ninguna, preguntar al usuario antes de inventar una categoría nueva; una
 categoría nueva se agrega en `CATEGORIAS_TRABAJO` **y** en `src/data/galeria.ts` con el mismo slug.
-Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`.
+Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`;
+BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`.
+Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `[servicio].astro`
+(`galeriaSlugMap`), `sitemap.xml.ts` (`galeriaToPath`), `servicio-a-domicilio.astro` y `comunas/[comuna].astro`.
 
 ## 4. Lo que hay que actualizar a mano
 

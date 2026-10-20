@@ -155,6 +155,7 @@ export const GET: APIRoute = async () => {
     const galeriaToPath: Record<string, string> = {
       calefaccionsantiago: '/aire-acondicionado',
       vidriosparabrisas: '/vidrios-y-parabrisas',
+      focos: '/pulido-de-focos',
       laminas: '/laminas-de-seguridad',
       pulidos: '/pulido-de-autos',
       scaliper: '/pintura-de-llantas',
