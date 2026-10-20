@@ -106,6 +106,8 @@ functions/                  # Cloudflare Pages Functions (API de la tienda)
 │   ├── imagenes.ts         # POST foto → R2 (carpeta tienda/)
 │   └── productos/          # GET/POST y PUT/DELETE :id
 └── imagenes-tienda/[nombre].ts  # GET foto desde R2 (público)
+docs/
+└── publicaciones-google.md  # Textos listos para el Perfil de Empresa de Google (uno por vehículo de Nuestros Trabajos)
 scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
@@ -156,6 +158,7 @@ scripts/
 - **Galería:** las fotos de todos los vehículos aparecen en `/galeria` en la categoría "Nuestros Trabajos" y, además, en la categoría de su servicio.
 - **SEO:** schema `CollectionPage`/`ItemList` en la landing y `WebPage` + `Service` en cada ficha; migas de pan con el nombre del vehículo; sitemap con las fotos de cada ficha.
 - **Agregar un vehículo:** seguir la skill **Fichas vehículos** (`.claude/skills/fichas-vehiculos/SKILL.md`, en la raíz del repositorio). En resumen: convertir las fotos con `python3 -I scripts/foto-trabajo.py <foto> <nombre-seo-comuna>`, que las deja en `public/imagen/trabajos/` en WebP (máx. 1200 px), con nombre de palabras clave separadas con guiones y la comuna al final (ej. `instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp`) y agregar un objeto al inicio de `trabajos` en `src/data/trabajos.ts`. La ficha, la tarjeta del home, la galería, el sitemap y las migas se actualizan solos; sumar la línea en `public/llms.txt`.
+- **Publicaciones en Google:** `docs/publicaciones-google.md` tiene un texto listo (máx. 1.500 caracteres) por cada vehículo para el Perfil de Empresa de Google, con la foto recomendada. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
 - **Vehículos publicados:**
   - Toyota RAV4 2027 — láminas de seguridad 8 micras y Pisos Calce Perfecto 5D, en taller, Santiago; categoría Láminas de seguridad y polarizado (12 fotos; patente y patente grabada en el parabrisas difuminadas).
   - Exeed LX 2023 — cambio de óptico delantero, a domicilio, Lo Barnechea; categoría Ópticos y focos (4 fotos; patente y número de la casa difuminados).
@@ -167,6 +170,8 @@ scripts/
 - **Vehículos del home ("Trabajamos con tu vehículo"):** fichas compactas, 2 columnas en móvil y 4 en escritorio, 8 visibles y el resto con "Ver más vehículos".
 
 ## Tienda en línea
+
+- **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los del panel `/admin`.
 
 - **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
 - **Lista de precios del proveedor (PDF):** no se publica. Se retiró del sitio (`/descargas/` también bloqueado en `robots.txt`).
