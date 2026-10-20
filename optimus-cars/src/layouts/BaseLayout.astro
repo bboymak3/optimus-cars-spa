@@ -77,6 +77,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           else if (href.indexOf('tel:') === 0) enviar('click_llamar', el);
           else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) enviar(el.getAttribute('data-evento') === 'perfil_google' ? 'click_perfil_google' : 'click_mapa', el, { link_url: href });
           else if (/en-santiago\.com/.test(href)) enviar('click_directorio', el, { link_url: href });
+          else if (/makeseo\.app/.test(href)) enviar('click_desarrollador', el, { link_url: href });
           else if (el.hasAttribute('data-cotizar-vidrios') || el.hasAttribute('data-tv-cotizar') || el.classList.contains('vi-f-cotizar')) enviar('abrir_cotizacion', el, { tipo: el.getAttribute('data-cotizar-vidrios') || '' });
         }, true);
         document.addEventListener('submit', function (e) {
