@@ -6,9 +6,11 @@ export interface GaleriaCategoria {
   banner: string;
   folder: string;
   imagenes: { src: string; alt: string }[];
+  /** Fotos de vehículos de Nuestros Trabajos de esta categoría (se muestran primero en /galeria y en la página del servicio) */
+  trabajos?: { src: string; alt: string }[];
 }
 
-export const galeriaCategorias: GaleriaCategoria[] = [
+const categoriasBase: GaleriaCategoria[] = [
   {
     slug: 'autolavado',
     nombre: 'Autolavado Premium',
@@ -223,3 +225,8 @@ export const galeriaCategorias: GaleriaCategoria[] = [
     imagenes: trabajos.flatMap((t) => t.fotos),
   },
 ];
+
+// Cada trabajo se suma a su categoría de servicio (campo "categoria" en trabajos.ts)
+export const galeriaCategorias: GaleriaCategoria[] = categoriasBase.map((cat) =>
+  cat.slug === 'trabajos' ? cat : { ...cat, trabajos: trabajos.filter((t) => t.categoria === cat.slug).flatMap((t) => t.fotos) }
+);

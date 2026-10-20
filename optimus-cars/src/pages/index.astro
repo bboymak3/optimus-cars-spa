@@ -7,7 +7,9 @@ import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 
 import { galeriaCategorias } from '../data/galeria';
-import { trabajos, modalidadTexto } from '../data/trabajos';
+import { trabajos, modalidadTexto, categoriaTexto } from '../data/trabajos';
+// Portadas de los vehículos de Nuestros Trabajos: van primero en la grilla de fotos de la sección
+const portadasTrabajos = trabajos.map((t) => t.fotos[0].src);
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosModal from '../components/ProductosModal.astro';
 import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
@@ -701,19 +703,27 @@ const posters = [
         </h2>
         <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">Mira algunos de nuestros trabajos reales realizados en Optimus Cars SPA. Cada reflejo muestra nuestro compromiso con la excelencia y el detalle profesional.</p>
       </div>
-      <!-- Fichas de vehículos trabajados (datos en src/data/trabajos.ts) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
-        {trabajos.slice(0, 3).map((t) => (
-          <a href={`/nuestros-trabajos/${t.slug}`} data-evento="index_trabajo_ficha" class="neon-glow-card rounded-xl overflow-hidden group flex items-center gap-3 p-2.5">
-            <img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover shrink-0" loading="lazy" width="96" height="96" />
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-neon mb-0.5">{modalidadTexto(t.modalidad)} · {t.comuna}</p>
-              <h3 class="text-sm font-bold text-white leading-tight group-hover:text-neon transition-colors">{t.vehiculo}</h3>
-              <p class="text-xs text-neutral-400 mt-0.5 line-clamp-2">{t.servicio}</p>
+      <!-- Fichas de vehículos trabajados (datos en src/data/trabajos.ts): tarjetas grandes con foto -->
+      <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
+        {trabajos.slice(0, 6).map((t) => (
+          <a href={`/nuestros-trabajos/${t.slug}`} data-evento="index_trabajo_ficha" class="neon-glow-card rounded-2xl overflow-hidden group block shrink-0 w-[82%] sm:w-auto snap-start">
+            <div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
+              <img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              <div class="absolute top-3 left-3 flex gap-1.5">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{modalidadTexto(t.modalidad)}</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-black/70 text-white rounded-md">{t.comuna}</span>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-neon mb-1">{categoriaTexto(t.categoria)}</p>
+                <h3 class="text-lg font-black text-white leading-tight"><span class="text-[#CCFF00]">{t.marca}</span> {t.modelo}</h3>
+                <p class="text-xs text-neutral-300 mt-1">{t.servicio}</p>
+              </div>
             </div>
           </a>
         ))}
       </div>
+      <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-bold mb-3">Más fotos de trabajos</p>
       <div id="trabajos-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
       <div id="trabajos-more" class="hidden mt-6">
         <div id="trabajos-grid-extra" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
@@ -1189,9 +1199,10 @@ const posters = [
   <ProductosModal />
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ portadasTrabajos }}>
 (function() {
-  var fotos = [
+  // Portadas de Nuestros Trabajos primero; después las fotos de láminas
+  var fotos = portadasTrabajos.concat([
     '/imagen/laminas/optimuscars-laminas-seguridad-certificadas-santiago-chile.webp',
     '/imagen/laminas/optimuscars-polarizado-vidrios-proteccion-uv-auto.webp',
     '/imagen/laminas/optimuscars-instalacion-laminas-impactos-vehiculo.webp',
@@ -1206,7 +1217,7 @@ const posters = [
     '/imagen/laminas/optimuscars-polarizado-vidrios-privacidad-vehiculo.webp',
     '/imagen/laminas/optimuscars-laminas-seguridad-antes-despues-auto.webp',
     '/imagen/laminas/optimuscars-laminas-proteccion-total-habitaculo.webp'
-  ];
+  ]);
 
   var grid = document.getElementById('trabajos-grid');
   var gridExtra = document.getElementById('trabajos-grid-extra');

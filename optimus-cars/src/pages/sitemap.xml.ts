@@ -163,7 +163,7 @@ export const GET: APIRoute = async () => {
       trabajos: '/nuestros-trabajos',
     };
     const servicePath = galeriaToPath[cat.slug] || `/${cat.slug}`;
-    const serviceImages = cat.imagenes.map((img) => ({
+    const serviceImages = [...(cat.trabajos || []), ...cat.imagenes].map((img) => ({
       loc: `${SITE_URL}${img.src}`,
       title: img.alt,
     }));

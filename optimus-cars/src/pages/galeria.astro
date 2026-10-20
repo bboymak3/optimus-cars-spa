@@ -162,7 +162,7 @@ const seoDescription = 'Fotos de nuestros trabajos: autolavado, láminas de segu
 
           <!-- Images Grid -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {cat.imagenes.map((img) => (
+            {[...(cat.trabajos || []), ...cat.imagenes].map((img) => (
               <button
                 class="galeria-img-btn rounded-xl overflow-hidden group cursor-pointer relative aspect-[4/3] neon-glow-card"
                 data-src={img.src}

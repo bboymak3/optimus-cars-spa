@@ -1,6 +1,6 @@
 ---
 name: fichas-vehiculos
-description: "Fichas vehículos — agrega un vehículo trabajado por Optimus Cars a la sección Nuestros Trabajos (fotos con nombre SEO + comuna, ficha propia, Index, galería, sitemap, llms.txt y README). Usar cuando el usuario envíe fotos y datos de un vehículo al que se le hizo un trabajo en el taller o a domicilio."
+description: "Fichas vehículos — agrega un vehículo trabajado por Optimus Cars a la sección Nuestros Trabajos (fotos con nombre SEO + comuna, categoría de servicio obligatoria, ficha propia, Index, galería por categoría, sitemap, llms.txt y README). Usar cuando el usuario envíe fotos y datos de un vehículo al que se le hizo un trabajo en el taller o a domicilio."
 ---
 
 # Fichas vehículos
@@ -8,8 +8,12 @@ description: "Fichas vehículos — agrega un vehículo trabajado por Optimus Ca
 Cada vehículo que el usuario envía (fotos + "MARCA MODELO VERSIÓN – servicio") se publica en
 **Nuestros Trabajos**. Todo sale de un solo archivo de datos: `optimus-cars/src/data/trabajos.ts`.
 Al agregar un objeto ahí se generan solos: la ficha `/nuestros-trabajos/<slug>`, la tarjeta en
-`/nuestros-trabajos`, la tarjeta del home (sección `#nuestros-trabajos`, muestra los 3 primeros),
-la categoría "Nuestros Trabajos" de `/galeria`, el sitemap con las fotos y las migas de pan.
+`/nuestros-trabajos` (con filtro por categoría de servicio), la tarjeta grande del home (sección
+`#nuestros-trabajos`, muestra los 6 primeros, y la portada va primera en la grilla de fotos), la
+categoría "Nuestros Trabajos" de `/galeria`, **la categoría de servicio del vehículo en `/galeria`
+y en la galería de la página del servicio** (fotos primero), el sitemap con las fotos y las migas.
+
+**Siempre** se asigna una categoría de servicio (campo `categoria`, obligatorio). Ver paso 3.
 
 ## 1. Datos que hacen falta
 
@@ -53,6 +57,7 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
   modelo: 'Modelo Versión',
   servicio: 'Servicio realizado',
   servicioUrl: '/laminas-de-seguridad',          // ruta real de un servicio existente (src/data/servicios.ts)
+  categoria: 'laminas',                           // OBLIGATORIO: clave de CATEGORIAS_TRABAJO (ver abajo)
   modalidad: 'taller',                            // o 'domicilio'
   comuna: 'Santiago',
   resumen: '1–2 frases (70–160 caracteres): se usa como meta description y en las tarjetas.',
@@ -64,6 +69,25 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 
 - `alt` en español natural, con vehículo, acción y comuna.
 - No inventar marcas de lámina, garantías ni precios que el usuario no haya dado.
+
+**Categoría de servicio (`categoria`, obligatoria).** Es la clave de `CATEGORIAS_TRABAJO` en
+`trabajos.ts`, que coincide con el slug de la categoría de la Galería:
+
+| Clave | Categoría | Para trabajos de… |
+|---|---|---|
+| `laminas` | Láminas de seguridad y polarizado | láminas, polarizado |
+| `vinilos` | Wrapping y vinilos | wrapping, vinilos, gráficas personalizadas, PPF de color |
+| `pulidos` | Pulido y sellado cerámico | pulido, corrección de pintura, cerámico |
+| `autolavado` | Autolavado y detailing | lavado, detailing, interior |
+| `scaliper` | Pintura de llantas y calipers | llantas, calipers |
+| `pintura` | Desabolladura y pintura | desabolladura, pintura de piezas |
+| `calefaccionsantiago` | Aire acondicionado | carga de gas, calefacción |
+| `vidriosparabrisas` | Vidrios y parabrisas | parabrisas, vidrios |
+
+Si un trabajo junta dos servicios, usar la categoría del servicio principal (el del campo
+`servicio`). Si no calza ninguna, preguntar al usuario antes de inventar una categoría nueva; una
+categoría nueva se agrega en `CATEGORIAS_TRABAJO` **y** en `src/data/galeria.ts` con el mismo slug.
+Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`.
 
 ## 4. Lo que hay que actualizar a mano
 
@@ -77,7 +101,9 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 cd optimus-cars && npm run build          # +1 página por vehículo
 grep -c "<url>" dist/sitemap.xml          # +1 URL por vehículo
 ```
-- Revisar en Playwright (390 px y 1366 px) la ficha nueva, `/nuestros-trabajos`, el home y
-  `/galeria`: sin scroll horizontal, fotos correctas y visor funcionando.
+- Revisar en Playwright (390 px y 1366 px) la ficha nueva, `/nuestros-trabajos` (y su filtro de
+  categoría), el home (tarjeta grande visible en `#nuestros-trabajos`), `/galeria` (fotos en
+  "Nuestros Trabajos" **y** en la pestaña de su categoría de servicio) y la página del servicio:
+  sin scroll horizontal, fotos correctas y visor funcionando.
 - Commit en español con el trailer de sesión, push a la rama de trabajo y PR a `main`.
   Fusionar solo cuando el usuario lo pida ("fusiona en main").
