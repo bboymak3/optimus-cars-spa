@@ -86,7 +86,7 @@ const bannerMap: Record<string, string> = {
   'pulido-de-autos': '/imagen/banner/bannerpulido.webp',
   'wrapping': '/imagen/banner/bannervinilos.webp',
   'carroceria': '/imagen/banner/pinturadepiezas.webp',
-  'aire-acondicionado': '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
+  'aire-acondicionado': '/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp',
   'vidrios-y-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
   'cambio-de-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
   'cambio-de-vidrios-laterales': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
@@ -96,10 +96,12 @@ const bannerMap: Record<string, string> = {
 // Banners verticales (afiche 3:4): se muestran completos, sin recortar, con su tamaño real
 const posterVertical: Record<string, { w: number; h: number }> = {
   'extraccion-de-humedad': { w: 1086, h: 1448 },
+  'aire-acondicionado': { w: 1024, h: 1536 },
 };
 // Imagen para compartir en redes (1200x630) por servicio
 const ogPorServicio: Record<string, string> = {
   'extraccion-de-humedad': '/imagen/humedad/og-extraccion-humedad-secado-alfombra-auto.jpg',
+  'aire-acondicionado': '/imagen/calefaccionsantiago/og-recarga-aire-acondicionado-auto.jpg',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
 

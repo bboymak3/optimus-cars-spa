@@ -151,10 +151,18 @@ scripts/
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
 - **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
 
+## Banners (afiches) de servicios
+
+- Afiches verticales que se muestran completos (sin recortar) al inicio de la landing del servicio, configurados en `[servicio].astro` (`bannerMap` + `posterVertical` con su tamaño real) y, para subservicios, en `[servicio]/[sub].astro` (`subBannerMap` + `subPosterVertical`). Cada uno tiene un recorte 1200×630 como `og:image` (`ogPorServicio` / `subOg`) y va primero en el sitemap de imágenes de su página (`banners` en `sitemap.xml.ts`).
+- **Recarga de Aire Acondicionado:** `/aire-acondicionado` y `/aire-acondicionado/carga-gas` (`public/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, 1024×1536). La foto anterior de recarga de gas sigue en la galería de la página.
+- **Extracción de Humedad y Secado Completo de Alfombra:** `/extraccion-de-humedad` (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, 1086×1448).
+- **Agregar otro:** convertir a WebP con nombre SEO en la carpeta del servicio, sumarlo en `bannerMap`/`posterVertical` (y `subBannerMap`/`subPosterVertical` si aplica), el recorte OG en `ogPorServicio`/`subOg` y la entrada en `banners` del sitemap.
+
 ## Servicio Extracción de Humedad y Secado de Piso
 
 - **Banner:** afiche vertical "Extracción de humedad y secado completo de alfombra" al inicio de la página (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, se muestra completo sin recortar: `posterVertical` en `[servicio].astro`) y recorte 1200×630 como imagen para redes (`og-extraccion-humedad-secado-alfombra-auto.jpg`, `ogPorServicio`).
 - **Página:** `/extraccion-de-humedad` (generada desde `src/data/servicios.ts` por `[servicio].astro`): qué es la humedad bajo la alfombra, el proceso (bajar alfombra y aislante, extraer el agua, secar piso y alfombra, reinstalar el interior), beneficios, preguntas frecuentes y galería con las 11 fotos. No se indican tiempos ni precios: se confirman al revisar el auto.
+- **Título en el home:** "Extracción de humedad y secado completo de la alfombra" (tarjeta y modal).
 - **Home:** justo después de la imagen interactiva de vidrios ("Toca o pasa el mouse sobre un vidrio…") hay una tarjeta con 3 fotos (Antes, Secado, Después) y los botones "Ver fotos y detalles" (abre el modal) y "Ver servicio". El modal (`HumedadModal.astro`) muestra las 11 fotos con miniaturas, flechas, teclado y deslizar con el dedo, la descripción de ~500 caracteres y los botones "Cotizar por WhatsApp" y "Ver servicio". No se abre solo. Evento GA4 `abrir_modal` (`modal: extraccion_humedad`); los enlaces llevan `ubicacion` `index_humedad` / `modal_humedad`.
 - **Galería:** categoría "Extracción de Humedad y Secado de Piso" (slug `humedad`, fotos en `public/imagen/humedad/`), también disponible como categoría de Nuestros Trabajos (`humedad`).
 - **Otros enlaces:** footer, menú de servicios (automático), grid de servicios del home (el contador "N Servicios" se calcula solo), sitemap con sus fotos y `llms.txt`.

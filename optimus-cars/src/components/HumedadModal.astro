@@ -8,7 +8,7 @@ const cat = galeriaCategorias.find((c) => c.slug === 'humedad')!;
 const fotos = [...(cat.trabajos || []), ...cat.imagenes];
 const SERVICIO_URL = '/extraccion-de-humedad';
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
-const waLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Quiero cotizar la extracción de humedad y secado del piso de mi auto.')}`;
+const waLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola! Quiero cotizar la extracción de humedad y secado de la alfombra de mi auto.')}`;
 
 // Descripción del servicio (≈500 caracteres)
 const descripcion =
@@ -36,8 +36,8 @@ const indice = (src: string) => fotos.findIndex((f) => f.src === src);
     </div>
     <div class="p-5 sm:p-6 text-center">
       <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Nuevo servicio</span>
-      <h2 class="text-xl sm:text-2xl font-black text-white">Extracción de humedad y secado completo del piso</h2>
-      <p class="text-sm text-neutral-300 mt-2 max-w-2xl mx-auto">¿Olor a humedad, vidrios empañados o alfombra mojada? Bajamos la alfombra, extraemos el agua y secamos el piso por completo.</p>
+      <h2 class="text-xl sm:text-2xl font-black text-white">Extracción de humedad y secado completo de la alfombra</h2>
+      <p class="text-sm text-neutral-300 mt-2 max-w-2xl mx-auto">¿Olor a humedad, vidrios empañados o alfombra mojada? Bajamos la alfombra, extraemos el agua y la secamos por completo.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center mt-5">
         <button type="button" data-abrir-humedad="0" class="btn-neon text-sm inline-flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -77,7 +77,7 @@ const indice = (src: string) => fotos.findIndex((f) => f.src === src);
 
     <div class="p-5 sm:p-6">
       <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Nuevo servicio</span>
-      <h2 id="hm-titulo" class="text-xl sm:text-2xl font-black text-white">Extracción de humedad y secado completo del piso</h2>
+      <h2 id="hm-titulo" class="text-xl sm:text-2xl font-black text-white">Extracción de humedad y secado completo de la alfombra</h2>
       <p class="text-sm text-neutral-300 leading-relaxed mt-3">{descripcion}</p>
       <div class="flex flex-col sm:flex-row gap-3 mt-5">
         <a href={waLink} target="_blank" rel="noopener noreferrer" data-evento="modal_humedad" class="btn-neon text-sm inline-flex items-center justify-center flex-1">Cotizar por WhatsApp</a>

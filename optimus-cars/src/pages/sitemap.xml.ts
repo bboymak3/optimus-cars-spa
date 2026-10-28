@@ -288,6 +288,16 @@ export const GET: APIRoute = async () => {
   });
 
   // ========================================
+  // BANNERS (afiches) de servicios: primero en la lista de imágenes de su página
+  // ========================================
+  const banners: Record<string, ImageEntry> = {
+    '/aire-acondicionado': { loc: `${SITE_URL}/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, title: 'Recarga de aire acondicionado: más frío, más confort en cada viaje - Optimus Cars SPA' },
+    '/aire-acondicionado/carga-gas': { loc: `${SITE_URL}/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, title: 'Recarga de gas de aire acondicionado - Optimus Cars SPA' },
+    '/extraccion-de-humedad': { loc: `${SITE_URL}/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, title: 'Extracción de humedad y secado completo de alfombra - Optimus Cars SPA' },
+  };
+  Object.entries(banners).forEach(([path, img]) => imagesByPath.set(path, [img, ...(imagesByPath.get(path) || [])]));
+
+  // ========================================
   // VIDEOS — /videos con todos y cada ficha con los suyos (sitemap de videos de Google)
   // ========================================
   const videosByPath = new Map<string, Video[]>();
