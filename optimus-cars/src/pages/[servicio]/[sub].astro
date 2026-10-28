@@ -32,8 +32,16 @@ const whatsappMsg = encodeURIComponent(`Hola! Quiero información sobre ${subcat
 
 // Banner por subcategoría (misma dinámica que la landing del servicio)
 const subBannerMap: Record<string, string> = {
-  'aire-acondicionado/carga-gas': '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
+  'aire-acondicionado/carga-gas': '/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp',
 };
+// Banners verticales (afiche): se muestran completos, sin recortar
+const subPosterVertical: Record<string, { w: number; h: number }> = {
+  'aire-acondicionado/carga-gas': { w: 1024, h: 1536 },
+};
+const subOg: Record<string, string> = {
+  'aire-acondicionado/carga-gas': '/imagen/calefaccionsantiago/og-recarga-aire-acondicionado-auto.jpg',
+};
+const claveSub = `${parent.slug}/${subcategoria.slug}`;
 const subPoster = subBannerMap[`${parent.slug}/${subcategoria.slug}`] || null;
 ---
 
@@ -41,6 +49,7 @@ const subPoster = subBannerMap[`${parent.slug}/${subcategoria.slug}`] || null;
   title={subcategoria.metaTitle}
   description={subcategoria.metaDescription}
   canonical={`/${parent.slug}/${subcategoria.slug}`}
+  ogImage={subOg[claveSub]}
   geoPlacename="Santiago"
   geoLat="-33.4489"
   geoLng="-70.6693"
@@ -50,13 +59,24 @@ const subPoster = subBannerMap[`${parent.slug}/${subcategoria.slug}`] || null;
     <div class="absolute top-20 left-0 w-[400px] h-[400px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
     {subPoster && (
       <div class="relative z-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        <img
-          src={subPoster}
-          alt={`${subcategoria.nombre} en Santiago - Optimus Cars SPA`}
-          class="w-full aspect-[4/3] object-cover rounded-2xl"
-          loading="eager"
-          width="1920" height="1440"
-        />
+        {subPosterVertical[claveSub] ? (
+          <img
+            src={subPoster}
+            alt={`${subcategoria.nombre} en Santiago - Optimus Cars SPA`}
+            class="block w-full max-w-md mx-auto h-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]"
+            loading="eager"
+            fetchpriority="high"
+            width={subPosterVertical[claveSub].w} height={subPosterVertical[claveSub].h}
+          />
+        ) : (
+          <img
+            src={subPoster}
+            alt={`${subcategoria.nombre} en Santiago - Optimus Cars SPA`}
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+            loading="eager"
+            width="1920" height="1440"
+          />
+        )}
       </div>
     )}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

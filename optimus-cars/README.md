@@ -14,7 +14,8 @@ src/
 │   ├── Header.astro               # Navegación fija superior (en escritorio, los enlaces secundarios van en el desplegable "Más")
 │   ├── BottomNav.astro            # Barra inferior fija (Llamar / Galería / WhatsApp)
 │   ├── Footer.astro               # Pie de página
-│   ├── Hero.astro                 # Hero principal del home (Agendar cita, Ver servicios, Tienda en línea)
+│   ├── Hero.astro                 # Hero principal del home (buscador de servicios, Agendar cita, Ver servicios, Tienda en línea)
+│   ├── BuscadorServicios.astro    # Buscador inteligente de servicios del hero (sin tildes, tolera errores, sinónimos y frases de problemas)
 │   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
 │   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
@@ -29,6 +30,7 @@ src/
 │   ├── TiposDeVidrio.astro        # Selector de fotos por tipo de vidrio (sin uso hoy; se conserva)
 │   ├── ChatBotTienda.astro        # Botón flotante con robot en /tienda: abre el asistente virtual (iframe) en la misma página
 │   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y /tienda
+│   ├── VideoCard.astro            # Tarjeta de video (portada, carga al dar play, evento GA4 video_start)
 │   ├── HumedadModal.astro         # Home: tarjeta + modal (galería y descripción) del servicio Extracción de Humedad
 │   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia /tienda (todas las páginas salvo la tienda)
 ├── data/              # Datos estáticos (TypeScript)
@@ -37,6 +39,8 @@ src/
 │   ├── servicios.ts       # 24 servicios principales con SEO
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 11 categorías y fotos de galería (incluye "Ópticos y Focos" y "Extracción de Humedad"; "Nuestros Trabajos" se arma sola desde trabajos.ts)
+│   ├── buscador.ts        # Índice del buscador: servicios + subservicios + páginas útiles, con sinónimos por servicio
+│   ├── videos.ts          # Galería de videos: título, descripción, categoría, ficha asociada, duración y fecha
 │   ├── trabajos.ts        # Nuestros Trabajos: fichas de vehículos reales (taller o domicilio, comuna, fotos)
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
 │   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
@@ -54,6 +58,7 @@ src/
 │   ├── 404.astro               # Página de error 404 (noindex)
 │   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa y modelos
 │   ├── tienda.astro            # Tienda en línea: catálogo, ficha de producto con galería, carrito y pedido por WhatsApp
+│   ├── videos.astro            # Galería de videos de trabajos (filtro por categoría, VideoObject)
 │   ├── nuestros-trabajos.astro # Landing Nuestros Trabajos: fichas de los vehículos trabajados
 │   ├── nuestros-trabajos/[slug].astro # Ficha de cada vehículo: fotos con visor, descripción, servicio, modalidad y comuna
 │   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
@@ -73,6 +78,7 @@ public/
 ├── _headers                # Cabeceras HTTP (X-Robots-Tag para bots de IA)
 ├── llms.txt                # Resumen del negocio para LLMs
 ├── site.webmanifest        # Manifest PWA + favicons/android-chrome
+├── videos/                 # Videos de trabajos (.mp4) y sus portadas (.webp), con nombre SEO
 ├── imagen/                 # Imágenes en formato WebP
 │   ├── banner/             # Banners, logo, OG images (.webp, .png)
 │   ├── galerila/           # Fotos de trabajos realizados (.jpg)
@@ -110,16 +116,17 @@ docs/
 └── publicaciones-google.md  # Textos listos para el Perfil de Empresa de Google (uno por vehículo de Nuestros Trabajos)
 scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
+├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
 └── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
 ```
 
-## Páginas generadas (136 HTML + sitemap)
+## Páginas generadas (139 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/tienda`, `/nuestros-trabajos`, `/admin`, `/404` |
-| Nuestros Trabajos (fichas) | 6 | `/nuestros-trabajos/:slug` |
+| Home + estáticas | 15 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/tienda`, `/nuestros-trabajos`, `/videos`, `/admin`, `/404` |
+| Nuestros Trabajos (fichas) | 8 | `/nuestros-trabajos/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
@@ -130,7 +137,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `search` y `select_content` (buscador de servicios del home), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -138,18 +145,45 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 133 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 136 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
 - **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
 
+## Banners (afiches) de servicios
+
+- Afiches verticales que se muestran completos (sin recortar) al inicio de la landing del servicio, configurados en `[servicio].astro` (`bannerMap` + `posterVertical` con su tamaño real) y, para subservicios, en `[servicio]/[sub].astro` (`subBannerMap` + `subPosterVertical`). Cada uno tiene un recorte 1200×630 como `og:image` (`ogPorServicio` / `subOg`) y va primero en el sitemap de imágenes de su página (`banners` en `sitemap.xml.ts`).
+- **Recarga de Aire Acondicionado:** `/aire-acondicionado` y `/aire-acondicionado/carga-gas` (`public/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, 1024×1536). La foto anterior de recarga de gas sigue en la galería de la página.
+- **Extracción de Humedad y Secado Completo de Alfombra:** `/extraccion-de-humedad` (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, 1086×1448).
+- **Agregar otro:** convertir a WebP con nombre SEO en la carpeta del servicio, sumarlo en `bannerMap`/`posterVertical` (y `subBannerMap`/`subPosterVertical` si aplica), el recorte OG en `ogPorServicio`/`subOg` y la entrada en `banners` del sitemap.
+
 ## Servicio Extracción de Humedad y Secado de Piso
 
+- **Banner:** afiche vertical "Extracción de humedad y secado completo de alfombra" al inicio de la página (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, se muestra completo sin recortar: `posterVertical` en `[servicio].astro`) y recorte 1200×630 como imagen para redes (`og-extraccion-humedad-secado-alfombra-auto.jpg`, `ogPorServicio`).
 - **Página:** `/extraccion-de-humedad` (generada desde `src/data/servicios.ts` por `[servicio].astro`): qué es la humedad bajo la alfombra, el proceso (bajar alfombra y aislante, extraer el agua, secar piso y alfombra, reinstalar el interior), beneficios, preguntas frecuentes y galería con las 11 fotos. No se indican tiempos ni precios: se confirman al revisar el auto.
+- **Título en el home:** "Extracción de humedad y secado completo de la alfombra" (tarjeta y modal).
 - **Home:** justo después de la imagen interactiva de vidrios ("Toca o pasa el mouse sobre un vidrio…") hay una tarjeta con 3 fotos (Antes, Secado, Después) y los botones "Ver fotos y detalles" (abre el modal) y "Ver servicio". El modal (`HumedadModal.astro`) muestra las 11 fotos con miniaturas, flechas, teclado y deslizar con el dedo, la descripción de ~500 caracteres y los botones "Cotizar por WhatsApp" y "Ver servicio". No se abre solo. Evento GA4 `abrir_modal` (`modal: extraccion_humedad`); los enlaces llevan `ubicacion` `index_humedad` / `modal_humedad`.
 - **Galería:** categoría "Extracción de Humedad y Secado de Piso" (slug `humedad`, fotos en `public/imagen/humedad/`), también disponible como categoría de Nuestros Trabajos (`humedad`).
 - **Otros enlaces:** footer, menú de servicios (automático), grid de servicios del home (el contador "N Servicios" se calcula solo), sitemap con sus fotos y `llms.txt`.
+
+## Buscador inteligente de servicios (home)
+
+- **Dónde:** en el hero del home, bajo el texto de presentación (`BuscadorServicios.astro` dentro de `Hero.astro`).
+- **Qué busca:** los servicios, los subservicios, la tienda (pisos 5D), Desabolladura y Pintura, Servicio a Domicilio, Nuestros Trabajos, Videos y Contacto. El índice (`src/data/buscador.ts`) se arma solo desde `servicios.ts` y `subcategorias.ts`; un servicio nuevo aparece en el buscador sin tocar nada más.
+- **Cómo busca:** sin importar tildes ni mayúsculas; tolera errores de tipeo ("polarisado" → Polarizado); entiende plurales; ignora palabras genéricas ("auto", "quiero", "necesito"); y usa sinónimos y frases de problemas por servicio (`sinonimos` en `buscador.ts`): "parabrisas trizado", "me quebraron el vidrio", "olor a humedad", "el aire no enfría", "rayas en la pintura", "choque", "frenos", etc. Muestra hasta 6 resultados con la coincidencia resaltada y una etiqueta (Servicio, Subservicio, Tienda, Página).
+- **Uso:** botones de búsquedas sugeridas, flechas ↑ ↓ y Enter (abre el primero o el marcado), Esc para borrar. Si no hay resultados, ofrece "Pregúntanos por WhatsApp" con lo escrito.
+- **Analytics (GA4):** `search` (término buscado; con `sin_resultados: true` cuando no encuentra nada, útil para saber qué sinónimos agregar) y `select_content` (`content_type: buscador_servicios`, página elegida).
+- **Mejorarlo:** si la gente busca algo que no encuentra (ver `search` con `sin_resultados` en GA4), agregar esas palabras en `sinonimos` del servicio que corresponde.
+
+## Galería de videos
+
+- **Página:** `/videos` (datos en `src/data/videos.ts`, tarjeta en `VideoCard.astro`). Cada video muestra su portada y solo se descarga al darle play (`preload="none"`); al reproducir uno se pausan los demás. Filtro por categoría cuando hay más de una. Schema `CollectionPage` con un `VideoObject` por video.
+- **Acceso:** menú ("Más" → Videos en escritorio; menú móvil), enlace "Videos (N)" en las pestañas de `/galeria` y sección "Video del trabajo" en la ficha del vehículo asociado (campo `trabajo`).
+- **SEO:** el sitemap incluye `/videos` y las fichas con videos con etiquetas `<video:video>` (miniatura, título, descripción, URL, duración y fecha); `llms.txt` describe la galería.
+- **Agregar un video:** `bash scripts/video-trabajo.sh <video.mp4> <nombre-seo-comuna> <segundo_portada>` (deja `public/videos/<nombre>.mp4` y `.webp`) y sumar el objeto al inicio de `videos` en `src/data/videos.ts`. Pasos completos en la skill **Fichas vehículos** (sección Videos).
+- **Videos publicados:** pintura de llantas negro satinado, efecto plástico (18 s, vertical; enlazado a su ficha).
+- **Evento GA4:** `video_start` (una vez por video y página, con `video_id` y `video_title`).
 
 ## Nuestros Trabajos
 
@@ -161,6 +195,8 @@ scripts/
 - **Agregar un vehículo:** seguir la skill **Fichas vehículos** (`.claude/skills/fichas-vehiculos/SKILL.md`, en la raíz del repositorio). En resumen: convertir las fotos con `python3 -I scripts/foto-trabajo.py <foto> <nombre-seo-comuna>`, que las deja en `public/imagen/trabajos/` en WebP (máx. 1200 px), con nombre de palabras clave separadas con guiones y la comuna al final (ej. `instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp`) y agregar un objeto al inicio de `trabajos` en `src/data/trabajos.ts`. La ficha, la tarjeta del home, la galería, el sitemap y las migas se actualizan solos; sumar la línea en `public/llms.txt`.
 - **Publicaciones en Google:** `docs/publicaciones-google.md` tiene un texto listo (máx. 1.500 caracteres) por cada vehículo para el Perfil de Empresa de Google, con la foto recomendada. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
 - **Vehículos publicados:**
+  - Toyota Hilux doble cabina (pickup) — láminas de seguridad polarizadas 12 micras, en taller, Santiago; categoría Láminas de seguridad y polarizado (9 fotos; patente en papel y patentes grabadas en los vidrios difuminadas).
+  - Llantas de aleación (sin marca indicada) — pintura de llantas negro satinado, efecto plástico, en taller, Santiago; categoría Pintura de llantas y calipers (3 fotos).
   - Toyota RAV4 2027 — láminas de seguridad 8 micras y Pisos Calce Perfecto 5D, en taller, Santiago; categoría Láminas de seguridad y polarizado (12 fotos; patente y patente grabada en el parabrisas difuminadas).
   - Exeed LX 2023 — cambio de óptico delantero, a domicilio, Lo Barnechea; categoría Ópticos y focos (4 fotos; patente y número de la casa difuminados).
   - BMW 218 2022 — cambio de parabrisas, en taller, Santiago; categoría Vidrios y parabrisas (8 fotos; patente y nombre del perfil de conductor difuminados).
@@ -266,7 +302,7 @@ Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (136 páginas)
+npm run build      # Genera dist/ estático (139 páginas)
 npm run preview    # Previsualiza el build local (sin API de la tienda)
 npx wrangler pages dev dist   # Build + API de la tienda con D1 local
 npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
@@ -323,7 +359,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (136 páginas, 133 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (139 páginas, 136 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.
 - Zonas de la imagen interactiva: están en `VidriosInteractivo.astro` en coordenadas de la foto original (1536×1024); si se cambia la foto, hay que volver a trazarlas.

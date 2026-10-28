@@ -54,6 +54,68 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago',
+    vehiculo: 'Toyota Hilux doble cabina',
+    marca: 'Toyota',
+    modelo: 'Hilux doble cabina',
+    servicio: 'Láminas de seguridad polarizadas 12 micras',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Instalación de láminas de seguridad polarizadas de 12 micras en una Toyota Hilux doble cabina (pickup), en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Toyota Hilux doble cabina llegó a nuestro taller en Eduardo Matte 1998, Santiago, para la instalación de láminas de seguridad polarizadas de 12 micras.',
+      'Instalamos la lámina en los vidrios de las cuatro puertas y en la luneta trasera de la cabina. El resultado: vidrios polarizados y protegidos contra impactos y portonazos, más privacidad para los ocupantes y menos calor dentro de la cabina.',
+    ],
+    detalles: [
+      'Láminas de seguridad polarizadas de 12 micras',
+      'Vidrios de las cuatro puertas y luneta trasera de la cabina',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago.webp', alt: 'Toyota Hilux doble cabina con láminas de seguridad polarizadas de 12 micras en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/toyota-hilux-ventanas-laterales-lamina-polarizada-taller-santiago.webp', alt: 'Ventanas laterales de la Toyota Hilux con lámina de seguridad polarizada, Santiago' },
+      { src: '/imagen/trabajos/luneta-cabina-toyota-hilux-doble-cabina-lamina-12-micras-santiago.webp', alt: 'Luneta trasera de la cabina de la Toyota Hilux con lámina de seguridad de 12 micras, Santiago' },
+      { src: '/imagen/trabajos/toyota-hilux-doble-cabina-vista-lateral-laminas-polarizadas-santiago.webp', alt: 'Vista lateral de la Toyota Hilux doble cabina con láminas polarizadas, Santiago' },
+      { src: '/imagen/trabajos/vidrios-cabina-toyota-hilux-pickup-laminas-seguridad-santiago.webp', alt: 'Vidrios de la cabina de la Toyota Hilux pickup con láminas de seguridad, Santiago' },
+      { src: '/imagen/trabajos/toyota-hilux-pickup-vidrios-traseros-lamina-seguridad-santiago.webp', alt: 'Vidrios traseros de la Toyota Hilux pickup con lámina de seguridad, en el taller de Santiago' },
+      { src: '/imagen/trabajos/luneta-trasera-toyota-hilux-lamina-seguridad-polarizada-santiago.webp', alt: 'Luneta trasera de la Toyota Hilux con lámina de seguridad polarizada vista desde la tolva, Santiago' },
+      { src: '/imagen/trabajos/puerta-delantera-toyota-hilux-lamina-seguridad-polarizada-santiago.webp', alt: 'Puerta delantera de la Toyota Hilux con lámina de seguridad polarizada, Santiago' },
+      { src: '/imagen/trabajos/toyota-hilux-parabrisas-ventanas-laminas-seguridad-taller-optimus-santiago.webp', alt: 'Toyota Hilux en el taller Optimus Cars con láminas de seguridad en las ventanas, Santiago' },
+    ],
+  },
+  {
+    slug: 'pintura-llantas-negro-satinado-efecto-plastico-santiago',
+    vehiculo: 'Llantas de aleación',
+    marca: 'Llantas',
+    modelo: 'de aleación',
+    servicio: 'Pintura de llantas negro satinado, efecto plástico',
+    servicioUrl: '/pintura-de-llantas',
+    categoria: 'scaliper',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pintura de llantas de aleación en negro satinado con efecto plástico, hecha en nuestro taller de Santiago: un acabado sobrio, parejo y sin brillo.',
+    descripcion: [
+      'Estas llantas de aleación de 7 rayos pasaron por nuestro taller en Eduardo Matte 1998, Santiago, para cambiarles el color. El cliente eligió un negro satinado con efecto plástico: una terminación sin brillo, que da un aspecto sobrio y deportivo.',
+      'La pintura cubre la cara completa de cada llanta, los rayos y el interior del aro, con un acabado parejo en todas las piezas. Es una forma de renovar la estética del auto sin cambiar las llantas.',
+    ],
+    detalles: [
+      'Pintura de llantas de aleación en negro satinado',
+      'Terminación con efecto plástico, sin brillo',
+      'Acabado parejo en la cara, los rayos y el interior del aro',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pintura-llantas-negro-satinado-efecto-plastico-taller-santiago.webp', alt: 'Llanta de aleación pintada en negro satinado con efecto plástico en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/llantas-aleacion-pintadas-negro-satinado-optimus-santiago.webp', alt: 'Llantas de aleación pintadas en negro satinado en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/detalle-llanta-pintada-negro-satinado-efecto-plastico-santiago.webp', alt: 'Detalle de la llanta pintada en negro satinado con efecto plástico, Santiago' },
+    ],
+  },
+  {
     slug: 'toyota-rav4-2027-laminas-seguridad-8-micras-pisos-calce-perfecto-5d-santiago',
     vehiculo: 'Toyota RAV4 2027',
     marca: 'Toyota',

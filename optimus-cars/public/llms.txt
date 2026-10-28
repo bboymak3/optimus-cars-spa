@@ -34,12 +34,18 @@
 ## Nuestros Trabajos
 
 - [Nuestros Trabajos](/nuestros-trabajos): Fichas de vehículos reales atendidos en taller o a domicilio, con fotos, servicio realizado y comuna.
+- [Toyota Hilux doble cabina](/nuestros-trabajos/toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago): Láminas de seguridad polarizadas 12 micras, en taller, Santiago.
+- [Llantas de aleación – negro satinado](/nuestros-trabajos/pintura-llantas-negro-satinado-efecto-plastico-santiago): Pintura de llantas en negro satinado con efecto plástico, en taller, Santiago.
 - [Toyota RAV4 2027](/nuestros-trabajos/toyota-rav4-2027-laminas-seguridad-8-micras-pisos-calce-perfecto-5d-santiago): Láminas de seguridad 8 micras y Pisos Calce Perfecto 5D, en taller, Santiago.
 - [Exeed LX 2023](/nuestros-trabajos/exeed-lx-2023-cambio-optico-delantero-domicilio-lo-barnechea): Cambio de óptico delantero, a domicilio, Lo Barnechea.
 - [BMW 218 2022](/nuestros-trabajos/bmw-218-2022-cambio-de-parabrisas-santiago): Cambio de parabrisas, en taller, Santiago.
 - [Suzuki Jimny 2026](/nuestros-trabajos/suzuki-jimny-2026-diseno-instalacion-graficas-personalizadas-santiago): Diseño e instalación de gráficas personalizadas, en taller, Santiago.
 - [Kia Rio 5](/nuestros-trabajos/kia-rio-5-laminas-seguridad-polarizadas-domicilio-conchali): Instalación de láminas de seguridad polarizadas, a domicilio, Conchalí.
 - [Jeep Wrangler Unlimited Rubicon 4x4](/nuestros-trabajos/jeep-wrangler-unlimited-rubicon-laminas-seguridad-polarizadas-santiago): Instalación de láminas de seguridad polarizadas, en taller, Santiago.
+
+## Videos
+
+- [Videos de trabajos](/videos): galería de videos de trabajos reales (pintura de llantas, láminas, wrapping y más), cada uno enlazado a su ficha.
 
 ## Servicio a Domicilio
 

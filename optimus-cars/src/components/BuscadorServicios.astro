@@ -1,0 +1,268 @@
+---
+// Buscador inteligente de servicios (home). Busca en servicios, subservicios, tienda y páginas útiles,
+// sin importar tildes ni mayúsculas, tolera errores de tipeo y entiende frases de problemas
+// ("vidrio trizado", "olor a humedad"). Todo corre en el navegador con el índice de src/data/buscador.ts.
+import { entradasBuscador, sugerenciasBuscador } from '../data/buscador';
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+---
+
+<div class="buscador-servicios w-full min-w-0 max-w-xl mb-6" data-wa={whatsappNumber}>
+  <form class="relative" role="search" action="/" onsubmit="return false">
+    <label for="bs-input" class="sr-only">Busca un servicio o describe lo que necesita tu auto</label>
+    <svg class="absolute z-10 left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neon pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+    <input
+      id="bs-input"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      placeholder="¿Qué necesita tu auto? Ej: polarizado, parabrisas trizado…"
+      class="w-full pl-12 pr-11 py-3.5 rounded-2xl bg-black/70 backdrop-blur-md border border-neon/40 text-white text-sm sm:text-base placeholder-neutral-400 shadow-[0_0_24px_rgba(204,255,0,0.12)] focus:outline-none focus:border-neon focus:shadow-[0_0_30px_rgba(204,255,0,0.25)] transition"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls="bs-resultados"
+    />
+    <button type="button" class="bs-limpiar hidden absolute z-10 right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-neutral-400 hover:text-white hover:bg-white/10" aria-label="Borrar búsqueda">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </form>
+
+  <div class="bs-panel hidden mt-2 rounded-2xl bg-neutral-950/95 backdrop-blur-md border border-neutral-800 overflow-hidden">
+    <ul id="bs-resultados" role="listbox" aria-label="Resultados de la búsqueda" class="max-h-[19rem] overflow-y-auto overscroll-contain"></ul>
+    <div class="bs-vacio hidden p-4 text-sm text-neutral-300">
+      <p>No encontramos un servicio para "<span class="bs-q font-bold text-white"></span>".</p>
+      <a class="bs-wa inline-flex mt-3 btn-neon text-xs px-4 py-2" href="#" target="_blank" rel="noopener noreferrer" data-evento="buscador_sin_resultados">Pregúntanos por WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="bs-sugerencias flex flex-wrap gap-2 mt-3" aria-label="Búsquedas sugeridas">
+    {sugerenciasBuscador.map((s) => (
+      <button type="button" data-sugerencia={s} class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-white/15 bg-black/40 backdrop-blur-sm text-neutral-200 hover:border-neon/60 hover:text-neon transition-colors">{s}</button>
+    ))}
+  </div>
+
+  <script type="application/json" class="bs-indice" set:html={JSON.stringify(entradasBuscador)} />
+</div>
+
+<style>
+  .buscador-servicios :global(mark) {
+    background: transparent;
+    color: #ccff00;
+    font-weight: 800;
+  }
+  .buscador-servicios input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+</style>
+
+<script>
+  type Entrada = { titulo: string; descripcion: string; url: string; tipo: string; terminos: [string, number][] };
+  type Preparada = Entrada & { campos: { palabras: string[]; frase: string; peso: number }[] };
+
+  // Sin tildes, minúsculas y solo letras/números (un carácter por carácter, para poder resaltar)
+  const normChar = (c: string) => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = (s: string) => Array.from(s).map(normChar).join('').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+  const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'y', 'o', 'a', 'al', 'en', 'con', 'para', 'por', 'mi', 'mis', 'me', 'se', 'que', 'es', 'esta', 'mas', 'muy', 'auto', 'autos', 'carro', 'coche', 'vehiculo', 'camioneta', 'quiero', 'necesito', 'tengo', 'busco', 'hacer', 'servicio', 'como', 'donde', 'cuanto', 'precio', 'valor', 'le', 'lo', 'su']);
+  const raiz = (w: string) => (w.length > 4 && w.endsWith('es') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
+
+  function lev(a: string, b: string, max: number) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let mejor = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        mejor = Math.min(mejor, cur[j]);
+      }
+      if (mejor > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // Qué tan bien coincide una palabra buscada con una palabra del índice (0 a 1)
+  function coincide(t: string, w: string) {
+    if (w === t) return 1;
+    if (raiz(w) === raiz(t)) return 0.95;
+    if (t.length >= 3 && w.startsWith(t)) return 0.85;
+    if (t.length >= 4 && w.includes(t)) return 0.6;
+    if (t.length >= 4 && w.length >= 4) {
+      const tol = t.length >= 7 ? 2 : 1;
+      if (lev(raiz(t), raiz(w), tol) <= tol) return 0.6;
+    }
+    return 0;
+  }
+
+  for (const raizEl of Array.from(document.querySelectorAll<HTMLElement>('.buscador-servicios'))) {
+    const input = raizEl.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const panel = raizEl.querySelector<HTMLElement>('.bs-panel')!;
+    const lista = raizEl.querySelector<HTMLUListElement>('ul[role="listbox"]')!;
+    const vacio = raizEl.querySelector<HTMLElement>('.bs-vacio')!;
+    const limpiar = raizEl.querySelector<HTMLButtonElement>('.bs-limpiar')!;
+    const sugerencias = raizEl.querySelector<HTMLElement>('.bs-sugerencias')!;
+    const wa = raizEl.dataset.wa || '56945398710';
+    const indice: Preparada[] = (JSON.parse(raizEl.querySelector('.bs-indice')!.textContent || '[]') as Entrada[]).map((e) => ({
+      ...e,
+      campos: e.terminos.filter(([t]) => t).map(([t, peso]) => {
+        const frase = norm(t);
+        return { frase, palabras: frase.split(' ').filter(Boolean), peso };
+      }),
+    }));
+
+    let resultados: Preparada[] = [];
+    let activo = -1;
+    let tokensActuales: string[] = [];
+    const enviados = new Set<string>();
+    const gtag = (...a: unknown[]) => { if (typeof (window as any).gtag === 'function') (window as any).gtag(...a); };
+
+    function buscar(q: string): Preparada[] {
+      const nq = norm(q);
+      const tokens = nq.split(' ').filter((t) => t && !STOP.has(t));
+      tokensActuales = tokens;
+      if (!tokens.length) return [];
+      const fraseQ = tokens.join(' ');
+      return indice
+        .map((e) => {
+          let suma = 0;
+          let hallados = 0;
+          for (const t of tokens) {
+            let mejor = 0;
+            for (const c of e.campos) for (const w of c.palabras) mejor = Math.max(mejor, coincide(t, w) * c.peso);
+            if (mejor > 0) { hallados++; suma += mejor; }
+          }
+          // Bonus si la frase completa aparece tal cual (ej. "olor a humedad", "no enfria")
+          if (tokens.length > 1) for (const c of e.campos) if (c.frase.includes(fraseQ)) { suma += c.peso * 1.5; break; }
+          const cobertura = hallados / tokens.length;
+          return { e, puntaje: suma * cobertura * cobertura };
+        })
+        .filter((r) => r.puntaje >= 1)
+        .sort((a, b) => b.puntaje - a.puntaje || (a.e.tipo === 'Servicio' ? -1 : 1))
+        .slice(0, 6)
+        .map((r) => r.e);
+    }
+
+    // Resalta en el título las partes que coinciden con lo escrito (sin innerHTML con texto del usuario)
+    function resaltar(texto: string, el: HTMLElement) {
+      const chars = Array.from(texto);
+      const n = chars.map(normChar).join('');
+      const marcas = new Array(chars.length).fill(false);
+      for (const t of tokensActuales) {
+        if (t.length < 2) continue;
+        let i = n.indexOf(t);
+        while (i !== -1) { for (let k = i; k < i + t.length && k < marcas.length; k++) marcas[k] = true; i = n.indexOf(t, i + 1); }
+      }
+      let buf = '';
+      let en = false;
+      const vaciar = () => {
+        if (!buf) return;
+        if (en) { const m = document.createElement('mark'); m.textContent = buf; el.append(m); } else el.append(document.createTextNode(buf));
+        buf = '';
+      };
+      chars.forEach((c, i) => { if (marcas[i] !== en) { vaciar(); en = marcas[i]; } buf += c; });
+      vaciar();
+    }
+
+    function marcarActivo(i: number) {
+      activo = i;
+      lista.querySelectorAll<HTMLElement>('[role="option"]').forEach((li, j) => {
+        const on = j === i;
+        li.setAttribute('aria-selected', String(on));
+        li.classList.toggle('bg-neon/10', on);
+        if (on) li.scrollIntoView({ block: 'nearest' });
+      });
+      if (i >= 0) input.setAttribute('aria-activedescendant', `bs-op-${i}`);
+      else input.removeAttribute('aria-activedescendant');
+    }
+
+    function abrir(e: Preparada, via: string) {
+      const termino = input.value.trim();
+      gtag('event', 'search', { search_term: termino });
+      gtag('event', 'select_content', { content_type: 'buscador_servicios', item_id: e.url, search_term: termino, via });
+      location.href = e.url;
+    }
+
+    function pintar() {
+      const q = input.value.trim();
+      limpiar.classList.toggle('hidden', !q);
+      lista.innerHTML = '';
+      activo = -1;
+      input.removeAttribute('aria-activedescendant');
+      if (!q) {
+        panel.classList.add('hidden');
+        sugerencias.classList.remove('hidden');
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      resultados = buscar(q);
+      // Solo palabras genéricas ("auto", "quiero"): se muestran las sugerencias en vez de "sin resultados"
+      if (!tokensActuales.length) {
+        panel.classList.add('hidden');
+        sugerencias.classList.remove('hidden');
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      sugerencias.classList.add('hidden');
+      panel.classList.remove('hidden');
+      input.setAttribute('aria-expanded', String(resultados.length > 0));
+      vacio.classList.toggle('hidden', resultados.length > 0 || norm(q).length < 3);
+      if (!resultados.length) {
+        vacio.querySelector('.bs-q')!.textContent = q;
+        vacio.querySelector<HTMLAnchorElement>('.bs-wa')!.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Hola! Busco este servicio para mi auto: ${q}`)}`;
+        if (norm(q).length >= 3 && !enviados.has(norm(q))) {
+          clearTimeout((pintar as any).t);
+          (pintar as any).t = setTimeout(() => { enviados.add(norm(q)); gtag('event', 'search', { search_term: q, sin_resultados: true }); }, 1500);
+        }
+        if (norm(q).length < 3) panel.classList.add('hidden');
+        return;
+      }
+      resultados.forEach((e, i) => {
+        const li = document.createElement('li');
+        li.id = `bs-op-${i}`;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.className = 'flex items-center gap-3 px-4 py-3 cursor-pointer border-b border-neutral-800/70 last:border-0 hover:bg-neon/10';
+        const tx = document.createElement('div');
+        tx.className = 'min-w-0 flex-1';
+        const t = document.createElement('p');
+        t.className = 'text-sm font-bold text-white leading-snug';
+        resaltar(e.titulo, t);
+        const d = document.createElement('p');
+        d.className = 'text-xs text-neutral-400 truncate';
+        d.textContent = e.descripcion;
+        tx.append(t, d);
+        const tag = document.createElement('span');
+        tag.className = `shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${e.tipo === 'Servicio' ? 'bg-neon/15 text-neon' : 'bg-neutral-800 text-neutral-300'}`;
+        tag.textContent = e.tipo;
+        li.append(tx, tag);
+        li.addEventListener('mousedown', (ev) => ev.preventDefault());
+        li.addEventListener('click', () => abrir(e, 'clic'));
+        lista.append(li);
+      });
+    }
+
+    input.addEventListener('input', pintar);
+    input.addEventListener('focus', () => { if (input.value.trim()) pintar(); });
+    input.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown' && resultados.length) { ev.preventDefault(); marcarActivo((activo + 1) % resultados.length); }
+      else if (ev.key === 'ArrowUp' && resultados.length) { ev.preventDefault(); marcarActivo(activo <= 0 ? resultados.length - 1 : activo - 1); }
+      else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const e = resultados[activo >= 0 ? activo : 0];
+        if (e) abrir(e, activo >= 0 ? 'teclado' : 'enter');
+      } else if (ev.key === 'Escape') {
+        if (input.value) { input.value = ''; pintar(); } else input.blur();
+      }
+    });
+    limpiar.addEventListener('click', () => { input.value = ''; pintar(); input.focus(); });
+    raizEl.querySelectorAll<HTMLButtonElement>('[data-sugerencia]').forEach((b) =>
+      b.addEventListener('click', () => { input.value = b.dataset.sugerencia || ''; pintar(); input.focus(); })
+    );
+    // Cerrar el panel al tocar fuera
+    document.addEventListener('click', (ev) => {
+      if (!raizEl.contains(ev.target as Node)) { panel.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+</script>
