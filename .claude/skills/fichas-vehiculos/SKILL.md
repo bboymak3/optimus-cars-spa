@@ -101,7 +101,29 @@ Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `
 - `optimus-cars/README.md`, sección "Nuestros Trabajos" → "Vehículos publicados", y las cifras
   de páginas y URLs del sitemap (verificarlas con el build, no estimarlas).
 
-## 5. Verificar antes de subir
+## 5. Videos (galería /videos)
+
+Cuando el usuario envía un **video** (de un vehículo ya publicado o de otro trabajo):
+
+1. Mirar el video (`ffmpeg -i video.mp4 -vf "fps=1/2,scale=200:-1,tile=8x1" -frames:v 1 hoja.jpg`)
+   para saber qué muestra y elegir el segundo de la portada. Si se lee una patente o un dato
+   personal, avisar al usuario antes de publicar (en video no se difumina automáticamente).
+2. Nombre SEO igual que las fotos (palabras clave con guiones, comuna al final). Optimizar:
+   ```bash
+   cd optimus-cars
+   bash scripts/video-trabajo.sh <video.mp4> <nombre-seo-comuna> <segundo_portada>
+   ```
+   Deja `public/videos/<nombre>.mp4` (H.264 ≤720 px, 30 fps, faststart) y `<nombre>.webp` (portada).
+3. Agregar el objeto **al inicio** de `videos` en `src/data/videos.ts`: `slug` (= nombre del
+   archivo), `titulo`, `descripcion` (solo lo que se ve), `categoria` (misma clave que en
+   trabajos), `trabajo` (slug de la ficha, si corresponde), `duracion` (segundos, redondeado hacia
+   arriba), `fecha` (AAAA-MM-DD) y `vertical`.
+4. Se generan solos: la tarjeta en `/videos` (con filtro por categoría), la sección "Video del
+   trabajo" en la ficha, el enlace "Videos (N)" en `/galeria`, el schema `VideoObject` y las
+   etiquetas `<video:video>` del sitemap. Sumar la línea en `llms.txt` si es un video nuevo de
+   un trabajo sin ficha, y actualizar README (cifras del build).
+
+## 6. Verificar antes de subir
 
 ```bash
 cd optimus-cars && npm run build          # +1 página por vehículo

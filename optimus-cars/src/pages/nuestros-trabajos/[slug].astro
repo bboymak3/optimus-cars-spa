@@ -44,6 +44,9 @@ const schema = {
     },
   },
 };
+import VideoCard from '../../components/VideoCard.astro';
+import { videos } from '../../data/videos';
+const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
 ---
 
 <BaseLayout
@@ -102,6 +105,18 @@ const schema = {
       </div>
     </div>
   </section>
+
+  {videosTrabajo.length > 0 && (
+    <section class="py-12 lg:py-16 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-6">Video del <span class="neon-text">trabajo</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl">
+          {videosTrabajo.map((v) => <VideoCard video={v} conTexto={false} />)}
+        </div>
+        <a href="/videos" class="inline-block mt-5 text-sm font-bold text-neon hover:underline">Ver todos los videos →</a>
+      </div>
+    </section>
+  )}
 
   <section class="py-12 lg:py-16 bg-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

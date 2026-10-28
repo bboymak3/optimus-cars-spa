@@ -1,0 +1,55 @@
+---
+// Tarjeta de video: muestra la portada y carga el video solo al tocar "play" (preload="none").
+import { type Video, videoSrc, videoPoster, duracionTexto } from '../data/videos';
+import { categoriaTexto } from '../data/trabajos';
+
+interface Props {
+  video: Video;
+  /** Muestra el título y la descripción debajo del video */
+  conTexto?: boolean;
+}
+const { video: v, conTexto = true } = Astro.props;
+---
+
+<article class="neon-glow-card rounded-2xl overflow-hidden flex flex-col" data-cat={v.categoria}>
+  <div class={`relative bg-black ${v.vertical ? 'aspect-[9/16]' : 'aspect-video'}`}>
+    <video
+      class="w-full h-full object-cover"
+      src={videoSrc(v)}
+      poster={videoPoster(v)}
+      controls
+      playsinline
+      preload="none"
+      aria-label={v.titulo}
+      data-video={v.slug}
+    ></video>
+    <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[11px] font-bold pointer-events-none">{duracionTexto(v.duracion)}</span>
+  </div>
+  {conTexto && (
+    <div class="p-4 flex flex-col gap-1 flex-1">
+      <p class="text-[10px] font-bold uppercase tracking-wider text-neon">{categoriaTexto(v.categoria)}</p>
+      <h3 class="text-sm font-bold text-white leading-snug">{v.titulo}</h3>
+      <p class="text-xs text-neutral-400 leading-relaxed">{v.descripcion}</p>
+      {v.trabajo && (
+        <a href={`/nuestros-trabajos/${v.trabajo}`} class="mt-auto pt-2 text-xs font-bold text-neon hover:underline">Ver el trabajo completo →</a>
+      )}
+    </div>
+  )}
+</article>
+
+<script>
+  // Analytics: un evento por video al empezar a reproducirlo; además, solo un video suena a la vez.
+  const vistos = new Set<string>();
+  document.addEventListener(
+    'play',
+    (e) => {
+      const v = e.target as HTMLVideoElement;
+      if (!(v instanceof HTMLVideoElement) || !v.dataset.video) return;
+      document.querySelectorAll<HTMLVideoElement>('video[data-video]').forEach((o) => { if (o !== v) o.pause(); });
+      if (vistos.has(v.dataset.video)) return;
+      vistos.add(v.dataset.video);
+      if (typeof (window as any).gtag === 'function') (window as any).gtag('event', 'video_start', { video_title: v.getAttribute('aria-label') || v.dataset.video, video_id: v.dataset.video, pagina: location.pathname });
+    },
+    true
+  );
+</script>

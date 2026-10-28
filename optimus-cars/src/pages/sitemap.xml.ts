@@ -6,6 +6,7 @@ import { subcategorias } from '../data/subcategorias';
 import { galeriaCategorias } from '../data/galeria';
 import { productosIniciales, FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
+import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
 const SITE_URL = 'https://optimuscars.cl';
 const SERVICIO_PATHS = new Set(servicios.map((s) => `/${s.slug}`));
@@ -30,6 +31,7 @@ export const GET: APIRoute = async () => {
     '/productos',
     '/tienda',
     '/nuestros-trabajos',
+    '/videos',
   ];
 
   // Páginas de servicios
@@ -285,6 +287,17 @@ export const GET: APIRoute = async () => {
     imagesByPath.set(`/nuestros-trabajos/${t.slug}`, t.fotos.map((f) => ({ loc: `${SITE_URL}${f.src}`, title: f.alt })));
   });
 
+  // ========================================
+  // VIDEOS — /videos con todos y cada ficha con los suyos (sitemap de videos de Google)
+  // ========================================
+  const videosByPath = new Map<string, Video[]>();
+  videosByPath.set('/videos', videos);
+  videos.forEach((v) => {
+    if (!v.trabajo) return;
+    const path = `/nuestros-trabajos/${v.trabajo}`;
+    videosByPath.set(path, [...(videosByPath.get(path) || []), v]);
+  });
+
   const today = new Date().toISOString().split('T')[0];
 
   const urls = allPaths.map((path) => {
@@ -300,18 +313,32 @@ export const GET: APIRoute = async () => {
     </image:image>`)
       .join('');
 
+    const videoXml = (videosByPath.get(path) || [])
+      .map((v) => `
+    <video:video>
+      <video:thumbnail_loc>${SITE_URL}${videoPoster(v)}</video:thumbnail_loc>
+      <video:title>${escapeXml(v.titulo)}</video:title>
+      <video:description>${escapeXml(v.descripcion)}</video:description>
+      <video:content_loc>${SITE_URL}${videoSrc(v)}</video:content_loc>
+      <video:duration>${v.duracion}</video:duration>
+      <video:publication_date>${v.fecha}</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>`)
+      .join('');
+
     return `
   <url>
     <loc>${SITE_URL}${path}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>${imageXml}
+    <priority>${priority}</priority>${imageXml}${videoXml}
   </url>`;
   });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${urls.join('')}
 </urlset>`;
 
@@ -330,6 +357,7 @@ function getPriority(path: string): string {
   if (path === '/galeria') return '0.8';
   if (path === '/productos' || path === '/tienda') return '0.8';
   if (path === '/nuestros-trabajos') return '0.8';
+  if (path === '/videos') return '0.7';
   if (path.startsWith('/nuestros-trabajos/')) return '0.7';
   if (path === '/contacto') return '0.7';
   if (path === '/desabolladura-y-pintura') return '0.7';
@@ -354,6 +382,7 @@ function getChangefreq(path: string): string {
   if (path.startsWith('/pulido-de-vidrios')) return 'weekly';
   if (path.startsWith('/vehiculos/')) return 'weekly';
   if (path === '/nuestros-trabajos') return 'weekly';
+  if (path === '/videos') return 'weekly';
   if (path.startsWith('/comunas/')) return 'monthly';
   return 'monthly';
 }

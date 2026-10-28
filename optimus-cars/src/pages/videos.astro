@@ -1,0 +1,111 @@
+---
+// Galería de videos de trabajos reales (datos en src/data/videos.ts).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { videos, videoSrc, videoPoster, duracionISO } from '../data/videos';
+import { CATEGORIAS_TRABAJO, type CategoriaTrabajo } from '../data/trabajos';
+
+const siteUrl = 'https://optimuscars.cl';
+const categorias = (Object.keys(CATEGORIAS_TRABAJO) as CategoriaTrabajo[])
+  .map((c) => ({ slug: c, nombre: CATEGORIAS_TRABAJO[c].nombre, total: videos.filter((v) => v.categoria === c).length }))
+  .filter((c) => c.total > 0);
+
+const title = 'Videos de Trabajos Reales en Santiago';
+const description = `Videos de trabajos reales de Optimus Cars SPA en Santiago: pintura de llantas, láminas de seguridad, wrapping y más. ${videos.length} ${videos.length === 1 ? 'video publicado' : 'videos publicados'}.`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Videos de trabajos - Optimus Cars SPA',
+  url: `${siteUrl}/videos`,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: videos.map((v, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'VideoObject',
+        name: v.titulo,
+        description: v.descripcion,
+        thumbnailUrl: `${siteUrl}${videoPoster(v)}`,
+        contentUrl: `${siteUrl}${videoSrc(v)}`,
+        uploadDate: v.fecha,
+        duration: duracionISO(v.duracion),
+        publisher: { '@type': 'AutoRepair', '@id': `${siteUrl}/#negocio`, name: 'Optimus Cars SPA' },
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/videos"
+  ogImage={videos[0] ? videoPoster(videos[0]) : undefined}
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+  schema={schema}
+>
+  <section class="relative pt-32 pb-10 lg:pt-40 lg:pb-14 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li><a href="/galeria" class="hover:text-neon transition-colors">Galería</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">Videos</li>
+        </ol>
+      </nav>
+      <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Galería de videos</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mb-4">
+        Videos de <span class="neon-text">trabajos reales</span>
+      </h1>
+      <p class="text-neutral-400 max-w-2xl leading-relaxed">
+        Mira en video el resultado de trabajos hechos en <strong class="text-white">Optimus Cars SPA</strong>, en nuestro taller de Eduardo Matte 1998 o a domicilio.
+        También puedes ver las <a href="/galeria" class="text-neon hover:underline">fotos de la galería</a> y las fichas de <a href="/nuestros-trabajos" class="text-neon hover:underline">Nuestros Trabajos</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {categorias.length > 1 && (
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6" role="group" aria-label="Filtrar videos por categoría">
+          <button type="button" data-filtro="" class="vd-filtro shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neon text-black border-neon">Todos ({videos.length})</button>
+          {categorias.map((c) => (
+            <button type="button" data-filtro={c.slug} class="vd-filtro shrink-0 px-4 py-2 rounded-full text-xs font-bold border bg-neutral-900 text-neutral-300 border-neutral-700">{c.nombre} ({c.total})</button>
+          ))}
+        </div>
+      )}
+      <div id="vd-grilla" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl">
+        {videos.map((v) => <VideoCard video={v} />)}
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>
+
+<script is:inline>
+(function () {
+  var botones = document.querySelectorAll('.vd-filtro');
+  var cards = document.querySelectorAll('#vd-grilla > article');
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.getAttribute('data-filtro');
+      botones.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('bg-neon', on); x.classList.toggle('text-black', on); x.classList.toggle('border-neon', on);
+        x.classList.toggle('bg-neutral-900', !on); x.classList.toggle('text-neutral-300', !on); x.classList.toggle('border-neutral-700', !on);
+      });
+      cards.forEach(function (c) { c.classList.toggle('hidden', !!cat && c.getAttribute('data-cat') !== cat); });
+    });
+  });
+})();
+</script>
