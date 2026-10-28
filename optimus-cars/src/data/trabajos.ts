@@ -54,6 +54,34 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'pintura-llantas-negro-satinado-efecto-plastico-santiago',
+    vehiculo: 'Llantas de aleación',
+    marca: 'Llantas',
+    modelo: 'de aleación',
+    servicio: 'Pintura de llantas negro satinado, efecto plástico',
+    servicioUrl: '/pintura-de-llantas',
+    categoria: 'scaliper',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pintura de llantas de aleación en negro satinado con efecto plástico, hecha en nuestro taller de Santiago: un acabado sobrio, parejo y sin brillo.',
+    descripcion: [
+      'Estas llantas de aleación de 7 rayos pasaron por nuestro taller en Eduardo Matte 1998, Santiago, para cambiarles el color. El cliente eligió un negro satinado con efecto plástico: una terminación sin brillo, que da un aspecto sobrio y deportivo.',
+      'La pintura cubre la cara completa de cada llanta, los rayos y el interior del aro, con un acabado parejo en todas las piezas. Es una forma de renovar la estética del auto sin cambiar las llantas.',
+    ],
+    detalles: [
+      'Pintura de llantas de aleación en negro satinado',
+      'Terminación con efecto plástico, sin brillo',
+      'Acabado parejo en la cara, los rayos y el interior del aro',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pintura-llantas-negro-satinado-efecto-plastico-taller-santiago.webp', alt: 'Llanta de aleación pintada en negro satinado con efecto plástico en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/llantas-aleacion-pintadas-negro-satinado-optimus-santiago.webp', alt: 'Llantas de aleación pintadas en negro satinado en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/detalle-llanta-pintada-negro-satinado-efecto-plastico-santiago.webp', alt: 'Detalle de la llanta pintada en negro satinado con efecto plástico, Santiago' },
+    ],
+  },
+  {
     slug: 'toyota-rav4-2027-laminas-seguridad-8-micras-pisos-calce-perfecto-5d-santiago',
     vehiculo: 'Toyota RAV4 2027',
     marca: 'Toyota',
