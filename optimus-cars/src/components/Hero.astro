@@ -1,4 +1,5 @@
 ---
+import BuscadorServicios from './BuscadorServicios.astro';
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMessage = encodeURIComponent('Hola! Quiero información sobre láminas de seguridad certificadas.');
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -25,7 +26,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
   <div class="absolute bottom-1/4 left-1/6 w-64 h-64 bg-neon/8 rounded-full blur-3xl animate-float pointer-events-none" style="animation-delay: -3s;"></div>
 
   <!-- Content -->
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
+  <div class="relative z-10 w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
     <div class="max-w-2xl">
       <!-- Badge -->
       <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full border border-neon/30 bg-neon/5 backdrop-blur-sm">
@@ -47,6 +48,9 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
         Autolavado profesional, <strong class="text-white">láminas de seguridad con 10 años de garantía</strong>,
         polarizado certificado y ceramic coating. En <strong class="text-white">Optimus Cars SPA</strong> transformamos tu auto.
       </p>
+
+      <!-- Buscador inteligente de servicios -->
+      <BuscadorServicios />
 
       <!-- CTAs -->
       <div class="flex flex-col sm:flex-row gap-3 mb-8">

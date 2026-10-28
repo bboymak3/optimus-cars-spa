@@ -14,7 +14,8 @@ src/
 │   ├── Header.astro               # Navegación fija superior (en escritorio, los enlaces secundarios van en el desplegable "Más")
 │   ├── BottomNav.astro            # Barra inferior fija (Llamar / Galería / WhatsApp)
 │   ├── Footer.astro               # Pie de página
-│   ├── Hero.astro                 # Hero principal del home (Agendar cita, Ver servicios, Tienda en línea)
+│   ├── Hero.astro                 # Hero principal del home (buscador de servicios, Agendar cita, Ver servicios, Tienda en línea)
+│   ├── BuscadorServicios.astro    # Buscador inteligente de servicios del hero (sin tildes, tolera errores, sinónimos y frases de problemas)
 │   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
 │   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
@@ -38,6 +39,7 @@ src/
 │   ├── servicios.ts       # 24 servicios principales con SEO
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 11 categorías y fotos de galería (incluye "Ópticos y Focos" y "Extracción de Humedad"; "Nuestros Trabajos" se arma sola desde trabajos.ts)
+│   ├── buscador.ts        # Índice del buscador: servicios + subservicios + páginas útiles, con sinónimos por servicio
 │   ├── videos.ts          # Galería de videos: título, descripción, categoría, ficha asociada, duración y fecha
 │   ├── trabajos.ts        # Nuestros Trabajos: fichas de vehículos reales (taller o domicilio, comuna, fotos)
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
@@ -135,7 +137,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `search` y `select_content` (buscador de servicios del home), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -151,10 +153,20 @@ scripts/
 
 ## Servicio Extracción de Humedad y Secado de Piso
 
+- **Banner:** afiche vertical "Extracción de humedad y secado completo de alfombra" al inicio de la página (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, se muestra completo sin recortar: `posterVertical` en `[servicio].astro`) y recorte 1200×630 como imagen para redes (`og-extraccion-humedad-secado-alfombra-auto.jpg`, `ogPorServicio`).
 - **Página:** `/extraccion-de-humedad` (generada desde `src/data/servicios.ts` por `[servicio].astro`): qué es la humedad bajo la alfombra, el proceso (bajar alfombra y aislante, extraer el agua, secar piso y alfombra, reinstalar el interior), beneficios, preguntas frecuentes y galería con las 11 fotos. No se indican tiempos ni precios: se confirman al revisar el auto.
 - **Home:** justo después de la imagen interactiva de vidrios ("Toca o pasa el mouse sobre un vidrio…") hay una tarjeta con 3 fotos (Antes, Secado, Después) y los botones "Ver fotos y detalles" (abre el modal) y "Ver servicio". El modal (`HumedadModal.astro`) muestra las 11 fotos con miniaturas, flechas, teclado y deslizar con el dedo, la descripción de ~500 caracteres y los botones "Cotizar por WhatsApp" y "Ver servicio". No se abre solo. Evento GA4 `abrir_modal` (`modal: extraccion_humedad`); los enlaces llevan `ubicacion` `index_humedad` / `modal_humedad`.
 - **Galería:** categoría "Extracción de Humedad y Secado de Piso" (slug `humedad`, fotos en `public/imagen/humedad/`), también disponible como categoría de Nuestros Trabajos (`humedad`).
 - **Otros enlaces:** footer, menú de servicios (automático), grid de servicios del home (el contador "N Servicios" se calcula solo), sitemap con sus fotos y `llms.txt`.
+
+## Buscador inteligente de servicios (home)
+
+- **Dónde:** en el hero del home, bajo el texto de presentación (`BuscadorServicios.astro` dentro de `Hero.astro`).
+- **Qué busca:** los servicios, los subservicios, la tienda (pisos 5D), Desabolladura y Pintura, Servicio a Domicilio, Nuestros Trabajos, Videos y Contacto. El índice (`src/data/buscador.ts`) se arma solo desde `servicios.ts` y `subcategorias.ts`; un servicio nuevo aparece en el buscador sin tocar nada más.
+- **Cómo busca:** sin importar tildes ni mayúsculas; tolera errores de tipeo ("polarisado" → Polarizado); entiende plurales; ignora palabras genéricas ("auto", "quiero", "necesito"); y usa sinónimos y frases de problemas por servicio (`sinonimos` en `buscador.ts`): "parabrisas trizado", "me quebraron el vidrio", "olor a humedad", "el aire no enfría", "rayas en la pintura", "choque", "frenos", etc. Muestra hasta 6 resultados con la coincidencia resaltada y una etiqueta (Servicio, Subservicio, Tienda, Página).
+- **Uso:** botones de búsquedas sugeridas, flechas ↑ ↓ y Enter (abre el primero o el marcado), Esc para borrar. Si no hay resultados, ofrece "Pregúntanos por WhatsApp" con lo escrito.
+- **Analytics (GA4):** `search` (término buscado; con `sin_resultados: true` cuando no encuentra nada, útil para saber qué sinónimos agregar) y `select_content` (`content_type: buscador_servicios`, página elegida).
+- **Mejorarlo:** si la gente busca algo que no encuentra (ver `search` con `sin_resultados` en GA4), agregar esas palabras en `sinonimos` del servicio que corresponde.
 
 ## Galería de videos
 

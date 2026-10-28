@@ -91,6 +91,15 @@ const bannerMap: Record<string, string> = {
   'cambio-de-parabrisas': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
   'cambio-de-vidrios-laterales': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
   'pulido-de-vidrios': '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg',
+  'extraccion-de-humedad': '/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp',
+};
+// Banners verticales (afiche 3:4): se muestran completos, sin recortar, con su tamaño real
+const posterVertical: Record<string, { w: number; h: number }> = {
+  'extraccion-de-humedad': { w: 1086, h: 1448 },
+};
+// Imagen para compartir en redes (1200x630) por servicio
+const ogPorServicio: Record<string, string> = {
+  'extraccion-de-humedad': '/imagen/humedad/og-extraccion-humedad-secado-alfombra-auto.jpg',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
 
@@ -174,6 +183,7 @@ const combinedSchema = faqSchema && serviceSchema
   title={servicio.metaTitle}
   description={servicio.metaDescription}
   canonical={`/${servicio.slug}`}
+  ogImage={ogPorServicio[servicio.slug]}
   geoPlacename="Santiago"
   geoLat="-33.4489"
   geoLng="-70.6693"
@@ -220,13 +230,24 @@ const combinedSchema = faqSchema && serviceSchema
   ) : servicioPoster ? (
     <section class="relative pt-28 pb-4 sm:pb-6 lg:pt-36 lg:pb-8 bg-black">
       <div class="relative z-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <img
-          src={servicioPoster}
-          alt={`${servicio.nombre} en Santiago - Optimus Cars SPA`}
-          class="w-full aspect-[4/3] object-cover rounded-2xl"
-          loading="eager"
-          width="1920" height="1440"
-        />
+        {posterVertical[servicio.slug] ? (
+          <img
+            src={servicioPoster}
+            alt={`${servicio.nombre} en Santiago - Optimus Cars SPA`}
+            class="block w-full max-w-md mx-auto h-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]"
+            loading="eager"
+            fetchpriority="high"
+            width={posterVertical[servicio.slug].w} height={posterVertical[servicio.slug].h}
+          />
+        ) : (
+          <img
+            src={servicioPoster}
+            alt={`${servicio.nombre} en Santiago - Optimus Cars SPA`}
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+            loading="eager"
+            width="1920" height="1440"
+          />
+        )}
       </div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav class="mb-6" aria-label="Breadcrumb">

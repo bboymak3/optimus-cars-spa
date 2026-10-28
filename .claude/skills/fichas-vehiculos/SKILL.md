@@ -123,6 +123,10 @@ Cuando el usuario envía un **video** (de un vehículo ya publicado o de otro tr
    etiquetas `<video:video>` del sitemap. Sumar la línea en `llms.txt` si es un video nuevo de
    un trabajo sin ficha, y actualizar README (cifras del build).
 
+**Buscador del home:** los servicios nuevos aparecen solos en el buscador (`src/data/buscador.ts`).
+Si se crea un servicio o una categoría nueva, sumar en `sinonimos` las palabras con que la gente
+describiría el problema (ej. "olor a humedad", "vidrio trizado").
+
 ## 6. Verificar antes de subir
 
 ```bash
