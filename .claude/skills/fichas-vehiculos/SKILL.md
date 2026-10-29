@@ -85,7 +85,7 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 | `calefaccionsantiago` | Aire acondicionado | carga de gas, calefacción |
 | `vidriosparabrisas` | Vidrios y parabrisas | parabrisas, vidrios |
 | `focos` | Ópticos y focos | cambio de ópticos, pulido o restauración de focos |
-| `humedad` | Extracción de humedad | humedad bajo la alfombra, secado de piso y alfombra |
+| `humedad` | Extracción de humedad | humedad bajo la alfombra, secado de alfombra |
 
 Si un trabajo junta dos servicios, usar la categoría del servicio principal (el del campo
 `servicio`). Si no calza ninguna, preguntar al usuario antes de inventar una categoría nueva; una

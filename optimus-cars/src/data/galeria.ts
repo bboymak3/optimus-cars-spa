@@ -230,7 +230,7 @@ const categoriasBase: GaleriaCategoria[] = [
   },
   {
     slug: 'humedad',
-    nombre: 'Extracción de Humedad y Secado de Piso',
+    nombre: 'Extracción de Humedad y Secado de Alfombra',
     banner: '/imagen/humedad/secado-completo-alfombra-auto-taller-optimus-santiago.webp',
     folder: 'humedad',
     imagenes: [

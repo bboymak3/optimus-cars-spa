@@ -522,12 +522,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "extraccion-de-humedad",
-    nombre: "Extracción de Humedad y Secado de Piso",
-    tagline: "Extracción de humedad del piso y secado completo bajando la alfombra",
-    h1: "Extracción de Humedad y Secado de Piso del Auto en Santiago – Optimus Cars SPA",
-    metaTitle: "Extracción de Humedad del Piso del Auto en Santiago | Optimus Cars",
+    nombre: "Extracción de Humedad y Secado de Alfombra",
+    tagline: "Extracción de humedad y secado completo de la alfombra del auto",
+    h1: "Extracción de Humedad y Secado de Alfombra del Auto en Santiago – Optimus Cars SPA",
+    metaTitle: "Extracción de Humedad y Secado de Alfombra en Santiago | Optimus Cars",
     metaDescription:
-      "Extracción de humedad del piso del auto en Santiago: bajamos la alfombra, secamos por completo el piso y la alfombra y reinstalamos todo. Optimus Cars SPA.",
+      "Extracción de humedad y secado de alfombra en Santiago: bajamos la alfombra, extraemos el agua, la secamos por completo y la reinstalamos. Optimus Cars SPA.",
     paragraphs: [
       "Cuando entra agua al interior del auto —por una lluvia fuerte, un lavado, un burlete gastado o un desagüe tapado— el agua no se queda a la vista: la absorben la alfombra y el aislante que lleva debajo, y se acumula sobre el piso de chapa. Desde arriba el auto puede parecer seco, pero abajo la humedad sigue ahí: produce mal olor, empaña los vidrios y, con el tiempo, oxida el piso. Es lo que muestran las fotos de este servicio: pisos con manchas de agua y óxido escondidos bajo una alfombra que parecía normal.",
       "En Optimus Cars SPA hacemos la extracción de humedad completa: desarmamos lo necesario del interior, bajamos la alfombra y el aislante, extraemos el agua acumulada y dejamos el piso limpio y totalmente seco. La alfombra se seca por completo fuera del auto, en nuestro taller, y recién cuando todo está seco volvemos a instalar la alfombra, los asientos y las piezas del interior. Así eliminamos la humedad de raíz, no solo la superficie.",
