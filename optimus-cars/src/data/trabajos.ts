@@ -24,7 +24,7 @@ export const CATEGORIAS_TRABAJO = {
   calefaccionsantiago: { nombre: 'Aire acondicionado', url: '/aire-acondicionado' },
   vidriosparabrisas: { nombre: 'Vidrios y parabrisas', url: '/vidrios-y-parabrisas' },
   focos: { nombre: 'Ópticos y focos', url: '/pulido-de-focos' },
-  humedad: { nombre: 'Extracción de humedad', url: '/extraccion-de-humedad' },
+  humedad: { nombre: 'Extracción de humedad y secado de alfombra', url: '/extraccion-de-humedad' },
 } as const;
 export type CategoriaTrabajo = keyof typeof CATEGORIAS_TRABAJO;
 

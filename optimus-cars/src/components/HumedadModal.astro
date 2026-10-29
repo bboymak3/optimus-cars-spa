@@ -1,5 +1,5 @@
 ---
-// Servicio "Extracción de humedad y secado de piso": tarjeta en el home (después de la imagen interactiva
+// Servicio "Extracción de humedad y secado de alfombra": tarjeta en el home (después de la imagen interactiva
 // de vidrios) que abre un modal con galería de fotos y la descripción del servicio.
 // Las fotos salen de la categoría "humedad" de src/data/galeria.ts.
 import { galeriaCategorias } from '../data/galeria';
@@ -102,7 +102,7 @@ const indice = (src: string) => fotos.findIndex((f) => f.src === src);
     const ver = (i: number) => {
       idx = (i + fotos.length) % fotos.length;
       foto.src = fotos[idx];
-      foto.alt = `Extracción de humedad y secado de piso - foto ${idx + 1} de ${fotos.length}`;
+      foto.alt = `Extracción de humedad y secado de alfombra - foto ${idx + 1} de ${fotos.length}`;
       contador.textContent = `${idx + 1} / ${fotos.length}`;
       minis.forEach((b, j) => {
         b.classList.toggle('border-neon', j === idx);

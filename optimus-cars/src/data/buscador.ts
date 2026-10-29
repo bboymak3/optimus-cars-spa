@@ -22,7 +22,7 @@ const sinonimos: Record<string, string[]> = {
   'cambio-de-vidrios-laterales': ['vidrio lateral', 'ventana', 'ventanilla', 'vidrio puerta', 'vidrio roto', 'aleta', 'custodia', 'quebraron vidrio'],
   'pulido-de-vidrios': ['vidrio rayado', 'rayas vidrio', 'sarro', 'manchas vidrio', 'plumilla', 'limpiaparabrisas'],
   'vidrios-y-parabrisas': ['vidrios', 'cristales', 'parabrisas', 'vidrio roto'],
-  'extraccion-de-humedad': ['humedad', 'mojado', 'agua adentro', 'entra agua', 'alfombra mojada', 'olor', 'mal olor', 'olor a humedad', 'hongos', 'empanado', 'empañado', 'filtracion', 'secado', 'inundado'],
+  'extraccion-de-humedad': ['humedad', 'mojado', 'agua adentro', 'entra agua', 'alfombra mojada', 'olor', 'mal olor', 'olor a humedad', 'hongos', 'empanado', 'empañado', 'filtracion', 'secado', 'secado de alfombra', 'secar alfombra', 'inundado'],
   'aire-acondicionado': ['aire', 'aire acondicionado', 'ac', 'climatizador', 'no enfria', 'no tira frio', 'frio', 'recarga gas', 'gas', 'r134a', 'calefaccion', 'calienta', 'no calienta'],
   'pulido-de-autos': ['rayas', 'rayones', 'rayado', 'rayadura', 'swirls', 'hologramas', 'opaco', 'sin brillo', 'brillo', 'correccion pintura', 'pulir'],
   'sellado-ceramico': ['ceramico', 'ceramic', 'coating', 'nano', 'proteccion pintura', 'repelente agua', 'hidrofobico', 'brillo duradero'],
