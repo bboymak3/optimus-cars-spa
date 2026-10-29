@@ -5,6 +5,17 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 **URL:** [https://optimuscars.cl](https://optimuscars.cl)
 
+## Últimos cambios (octubre 2026)
+
+- **Nuestros Trabajos:** fichas de Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
+- **Buscador inteligente de servicios** en el hero del home.
+- **Galería de videos** `/videos` (primer video: llantas negro satinado).
+- **Servicio nuevo** Extracción de Humedad y Secado de Alfombra, con modal en el home y banner.
+- **Banners (afiches)** en Recarga de Aire Acondicionado y Extracción de Humedad.
+- **Footer:** "Sitio web desarrollado por makeseo.app" en todas las páginas.
+- **Tienda:** ficha con galería de fotos (84 fotos del catálogo) e instalación opcional.
+- **Mapa de comunas:** fondo de OpenStreetMap; CARTO dejó de funcionar sin API key.
+
 ## Estructura
 
 ```
@@ -19,7 +30,7 @@ src/
 │   ├── Testimonials.astro         # Grid de reseñas (home) + recuadro de Google
 │   ├── ResenasGoogle.astro        # Recuadro ★ 5.0 · +70 reseñas con enlace al perfil de Google
 │   ├── WhatsAppCTA.astro          # Botón flotante WhatsApp
-│   ├── ComunaSearch.astro         # Buscador de comunas desplegable
+│   ├── ComunaSearch.astro         # Buscador de comunas desplegable + mapa Leaflet (fondo OpenStreetMap, sin API key)
 │   ├── AgendarDomicilioModal.astro # Modal de agendamiento servicio a domicilio
 │   ├── Services.astro             # Grid de tarjetas de servicios
 │   ├── MarcaSlider.astro          # Carrusel de logos de marcas (vidrios y parabrisas)
@@ -193,7 +204,7 @@ scripts/
 - **Galería:** las fotos de todos los vehículos aparecen en `/galeria` en la categoría "Nuestros Trabajos" y, además, en la categoría de su servicio.
 - **SEO:** schema `CollectionPage`/`ItemList` en la landing y `WebPage` + `Service` en cada ficha; migas de pan con el nombre del vehículo; sitemap con las fotos de cada ficha.
 - **Agregar un vehículo:** seguir la skill **Fichas vehículos** (`.claude/skills/fichas-vehiculos/SKILL.md`, en la raíz del repositorio). En resumen: convertir las fotos con `python3 -I scripts/foto-trabajo.py <foto> <nombre-seo-comuna>`, que las deja en `public/imagen/trabajos/` en WebP (máx. 1200 px), con nombre de palabras clave separadas con guiones y la comuna al final (ej. `instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp`) y agregar un objeto al inicio de `trabajos` en `src/data/trabajos.ts`. La ficha, la tarjeta del home, la galería, el sitemap y las migas se actualizan solos; sumar la línea en `public/llms.txt`.
-- **Publicaciones en Google:** `docs/publicaciones-google.md` tiene un texto listo (máx. 1.500 caracteres) por cada vehículo para el Perfil de Empresa de Google, con la foto recomendada. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
+- **Publicaciones en Google:** `docs/publicaciones-google.md` tiene textos listos (máx. 1.500 caracteres) para el Perfil de Empresa de Google, con la foto recomendada: Toyota RAV4 2027, Exeed LX 2023, BMW 218 2022 y Suzuki Jimny 2026. Aún faltan los de la Toyota Hilux doble cabina, las llantas negro satinado, el Kia Rio 5 y el Jeep Wrangler. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
 - **Vehículos publicados:**
   - Toyota Hilux doble cabina (pickup) — láminas de seguridad polarizadas 12 micras, en taller, Santiago; categoría Láminas de seguridad y polarizado (9 fotos; patente en papel y patentes grabadas en los vidrios difuminadas).
   - Llantas de aleación (sin marca indicada) — pintura de llantas negro satinado, efecto plástico, en taller, Santiago; categoría Pintura de llantas y calipers (3 fotos).
@@ -203,7 +214,7 @@ scripts/
   - Suzuki Jimny 2026 — diseño e instalación de gráficas personalizadas "Terraventura", en taller, Santiago; categoría Wrapping y vinilos (11 fotos; patente difuminada).
   - Kia Rio 5 — instalación de láminas de seguridad polarizadas, a domicilio, Conchalí; categoría Láminas de seguridad y polarizado (5 fotos; patentes difuminadas).
   - Jeep Wrangler Unlimited Rubicon 4x4 — instalación de láminas de seguridad polarizadas, en taller, Santiago; categoría Láminas de seguridad y polarizado (8 fotos).
-- **Privacidad:** antes de publicar, difuminar las patentes legibles (del cliente o de autos vecinos).
+- **Privacidad:** antes de publicar, difuminar las patentes legibles (del cliente o de autos vecinos), el número de la casa en trabajos a domicilio y los nombres que se vean en pantallas. Las capturas de pantalla que el cliente envía para mostrar un cambio no se publican.
 - **Vehículos del home ("Trabajamos con tu vehículo"):** fichas compactas, 2 columnas en móvil y 4 en escritorio, 8 visibles y el resto con "Ver más vehículos".
 
 ## Tienda en línea
