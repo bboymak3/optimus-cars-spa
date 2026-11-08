@@ -54,6 +54,39 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'jeep-wrangler-rubicon-vinilo-protector-zocalo-interior-santiago',
+    vehiculo: 'Jeep Wrangler Rubicon',
+    marca: 'Jeep',
+    modelo: 'Wrangler Rubicon',
+    servicio: 'Instalación de vinilo protector en zócalo interior',
+    servicioUrl: '/wrapping',
+    categoria: 'vinilos',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Vinilo protector en los zócalos interiores de un Jeep Wrangler Rubicon: cubre las rayas del uso y protege el plástico, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Jeep Wrangler Rubicon llegó a nuestro taller en Eduardo Matte 1998, Santiago, con los zócalos interiores de las puertas rayados por el roce de los pies al subir y bajar.',
+      'Aplicamos vinilo protector sobre el zócalo, moldeándolo con pistola de calor para que siga cada curva y quiebre de la pieza. El resultado: zócalos con una terminación pareja, sin las rayas a la vista y con una capa que recibe el desgaste en lugar del plástico original.',
+    ],
+    detalles: [
+      'Vinilo protector en zócalos interiores delanteros y traseros',
+      'Moldeado con pistola de calor siguiendo la forma de la pieza',
+      'Cubre las rayas del uso y protege el plástico original',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/vinilo-protector-zocalo-interior-jeep-wrangler-rubicon-puerta-conductor-santiago.webp', alt: 'Zócalo de la puerta del conductor del Jeep Wrangler Rubicon con vinilo protector instalado, Santiago' },
+      { src: '/imagen/trabajos/zocalo-puerta-trasera-jeep-rubicon-vinilo-protector-instalado-santiago.webp', alt: 'Zócalo de la puerta trasera del Jeep Rubicon con vinilo protector instalado en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/zocalo-trasero-jeep-rubicon-vinilo-negro-linea-roja-santiago.webp', alt: 'Zócalo trasero del Jeep Rubicon con vinilo negro y línea roja, Santiago' },
+      { src: '/imagen/trabajos/detalle-vinilo-protector-zocalo-delantero-jeep-rubicon-terminado-santiago.webp', alt: 'Detalle del vinilo protector terminado en el zócalo delantero del Jeep Rubicon, Santiago' },
+      { src: '/imagen/trabajos/zocalo-interior-jeep-wrangler-rubicon-rayado-antes-vinilo-santiago.webp', alt: 'Zócalo interior del Jeep Wrangler Rubicon rayado antes de instalar el vinilo, Santiago' },
+      { src: '/imagen/trabajos/rayas-zocalo-interior-jeep-rubicon-antes-proteccion-santiago.webp', alt: 'Rayas en el zócalo interior del Jeep Rubicon antes de la protección, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-vinilo-protector-zocalo-jeep-rubicon-santiago.webp', alt: 'Aplicación del vinilo protector sobre el zócalo del Jeep Rubicon, Santiago' },
+      { src: '/imagen/trabajos/moldeado-vinilo-con-pistola-de-calor-zocalo-jeep-rubicon-santiago.webp', alt: 'Moldeado del vinilo con pistola de calor en el zócalo del Jeep Rubicon, Santiago' },
+    ],
+  },
+  {
     slug: 'hyundai-tucson-limpieza-tapiceria-santiago',
     vehiculo: 'Hyundai Tucson',
     marca: 'Hyundai',

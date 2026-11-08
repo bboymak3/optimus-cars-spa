@@ -28,7 +28,7 @@ const sinonimos: Record<string, string[]> = {
   'sellado-ceramico': ['ceramico', 'ceramic', 'coating', 'nano', 'proteccion pintura', 'repelente agua', 'hidrofobico', 'brillo duradero'],
   'pulido-de-focos': ['focos', 'faros', 'opticos', 'opticas', 'focos amarillos', 'focos opacos', 'luces', 'restaurar focos', 'cambio optico'],
   'pintura-de-llantas': ['llantas', 'aros', 'rines', 'calipers', 'mordazas', 'pintar llantas', 'negro mate', 'satinado'],
-  wrapping: ['vinilo', 'vinil', 'wrap', 'ploteo', 'cambio de color', 'color', 'mate', 'satinado', 'fibra de carbono', 'graficas', 'stickers', 'decoracion'],
+  wrapping: ['vinilo', 'vinil', 'zocalo', 'zocalos', 'proteccion zocalo', 'pisadera', 'umbral puerta', 'wrap', 'ploteo', 'cambio de color', 'color', 'mate', 'satinado', 'fibra de carbono', 'graficas', 'stickers', 'decoracion'],
   autolavado: ['lavado', 'lavar', 'lavar auto', 'sucio', 'limpieza', 'lavado a mano', 'aspirado', 'shampoo'],
   'car-wash': ['car wash', 'lavado rapido', 'lavado express', 'lavado'],
   detailing: ['detallado', 'detailing', 'limpieza profunda', 'motor', 'lavado motor', 'auto como nuevo'],

@@ -30,8 +30,10 @@ y en la galería de la página del servicio** (fotos primero), el sitemap con la
 
 0. **Sacar las repetidas.** El usuario a veces envía la misma foto dos veces (por ejemplo, 20
    imágenes donde la segunda mitad repite la primera). Antes de convertir, comparar con
-   `md5sum <fotos>` y agrupar por hash; si dos fotos tienen hash distinto pero se ven iguales en
-   la hoja de contactos, quedarse con una sola (la de mejor calidad). **Nunca publicar repetidas**
+   `md5sum <fotos>` y agrupar por hash. Ojo: si el chat recomprimió las fotos, las repetidas
+   tienen md5 distinto; por eso además comparar en miniatura (reducir a 16×16 en grises con PIL y
+   medir la diferencia media de píxeles: < 12 = misma foto) y confirmar en la hoja de contactos.
+   Quedarse con una sola de cada grupo. **Nunca publicar repetidas**
    y avisarle al usuario cuántas eran únicas.
 1. Mirar cada foto (armar una hoja de contactos con PIL y revisarla) para nombrarla según lo que
    realmente muestra: vehículo terminado, vista frontal, detalle de puerta, desarme, corte de
@@ -106,7 +108,8 @@ Si un trabajo junta dos servicios, usar la categoría del servicio principal (el
 categoría nueva se agrega en `CATEGORIAS_TRABAJO` **y** en `src/data/galeria.ts` con el mismo slug.
 Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`;
 BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`;
-Hyundai Tucson (limpieza de tapicería, `servicioUrl: '/limpieza-de-tapiz'`) → `autolavado`.
+Hyundai Tucson (limpieza de tapicería, `servicioUrl: '/limpieza-de-tapiz'`) → `autolavado`;
+Jeep Wrangler Rubicon (vinilo protector en zócalo interior, `servicioUrl: '/wrapping'`) → `vinilos`.
 Si el usuario no da el año del vehículo, publicar sin año y avisarle para que lo complete.
 Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `[servicio].astro`
 (`galeriaSlugMap`), `sitemap.xml.ts` (`galeriaToPath`), `servicio-a-domicilio.astro` y `comunas/[comuna].astro`.
