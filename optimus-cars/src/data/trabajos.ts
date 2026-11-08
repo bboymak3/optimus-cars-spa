@@ -54,6 +54,71 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'jeep-patriot-pintura-llantas-negro-satinado-santiago',
+    vehiculo: 'Jeep Patriot',
+    marca: 'Jeep',
+    modelo: 'Patriot',
+    servicio: 'Pintura de llantas negro satinado',
+    servicioUrl: '/pintura-de-llantas',
+    categoria: 'scaliper',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pintura de llantas en negro satinado para un Jeep Patriot: enmascarado, fondo y pintura con pistola en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Jeep Patriot llegó a nuestro taller en Eduardo Matte 1998, Santiago, para cambiar el color plateado de sus llantas de aleación a negro satinado.',
+      'Protegimos cada neumático con cinta y plástico, aplicamos fondo gris y luego la pintura negra con pistola, rayo por rayo. Una vez seca la pintura, montamos las llantas de vuelta en el vehículo: un look más deportivo que combina con la carrocería negra.',
+    ],
+    detalles: [
+      'Pintura de llantas de aleación en negro satinado',
+      'Enmascarado de neumáticos con cinta y plástico',
+      'Fondo gris y pintura aplicada con pistola',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/jeep-patriot-llantas-pintadas-negro-satinado-santiago.webp', alt: 'Jeep Patriot con las llantas pintadas en negro satinado en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/llanta-jeep-patriot-negro-satinado-recien-pintada-santiago.webp', alt: 'Llanta del Jeep Patriot recién pintada en negro, con las demás llantas enmascaradas detrás, Santiago' },
+      { src: '/imagen/trabajos/pintura-llanta-negro-satinado-pistola-jeep-patriot-santiago.webp', alt: 'Pintura con pistola de una llanta del Jeep Patriot en negro satinado, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-pintura-negro-satinado-llanta-jeep-patriot-santiago.webp', alt: 'Aplicación de pintura negro satinado en la llanta del Jeep Patriot, Santiago' },
+      { src: '/imagen/trabajos/pintor-optimus-pintando-llantas-jeep-patriot-santiago.webp', alt: 'Pintor de Optimus Cars pintando una llanta del Jeep Patriot con pistola, Santiago' },
+      { src: '/imagen/trabajos/llantas-jeep-patriot-con-fondo-gris-y-pintura-negra-santiago.webp', alt: 'Llantas del Jeep Patriot con fondo gris y pintura negra en proceso, Santiago' },
+    ],
+  },
+  {
+    slug: 'bmw-550i-2013-polarizado-certificado-nanoceramico-santiago',
+    vehiculo: 'BMW 550i 2013',
+    marca: 'BMW',
+    modelo: '550i 2013',
+    servicio: 'Retiro e instalación de polarizado certificado nanocerámico',
+    servicioUrl: '/polarizado',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Retiro del polarizado anterior e instalación de polarizado certificado nanocerámico en un BMW 550i 2013, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este BMW 550i 2013 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para retirar el polarizado que tenía e instalar polarizado certificado nanocerámico.',
+      'Retiramos la lámina anterior, instalamos la lámina nanocerámica en los vidrios laterales y la luneta, moldeándola con pistola de calor en la luneta curva, y medimos la transmisión de luz con un medidor Tint-Chek Pro: los vidrios marcaron 26,4 %.',
+    ],
+    detalles: [
+      'Retiro del polarizado anterior',
+      'Polarizado certificado nanocerámico en vidrios laterales y luneta',
+      'Lámina moldeada con pistola de calor en la luneta',
+      'Transmisión de luz medida: 26,4 % (Tint-Chek Pro)',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/bmw-550i-2013-polarizado-certificado-nanoceramico-vista-lateral-santiago.webp', alt: 'BMW 550i 2013 con polarizado certificado nanocerámico instalado en Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/bmw-550i-polarizado-nanoceramico-terminado-taller-optimus-santiago.webp', alt: 'BMW 550i con el polarizado nanocerámico terminado frente al taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/puertas-traseras-bmw-550i-lamina-polarizada-nanoceramica-santiago.webp', alt: 'Vidrios de las puertas traseras del BMW 550i con lámina polarizada nanocerámica, Santiago' },
+      { src: '/imagen/trabajos/luneta-trasera-bmw-550i-polarizado-certificado-santiago.webp', alt: 'Luneta trasera del BMW 550i con polarizado certificado, Santiago' },
+      { src: '/imagen/trabajos/medicion-transmision-luz-polarizado-bmw-550i-tint-chek-santiago.webp', alt: 'Medición de transmisión de luz de 26,4 % en el polarizado del BMW 550i con Tint-Chek Pro, Santiago' },
+      { src: '/imagen/trabajos/verificacion-polarizado-certificado-bmw-550i-medidor-santiago.webp', alt: 'Verificación del polarizado certificado del BMW 550i con medidor en el vidrio trasero, Santiago' },
+      { src: '/imagen/trabajos/instalacion-polarizado-luneta-bmw-550i-pistola-calor-santiago.webp', alt: 'Instalación del polarizado en la luneta del BMW 550i con pistola de calor y espátula, Santiago' },
+      { src: '/imagen/trabajos/tecnico-optimus-instalando-polarizado-nanoceramico-bmw-550i-santiago.webp', alt: 'Técnico de Optimus Cars instalando polarizado nanocerámico en el BMW 550i, Santiago' },
+    ],
+  },
+  {
     slug: 'suzuki-jimny-2026-laminas-seguridad-nanoceramicas-santiago',
     vehiculo: 'Suzuki Jimny 2026',
     marca: 'Suzuki',
