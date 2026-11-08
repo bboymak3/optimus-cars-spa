@@ -28,6 +28,13 @@ y en la galería de la página del servicio** (fotos primero), el sitemap con la
 
 ## 2. Fotos
 
+0. **Sacar las repetidas.** El usuario a veces envía la misma foto dos veces (por ejemplo, 20
+   imágenes donde la segunda mitad repite la primera). Antes de convertir, comparar con
+   `md5sum <fotos>` y agrupar por hash. Ojo: si el chat recomprimió las fotos, las repetidas
+   tienen md5 distinto; por eso además comparar en miniatura (reducir a 16×16 en grises con PIL y
+   medir la diferencia media de píxeles: < 12 = misma foto) y confirmar en la hoja de contactos.
+   Quedarse con una sola de cada grupo. **Nunca publicar repetidas**
+   y avisarle al usuario cuántas eran únicas.
 1. Mirar cada foto (armar una hoja de contactos con PIL y revisarla) para nombrarla según lo que
    realmente muestra: vehículo terminado, vista frontal, detalle de puerta, desarme, corte de
    lámina, aplicación, etc. No inventar lo que no se ve.
@@ -40,11 +47,16 @@ y en la galería de la página del servicio** (fotos primero), el sitemap con la
    python3 -I scripts/foto-trabajo.py <origen.jpg> <nombre-seo-comuna> [<origen2.jpg> <nombre2> ...]
    ```
    Queda en `public/imagen/trabajos/<nombre>.webp`.
-4. **Patentes y datos personales:** si en alguna foto se lee una patente (del cliente o de otro auto),
-   el número de la casa del cliente (trabajos a domicilio) o un nombre en pantalla, difuminarlo
+4. **Patentes, seriales y datos personales:** si en alguna foto aparece una patente/placa/matrícula
+   (del cliente o de otro auto, también la grabada en los vidrios o en papel), un número de serie o
+   VIN (etiquetas de puerta o pilar, marcas del vidrio, etiquetas de asientos, stickers u órdenes de
+   trabajo pegadas), el número de la casa del cliente (trabajos a domicilio) o un nombre en
+   pantalla, aunque no se alcance a leer bien (en fotos de interior revisar el
+   parabrisas, el pilar de la puerta y la parte trasera de los asientos), difuminarlo
    en el WebP ya convertido (pixelado + desenfoque con PIL sobre el recuadro) y revisar un recorte
    ampliado para confirmar que no se lee. Avisarle al usuario que se difuminó.
-5. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero.
+5. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero (en
+   trabajos de interior, la foto del resultado terminado). Después, el antes y el proceso.
 
 ## 3. Datos en `src/data/trabajos.ts`
 
@@ -87,19 +99,28 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 | `focos` | Ópticos y focos | cambio de ópticos, pulido o restauración de focos |
 | `humedad` | Extracción de humedad | humedad bajo la alfombra, secado de alfombra |
 
+Si el servicio (`servicioUrl`) no tiene categoría propia en la Galería (ej. `/limpieza-de-tapiz`,
+`/estetica-interior`, `/detailing`), su página igual muestra las fotos del trabajo: `[servicio].astro`
+usa las fotos de los trabajos cuyo `servicioUrl` apunta a ese servicio.
+
 Si un trabajo junta dos servicios, usar la categoría del servicio principal (el del campo
 `servicio`). Si no calza ninguna, preguntar al usuario antes de inventar una categoría nueva; una
 categoría nueva se agrega en `CATEGORIAS_TRABAJO` **y** en `src/data/galeria.ts` con el mismo slug.
 Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`;
-BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`.
+BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`;
+Hyundai Tucson (limpieza de tapicería, `servicioUrl: '/limpieza-de-tapiz'`) → `autolavado`;
+Jeep Wrangler Rubicon (vinilo protector en zócalo interior, `servicioUrl: '/wrapping'`) → `vinilos`.
+Si el usuario no da el año del vehículo, publicar sin año y avisarle para que lo complete.
 Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `[servicio].astro`
 (`galeriaSlugMap`), `sitemap.xml.ts` (`galeriaToPath`), `servicio-a-domicilio.astro` y `comunas/[comuna].astro`.
 
 ## 4. Lo que hay que actualizar a mano
 
 - `optimus-cars/public/llms.txt`: una línea bajo "## Nuestros Trabajos" con el enlace a la ficha.
-- `optimus-cars/README.md`, sección "Nuestros Trabajos" → "Vehículos publicados", y las cifras
-  de páginas y URLs del sitemap (verificarlas con el build, no estimarlas).
+- `optimus-cars/README.md`: "Últimos cambios", sección "Nuestros Trabajos" → "Vehículos publicados",
+  la lista de "Publicaciones en Google" que faltan, y las cifras de páginas y URLs del sitemap en
+  todos los lugares donde aparecen (`grep -n "páginas\|URLs\|fichas)" README.md`; verificarlas con
+  el build, no estimarlas).
 
 ## 5. Videos (galería /videos)
 

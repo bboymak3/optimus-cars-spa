@@ -17,7 +17,7 @@ export interface EntradaBuscador {
 /** Palabras y frases que la gente usa para cada servicio (sin tildes no hace falta: se normaliza). */
 const sinonimos: Record<string, string[]> = {
   'laminas-de-seguridad': ['seguridad', 'antirrobo', 'robo', 'portonazo', 'turbazo', 'vandalismo', 'impacto', 'proteccion vidrios', 'lamina', 'laminas', 'pelicula', 'film', 'certificada', 'prt', 'micras'],
-  polarizado: ['polarizar', 'polarizado', 'oscurecer vidrios', 'vidrios oscuros', 'papel ahumado', 'calor', 'sol', 'uv', 'privacidad', 'control solar', 'tintado', 'tinte'],
+  polarizado: ['nanoceramica', 'nanoceramico', 'lamina ceramica', 'polarizar', 'polarizado', 'oscurecer vidrios', 'vidrios oscuros', 'papel ahumado', 'calor', 'sol', 'uv', 'privacidad', 'control solar', 'tintado', 'tinte'],
   'cambio-de-parabrisas': ['parabrisas', 'vidrio delantero', 'trizado', 'trizadura', 'piedrazo', 'piedra', 'roto', 'quebrado', 'fisura', 'grieta', 'luneta', 'cristal'],
   'cambio-de-vidrios-laterales': ['vidrio lateral', 'ventana', 'ventanilla', 'vidrio puerta', 'vidrio roto', 'aleta', 'custodia', 'quebraron vidrio'],
   'pulido-de-vidrios': ['vidrio rayado', 'rayas vidrio', 'sarro', 'manchas vidrio', 'plumilla', 'limpiaparabrisas'],
@@ -28,7 +28,7 @@ const sinonimos: Record<string, string[]> = {
   'sellado-ceramico': ['ceramico', 'ceramic', 'coating', 'nano', 'proteccion pintura', 'repelente agua', 'hidrofobico', 'brillo duradero'],
   'pulido-de-focos': ['focos', 'faros', 'opticos', 'opticas', 'focos amarillos', 'focos opacos', 'luces', 'restaurar focos', 'cambio optico'],
   'pintura-de-llantas': ['llantas', 'aros', 'rines', 'calipers', 'mordazas', 'pintar llantas', 'negro mate', 'satinado'],
-  wrapping: ['vinilo', 'vinil', 'wrap', 'ploteo', 'cambio de color', 'color', 'mate', 'satinado', 'fibra de carbono', 'graficas', 'stickers', 'decoracion'],
+  wrapping: ['vinilo', 'vinil', 'zocalo', 'zocalos', 'proteccion zocalo', 'pisadera', 'umbral puerta', 'wrap', 'ploteo', 'cambio de color', 'color', 'mate', 'satinado', 'fibra de carbono', 'graficas', 'stickers', 'decoracion'],
   autolavado: ['lavado', 'lavar', 'lavar auto', 'sucio', 'limpieza', 'lavado a mano', 'aspirado', 'shampoo'],
   'car-wash': ['car wash', 'lavado rapido', 'lavado express', 'lavado'],
   detailing: ['detallado', 'detailing', 'limpieza profunda', 'motor', 'lavado motor', 'auto como nuevo'],
