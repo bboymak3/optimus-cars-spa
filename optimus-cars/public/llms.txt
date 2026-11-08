@@ -34,6 +34,7 @@
 ## Nuestros Trabajos
 
 - [Nuestros Trabajos](/nuestros-trabajos): Fichas de vehículos reales atendidos en taller o a domicilio, con fotos, servicio realizado y comuna.
+- [Hyundai Tucson](/nuestros-trabajos/hyundai-tucson-limpieza-tapiceria-santiago): Limpieza de tapicería, en taller, Santiago.
 - [Toyota Hilux doble cabina](/nuestros-trabajos/toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago): Láminas de seguridad polarizadas 12 micras, en taller, Santiago.
 - [Llantas de aleación – negro satinado](/nuestros-trabajos/pintura-llantas-negro-satinado-efecto-plastico-santiago): Pintura de llantas en negro satinado con efecto plástico, en taller, Santiago.
 - [Toyota RAV4 2027](/nuestros-trabajos/toyota-rav4-2027-laminas-seguridad-8-micras-pisos-calce-perfecto-5d-santiago): Láminas de seguridad 8 micras y Pisos Calce Perfecto 5D, en taller, Santiago.

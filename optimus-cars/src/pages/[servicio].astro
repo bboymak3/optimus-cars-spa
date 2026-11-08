@@ -6,6 +6,7 @@ import { subcategorias } from '../data/subcategorias';
 import { testimoniosVisibles, getTestimoniosByService } from '../data/testimonios';
 import ResenasGoogle from '../components/ResenasGoogle.astro';
 import { galeriaCategorias } from '../data/galeria';
+import { trabajos } from '../data/trabajos';
 import { comunas } from '../data/comunas';
 import ComunaSearch from '../components/ComunaSearch.astro';
 import { marcas } from '../data/marcas';
@@ -60,7 +61,9 @@ const galeriaSlugMap: Record<string, string> = {
 };
 const galCat = galeriaCategorias.find(c => c.slug === galeriaSlugMap[servicio.slug]);
 // Primero las fotos de vehículos reales de Nuestros Trabajos de esta categoría
-const servicioImagenes = galCat ? [...(galCat.trabajos || []), ...galCat.imagenes] : [];
+// Servicios sin categoría de galería (ej. limpieza de tapiz): fotos de los trabajos cuyo servicioUrl apunta a este servicio
+const fotosTrabajosServicio = trabajos.filter((t) => t.servicioUrl === `/${servicio.slug}`).flatMap((t) => t.fotos);
+const servicioImagenes = galCat ? [...(galCat.trabajos || []), ...galCat.imagenes] : fotosTrabajosServicio;
 
 // Servicios de vidrios y parabrisas (menu estilo referencia parabrisasvaldovinos.cl)
 const wa = (msg: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;

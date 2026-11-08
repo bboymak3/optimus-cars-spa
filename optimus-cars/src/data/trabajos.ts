@@ -54,6 +54,45 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'hyundai-tucson-limpieza-tapiceria-santiago',
+    vehiculo: 'Hyundai Tucson',
+    marca: 'Hyundai',
+    modelo: 'Tucson',
+    servicio: 'Limpieza de tapicería',
+    servicioUrl: '/limpieza-de-tapiz',
+    categoria: 'autolavado',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Limpieza de tapicería de un Hyundai Tucson: desmontamos los asientos, limpiamos la alfombra del piso y la tela de los asientos, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Hyundai Tucson llegó a nuestro taller en Eduardo Matte 1998, Santiago, con los asientos de tela manchados, la alfombra del piso con manchas y bajo los asientos traseros paja, envoltorios y basura acumulada.',
+      'Desmontamos los asientos para llegar a toda la alfombra del piso, retiramos la suciedad acumulada y limpiamos la alfombra delantera, trasera y laterales. Luego limpiamos la tela de los asientos delanteros y de la banca trasera y volvimos a instalar todo. El resultado: un interior limpio, sin manchas a la vista y sin la basura que se escondía bajo los asientos.',
+    ],
+    detalles: [
+      'Desmontaje de asientos delanteros y banca trasera',
+      'Retiro de paja, envoltorios y basura bajo los asientos',
+      'Limpieza de la alfombra del piso delantero, trasero y laterales',
+      'Limpieza de la tela de asientos delanteros y banca trasera',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/limpieza-tapiceria-hyundai-tucson-asientos-limpios-vista-lateral-santiago.webp', alt: 'Hyundai Tucson con la tapicería limpia, vista lateral de los asientos en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/asiento-trasero-limpio-hyundai-tucson-limpieza-tapiz-santiago.webp', alt: 'Banca trasera del Hyundai Tucson limpia después de la limpieza de tapiz, Santiago' },
+      { src: '/imagen/trabajos/tela-asiento-trasero-limpia-hyundai-tucson-detalle-santiago.webp', alt: 'Detalle de la tela del asiento trasero del Hyundai Tucson ya limpia, Santiago' },
+      { src: '/imagen/trabajos/asientos-delanteros-sucios-piso-manchado-hyundai-tucson-antes-santiago.webp', alt: 'Asientos delanteros sucios y alfombra manchada del Hyundai Tucson antes de la limpieza, Santiago' },
+      { src: '/imagen/trabajos/asiento-delantero-con-manchas-hyundai-tucson-antes-limpieza-santiago.webp', alt: 'Asiento delantero del Hyundai Tucson con manchas antes de la limpieza de tapicería, Santiago' },
+      { src: '/imagen/trabajos/tela-asiento-manchada-hyundai-tucson-antes-limpieza-santiago.webp', alt: 'Tela de asiento manchada del Hyundai Tucson antes de la limpieza, Santiago' },
+      { src: '/imagen/trabajos/asiento-trasero-desmontado-sucio-hyundai-tucson-santiago.webp', alt: 'Asiento trasero del Hyundai Tucson desmontado y sucio antes de la limpieza, Santiago' },
+      { src: '/imagen/trabajos/piso-trasero-con-basura-y-paja-hyundai-tucson-antes-santiago.webp', alt: 'Piso trasero del Hyundai Tucson con paja y basura bajo los asientos, antes de la limpieza, Santiago' },
+      { src: '/imagen/trabajos/suciedad-bajo-asiento-trasero-hyundai-tucson-antes-santiago.webp', alt: 'Suciedad acumulada bajo el asiento trasero del Hyundai Tucson, Santiago' },
+      { src: '/imagen/trabajos/interior-desarmado-sin-asientos-hyundai-tucson-limpieza-santiago.webp', alt: 'Interior del Hyundai Tucson desarmado sin asientos durante la limpieza de tapicería, Santiago' },
+      { src: '/imagen/trabajos/alfombra-piso-trasero-limpia-sin-asientos-hyundai-tucson-santiago.webp', alt: 'Alfombra del piso trasero del Hyundai Tucson limpia, con los asientos desmontados, Santiago' },
+      { src: '/imagen/trabajos/alfombra-piso-delantero-limpia-consola-hyundai-tucson-santiago.webp', alt: 'Alfombra del piso delantero del Hyundai Tucson limpia junto a la consola, Santiago' },
+      { src: '/imagen/trabajos/alfombra-lateral-limpia-hyundai-tucson-taller-santiago.webp', alt: 'Alfombra lateral del Hyundai Tucson limpia en el taller Optimus Cars, Santiago' },
+    ],
+  },
+  {
     slug: 'toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago',
     vehiculo: 'Toyota Hilux doble cabina',
     marca: 'Toyota',
