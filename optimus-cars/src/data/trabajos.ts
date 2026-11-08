@@ -54,6 +54,39 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'suzuki-jimny-2026-laminas-seguridad-nanoceramicas-santiago',
+    vehiculo: 'Suzuki Jimny 2026',
+    marca: 'Suzuki',
+    modelo: 'Jimny 2026',
+    servicio: 'Instalación de láminas de seguridad nanocerámicas',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Láminas de seguridad nanocerámicas en los vidrios laterales y la luneta de un Suzuki Jimny 2026, instaladas en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Suzuki Jimny 2026 llegó a nuestro taller en Eduardo Matte 1998, Santiago, para la instalación de láminas de seguridad nanocerámicas.',
+      'Cortamos la lámina a la medida de cada vidrio en el taller y la instalamos en los vidrios de las puertas, las ventanas laterales traseras y la luneta. El resultado: vidrios polarizados y protegidos contra impactos y portonazos, más privacidad y menos calor dentro de la cabina.',
+    ],
+    detalles: [
+      'Láminas de seguridad nanocerámicas',
+      'Vidrios de las puertas, ventanas laterales traseras y luneta',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/suzuki-jimny-2026-laminas-seguridad-nanoceramicas-vista-lateral-santiago.webp', alt: 'Suzuki Jimny 2026 con láminas de seguridad nanocerámicas instaladas en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/ventana-trasera-suzuki-jimny-lamina-nanoceramica-instalada-santiago.webp', alt: 'Ventana lateral trasera del Suzuki Jimny con lámina nanocerámica instalada, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-2026-vidrios-laterales-lamina-seguridad-taller-santiago.webp', alt: 'Vidrios laterales del Suzuki Jimny 2026 con lámina de seguridad, en el taller de Santiago' },
+      { src: '/imagen/trabajos/luneta-trasera-suzuki-jimny-lamina-seguridad-nanoceramica-santiago.webp', alt: 'Luneta trasera del Suzuki Jimny con lámina de seguridad nanocerámica, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-2026-vista-trasera-laminas-nanoceramicas-santiago.webp', alt: 'Vista trasera del Suzuki Jimny 2026 con láminas nanocerámicas en ventanas y luneta, Santiago' },
+      { src: '/imagen/trabajos/vidrio-puerta-suzuki-jimny-instalacion-lamina-seguridad-santiago.webp', alt: 'Vidrio de la puerta del Suzuki Jimny durante la instalación de la lámina de seguridad, Santiago' },
+      { src: '/imagen/trabajos/corte-lamina-nanoceramica-suzuki-jimny-taller-optimus-santiago.webp', alt: 'Corte de la lámina nanocerámica para el Suzuki Jimny en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/suzuki-jimny-2026-en-taller-instalacion-laminas-seguridad-santiago.webp', alt: 'Suzuki Jimny 2026 en el taller para la instalación de láminas de seguridad, Santiago' },
+    ],
+  },
+  {
     slug: 'jeep-wrangler-rubicon-vinilo-protector-zocalo-interior-santiago',
     vehiculo: 'Jeep Wrangler Rubicon',
     marca: 'Jeep',

@@ -17,7 +17,7 @@ export interface EntradaBuscador {
 /** Palabras y frases que la gente usa para cada servicio (sin tildes no hace falta: se normaliza). */
 const sinonimos: Record<string, string[]> = {
   'laminas-de-seguridad': ['seguridad', 'antirrobo', 'robo', 'portonazo', 'turbazo', 'vandalismo', 'impacto', 'proteccion vidrios', 'lamina', 'laminas', 'pelicula', 'film', 'certificada', 'prt', 'micras'],
-  polarizado: ['polarizar', 'polarizado', 'oscurecer vidrios', 'vidrios oscuros', 'papel ahumado', 'calor', 'sol', 'uv', 'privacidad', 'control solar', 'tintado', 'tinte'],
+  polarizado: ['nanoceramica', 'nanoceramico', 'lamina ceramica', 'polarizar', 'polarizado', 'oscurecer vidrios', 'vidrios oscuros', 'papel ahumado', 'calor', 'sol', 'uv', 'privacidad', 'control solar', 'tintado', 'tinte'],
   'cambio-de-parabrisas': ['parabrisas', 'vidrio delantero', 'trizado', 'trizadura', 'piedrazo', 'piedra', 'roto', 'quebrado', 'fisura', 'grieta', 'luneta', 'cristal'],
   'cambio-de-vidrios-laterales': ['vidrio lateral', 'ventana', 'ventanilla', 'vidrio puerta', 'vidrio roto', 'aleta', 'custodia', 'quebraron vidrio'],
   'pulido-de-vidrios': ['vidrio rayado', 'rayas vidrio', 'sarro', 'manchas vidrio', 'plumilla', 'limpiaparabrisas'],
