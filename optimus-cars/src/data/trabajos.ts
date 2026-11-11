@@ -54,6 +54,43 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'hyundai-i20-2027-laminas-seguridad-certificadas-8-micras-domicilio-maipu',
+    vehiculo: 'Hyundai i20 2027',
+    marca: 'Hyundai',
+    modelo: 'i20 2027',
+    servicio: 'Instalación de láminas de seguridad certificadas 8 micras',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'domicilio',
+    comuna: 'Maipú',
+    resumen:
+      'Láminas de seguridad certificadas de 8 micras en un Hyundai i20 2027, instaladas a domicilio en Maipú, en la casa del cliente.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Maipú para instalar láminas de seguridad certificadas de 8 micras en este Hyundai i20 2027. Todo el trabajo se hizo en la casa del cliente, sin que tuviera que llevar el auto al taller.',
+      'Desarmamos los paneles de las puertas y sacamos los vidrios para aplicar la lámina en el vidrio completo, de borde a borde. En la luneta trasera moldeamos la lámina a la curva del vidrio antes de instalarla. El resultado: vidrios laterales y luneta protegidos contra impactos y portonazos, con más privacidad y menos calor dentro del auto.',
+    ],
+    detalles: [
+      'Láminas de seguridad certificadas de 8 micras',
+      'Vidrios laterales y luneta trasera',
+      'Desarme de paneles de puerta para cubrir el vidrio completo',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado a domicilio · Maipú',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/hyundai-i20-2027-laminas-seguridad-8-micras-domicilio-vista-lateral-maipu.webp', alt: 'Hyundai i20 2027 con láminas de seguridad certificadas de 8 micras instaladas a domicilio en Maipú' },
+      { src: '/imagen/trabajos/hyundai-i20-2027-laminas-seguridad-certificadas-vista-trasera-lateral-maipu.webp', alt: 'Vista trasera lateral del Hyundai i20 2027 con láminas de seguridad certificadas, Maipú' },
+      { src: '/imagen/trabajos/hyundai-i20-2027-lamina-seguridad-ventanas-laterales-maipu.webp', alt: 'Ventanas laterales del Hyundai i20 2027 con lámina de seguridad, Maipú' },
+      { src: '/imagen/trabajos/vidrios-laterales-hyundai-i20-lamina-seguridad-8-micras-maipu.webp', alt: 'Vidrios laterales del Hyundai i20 con lámina de seguridad de 8 micras, Maipú' },
+      { src: '/imagen/trabajos/luneta-hyundai-i20-lamina-seguridad-instalada-maipu.webp', alt: 'Luneta trasera del Hyundai i20 con lámina de seguridad instalada, Maipú' },
+      { src: '/imagen/trabajos/luneta-trasera-hyundai-i20-lamina-seguridad-terminada-maipu.webp', alt: 'Luneta trasera del Hyundai i20 con la lámina de seguridad terminada, Maipú' },
+      { src: '/imagen/trabajos/hyundai-i20-luneta-y-vidrios-con-lamina-seguridad-certificada-maipu.webp', alt: 'Hyundai i20 con lámina de seguridad certificada en la luneta y los vidrios traseros, Maipú' },
+      { src: '/imagen/trabajos/puerta-trasera-hyundai-i20-lamina-seguridad-8-micras-maipu.webp', alt: 'Puerta trasera abierta del Hyundai i20 con lámina de seguridad de 8 micras en el vidrio, Maipú' },
+      { src: '/imagen/trabajos/instalacion-laminas-seguridad-a-domicilio-hyundai-i20-puertas-desarmadas-maipu.webp', alt: 'Instalación de láminas de seguridad a domicilio en el Hyundai i20 con las puertas desarmadas, Maipú' },
+      { src: '/imagen/trabajos/desarme-puerta-trasera-hyundai-i20-instalacion-lamina-maipu.webp', alt: 'Puerta trasera del Hyundai i20 desarmada para instalar la lámina de seguridad, Maipú' },
+      { src: '/imagen/trabajos/aplicacion-lamina-seguridad-luneta-hyundai-i20-maipu.webp', alt: 'Aplicación y moldeado de la lámina de seguridad en la luneta del Hyundai i20, Maipú' },
+    ],
+  },
+  {
     slug: 'jeep-patriot-pintura-llantas-negro-satinado-santiago',
     vehiculo: 'Jeep Patriot',
     marca: 'Jeep',

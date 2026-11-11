@@ -55,6 +55,10 @@ y en la galería de la página del servicio** (fotos primero), el sitemap con la
    parabrisas, el pilar de la puerta y la parte trasera de los asientos), difuminarlo
    en el WebP ya convertido (pixelado + desenfoque con PIL sobre el recuadro) y revisar un recorte
    ampliado para confirmar que no se lee. Avisarle al usuario que se difuminó.
+   - En Chile la patente va **grabada en todos los vidrios** (4 letras + 2 números, ej. `ABCD12`,
+     en una esquina de cada vidrio lateral, la luneta y el parabrisas): buscarla en cada foto.
+   - A domicilio, revisar también la casa del cliente: número de casa (también los vecinos),
+     letreros de alarma y patentes de otros autos estacionados en la calle.
 5. La primera foto del arreglo es la portada: usar la del vehículo terminado de cuerpo entero (en
    trabajos de interior, la foto del resultado terminado). Después, el antes y el proceso.
 
@@ -109,7 +113,8 @@ categoría nueva se agrega en `CATEGORIAS_TRABAJO` **y** en `src/data/galeria.ts
 Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas personalizadas) → `vinilos`;
 BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`;
 Hyundai Tucson (limpieza de tapicería, `servicioUrl: '/limpieza-de-tapiz'`) → `autolavado`;
-Jeep Wrangler Rubicon (vinilo protector en zócalo interior, `servicioUrl: '/wrapping'`) → `vinilos`.
+Jeep Wrangler Rubicon (vinilo protector en zócalo interior, `servicioUrl: '/wrapping'`) → `vinilos`;
+Hyundai i20 2027 (láminas de seguridad 8 micras, a domicilio, Maipú) → `laminas`.
 Si el usuario no da el año del vehículo, publicar sin año y avisarle para que lo complete.
 Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `[servicio].astro`
 (`galeriaSlugMap`), `sitemap.xml.ts` (`galeriaToPath`), `servicio-a-domicilio.astro` y `comunas/[comuna].astro`.
