@@ -7,7 +7,7 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
-- **Nuestros Trabajos:** fichas de Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
+- **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
 - **Buscador inteligente de servicios** en el hero del home.
 - **Galería de videos** `/videos` (primer video: llantas negro satinado).
 - **Servicio nuevo** Extracción de Humedad y Secado de Alfombra, con modal en el home y banner.
@@ -132,12 +132,12 @@ scripts/
 └── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
 ```
 
-## Páginas generadas (144 HTML + sitemap)
+## Páginas generadas (145 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
 | Home + estáticas | 15 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/tienda`, `/nuestros-trabajos`, `/videos`, `/admin`, `/404` |
-| Nuestros Trabajos (fichas) | 13 | `/nuestros-trabajos/:slug` |
+| Nuestros Trabajos (fichas) | 14 | `/nuestros-trabajos/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
@@ -156,7 +156,7 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 141 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 142 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -204,8 +204,9 @@ scripts/
 - **Galería:** las fotos de todos los vehículos aparecen en `/galeria` en la categoría "Nuestros Trabajos" y, además, en la categoría de su servicio.
 - **SEO:** schema `CollectionPage`/`ItemList` en la landing y `WebPage` + `Service` en cada ficha; migas de pan con el nombre del vehículo; sitemap con las fotos de cada ficha.
 - **Agregar un vehículo:** seguir la skill **Fichas vehículos** (`.claude/skills/fichas-vehiculos/SKILL.md`, en la raíz del repositorio). En resumen: convertir las fotos con `python3 -I scripts/foto-trabajo.py <foto> <nombre-seo-comuna>`, que las deja en `public/imagen/trabajos/` en WebP (máx. 1200 px), con nombre de palabras clave separadas con guiones y la comuna al final (ej. `instalacion-laminas-seguridad-polarizadas-jeep-wrangler-unlimited-rubicon-santiago.webp`) y agregar un objeto al inicio de `trabajos` en `src/data/trabajos.ts`. La ficha, la tarjeta del home, la galería, el sitemap y las migas se actualizan solos; sumar la línea en `public/llms.txt`.
-- **Publicaciones en Google:** `docs/publicaciones-google.md` tiene textos listos (máx. 1.500 caracteres) para el Perfil de Empresa de Google, con la foto recomendada: Toyota RAV4 2027, Exeed LX 2023, BMW 218 2022 y Suzuki Jimny 2026. Aún faltan los del Jeep Patriot (llantas), el BMW 550i 2013 (polarizado), el Suzuki Jimny 2026 (láminas nanocerámicas), el Jeep Wrangler Rubicon (zócalos), el Hyundai Tucson, la Toyota Hilux doble cabina, las llantas negro satinado, el Kia Rio 5 y el Jeep Wrangler. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
+- **Publicaciones en Google:** `docs/publicaciones-google.md` tiene textos listos (máx. 1.500 caracteres) para el Perfil de Empresa de Google, con la foto recomendada: Toyota RAV4 2027, Exeed LX 2023, BMW 218 2022 y Suzuki Jimny 2026. Aún faltan los del Hyundai i20 2027 (láminas, Maipú), el Jeep Patriot (llantas), el BMW 550i 2013 (polarizado), el Suzuki Jimny 2026 (láminas nanocerámicas), el Jeep Wrangler Rubicon (zócalos), el Hyundai Tucson, la Toyota Hilux doble cabina, las llantas negro satinado, el Kia Rio 5 y el Jeep Wrangler. Usar siempre las fotos de la web (patentes y datos difuminados), no las originales.
 - **Vehículos publicados:**
+  - Hyundai i20 2027 — láminas de seguridad certificadas 8 micras (vidrios laterales y luneta), a domicilio, Maipú; categoría Láminas de seguridad y polarizado (11 fotos únicas de 20 enviadas; patente grabada en los vidrios "WBYH40" y patente trasera difuminadas, más números de casa, letrero de alarma, patentes de otros autos y stickers con código de barras).
   - Jeep Patriot — pintura de llantas negro satinado, en taller, Santiago; categoría Pintura de llantas y calipers (6 fotos; difuminados el letrero de precios del fondo, un sticker del parabrisas y un papel sobre la mesa).
   - BMW 550i 2013 — retiro e instalación de polarizado certificado nanocerámico (26,4 % de transmisión medida con Tint-Chek Pro), en taller, Santiago; categoría Láminas de seguridad y polarizado (8 fotos únicas de 15 enviadas; patente grabada en los vidrios y sticker difuminados).
   - Suzuki Jimny 2026 — láminas de seguridad nanocerámicas (vidrios de puertas, ventanas laterales traseras y luneta), en taller, Santiago; categoría Láminas de seguridad y polarizado (8 fotos únicas de 17 enviadas; patente trasera, patentes grabadas en los vidrios y espejo, stickers y un reflejo con rostro difuminados).
@@ -318,7 +319,7 @@ Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (144 páginas)
+npm run build      # Genera dist/ estático (145 páginas)
 npm run preview    # Previsualiza el build local (sin API de la tienda)
 npx wrangler pages dev dist   # Build + API de la tienda con D1 local
 npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
@@ -375,7 +376,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (144 páginas, 141 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (145 páginas, 142 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.
