@@ -16,6 +16,8 @@ import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosModal from '../components/ProductosModal.astro';
 import HumedadModal from '../components/HumedadModal.astro';
 import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
+import ProductosTienda from '../components/ProductosTienda.astro';
+import { productosPorIds, DESTACADOS_TIENDA, urlCategoriaTienda } from '../data/tiendaR2';
 import ComunaSearch from '../components/ComunaSearch.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -503,7 +505,7 @@ const posters = [
   <section id="productos-destacados" class="py-16 lg:py-20 bg-black">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="neon-glow-card rounded-2xl overflow-hidden bg-neutral-950 border border-neon/30 shadow-[0_0_40px_rgba(204,255,0,0.12)] grid md:grid-cols-2 items-center">
-        <a href="/productos" data-evento="seccion_productos" class="block" aria-label="Ver Pisos Calce Perfecto 5D Ultra">
+        <a href={urlCategoriaTienda('pisos-calce-perfecto-5d')} data-evento="seccion_productos" class="block" aria-label="Ver Pisos Calce Perfecto 5D Ultra en la tienda">
           <img src={FOTO_PRODUCTO_640} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Optimus Cars SPA" width="640" height="640" loading="lazy" class="w-full aspect-square object-cover" />
         </a>
         <div class="p-6 sm:p-8 text-center md:text-left">
@@ -518,6 +520,9 @@ const posters = [
       </div>
     </div>
   </section>
+
+  <!-- Productos de la tienda (fotos R2, cada una enlaza a su ficha en tienda.optimuscars.cl) -->
+  <ProductosTienda productos={productosPorIds(DESTACADOS_TIENDA)} titulo="Destacados de nuestra tienda" evento="home_tienda" fondo="bg-neutral-950" />
 
   <!-- ========================================= -->
   <!-- PUBLICACIONES DE INSTAGRAM                -->

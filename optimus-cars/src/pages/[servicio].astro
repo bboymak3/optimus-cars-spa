@@ -12,6 +12,8 @@ import ComunaSearch from '../components/ComunaSearch.astro';
 import { marcas } from '../data/marcas';
 import MarcaSlider from '../components/MarcaSlider.astro';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
+import ProductosTienda from '../components/ProductosTienda.astro';
+import { productosPorIds, TIENDA_POR_SERVICIO } from '../data/tiendaR2';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -24,6 +26,7 @@ const { servicio } = Astro.props;
 const isLaminas = servicio.slug === 'laminas-de-seguridad';
 const isVidrios = servicio.slug === 'vidrios-y-parabrisas';
 const relatedSubs = subcategorias.filter((s) => s.parentSlug === servicio.slug);
+const productosRelacionados = productosPorIds(TIENDA_POR_SERVICIO[servicio.slug] || []);
 
 // Testimonios: más para láminas
 const laminasTestimonios = getTestimoniosByService('laminas-de-seguridad');
@@ -795,6 +798,9 @@ const combinedSchema = faqSchema && serviceSchema
       </div>
     </div>
   </section>
+
+  <!-- Productos de la tienda relacionados con el servicio -->
+  <ProductosTienda productos={productosRelacionados} titulo="Productos relacionados en nuestra tienda" evento="servicio_tienda" />
 
   <!-- Related Services -->
   {relatedServices.length > 0 && (

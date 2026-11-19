@@ -9,7 +9,7 @@ const categorias = (Object.keys(CATEGORIAS_TRABAJO) as CategoriaTrabajo[])
   .filter((c) => c.total > 0);
 
 const title = 'Nuestros Trabajos: Vehículos Reales Atendidos en Santiago';
-const description = `Fichas de vehículos reales trabajados por Optimus Cars SPA en taller y a domicilio: láminas de seguridad, polarizado, detailing y más. ${trabajos.length} ${trabajos.length === 1 ? 'trabajo publicado' : 'trabajos publicados'} con fotos.`;
+const description = `Vehículos reales trabajados por Optimus Cars SPA en taller y a domicilio: láminas de seguridad, polarizado, detailing y más. ${trabajos.length} ${trabajos.length === 1 ? 'trabajo' : 'trabajos'} con fotos.`;
 const whatsappNumber = '56945398710';
 
 const schema = {

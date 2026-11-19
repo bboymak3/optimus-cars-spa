@@ -7,6 +7,8 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
+- **Fotos de la tienda en optimuscars.cl, con enlace a cada producto:** las fotos de R2 se sirven desde el dominio propio `fotos.optimuscars.cl` (bucket `optimus`). El home ("Destacados de nuestra tienda"), `/productos` ("Fotos de cada modelo" y la lista de modelos) y las páginas de servicio ("Productos relacionados en nuestra tienda") muestran fotos que enlazan a la ficha de cada producto en `tienda.optimuscars.cl/producto/<id>/`. Datos en `src/data/catalogo-tienda.json` (se actualiza con `node scripts/catalogo-tienda.mjs`) y `src/data/tiendaR2.ts` (destacados y productos por servicio); componente `ProductosTienda.astro`. `robots.txt` anuncia también el sitemap de la tienda.
+
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
 - **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet, y la sesión del panel `/admin` exige el secreto `ADMIN_SESSION_SECRET` (o `ADMIN_PASSWORD`) en Cloudflare: ya no usa un valor del código.
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
@@ -44,6 +46,7 @@ src/
 │   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y tienda.optimuscars.cl
 │   ├── VideoCard.astro            # Tarjeta de video (portada, carga al dar play, evento GA4 video_start)
 │   ├── HumedadModal.astro         # Home: tarjeta + modal (galería y descripción) del servicio Extracción de Humedad
+│   ├── ProductosTienda.astro      # Grilla de fotos de productos (R2) con enlace a su ficha en tienda.optimuscars.cl
 │   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia tienda.optimuscars.cl (todas las páginas)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
@@ -56,6 +59,8 @@ src/
 │   ├── trabajos.ts        # Nuestros Trabajos: fichas de vehículos reales (taller o domicilio, comuna, fotos)
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
 │   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
+│   ├── catalogo-tienda.json # Catálogo de tienda.optimuscars.cl (166 productos: nombre, precio, fotos R2 y URL de la ficha)
+│   ├── tiendaR2.ts        # Destacados del home y productos de la tienda por servicio
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -129,7 +134,8 @@ scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
-└── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
+├── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
+└── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
 ```
 
 ## Páginas generadas (144 HTML + sitemap)
