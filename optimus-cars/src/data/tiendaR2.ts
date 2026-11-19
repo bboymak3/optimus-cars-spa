@@ -1,8 +1,29 @@
 // Productos de la tienda en línea (tienda.optimuscars.cl) con sus fotos en R2
 // (fotos.optimuscars.cl). Cada foto que se muestra en optimuscars.cl enlaza a la
-// ficha del producto en la tienda. El catálogo se actualiza con
-// `node scripts/catalogo-tienda.mjs` (ver README).
-import catalogo from './catalogo-tienda.json';
+// ficha del producto en la tienda.
+//
+// Los productos vienen del PANEL de la tienda (tienda.optimuscars.cl/admin):
+//   1) al construir el sitio se descarga CATALOGO_URL (si falla, se usa la copia
+//      catalogo-tienda.json, que se refresca con `node scripts/catalogo-tienda.mjs`);
+//   2) en el navegador, ProductosTienda.astro vuelve a leer CATALOGO_URL y actualiza
+//      precios, fotos y productos sin volver a publicar el sitio.
+import copiaLocal from './catalogo-tienda.json';
+
+export const CATALOGO_URL = 'https://tienda.optimuscars.cl/catalogo-optimuscars.json';
+
+async function cargarCatalogo(): Promise<typeof copiaLocal> {
+  try {
+    const r = await fetch(CATALOGO_URL, { signal: AbortSignal.timeout(10000) });
+    if (r.ok) {
+      const d = await r.json();
+      if (Array.isArray(d?.productos) && d.productos.length > 20) return d;
+    }
+  } catch {
+    /* sin red al construir: se usa la copia local */
+  }
+  return copiaLocal;
+}
+const catalogo = await cargarCatalogo();
 
 export interface ProductoTiendaR2 {
   id: string;
@@ -11,7 +32,14 @@ export interface ProductoTiendaR2 {
   categoria: string | null;
   url: string;
   fotos: string[];
+  destacado?: boolean;
 }
+
+/** Qué productos muestra una sección: los destacados del panel, una o más categorías o una lista fija. */
+export type SeleccionTienda =
+  | { tipo: 'destacados'; respaldo: string[]; limite?: number }
+  | { tipo: 'categorias'; valor: string[]; limite?: number }
+  | { tipo: 'ids'; valor: string[] };
 
 export const TIENDA_URL = 'https://tienda.optimuscars.cl/';
 
@@ -46,7 +74,19 @@ export function productoPorNombre(nombre: string): ProductoTiendaR2 | undefined 
 export const precioTienda = (p: { precio: number | null }) =>
   p.precio != null ? '$' + p.precio.toLocaleString('es-CL') : 'Precio a consultar';
 
-/** Destacados del home */
+/** Aplica una selección al catálogo (la misma lógica se repite en el navegador, ver ProductosTienda.astro). */
+export function seleccionar(sel: SeleccionTienda): ProductoTiendaR2[] {
+  if (sel.tipo === 'destacados') {
+    const marcados = productosTiendaR2.filter((p) => p.destacado).slice(0, sel.limite ?? 8);
+    return marcados.length ? marcados : productosPorIds(sel.respaldo);
+  }
+  if (sel.tipo === 'categorias') {
+    return productosTiendaR2.filter((p) => p.categoria && sel.valor.includes(p.categoria)).slice(0, sel.limite ?? 99);
+  }
+  return productosPorIds(sel.valor);
+}
+
+/** Destacados del home: los marcados como "Destacado" en el panel; si no hay, esta lista */
 export const DESTACADOS_TIENDA = [
   'cp-03', 'cp-04', 'cp-28', 'barra-antivuelco-safari',
   'pisadera-electrica', 'defensa-con-luces-led', 'tapa-plegable-trifold', 'gps-tracker',
