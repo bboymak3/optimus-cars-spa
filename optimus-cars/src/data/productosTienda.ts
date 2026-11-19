@@ -1,7 +1,7 @@
 // Catálogo inicial de la tienda, tomado de la lista de productos Calce Perfecto (Trexon; precios de
 // proveedor, el PDF no se publica). Sirve para: cargar la base de datos la
 // primera vez, mostrar los productos aunque la base de datos no responda y que Google pueda indexarlos.
-// Los cambios del día a día se hacen en el panel /admin (base de datos D1), no aquí.
+// La tienda en línea es tienda.optimuscars.cl (sitio aparte); estos datos solo alimentan la landing /productos y el sitemap.
 
 export interface ProductoTienda {
   codigo: string;
