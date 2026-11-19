@@ -14,7 +14,17 @@ export interface ProductoTiendaR2 {
 }
 
 export const TIENDA_URL = 'https://tienda.optimuscars.cl/';
-export const productosTiendaR2: ProductoTiendaR2[] = (catalogo.productos as ProductoTiendaR2[]).filter((p) => p.fotos.length > 0);
+
+/**
+ * INTERRUPTOR: true cuando tienda.optimuscars.cl ya apunte al proyecto Pages "tienda-optimuscars"
+ * (el que tiene las fichas /producto/<id>/). Mientras sea false, cada foto enlaza al inicio de la
+ * tienda para que ningún enlace quede roto.
+ */
+export const FICHAS_EN_LINEA = false;
+
+export const productosTiendaR2: ProductoTiendaR2[] = (catalogo.productos as ProductoTiendaR2[])
+  .filter((p) => p.fotos.length > 0)
+  .map((p) => (FICHAS_EN_LINEA ? p : { ...p, url: TIENDA_URL }));
 const porId = new Map(productosTiendaR2.map((p) => [p.id, p]));
 
 export const categoriasTienda = catalogo.categorias as { id: string; nombre: string; url: string }[];
