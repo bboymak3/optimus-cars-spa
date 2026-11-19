@@ -1,17 +1,14 @@
 ---
-// Botón flotante con efecto de onda que lleva a la tienda en línea. Se oculta en la propia tienda.
-const ocultar = Astro.url.pathname.replace(/\/$/, '') === '/tienda';
+// Botón flotante con efecto de onda que lleva a la tienda en línea (tienda.optimuscars.cl).
 ---
 
-{!ocultar && (
-  <a href="/tienda" data-evento="boton_flotante_tienda" class="tienda-flotante fixed z-[55] bottom-24 right-4 sm:right-6 w-14 h-14 rounded-full bg-neon text-black flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.55)]" aria-label="Ir a la tienda en línea">
-    <span class="tf-onda" aria-hidden="true"></span>
-    <span class="tf-onda tf-onda-2" aria-hidden="true"></span>
-    <span class="tf-onda tf-onda-3" aria-hidden="true"></span>
-    <svg class="relative w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-    <span class="tf-etiqueta absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-black/85 border border-neon/30 text-neon text-xs font-bold whitespace-nowrap">Tienda</span>
-  </a>
-)}
+<a href="https://tienda.optimuscars.cl/" data-evento="boton_flotante_tienda" class="tienda-flotante fixed z-[55] bottom-24 right-4 sm:right-6 w-14 h-14 rounded-full bg-neon text-black flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.55)]" aria-label="Ir a la tienda en línea">
+  <span class="tf-onda" aria-hidden="true"></span>
+  <span class="tf-onda tf-onda-2" aria-hidden="true"></span>
+  <span class="tf-onda tf-onda-3" aria-hidden="true"></span>
+  <svg class="relative w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+  <span class="tf-etiqueta absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-black/85 border border-neon/30 text-neon text-xs font-bold whitespace-nowrap">Tienda</span>
+</a>
 
 <style>
   .tf-onda {

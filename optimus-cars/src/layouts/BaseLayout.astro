@@ -70,7 +70,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           var href = el.getAttribute('href') || '';
           // Ruta interna sin dominio, parámetros ni barra final (para detectar enlaces a la tienda)
           var ruta = href.split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?optimuscars\.cl/, '').replace(/\/$/, '');
-          if (ruta === '/tienda') enviar('click_tienda', el, { destino: '/tienda' });
+          if (ruta === '/tienda' || /^https?:\/\/tienda\.optimuscars\.cl/.test(href)) enviar('click_tienda', el, { destino: 'tienda.optimuscars.cl' });
           else if (ruta === '/productos') enviar('click_productos', el, { destino: '/productos' });
           else if (ruta.indexOf('/nuestros-trabajos') === 0) enviar('click_trabajos', el, { destino: ruta });
           else if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
