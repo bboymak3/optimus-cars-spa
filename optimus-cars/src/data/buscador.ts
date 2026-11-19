@@ -64,7 +64,7 @@ const extras: EntradaBuscador[] = [
   {
     titulo: 'Tienda en línea',
     descripcion: 'Compra pisos y protectores para tu auto y pide por WhatsApp',
-    url: '/tienda',
+    url: 'https://tienda.optimuscars.cl/',
     tipo: 'Tienda',
     terminos: [['tienda', 3], ['comprar compra productos accesorios protector cabina alfombras pisos precio', 2.5]],
   },

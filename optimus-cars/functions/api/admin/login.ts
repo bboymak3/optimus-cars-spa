@@ -1,8 +1,11 @@
 // POST /api/admin/login — inicia sesión en el panel con la contraseña.
 // DELETE /api/admin/login — cierra la sesión.
-import { claveCorrecta, cookieCerrarSesion, crearCookieSesion, json, type Env } from '../../_lib/tienda';
+import { claveCorrecta, cookieCerrarSesion, crearCookieSesion, json, secretoSesion, type Env } from '../../_lib/tienda';
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (!secretoSesion(env)) {
+    return json({ error: 'El panel no está configurado: falta el secreto ADMIN_SESSION_SECRET en Cloudflare.' }, 503);
+  }
   let clave = '';
   try {
     clave = String(((await request.json()) as { clave?: string }).clave || '');

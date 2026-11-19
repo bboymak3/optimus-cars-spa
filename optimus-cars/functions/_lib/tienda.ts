@@ -6,7 +6,7 @@ export interface Env {
   IMAGENES: R2Bucket;
   /** Contraseña del panel admin (secreto en Cloudflare). Si no está, se usa el hash de respaldo. */
   ADMIN_PASSWORD?: string;
-  /** Clave para firmar la cookie de sesión (secreto en Cloudflare). Recomendado configurarla. */
+  /** Clave para firmar la cookie de sesión (secreto en Cloudflare). Obligatoria si no está ADMIN_PASSWORD. */
   ADMIN_SESSION_SECRET?: string;
 }
 
@@ -158,8 +158,13 @@ export async function claveCorrecta(env: Env, clave: string) {
   return igualSeguro(b64(bits), RESPALDO_HASH);
 }
 
+/** Clave para firmar la sesión. Solo sale de secretos de Cloudflare: nunca de un valor que esté en el código,
+ *  porque quien viera el repositorio podría fabricar una sesión de admin. Sin secreto, el panel no inicia sesión. */
+export const secretoSesion = (env: Env) => env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || '';
+
 async function firmar(env: Env, payload: string) {
-  const secreto = env.ADMIN_SESSION_SECRET || env.ADMIN_PASSWORD || RESPALDO_HASH;
+  const secreto = secretoSesion(env);
+  if (!secreto) throw new Error('Falta el secreto ADMIN_SESSION_SECRET en Cloudflare.');
   const key = await crypto.subtle.importKey('raw', enc.encode(secreto), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64(await crypto.subtle.sign('HMAC', key, enc.encode(payload)));
 }
@@ -177,6 +182,6 @@ export async function sesionValida(request: Request, env: Env) {
   const m = cookie.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   if (!m) return false;
   const [exp, firma] = decodeURIComponent(m[1]).split('.');
-  if (!exp || !firma || Number(exp) < Date.now() / 1000) return false;
+  if (!exp || !firma || Number(exp) < Date.now() / 1000 || !secretoSesion(env)) return false;
   return igualSeguro(firma, await firmar(env, exp));
 }

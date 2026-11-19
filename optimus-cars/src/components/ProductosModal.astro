@@ -1,5 +1,5 @@
 ---
-// Modal de productos del home: se abre solo una vez al día (a los pocos segundos) y lleva a /productos y /tienda.
+// Modal de productos del home: se abre solo una vez al día (a los pocos segundos) y lleva a /productos y a la tienda (tienda.optimuscars.cl).
 // También se puede abrir con cualquier elemento que tenga data-abrir-productos.
 import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 ---
@@ -18,7 +18,7 @@ import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
       <p class="text-sm text-neutral-300 mt-2">A la medida de tu auto, resistentes al agua y fáciles de limpiar. <strong class="text-white">Desde $143.000.</strong></p>
       <div class="flex flex-col gap-2.5 mt-5">
         <a href="/productos" data-evento="modal_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
-        <a href="/tienda" data-evento="modal_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
+        <a href="https://tienda.optimuscars.cl/" data-evento="modal_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
       </div>
     </div>
   </div>

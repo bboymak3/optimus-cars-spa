@@ -7,6 +7,8 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
+- **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
+- **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet, y la sesión del panel `/admin` exige el secreto `ADMIN_SESSION_SECRET` (o `ADMIN_PASSWORD`) en Cloudflare: ya no usa un valor del código.
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
 - **Buscador inteligente de servicios** en el hero del home.
 - **Galería de videos** `/videos` (primer video: llantas negro satinado).
@@ -39,11 +41,10 @@ src/
 │   ├── InfoAireAcondicionadoModal.astro # Modal informativo de aire acondicionado
 │   ├── VidriosInteractivo.astro   # Imagen interactiva de vidrios con fichas (home y páginas de vidrios)
 │   ├── TiposDeVidrio.astro        # Selector de fotos por tipo de vidrio (sin uso hoy; se conserva)
-│   ├── ChatBotTienda.astro        # Botón flotante con robot en /tienda: abre el asistente virtual (iframe) en la misma página
-│   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y /tienda
+│   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y tienda.optimuscars.cl
 │   ├── VideoCard.astro            # Tarjeta de video (portada, carga al dar play, evento GA4 video_start)
 │   ├── HumedadModal.astro         # Home: tarjeta + modal (galería y descripción) del servicio Extracción de Humedad
-│   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia /tienda (todas las páginas salvo la tienda)
+│   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia tienda.optimuscars.cl (todas las páginas)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
 │   ├── marcas.ts          # 20 marcas de vehículos
@@ -68,7 +69,6 @@ src/
 │   ├── politicas-de-privacidad.astro  # noindex, fuera del sitemap
 │   ├── 404.astro               # Página de error 404 (noindex)
 │   ├── productos.astro         # Landing Alfombras 5D Ultra (Pisos Calce Perfecto): 7 beneficios, comparativa y modelos
-│   ├── tienda.astro            # Tienda en línea: catálogo, ficha de producto con galería, carrito y pedido por WhatsApp
 │   ├── videos.astro            # Galería de videos de trabajos (filtro por categoría, VideoObject)
 │   ├── nuestros-trabajos.astro # Landing Nuestros Trabajos: fichas de los vehículos trabajados
 │   ├── nuestros-trabajos/[slug].astro # Ficha de cada vehículo: fotos con visor, descripción, servicio, modalidad y comuna
@@ -86,7 +86,7 @@ src/
 public/
 ├── robots.txt              # Reglas de crawleo
 ├── _redirects              # Redirecciones 301 de Cloudflare Pages
-├── _headers                # Cabeceras HTTP (X-Robots-Tag para bots de IA)
+├── _headers                # Headers de seguridad (clickjacking, nosniff, HSTS, Referrer/Permissions-Policy) y no-store en /admin
 ├── llms.txt                # Resumen del negocio para LLMs
 ├── site.webmanifest        # Manifest PWA + favicons/android-chrome
 ├── videos/                 # Videos de trabajos (.mp4) y sus portadas (.webp), con nombre SEO
@@ -132,11 +132,11 @@ scripts/
 └── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
 ```
 
-## Páginas generadas (145 HTML + sitemap)
+## Páginas generadas (144 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 15 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/tienda`, `/nuestros-trabajos`, `/videos`, `/admin`, `/404` |
+| Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/admin`, `/404` |
 | Nuestros Trabajos (fichas) | 14 | `/nuestros-trabajos/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
@@ -148,7 +148,7 @@ scripts/
 
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
-- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `/tienda` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `search` y `select_content` (buscador de servicios del home), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
+- **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `tienda.optimuscars.cl` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `search` y `select_content` (buscador de servicios del home), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
 - **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
 - **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
@@ -156,7 +156,7 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 142 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 141 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -225,13 +225,15 @@ scripts/
 
 ## Tienda en línea
 
+> **Desde noviembre 2026 la tienda está en [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sitio aparte (repositorio `bboymak3/tiendaoptimus`, 166 productos, carrito y pedido por WhatsApp, más el bot de pedidos de `sgc-tienda`). En este sitio `/tienda` redirige con 301 y todos los enlaces apuntan allá; `/productos` sigue como landing de Pisos Calce Perfecto 5D. Lo que sigue describe la tienda antigua: el panel `/admin`, la tabla D1 y las fotos en R2 siguen existiendo pero ya no alimentan ninguna página pública.
+
 - **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los del panel `/admin`.
 
 - **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
 - **Lista de precios del proveedor (PDF):** no se publica. Se retiró del sitio (`/descargas/` también bloqueado en `robots.txt`).
 - **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos de la lista *Calce Perfecto (Trexon)* del proveedor.
 - **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. **Fotos:** botón "Subir foto" para la foto principal (portada; en el celular permite usar la cámara) y "Agregar fotos" para la galería de la ficha (varias a la vez, hasta 9 más, con botones para quitar ✕ y mover ←). Cada foto se achica en el navegador a máx. 1200 px en WebP (o JPG) y se guarda en R2. También se puede pegar un enlace (`https://...` o `/imagen/...`) para la portada.
-- **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Mientras no existan, funciona la contraseña inicial (guardada solo como hash en `functions/_lib/tienda.ts`).
+- **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Sin `ADMIN_SESSION_SECRET` ni `ADMIN_PASSWORD` el panel no inicia sesión (la sesión nunca se firma con un valor del código).
 - **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
 - **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
 - **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
@@ -319,7 +321,7 @@ Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (145 páginas)
+npm run build      # Genera dist/ estático (144 páginas)
 npm run preview    # Previsualiza el build local (sin API de la tienda)
 npx wrangler pages dev dist   # Build + API de la tienda con D1 local
 npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
@@ -354,7 +356,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 | `PUBLIC_PHONE` | Teléfono para Schema.org | `+56945398710` |
 | `PUBLIC_SITE_URL` | URL del sitio | `https://optimuscars.cl` |
 | `ADMIN_PASSWORD` | Secreto en Cloudflare: contraseña del panel `/admin` | Hash de respaldo en `functions/_lib/tienda.ts` |
-| `ADMIN_SESSION_SECRET` | Secreto en Cloudflare: clave para firmar la sesión del panel | Se deriva de la contraseña |
+| `ADMIN_SESSION_SECRET` | Secreto en Cloudflare: clave para firmar la sesión del panel | Usa `ADMIN_PASSWORD`; si tampoco existe, el panel no inicia sesión |
 
 ## Diseño
 
@@ -370,13 +372,12 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 - **Banners tipo láminas:** en autolavado, aire acondicionado y vidrios y parabrisas
 - **Bloque de productos (home):** tarjeta fija antes de "Nuestras Redes / Síguenos en Instagram", con la foto de Pisos Calce Perfecto 5D Ultra y enlaces a `/productos` y `/tienda` (sección `#productos-destacados` en `index.astro`)
 - **Modal de productos (home):** foto de Pisos Calce Perfecto 5D Ultra; se abre solo una vez al día a los 6 segundos (también con cualquier elemento `data-abrir-productos`)
-- **Asistente virtual (chatbot):** en `/tienda`, botón flotante con un robot con varita (abajo a la derecha, frente al carrito). Abre el chat `https://sgc-tienda.pages.dev/chat?t=1` en un panel dentro de la misma página (pantalla completa en móvil, 400×640 px en escritorio). El iframe se carga solo al abrirlo y el panel trae un enlace para abrirlo en una pestaña nueva por si el chat no se deja incrustar. Se cierra con la X o Esc. La URL está en `src/components/ChatBotTienda.astro`
-- **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); oculto en `/tienda`, donde está el botón del carrito
+- **Botón flotante de la tienda:** abajo a la derecha, con ondas animadas (se desactivan si el usuario pide menos movimiento); lleva a `https://tienda.optimuscars.cl/` desde todas las páginas.
 
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (145 páginas, 142 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (144 páginas, 141 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.

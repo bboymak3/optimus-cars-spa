@@ -12,3 +12,7 @@ https://www.recargadeaireacondicionado.cl/* https://optimuscars.cl/aire-acondici
 # Redirección /carroceria → /desabolladura-y-pintura
 /carroceria /desabolladura-y-pintura 301
 /carroceria/ /desabolladura-y-pintura/ 301
+# La tienda en línea se mudó a su propio sitio: tienda.optimuscars.cl
+/tienda https://tienda.optimuscars.cl/ 301
+/tienda/ https://tienda.optimuscars.cl/ 301
+/tienda/* https://tienda.optimuscars.cl/ 301

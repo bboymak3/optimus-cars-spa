@@ -1,23 +1,21 @@
-# Bloquear bots de IA con 403 — no solo robots.txt
-# Claude (Anthropic)
-/User-Agent: ClaudeBot
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex, nofollow
+# Headers de seguridad para todo el sitio (Cloudflare Pages)
+# - X-Frame-Options / frame-ancestors: nadie puede mostrar el sitio dentro de un iframe ajeno (clickjacking).
+# - X-Content-Type-Options: el navegador no "adivina" el tipo de un archivo.
+# - Referrer-Policy: a otros sitios solo se envía el dominio, no la página completa.
+# - Permissions-Policy: el sitio no usa cámara, micrófono, pagos ni USB.
+# - Strict-Transport-Security: el navegador usa siempre HTTPS con optimuscars.cl.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
-/User-Agent: anthropic-ai
-  Access-Control-Allow-Origin: *
+# Panel de administración: sin caché y fuera de los buscadores
+/admin
+  Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
-
-# ChatGPT (OpenAI)
-/User-Agent: GPTBot
-  X-Robots-Tag: noindex, nofollow
-
-/User-Agent: ChatGPT-User
-  X-Robots-Tag: noindex, nofollow
-
-# Otros bots de IA
-/User-Agent: CCBot
-  X-Robots-Tag: noindex, nofollow
-
-/User-Agent: Google-Extended
+/admin/*
+  Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow

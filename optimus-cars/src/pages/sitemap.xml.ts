@@ -4,7 +4,7 @@ import { marcas } from '../data/marcas';
 import { comunas } from '../data/comunas';
 import { subcategorias } from '../data/subcategorias';
 import { galeriaCategorias } from '../data/galeria';
-import { productosIniciales, FOTO_PRODUCTO } from '../data/productosTienda';
+import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
@@ -29,7 +29,6 @@ export const GET: APIRoute = async () => {
     '/servicio-a-domicilio',
     '/desabolladura-y-pintura',
     '/productos',
-    '/tienda',
     '/nuestros-trabajos',
     '/videos',
   ];
@@ -275,10 +274,7 @@ export const GET: APIRoute = async () => {
   // ========================================
   const fotoProducto: ImageEntry = { loc: `${SITE_URL}${FOTO_PRODUCTO}`, title: 'Pisos Calce Perfecto 5D Ultra - Optimus Cars SPA' };
   imagesByPath.set('/productos', [fotoProducto]);
-  imagesByPath.set('/tienda', [
-    fotoProducto,
-    ...productosIniciales.flatMap((p) => [p.imagen_url, ...(p.imagenes || [])].filter(Boolean).map((u) => ({ loc: `${SITE_URL}${u}`, title: p.nombre }))),
-  ]);
+  // La tienda en línea vive en tienda.optimuscars.cl (sitio aparte); /tienda redirige allá.
 
   // ========================================
   // NUESTROS TRABAJOS — fotos de cada ficha de vehículo
@@ -365,7 +361,7 @@ function getPriority(path: string): string {
   if (path === '/servicio-a-domicilio') return '0.9';
   if (path === '/auto') return '0.9';
   if (path === '/galeria') return '0.8';
-  if (path === '/productos' || path === '/tienda') return '0.8';
+  if (path === '/productos') return '0.8';
   if (path === '/nuestros-trabajos') return '0.8';
   if (path === '/videos') return '0.7';
   if (path.startsWith('/nuestros-trabajos/')) return '0.7';
