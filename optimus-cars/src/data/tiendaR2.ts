@@ -20,7 +20,7 @@ export const TIENDA_URL = 'https://tienda.optimuscars.cl/';
  * (el que tiene las fichas /producto/<id>/). Mientras sea false, cada foto enlaza al inicio de la
  * tienda para que ningún enlace quede roto.
  */
-export const FICHAS_EN_LINEA = false;
+export const FICHAS_EN_LINEA = true;
 
 export const productosTiendaR2: ProductoTiendaR2[] = (catalogo.productos as ProductoTiendaR2[])
   .filter((p) => p.fotos.length > 0)
