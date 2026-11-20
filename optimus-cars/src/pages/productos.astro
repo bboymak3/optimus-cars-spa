@@ -157,11 +157,12 @@ const schema = {
         <p class="text-lg text-neutral-200 leading-relaxed mb-6">
           Máxima protección, ajuste a medida y elegancia para el interior de tu auto.
         </p>
-        <ul class="flex flex-wrap gap-2 mb-8">
+        <ul class="flex flex-wrap gap-2 mb-2">
           {precios.map((p) => (
             <li class="px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-sm text-neutral-300">{p.label}: <strong class="text-white">{clp(p.precio)}</strong></li>
           ))}
         </ul>
+        <p class="text-xs text-neutral-500 mb-8">Todos los precios son referenciales y pueden cambiar sin previo aviso. Confirma el precio vigente en tienda.optimuscars.cl o por WhatsApp.</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="https://tienda.optimuscars.cl/" data-evento="productos_hero" class="btn-neon text-sm inline-flex items-center justify-center gap-2">Comprar en la tienda</a>
           <a href="/productos-optimuscars-santiago-los-mejores-del-mercado.pdf" download data-evento="descarga_catalogo_pdf" class="btn-neon-outline text-sm inline-flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Descargar catálogo PDF</a>

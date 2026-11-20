@@ -1,0 +1,18 @@
+<!--
+  Aviso "Todos los precios son referenciales" para tienda.optimuscars.cl
+  CÓMO USARLO: pega TODO este bloque justo DESPUÉS de <body> en el index.html de la tienda
+  (y en cada página de producto, si tienen su propio HTML) y vuelve a subir la tienda a Cloudflare.
+  - Franja fija arriba de todo, visible en celular y computador. Sin JavaScript; estilos propios (prefijo "op-").
+  - La franja queda pegada arriba al hacer scroll (position: sticky) y no tapa el contenido de la página.
+-->
+<style>
+  .op-aviso{position:sticky;top:0;z-index:2147483000;margin:0;padding:8px 14px;background:#ccff00;color:#0a0a0a;
+    font:600 13px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;text-align:center}
+  .op-aviso b{font-weight:800}
+  .op-aviso a{color:#0a0a0a;text-decoration:underline}
+  @media (max-width:480px){.op-aviso{font-size:12px;padding:7px 10px}.op-aviso .op-extra{display:none}}
+</style>
+<p class="op-aviso" role="note">
+  <b>Todos los precios son referenciales</b> y pueden cambiar sin previo aviso.
+  <span class="op-extra">Confirma el precio final antes de comprar por <a href="https://wa.me/56945398710?text=Hola!%20Quiero%20confirmar%20el%20precio%20de%20un%20producto%20de%20la%20tienda." target="_blank" rel="noopener">WhatsApp +56 9 4539 8710</a>.</span>
+</p>
