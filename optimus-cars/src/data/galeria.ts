@@ -1,4 +1,5 @@
 import { trabajos } from './trabajos';
+import { AFICHE } from './afiches';
 
 export interface GaleriaCategoria {
   slug: string;
@@ -264,6 +265,15 @@ const altLocal = (alt: string) => {
   return i > 0 ? `${alt.slice(0, i)} en Santiago${alt.slice(i)}` : `${alt} en Santiago`;
 };
 const conAltLocal = (imgs: { src: string; alt: string }[]) => imgs.map((im) => ({ ...im, alt: altLocal(im.alt) }));
+
+// Afiches de servicio (src/data/afiches.ts): primeros en la galería de su categoría
+const afichesPorCategoria: Record<string, { src: string; alt: string }[]> = {
+  laminas: [AFICHE.laminasCertificado, AFICHE.laminasPuerta, AFICHE.domicilio],
+  calefaccionsantiago: [AFICHE.aireAcondicionado],
+  vidriosparabrisas: [AFICHE.vidriosEquipo, AFICHE.vidriosPulido],
+  pintura: [AFICHE.desabolladuraPintura, AFICHE.desabolladuraLijado],
+};
+categoriasBase.forEach((cat) => { if (afichesPorCategoria[cat.slug]) cat.imagenes = [...afichesPorCategoria[cat.slug], ...cat.imagenes]; });
 
 export const galeriaCategorias: GaleriaCategoria[] = categoriasBase.map((cat) =>
   cat.slug === 'trabajos'

@@ -170,6 +170,8 @@ scripts/
 
 ## Banners (afiches) de servicios
 
+- **Afiches bajo el Hero (`src/data/afiches.ts` + `AfichesServicio.astro`):** 8 afiches WebP en `public/imagen/afiches/` (900×1200, nombres con palabras clave). Láminas de Seguridad (2), Aire Acondicionado (1, también en `/aire-acondicionado/carga-gas`), Vidrios y Parabrisas (2; uno en Cambio de Parabrisas, Vidrios Laterales y Pulido de Vidrios), Desabolladura y Pintura (2) y Servicio a Domicilio (1). También van primeros en la Galería de su categoría (el de domicilio en Láminas) y en el sitemap con su página. Para sumar uno: convertirlo a WebP en esa carpeta y agregarlo en `afiches.ts`.
+
 - Afiches verticales que se muestran completos (sin recortar) al inicio de la landing del servicio, configurados en `[servicio].astro` (`bannerMap` + `posterVertical` con su tamaño real) y, para subservicios, en `[servicio]/[sub].astro` (`subBannerMap` + `subPosterVertical`). Cada uno tiene un recorte 1200×630 como `og:image` (`ogPorServicio` / `subOg`) y va primero en el sitemap de imágenes de su página (`banners` en `sitemap.xml.ts`).
 - **Recarga de Aire Acondicionado:** `/aire-acondicionado` y `/aire-acondicionado/carga-gas` (`public/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, 1024×1536). La foto anterior de recarga de gas sigue en la galería de la página.
 - **Extracción de Humedad y Secado Completo de Alfombra:** `/extraccion-de-humedad` (`public/imagen/humedad/banner-extraccion-humedad-secado-completo-alfombra-auto-santiago.webp`, 1086×1448).

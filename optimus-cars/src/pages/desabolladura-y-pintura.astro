@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { NEGOCIO_ID, areaServedComunas } from '../data/entidad';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import AfichesServicio from '../components/AfichesServicio.astro';
 import { galeriaCategorias } from '../data/galeria';
 import { comunas } from '../data/comunas';
 import ComunaSearch from '../components/ComunaSearch.astro';
@@ -100,6 +101,9 @@ const servicioSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Afiches del servicio, debajo de la foto del Hero -->
+  <AfichesServicio ruta="/desabolladura-y-pintura" />
 
   <!-- Contenido SEO descriptivo con fotos entre párrafos -->
   <section class="py-16 lg:py-24 bg-neutral-950">

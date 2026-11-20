@@ -13,6 +13,7 @@ import { marcas } from '../data/marcas';
 import MarcaSlider from '../components/MarcaSlider.astro';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosTienda from '../components/ProductosTienda.astro';
+import AfichesServicio from '../components/AfichesServicio.astro';
 import { TIENDA_POR_SERVICIO } from '../data/tiendaR2';
 import { articulosPorServicio } from '../data/blog';
 import { NEGOCIO_ID, areaServedComunas, ofertaServicio } from '../data/entidad';
@@ -314,6 +315,9 @@ const combinedSchema = faqSchema && serviceSchema
       </div>
     </section>
   )}
+
+  <!-- Afiches del servicio, debajo de la foto del Hero -->
+  <AfichesServicio ruta={`/${servicio.slug}`} />
 
   <!-- Foto completa después del banner (vidrios) -->
   {afterBannerPhoto && (

@@ -7,6 +7,7 @@ import { galeriaCategorias } from '../data/galeria';
 import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
 import { articulos } from '../data/blog';
+import { afichesPorPagina } from '../data/afiches';
 import { productosTiendaR2, TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
@@ -325,6 +326,13 @@ export const GET: APIRoute = async () => {
   });
 
   const today = new Date().toISOString().split('T')[0];
+
+  // AFICHES de servicio (src/data/afiches.ts): en su landing, sin repetir imágenes
+  Object.entries(afichesPorPagina).forEach(([path, afiches]) => {
+    const actuales = imagesByPath.get(path) || [];
+    const nuevos = afiches.map((af) => ({ loc: `${SITE_URL}${af.src}`, title: af.alt })).filter((n) => !actuales.some((x) => x.loc === n.loc));
+    imagesByPath.set(path, [...nuevos, ...actuales]);
+  });
 
   // ========================================
   // TIENDA EN LÍNEA (tienda.optimuscars.cl, de Optimus Cars SPA): portada y fichas de producto con sus fotos.

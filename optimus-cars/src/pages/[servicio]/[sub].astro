@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AfichesServicio from '../../components/AfichesServicio.astro';
 import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import { servicios } from '../../data/servicios';
 import { subcategorias } from '../../data/subcategorias';
@@ -101,6 +102,9 @@ const subPoster = subBannerMap[`${parent.slug}/${subcategoria.slug}`] || null;
       </div>
     </div>
   </section>
+
+  <!-- Afiches del servicio, debajo de la foto del Hero -->
+  <AfichesServicio ruta={`/${parent.slug}/${subcategoria.slug}`} />
 
   <!-- Content -->
   <section class="py-16 lg:py-24 bg-neutral-950">
