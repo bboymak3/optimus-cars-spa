@@ -1,0 +1,100 @@
+---
+// Grilla de productos de la tienda en línea con sus fotos de R2 (fotos.optimuscars.cl).
+// Cada foto y cada nombre enlazan a la ficha del producto en tienda.optimuscars.cl.
+// Los productos salen del panel de la tienda: al construir (seleccion) y en el navegador,
+// donde el script de abajo vuelve a leer el catálogo y actualiza la grilla.
+import { precioTienda, TIENDA_URL, CATALOGO_URL, seleccionar, type SeleccionTienda } from '../data/tiendaR2';
+
+interface Props {
+  seleccion: SeleccionTienda;
+  titulo?: string;
+  subtitulo?: string;
+  verTodoUrl?: string;
+  verTodoTexto?: string;
+  evento?: string;
+  fondo?: string;
+}
+const {
+  seleccion,
+  titulo = 'Productos en nuestra tienda en línea',
+  subtitulo = 'Compra en tienda.optimuscars.cl: instalación en Santiago y despacho a todo Chile.',
+  verTodoUrl = TIENDA_URL,
+  verTodoTexto = 'Ver toda la tienda',
+  evento = 'foto_tienda',
+  fondo = 'bg-black',
+} = Astro.props;
+const productos = seleccionar(seleccion);
+---
+{productos.length > 0 && (
+  <section class={`py-14 lg:py-16 ${fondo}`} aria-labelledby={`tienda-${evento}`}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Tienda Optimus Cars</span>
+        <h2 id={`tienda-${evento}`} class="text-2xl sm:text-3xl font-black text-white">{titulo}</h2>
+        {subtitulo && <p class="text-neutral-400 mt-2 text-sm sm:text-base">{subtitulo}</p>}
+      </div>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" data-tienda-seleccion={JSON.stringify(seleccion)} data-tienda-evento={evento}>
+        {productos.map((p) => (
+          <li>
+            <a href={p.url} data-evento={evento} class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+              <img src={p.fotos[0]} alt={`${p.nombre} - Tienda Optimus Cars`} width="400" height="400" loading="lazy" decoding="async" class="w-full aspect-square object-contain bg-white p-2" />
+              <span class="block p-3">
+                <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors line-clamp-2">{p.nombre}</span>
+                <span class="block mt-1 text-sm font-bold text-neon">{precioTienda(p)}</span>
+                <span class="block mt-1 text-[11px] text-neutral-500">Ver en la tienda →</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="text-center mt-8">
+        <a href={verTodoUrl} data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">{verTodoTexto}</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<script define:vars={{ CATALOGO_URL }}>
+  // Actualiza las grillas con el catálogo en vivo del panel de la tienda.
+  (function () {
+    const listas = document.querySelectorAll('[data-tienda-seleccion]');
+    if (!listas.length || window.__tiendaVivo) return;
+    window.__tiendaVivo = true;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const precio = (p) => (p.precio != null ? '$' + Number(p.precio).toLocaleString('es-CL') : 'Precio a consultar');
+    const okUrl = (u, base) => typeof u === 'string' && u.startsWith(base);
+    fetch(CATALOGO_URL, { mode: 'cors' })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => {
+        const todos = (d.productos || []).filter((p) => Array.isArray(p.fotos) && p.fotos.length && okUrl(p.url, 'https://tienda.optimuscars.cl/'));
+        if (todos.length < 20) return;
+        const porId = new Map(todos.map((p) => [p.id, p]));
+        listas.forEach((ul) => {
+          let sel; try { sel = JSON.parse(ul.dataset.tiendaSeleccion); } catch { return; }
+          let lista = [];
+          if (sel.tipo === 'destacados') {
+            lista = todos.filter((p) => p.destacado).slice(0, sel.limite || 8);
+            if (!lista.length) lista = (sel.respaldo || []).map((id) => porId.get(id)).filter(Boolean);
+          } else if (sel.tipo === 'categorias') {
+            lista = todos.filter((p) => sel.valor.includes(p.categoria)).slice(0, sel.limite || 99);
+          } else {
+            lista = (sel.valor || []).map((id) => porId.get(id)).filter(Boolean);
+          }
+          if (!lista.length) return;
+          const ev = esc(ul.dataset.tiendaEvento || 'foto_tienda');
+          ul.innerHTML = lista.map((p) => `
+            <li>
+              <a href="${esc(p.url)}" data-evento="${ev}" class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+                <img src="${esc(okUrl(p.fotos[0], 'https://fotos.optimuscars.cl/') ? p.fotos[0] : '')}" alt="${esc(p.nombre)} - Tienda Optimus Cars" width="400" height="400" loading="lazy" decoding="async" class="w-full aspect-square object-contain bg-white p-2" />
+                <span class="block p-3">
+                  <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors line-clamp-2">${esc(p.nombre)}</span>
+                  <span class="block mt-1 text-sm font-bold text-neon">${esc(precio(p))}</span>
+                  <span class="block mt-1 text-[11px] text-neutral-500">Ver en la tienda →</span>
+                </span>
+              </a>
+            </li>`).join('');
+        });
+      })
+      .catch(() => { /* se queda la versión publicada */ });
+  })();
+</script>

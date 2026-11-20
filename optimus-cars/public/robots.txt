@@ -6,6 +6,7 @@ Crawl-delay: 1
 
 # Sitemap
 Sitemap: https://optimuscars.cl/sitemap.xml
+Sitemap: https://tienda.optimuscars.cl/sitemap.xml
 
 # Bot específicos
 User-agent: Googlebot

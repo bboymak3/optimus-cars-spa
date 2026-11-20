@@ -7,6 +7,8 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
+- **Fotos de la tienda en optimuscars.cl, con enlace a cada producto:** las fotos de R2 se sirven desde el dominio propio `fotos.optimuscars.cl` (bucket `optimus`). El home ("Destacados de nuestra tienda"), `/productos` ("Fotos de cada modelo" y la lista de modelos) y las páginas de servicio ("Productos relacionados en nuestra tienda") muestran fotos que enlazan a la ficha de cada producto en `tienda.optimuscars.cl/producto/<id>/`. **Los productos salen del panel de la tienda** (`tienda.optimuscars.cl/admin`): al construir el sitio se descarga `https://tienda.optimuscars.cl/catalogo-optimuscars.json`, y en el navegador `ProductosTienda.astro` lo vuelve a leer y actualiza precios, fotos y productos sin volver a publicar. Los destacados del home son los marcados como "Destacado" en el panel. Copia de respaldo en `src/data/catalogo-tienda.json` (`node scripts/catalogo-tienda.mjs`); selección por servicio en `src/data/tiendaR2.ts`. `robots.txt` anuncia también el sitemap de la tienda.
+
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
 - **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet. Se eliminaron el panel `/admin`, las APIs de la tienda antigua (`functions/`) y las conexiones a D1 y R2: el sitio quedó 100 % estático, sin contraseñas ni datos que proteger.
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
@@ -44,6 +46,7 @@ src/
 │   ├── ProductosModal.astro       # Modal del home: Pisos Calce Perfecto 5D Ultra → /productos y tienda.optimuscars.cl
 │   ├── VideoCard.astro            # Tarjeta de video (portada, carga al dar play, evento GA4 video_start)
 │   ├── HumedadModal.astro         # Home: tarjeta + modal (galería y descripción) del servicio Extracción de Humedad
+│   ├── ProductosTienda.astro      # Grilla de fotos de productos (R2) con enlace a su ficha en tienda.optimuscars.cl
 │   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia tienda.optimuscars.cl (todas las páginas)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
@@ -56,6 +59,8 @@ src/
 │   ├── trabajos.ts        # Nuestros Trabajos: fichas de vehículos reales (taller o domicilio, comuna, fotos)
 │   ├── tiposVidrio.ts     # 7 tipos de vidrio: nombre, ficha, tipo de cotización y fotos
 │   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
+│   ├── catalogo-tienda.json # Catálogo de tienda.optimuscars.cl (166 productos: nombre, precio, fotos R2 y URL de la ficha)
+│   ├── tiendaR2.ts        # Destacados del home y productos de la tienda por servicio
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -116,7 +121,8 @@ docs/
 scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
-└── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
+├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
+└── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
 ```
 
 ## Páginas generadas (143 HTML + sitemap)
@@ -218,7 +224,7 @@ La tienda es **[tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sit
 - **`/productos`:** landing *Alfombras 5D Ultra* (intro, 7 beneficios, tabla comparativa, modelos disponibles por marca, schema `Product`). Sus modelos y precios salen de `src/data/productosTienda.ts` (29 modelos Calce Perfecto 2026: 5 asientos y protector de cabina $143.000, 7 asientos $169.000; Kia Sorento "Próximamente"). Si cambian en la tienda, actualizarlos aquí también.
 - **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los de tienda.optimuscars.cl.
 - **Lista de precios del proveedor (PDF):** no se publica (`/descargas/` bloqueado en `robots.txt`).
-- **Tienda antigua (eliminada en noviembre 2026):** la página `/tienda`, el panel `/admin`, la API en `functions/` y los scripts del catálogo. En Cloudflare siguen sin uso la tabla `optimus_productos` de la base D1 `generico_db` y el bucket R2 `optimus` (carpeta `tienda/`); se pueden borrar desde el panel de Cloudflare.
+- **Tienda antigua (eliminada en noviembre 2026):** la página `/tienda`, el panel `/admin`, la API en `functions/` y los scripts del catálogo. En Cloudflare queda sin uso la tabla `optimus_productos` de la base D1 `generico_db` (se puede borrar). **El bucket R2 `optimus` NO se borra:** sirve las fotos de la tienda en `fotos.optimuscars.cl`.
 - **Después de publicar cambios en `/productos`:** en Google Search Console, "Inspeccionar URL" → "Solicitar indexación".
 
 ## Desarrollo
@@ -237,7 +243,7 @@ npm run preview    # Previsualiza el build local
 3. Output directory: `dist`
 4. Deploy automático al push a `main`
 5. Proyecto Pages: `autolavadopremiun` (ver `wrangler.toml`)
-6. Sitio 100 % estático: sin Functions, sin D1 ni R2 y sin secretos que configurar
+6. Sitio 100 % estático: sin Functions, sin conexiones a D1 ni R2 y sin secretos que configurar (las fotos de la tienda se cargan desde `fotos.optimuscars.cl`, el dominio público del bucket R2 `optimus`)
 
 ## Redirecciones (`public/_redirects`)
 

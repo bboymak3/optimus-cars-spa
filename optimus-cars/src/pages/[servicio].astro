@@ -12,6 +12,8 @@ import ComunaSearch from '../components/ComunaSearch.astro';
 import { marcas } from '../data/marcas';
 import MarcaSlider from '../components/MarcaSlider.astro';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
+import ProductosTienda from '../components/ProductosTienda.astro';
+import { TIENDA_POR_SERVICIO } from '../data/tiendaR2';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -795,6 +797,9 @@ const combinedSchema = faqSchema && serviceSchema
       </div>
     </div>
   </section>
+
+  <!-- Productos de la tienda relacionados con el servicio -->
+  <ProductosTienda seleccion={{ tipo: 'ids', valor: TIENDA_POR_SERVICIO[servicio.slug] || [] }} titulo="Productos relacionados en nuestra tienda" evento="servicio_tienda" />
 
   <!-- Related Services -->
   {relatedServices.length > 0 && (

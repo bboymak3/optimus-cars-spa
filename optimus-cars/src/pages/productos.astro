@@ -3,6 +3,8 @@
 // modelos disponibles y cierre con consulta por WhatsApp.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { productosIniciales, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
+import ProductosTienda from '../components/ProductosTienda.astro';
+import { productoPorNombre, urlCategoriaTienda } from '../data/tiendaR2';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const clp = (n: number) => '$' + n.toLocaleString('es-CL');
@@ -97,12 +99,14 @@ const precios = [
 ];
 
 // Modelos agrupados por marca (del catálogo base)
-const porMarca = new Map<string, string[]>();
+// Cada modelo enlaza a su ficha en la tienda (tienda.optimuscars.cl/producto/<id>/)
+const porMarca = new Map<string, { etiqueta: string; url?: string }[]>();
 for (const p of productosIniciales) {
   const modelo = p.nombre.replace(/^Pisos Calce Perfecto 5D |^Protector de cabina /, '').replace(/ 2026$/, '');
   const marca = modelo.split(' ')[0];
   const etiqueta = `${modelo}${p.categoria === 'Protector de cabina' ? ' (protector de cabina)' : ''}${p.disponible ? '' : ' — próximamente'}`;
-  porMarca.set(marca, [...(porMarca.get(marca) || []), etiqueta]);
+  const url = p.disponible ? productoPorNombre(p.nombre)?.url : undefined;
+  porMarca.set(marca, [...(porMarca.get(marca) || []), { etiqueta, url }]);
 }
 
 const schema = {
@@ -162,7 +166,7 @@ const schema = {
           <a href="https://tienda.optimuscars.cl/" data-evento="productos_hero" class="btn-neon text-sm inline-flex items-center justify-center gap-2">Comprar en la tienda</a>
         </div>
       </div>
-      <img src={FOTO_PRODUCTO} alt="Alfombras 5D Ultra (Pisos Calce Perfecto) - protección premium para tu auto - Optimus Cars SPA" width="1254" height="1254" class="w-full rounded-2xl order-first lg:order-none" loading="eager" />
+      <a href={urlCategoriaTienda('pisos-calce-perfecto-5d')} data-evento="productos_hero" class="block order-first lg:order-none" aria-label="Ver Alfombras 5D Ultra en la tienda"><img src={FOTO_PRODUCTO} alt="Alfombras 5D Ultra (Pisos Calce Perfecto) - protección premium para tu auto - Optimus Cars SPA" width="1254" height="1254" class="w-full rounded-2xl" loading="eager" /></a>
     </div>
   </section>
 
@@ -253,7 +257,11 @@ const schema = {
           <div class="neon-glow-card rounded-xl p-5">
             <h3 class="text-sm font-black uppercase tracking-wider text-neon mb-3">{marca}</h3>
             <ul class="space-y-1.5">
-              {modelos.map((m) => <li class="text-sm text-neutral-300">{m}</li>)}
+              {modelos.map((m) => (
+                <li class="text-sm text-neutral-300">
+                  {m.url ? <a href={m.url} data-evento="productos_modelo" class="hover:text-neon underline-offset-4 hover:underline">{m.etiqueta}</a> : m.etiqueta}
+                </li>
+              ))}
             </ul>
           </div>
         ))}
@@ -263,6 +271,9 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <!-- 5b. Fotos de cada modelo (R2), con enlace a su ficha en la tienda -->
+  <ProductosTienda seleccion={{ tipo: 'categorias', valor: ['pisos-calce-perfecto-5d', 'protectores-de-cabina'] }} titulo="Fotos de cada modelo" subtitulo="Toca un modelo para verlo y comprarlo en la tienda en línea." verTodoUrl={urlCategoriaTienda('pisos-calce-perfecto-5d')} verTodoTexto="Ver todos los pisos en la tienda" evento="productos_fotos" fondo="bg-neutral-950" />
 
   <!-- 6. Cierre -->
   <section class="py-16 lg:py-20 bg-neutral-950 carbon-texture">
