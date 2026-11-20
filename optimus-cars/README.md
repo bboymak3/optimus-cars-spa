@@ -12,6 +12,13 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
 - **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet. Se eliminaron el panel `/admin`, las APIs de la tienda antigua (`functions/`) y las conexiones a D1 y R2: el sitio quedó 100 % estático, sin contraseñas ni datos que proteger.
 - **Blog de trabajos realizados (`/blog`):** 10 artículos (9 con trabajos reales de Nuestros Trabajos y una guía de Recarga de Aire Acondicionado), con fotos, visor, filtro por servicio, schema `BlogPosting`, enlace a la ficha del trabajo, a la landing del servicio y a la tienda. "Blog" en el menú; las landings de servicio muestran "Del blog" y las fichas enlazan a su artículo.
+- **SEO + GEO (buscadores e IA):**
+  - `src/data/entidad.ts`: en todas las páginas, el negocio (`AutoRepair`) con las 52 comunas (`areaServed`), su catálogo de servicios, la garantía de láminas, el precio desde $35.000 de la recarga y su tienda (`OnlineStore` tienda.optimuscars.cl, con Optimus Cars SPA como organización matriz).
+  - Las landings de servicio, Desabolladura y Servicio a Domicilio tienen schema `Service` enlazado al negocio.
+  - `robots.txt` permite explícitamente a Google/Gemini, Bing/Copilot, ChatGPT, Apple (Siri), Amazon (Alexa), Perplexity y Claude; `llms.txt` resume los datos clave.
+- **Botón flotante de Instagram** (`InstagramFlotante.astro`, solo HTML/CSS) sobre el de la tienda, enlazado a instagram.com/optimuscars (evento GA4 `click_instagram`).
+- **Aire acondicionado:** frase "hay mucho calor" en el texto del servicio, en el `alt` del banner y de la foto de recarga; la galería del servicio ya no muestra fotos de parabrisas.
+- **Optimización:** títulos de servicios en 60 caracteres o menos con "Santiago"; H2 de las landings con intención local; `alt` de galería con "en Santiago"; inicio con un solo H1; enlaces rotos de `/auto` corregidos; 6 imágenes de más de 300 KB comprimidas (mismo nombre).
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
 - **Buscador inteligente de servicios** en el hero del home.
 - **Galería de videos** `/videos` (primer video: llantas negro satinado).
@@ -154,7 +161,7 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 152 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 318 URLs: 151 de optimuscars.cl (incluidas las 54 comunas y los 11 del blog) y 167 de tienda.optimuscars.cl (portada y fichas de producto, con sus fotos); `/carroceria` queda fuera porque redirige. Las URLs de la tienda se aceptan si `optimuscars.cl` está verificado como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -297,7 +304,7 @@ npm run preview    # Previsualiza el build local
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (154 páginas, 152 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (154 páginas, 318 URLs en el sitemap: 151 propias + 167 de la tienda).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.

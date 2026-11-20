@@ -199,10 +199,8 @@ const categoriasBase: GaleriaCategoria[] = [
     banner: '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg',
     folder: 'calefaccionsantiago',
     imagenes: [
-      { src: '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg', alt: 'Recarga de gas de aire acondicionado y calefacción vehicular en Santiago' },
-      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-optimuscars.jpeg', alt: 'Cambio de parabrisas en Santiago - Optimus Cars SPA' },
-      { src: '/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg', alt: 'Cambio de parabrisas a domicilio en Santiago' },
-      { src: '/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg', alt: 'Instalación profesional de cambio de parabrisas' },
+      { src: '/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp', alt: 'Afiche de recarga de aire acondicionado del auto en Santiago: más frío y más confort en cada viaje' },
+      { src: '/imagen/calefaccionsantiago/recarga-de-gas-en-santiago-para-vehiculos-calefaccion-optimuscars.jpeg', alt: 'Técnico de Optimus Cars haciendo la recarga de gas del aire acondicionado del auto en Santiago, ideal cuando hay mucho calor' },
     ],
   },
   {
@@ -258,6 +256,17 @@ const categoriasBase: GaleriaCategoria[] = [
 ];
 
 // Cada trabajo se suma a su categoría de servicio (campo "categoria" en trabajos.ts)
+// Texto alternativo con intención de búsqueda local: si el alt de una foto de galería no nombra la ciudad,
+// se agrega "en Santiago" (antes de " - Optimus Cars…" si lo tiene). Las fotos de Nuestros Trabajos ya traen su comuna.
+const altLocal = (alt: string) => {
+  if (/santiago/i.test(alt)) return alt;
+  const i = alt.search(/\s[-–]\s*Optimus/i);
+  return i > 0 ? `${alt.slice(0, i)} en Santiago${alt.slice(i)}` : `${alt} en Santiago`;
+};
+const conAltLocal = (imgs: { src: string; alt: string }[]) => imgs.map((im) => ({ ...im, alt: altLocal(im.alt) }));
+
 export const galeriaCategorias: GaleriaCategoria[] = categoriasBase.map((cat) =>
-  cat.slug === 'trabajos' ? cat : { ...cat, trabajos: trabajos.filter((t) => t.categoria === cat.slug).flatMap((t) => t.fotos) }
+  cat.slug === 'trabajos'
+    ? cat
+    : { ...cat, imagenes: conAltLocal(cat.imagenes), trabajos: trabajos.filter((t) => t.categoria === cat.slug).flatMap((t) => t.fotos) }
 );

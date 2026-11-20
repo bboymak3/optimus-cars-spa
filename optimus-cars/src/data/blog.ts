@@ -74,7 +74,7 @@ export const articulos: ArticuloBlog[] = [
     etiqueta: 'Aire acondicionado',
     portada: { src: '/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp', alt: 'Recarga de aire acondicionado del auto con manómetros de alta y baja presión, Optimus Cars Santiago' },
     intro: [
-      'Cuando el aire acondicionado del auto deja de enfriar, casi siempre falta gas refrigerante o hay una fuga en el circuito. En Optimus Cars hacemos la recarga de aire acondicionado a domicilio en las 52 comunas de la Región Metropolitana, o en nuestro taller de Eduardo Matte 1998, Santiago.',
+      'Cuando hay mucho calor en Santiago y el aire acondicionado del auto deja de enfriar, casi siempre falta gas refrigerante o hay una fuga en el circuito. En Optimus Cars hacemos la recarga de aire acondicionado a domicilio en las 52 comunas de la Región Metropolitana, o en nuestro taller de Eduardo Matte 1998, Santiago.',
       'Una recarga bien hecha no es solo "echar gas": hay que revisar fugas, sacar la humedad del sistema y cargar la cantidad exacta que pide el fabricante. Te contamos cómo lo hacemos.',
     ],
     secciones: [

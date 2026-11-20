@@ -15,6 +15,7 @@ import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosTienda from '../components/ProductosTienda.astro';
 import { TIENDA_POR_SERVICIO } from '../data/tiendaR2';
 import { articulosPorServicio } from '../data/blog';
+import { NEGOCIO_ID, areaServedComunas, ofertaServicio } from '../data/entidad';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -110,6 +111,17 @@ const ogPorServicio: Record<string, string> = {
   'aire-acondicionado': '/imagen/calefaccionsantiago/og-recarga-aire-acondicionado-auto.jpg',
 };
 const servicioPoster = bannerMap[servicio.slug] || null;
+// Texto alternativo y title del banner por servicio (intención de búsqueda local en Santiago)
+const bannerAlt: Record<string, string> = {
+  'aire-acondicionado': 'Recarga de aire acondicionado del auto a domicilio en Santiago para cuando hay mucho calor: gas R134a, revisión de fugas y control de presiones - Optimus Cars SPA',
+  'laminas-de-seguridad': 'Láminas de seguridad certificadas para autos en Santiago: protección antirrobo y contra portonazos - Optimus Cars SPA',
+  'autolavado': 'Autolavado y car wash a mano en Santiago Centro, Eduardo Matte 1998 - Optimus Cars SPA',
+  'pintura-de-llantas': 'Pintura de llantas y calipers en Santiago: negro satinado, mate y colores a elección - Optimus Cars SPA',
+  'pulido-de-autos': 'Pulido de autos y corrección de pintura en Santiago - Optimus Cars SPA',
+  'wrapping': 'Wrapping y vinilos para autos en Santiago: cambio de color y gráficas personalizadas - Optimus Cars SPA',
+  'extraccion-de-humedad': 'Extracción de humedad y secado completo de alfombra del auto en Santiago - Optimus Cars SPA',
+};
+const altBanner = bannerAlt[servicio.slug] || `${servicio.nombre} en Santiago - Optimus Cars SPA`;
 
 // Foto completa después del banner (para páginas de vidrios)
 const afterBannerPhotoMap: Record<string, string> = {
@@ -158,23 +170,16 @@ const serviceSchema = !['resenas', 'optimus-cars-spa', 'agendamiento'].includes(
       "description": servicio.metaDescription,
       "url": `https://optimuscars.cl/${servicio.slug}`,
       ...(servicioPoster ? { "image": `https://optimuscars.cl${servicioPoster}` } : {}),
-      "provider": {
-        "@type": "AutoRepair",
-        "@id": "https://optimuscars.cl/#negocio",
-        "name": "Optimus Cars SPA",
-        "telephone": "+56945398710",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Eduardo Matte 1998",
-          "addressLocality": "Santiago",
-          "addressRegion": "Región Metropolitana",
-          "addressCountry": "CL"
-        }
+      "provider": { "@id": NEGOCIO_ID },
+      "brand": { "@id": NEGOCIO_ID },
+      "areaServed": areaServedComunas(),
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": `https://optimuscars.cl/${servicio.slug}`,
+        "servicePhone": { "@type": "ContactPoint", "telephone": "+56945398710", "contactType": "Cotizaciones por WhatsApp", "availableLanguage": "es" },
+        "serviceLocation": { "@id": NEGOCIO_ID }
       },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Santiago y Región Metropolitana"
-      }
+      ...(ofertaServicio(servicio.slug) ? { "offers": ofertaServicio(servicio.slug) } : {})
     }
   : undefined;
 
@@ -219,7 +224,7 @@ const combinedSchema = faqSchema && serviceSchema
           </nav>
           <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 backdrop-blur-sm mb-6">{servicio.tagline}</span>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight text-white mb-6">
-            <span class="neon-text">Instalación de Láminas de Seguridad Certificadas</span>
+            <span class="neon-text">Instalación de Láminas de Seguridad Certificadas en Santiago</span>
           </h1>
           <p class="text-lg text-neutral-200 max-w-2xl leading-relaxed mb-8">Instalación certificada de láminas de seguridad Solar Gard – Saint Gobain con <strong class="text-white">10 años de garantía</strong>. Protección anti-impactos, anti-robos y filtro UV 99% en Optimus Cars SPA, Eduardo Matte 1998.</p>
           <div class="flex flex-col sm:flex-row gap-4">
@@ -241,7 +246,8 @@ const combinedSchema = faqSchema && serviceSchema
         {posterVertical[servicio.slug] ? (
           <img
             src={servicioPoster}
-            alt={`${servicio.nombre} en Santiago - Optimus Cars SPA`}
+            alt={altBanner}
+            title={`${servicio.nombre} en Santiago`}
             class="block w-full max-w-md mx-auto h-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]"
             loading="eager"
             fetchpriority="high"
@@ -250,7 +256,8 @@ const combinedSchema = faqSchema && serviceSchema
         ) : (
           <img
             src={servicioPoster}
-            alt={`${servicio.nombre} en Santiago - Optimus Cars SPA`}
+            alt={altBanner}
+            title={`${servicio.nombre} en Santiago`}
             class="w-full aspect-[4/3] object-cover rounded-2xl"
             loading="eager"
             width="1920" height="1440"
@@ -358,7 +365,7 @@ const combinedSchema = faqSchema && serviceSchema
     <section class="py-16 lg:py-24 bg-black carbon-texture">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-12 text-center">
-          ¿Por qué elegir <span class="neon-text">Láminas de Seguridad</span> en Optimus Cars?
+          ¿Por qué elegir <span class="neon-text">Láminas de Seguridad</span> en Optimus Cars, Santiago?
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="neon-glow-card rounded-2xl p-7 border-l-4 border-neon/60">
@@ -576,7 +583,7 @@ const combinedSchema = faqSchema && serviceSchema
     <section class="py-16 lg:py-24 bg-black">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl sm:text-3xl font-black text-white mb-4 text-center">
-          Galería de <span class="neon-text">{servicio.nombre}</span>
+          Galería de <span class="neon-text">{servicio.nombre}</span> en Santiago
         </h2>
         <p class="text-neutral-500 text-sm text-center mb-10 max-w-2xl mx-auto">Trabajos reales realizados en nuestro taller de Eduardo Matte 1998, Santiago. Cada instalación refleja nuestro compromiso con la excelencia y el detalle profesional.</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -633,7 +640,7 @@ const combinedSchema = faqSchema && serviceSchema
   <section class="py-16 lg:py-24 bg-neutral-950 carbon-texture">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl sm:text-3xl font-black text-white mb-10 text-center">
-        ¿Por qué elegir <span class="neon-text">{servicio.nombre}</span> en Optimus Cars?
+        ¿Por qué elegir <span class="neon-text">{servicio.nombre}</span> en Optimus Cars, Santiago?
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {servicio.beneficios.map((b: { title: string; desc: string }) => (
@@ -772,7 +779,7 @@ const combinedSchema = faqSchema && serviceSchema
   <section class="py-16 lg:py-24 bg-neutral-950">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-black text-white mb-10 text-center">
-        Preguntas frecuentes sobre <span class="neon-text">{servicio.nombre}</span>
+        Preguntas frecuentes sobre <span class="neon-text">{servicio.nombre}</span> en Santiago
       </h2>
       <div class="space-y-3">
         {allFaq.map((item: { q: string; a: string }) => (

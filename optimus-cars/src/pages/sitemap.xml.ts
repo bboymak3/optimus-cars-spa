@@ -7,6 +7,7 @@ import { galeriaCategorias } from '../data/galeria';
 import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
 import { articulos } from '../data/blog';
+import { productosTiendaR2, TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
 const SITE_URL = 'https://optimuscars.cl';
@@ -36,7 +37,8 @@ export const GET: APIRoute = async () => {
   ];
 
   // Páginas de servicios
-  const servicioPages = servicios.map((s) => `/${s.slug}`);
+  // /carroceria redirige (301) a /desabolladura-y-pintura en _redirects: no va al sitemap
+  const servicioPages = servicios.map((s) => `/${s.slug}`).filter((p) => p !== '/carroceria');
 
   // Subcategorías de servicios (ruta: /parentSlug/slug)
   // Se excluyen las mismas que no genera [servicio]/[sub].astro para no enviar URLs 404
@@ -115,10 +117,14 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE_URL}/imagen/calefaccionsantiago/instalacion-cambio-de-parabrisas-optimuscars.jpeg`, title: 'Instalación profesional de parabrisas - Optimus Cars SPA' },
   ];
 
-  // Asignar imágenes de calefacción a las páginas de AC y vidrios
-  ['/aire-acondicionado', '/aire-acondicionado/carga-gas', '/vidrios-y-parabrisas', '/cambio-de-parabrisas', '/cambio-de-vidrios-laterales', '/pulido-de-vidrios'].forEach((path) => {
-    const existing = imagesByPath.get(path) || [];
-    imagesByPath.set(path, [...existing, ...calefaccionImages]);
+  // Asignar imágenes: la de recarga de gas a las páginas de aire acondicionado; las de parabrisas a las de vidrios
+  const [fotoRecargaAC, ...fotosParabrisas] = calefaccionImages;
+  fotoRecargaAC.title = 'Recarga de gas del aire acondicionado del auto en Santiago, ideal cuando hay mucho calor - Optimus Cars SPA';
+  ['/aire-acondicionado', '/aire-acondicionado/carga-gas'].forEach((path) => {
+    imagesByPath.set(path, [...(imagesByPath.get(path) || []), fotoRecargaAC]);
+  });
+  ['/vidrios-y-parabrisas', '/cambio-de-parabrisas', '/cambio-de-vidrios-laterales', '/pulido-de-vidrios'].forEach((path) => {
+    imagesByPath.set(path, [...(imagesByPath.get(path) || []), ...fotosParabrisas]);
   });
 
   // Marcas logos
@@ -320,6 +326,18 @@ export const GET: APIRoute = async () => {
 
   const today = new Date().toISOString().split('T')[0];
 
+  // ========================================
+  // TIENDA EN LÍNEA (tienda.optimuscars.cl, de Optimus Cars SPA): portada y fichas de producto con sus fotos.
+  // Google acepta URLs de otro subdominio en este sitemap si el dominio optimuscars.cl está verificado
+  // como propiedad de dominio en Search Console; la tienda además publica su propio sitemap (ver robots.txt).
+  // ========================================
+  const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL))];
+  productosTiendaR2.forEach((p) => {
+    if (p.url) imagesByPath.set(p.url, (p.fotos || []).slice(0, 3).map((f) => ({ loc: f, title: `${p.nombre} - Tienda Optimus Cars` })));
+  });
+  imagesByPath.set(TIENDA_URL, productosTiendaR2.filter((p) => p.categoria === 'pisos-calce-perfecto-5d').slice(0, 5).map((p) => ({ loc: p.fotos[0], title: `${p.nombre} - Pisos Calce Perfecto 5D` })).filter((i) => i.loc));
+  allPaths.push(...[...new Set(tiendaPaths)]);
+
   const urls = allPaths.map((path) => {
     const priority = getPriority(path);
     const changefreq = getChangefreq(path);
@@ -348,7 +366,7 @@ export const GET: APIRoute = async () => {
 
     return `
   <url>
-    <loc>${SITE_URL}${path}</loc>
+    <loc>${path.startsWith('https://') ? escapeXml(path) : SITE_URL + path}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${imageXml}${videoXml}
@@ -371,6 +389,8 @@ ${urls.join('')}
 };
 
 function getPriority(path: string): string {
+  if (path === 'https://tienda.optimuscars.cl/') return '0.8';
+  if (path.startsWith('https://tienda.optimuscars.cl/')) return '0.6';
   if (path === '/') return '1.0';
   if (path === '/servicio-a-domicilio') return '0.9';
   if (path === '/auto') return '0.9';
@@ -395,6 +415,7 @@ function getPriority(path: string): string {
 }
 
 function getChangefreq(path: string): string {
+  if (path.startsWith('https://tienda.optimuscars.cl/')) return 'weekly';
   if (path === '/') return 'daily';
   if (SERVICIO_PATHS.has(path)) return 'weekly';
   if (path.startsWith('/aire-acondicionado')) return 'weekly';

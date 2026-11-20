@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NEGOCIO_ID, areaServedComunas } from '../data/entidad';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import ComunaSearch from '../components/ComunaSearch.astro';
 import { servicios } from '../data/servicios';
 import { galeriaCategorias } from '../data/galeria';
 
-const seoTitle = 'Servicio Automotriz a Domicilio en Santiago | Optimus Cars SPA';
+const seoTitle = 'Servicio Automotriz a Domicilio en Santiago | Optimus Cars';
 const seoDescription = 'Servicios a domicilio en las 52 comunas de la RM: láminas de seguridad, autolavado, pulido, aire acondicionado, parabrisas y más. Agenda por WhatsApp.';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
@@ -70,9 +71,25 @@ const serviceGalleryData = galeriaCategorias.map(cat => ({
   } as Record<string, string>)[cat.slug] || '/' + cat.slug,
   imagenes: cat.imagenes.slice(0, 4),
 }));
+const servicioSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Servicio a Domicilio Automotriz',
+  serviceType: 'Servicios automotrices a domicilio',
+  description: 'Optimus Cars va a tu casa u oficina en las 52 comunas de la Región Metropolitana: recarga de aire acondicionado, láminas de seguridad, lavado y más.',
+  url: 'https://optimuscars.cl/servicio-a-domicilio',
+  provider: { '@id': NEGOCIO_ID },
+  areaServed: areaServedComunas(),
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: 'https://optimuscars.cl/servicio-a-domicilio',
+    servicePhone: { '@type': 'ContactPoint', telephone: '+56945398710', contactType: 'Cotizaciones por WhatsApp', availableLanguage: 'es' },
+    serviceLocation: { '@id': NEGOCIO_ID },
+  },
+};
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} canonical="/servicio-a-domicilio" ogImage="/imagen/banner/og-logo-domicilio.png">
+<BaseLayout title={seoTitle} description={seoDescription} canonical="/servicio-a-domicilio" ogImage="/imagen/banner/og-logo-domicilio.png" schema={servicioSchema}>
   <!-- Hero -->
   <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden carbon-texture">
     <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>

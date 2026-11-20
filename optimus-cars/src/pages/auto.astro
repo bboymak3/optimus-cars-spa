@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import { marcas } from '../data/marcas';
+// Solo se enlaza a /vehiculos/<marca> si esa página existe (Fiat y MG no tienen)
+const marcasConPagina = new Set(marcas.map((m) => m.slug));
 
 const title = 'Vehículos: Láminas de Seguridad y Detailing por Marca | Optimus Cars SPA';
 const description = 'Servicios para tu vehículo en Santiago: láminas de seguridad, polarizado, detailing y wrapping para Chevrolet, Toyota, Hyundai, Kia, Nissan, Mazda y más marcas.';
@@ -121,7 +124,7 @@ const whatsappNumber = '56945398710';
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div id="vehicles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {vehiculos.map((v) => (
-          <a href={`/vehiculos/${v.slug}`} class="neon-glow-card rounded-2xl overflow-hidden group block">
+          <a href={marcasConPagina.has(v.slug) ? `/vehiculos/${v.slug}` : '/#servicios'} class="neon-glow-card rounded-2xl overflow-hidden group block">
             <div class="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
               <img
                 src={v.imagen}

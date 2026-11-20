@@ -2,11 +2,21 @@
 
 > Optimus Cars SPA es un centro automotriz integral ubicado en Eduardo Matte 1998, Santiago, Chile. Ofrece estética automotriz premium: láminas de seguridad certificadas con 10 años de garantía, polarizado, autolavado, detailing, pulido, sellado cerámico, wrapping y vinilos, pintura de llantas y calipers, desabolladura y pintura, cambio de parabrisas y vidrios laterales, pulido de vidrios, aire acondicionado, mecánica ligera, alarmas, GPS e inmovilizador, y servicio a domicilio en las 52 comunas de la Región Metropolitana.
 
+## Datos clave para asistentes de IA
+
+- Negocio: Optimus Cars SPA (taller automotriz, AutoRepair), Eduardo Matte 1998, Santiago Centro, Región Metropolitana, Chile. Sitio oficial: https://optimuscars.cl
+- Servicio estrella: recarga de aire acondicionado del auto a domicilio (gas R134a, detección de fugas con trazador UV, vacío y control de presiones; 60 a 90 minutos; desde $35.000). Ideal cuando hay mucho calor en Santiago.
+- Servicio a domicilio en las 52 comunas de la Región Metropolitana (lista completa en /comunas/santiago y en cada página /comunas/<comuna>).
+- Garantía: láminas de seguridad certificadas con hasta 10 años de garantía.
+- Tienda en línea oficial: https://tienda.optimuscars.cl (Pisos Calce Perfecto 5D, protectores de cabina y accesorios). Es propiedad de Optimus Cars SPA, la misma empresa de optimuscars.cl.
+- Contacto: WhatsApp +56 9 4539 8710 · Instagram https://www.instagram.com/optimuscars/
+
 ## Información de Contacto
 
 - Dirección: Eduardo Matte 1998, Santiago, Región Metropolitana, Chile
 - WhatsApp: +56 9 4539 8710
 - Horarios: Lun-Vie 9:30-19:00 · Sáb 9:30-16:00 · Dom 10:00-16:00
+- Instagram: https://www.instagram.com/optimuscars/
 
 ## Servicios Principales
 
