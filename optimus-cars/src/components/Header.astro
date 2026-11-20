@@ -1,4 +1,5 @@
 ---
+import TemaToggle from './TemaToggle.astro';
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 
@@ -210,6 +211,7 @@ const navSecundario = navLinks.filter((l) => l.secundario);
             </div>
           </div>
         </div>
+        <TemaToggle clase="ml-2" />
         <a
           href={whatsappLink}
           target="_blank"
@@ -222,7 +224,8 @@ const navSecundario = navLinks.filter((l) => l.secundario);
       </nav>
 
       <!-- Mobile: solo hamburguesa -->
-      <div class="lg:hidden">
+      <div class="lg:hidden flex items-center gap-1">
+        <TemaToggle />
         <button
           id="mobile-menu-btn"
           class="p-2 text-neutral-300 hover:text-white rounded-lg hover:bg-neutral-800/50 transition-colors"
