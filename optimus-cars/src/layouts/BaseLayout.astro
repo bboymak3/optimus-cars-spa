@@ -77,6 +77,7 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
           else if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('click_whatsapp', el, { link_url: href.split('?')[0] });
           else if (href.indexOf('tel:') === 0) enviar('click_llamar', el);
           else if (/instagram\.com/.test(href)) enviar('click_instagram', el, { link_url: href.split('?')[0] });
+          else if (/\.pdf$/i.test(href.split('?')[0])) enviar('descarga_catalogo_pdf', el, { link_url: href });
           else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(href)) enviar(el.getAttribute('data-evento') === 'perfil_google' ? 'click_perfil_google' : 'click_mapa', el, { link_url: href });
           else if (/en-santiago\.com/.test(href)) enviar('click_directorio', el, { link_url: href });
           else if (/makeseo\.app/.test(href)) enviar('click_desarrollador', el, { link_url: href });

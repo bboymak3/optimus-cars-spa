@@ -133,7 +133,8 @@ scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
-└── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
+├── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
+└── catalogo-pdf.mjs        # Genera el catálogo PDF de la tienda (public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf)
 ```
 
 ## Páginas generadas (154 HTML + sitemap)
@@ -245,6 +246,7 @@ La tienda es **[tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sit
 - **En este sitio solo hay enlaces:** menú ("Tienda"), botón "Tienda en Línea" del hero, bloque de productos del home, modal de productos, botón flotante (todas las páginas), landing `/productos` y buscador. `/tienda` redirige con 301 a la tienda.
 - **`/productos`:** landing *Alfombras 5D Ultra* (intro, 7 beneficios, tabla comparativa, modelos disponibles por marca, schema `Product`). Sus modelos y precios salen de `src/data/productosTienda.ts` (29 modelos Calce Perfecto 2026: 5 asientos y protector de cabina $143.000, 7 asientos $169.000; Kia Sorento "Próximamente"). Si cambian en la tienda, actualizarlos aquí también.
 - **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los de tienda.optimuscars.cl.
+- **Catálogo PDF de la tienda:** `public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf` (166 productos, 12 por hoja A4, fotos, código, precio y enlace a cada ficha; se descarga en https://optimuscars.cl/productos-optimuscars-santiago-los-mejores-del-mercado.pdf). Se regenera con `node scripts/catalogo-tienda.mjs` (productos y precios vigentes) y `node scripts/catalogo-pdf.mjs`. Botón "Descargar catálogo PDF" en `/productos`; para la tienda, el bloque listo para pegar está en `docs/tienda-boton-catalogo-pdf.html`. `_headers` fuerza la descarga.
 - **Lista de precios del proveedor (PDF):** no se publica (`/descargas/` bloqueado en `robots.txt`).
 - **Tienda antigua (eliminada en noviembre 2026):** la página `/tienda`, el panel `/admin`, la API en `functions/` y los scripts del catálogo. En Cloudflare queda sin uso la tabla `optimus_productos` de la base D1 `generico_db` (se puede borrar). **El bucket R2 `optimus` NO se borra:** sirve las fotos de la tienda en `fotos.optimuscars.cl`.
 - **Después de publicar cambios en `/productos`:** en Google Search Console, "Inspeccionar URL" → "Solicitar indexación".
