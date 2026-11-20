@@ -1,5 +1,6 @@
 ---
-// Botón flotante de Instagram (HTML + CSS, sin JavaScript). Va apilado sobre el botón flotante de la tienda,
+// Botón flotante de Instagram: abre el modal de Instagram (public/perfiles-modal.js) con el botón "Ir a Instagram";
+// sin JavaScript lleva directo a Instagram. Va apilado sobre el botón flotante de la tienda,
 // a la derecha y por encima de la barra inferior (Llamar · Galería · WhatsApp), para no tapar textos ni botones.
 const INSTAGRAM_URL = 'https://www.instagram.com/optimuscars.cl/';
 ---
@@ -8,7 +9,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/optimuscars.cl/';
   href={INSTAGRAM_URL}
   target="_blank"
   rel="noopener noreferrer"
-  data-evento="boton_flotante_instagram"
+  data-abrir-perfil="instagram"
   class="ig-flotante fixed z-[55] right-4 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center text-white"
   aria-label="Síguenos en Instagram: @optimuscars.cl"
 >

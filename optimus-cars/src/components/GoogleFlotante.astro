@@ -1,5 +1,6 @@
 ---
-// Botón flotante del Perfil de Empresa de Google (reseñas, ubicación, horarios). HTML + CSS, sin JavaScript.
+// Botón flotante del Perfil de Empresa de Google: abre el modal con reseñas, dirección y horario
+// (public/perfiles-modal.js) y su botón "Ir a perfil de Google"; sin JavaScript lleva directo a Google.
 // Va justo encima del botón "Llamar" de la barra inferior (BottomNav: max-w-lg centrada, px-2, Llamar a la izquierda).
 const PERFIL_GOOGLE = 'https://maps.app.goo.gl/GPy9juBAGtU9B5haA?g_st=ac';
 ---
@@ -8,7 +9,7 @@ const PERFIL_GOOGLE = 'https://maps.app.goo.gl/GPy9juBAGtU9B5haA?g_st=ac';
   href={PERFIL_GOOGLE}
   target="_blank"
   rel="noopener noreferrer"
-  data-evento="perfil_google"
+  data-abrir-perfil="google"
   class="google-flotante fixed z-[55] w-12 h-12 rounded-full bg-white flex items-center justify-center"
   aria-label="Ver Optimus Cars SPA en Google: reseñas, ubicación y horarios"
 >
