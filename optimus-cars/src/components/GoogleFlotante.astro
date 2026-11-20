@@ -1,0 +1,52 @@
+---
+// Botón flotante del Perfil de Empresa de Google (reseñas, ubicación, horarios). HTML + CSS, sin JavaScript.
+// Va justo encima del botón "Llamar" de la barra inferior (BottomNav: max-w-lg centrada, px-2, Llamar a la izquierda).
+const PERFIL_GOOGLE = 'https://maps.app.goo.gl/GPy9juBAGtU9B5haA?g_st=ac';
+---
+
+<a
+  href={PERFIL_GOOGLE}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-evento="perfil_google"
+  class="google-flotante fixed z-[55] w-12 h-12 rounded-full bg-white flex items-center justify-center"
+  aria-label="Ver Optimus Cars SPA en Google: reseñas, ubicación y horarios"
+>
+  <svg class="w-6 h-6" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+    <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+    <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+  </svg>
+  <span class="gf-estrellas" aria-hidden="true">★ 5.0</span>
+  <span class="gf-etiqueta absolute left-full ml-3 px-3 py-1.5 rounded-lg bg-black/85 border border-white/20 text-white text-xs font-bold whitespace-nowrap">Perfil de Google</span>
+</a>
+
+<style>
+  /* Encima del botón "Llamar": mismo borde izquierdo que la barra inferior centrada (max-w-lg = 32rem, px-2) */
+  .google-flotante {
+    left: max(0.5rem, calc(50% - 16rem + 0.5rem));
+    bottom: 6rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(204, 255, 0, 0.6);
+    transition: transform 0.2s ease;
+  }
+  .google-flotante:hover { transform: scale(1.08); }
+  .google-flotante:focus-visible { outline: 3px solid #ccff00; outline-offset: 3px; }
+  .gf-estrellas {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #fbbc04;
+    color: #111;
+    font: 800 9px/14px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    white-space: nowrap;
+  }
+  .gf-etiqueta { opacity: 0; pointer-events: none; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .google-flotante:hover .gf-etiqueta,
+  .google-flotante:focus-visible .gf-etiqueta { opacity: 1; transform: translateX(0); }
+  @media (prefers-reduced-motion: reduce) { .google-flotante, .gf-etiqueta { transition: none; } }
+</style>
