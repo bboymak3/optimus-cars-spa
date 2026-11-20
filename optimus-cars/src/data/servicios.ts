@@ -68,7 +68,7 @@ export const servicios: Servicio[] = [
     nombre: "Car Wash",
     tagline: "Lavado rápido profesional",
     h1: "Car Wash Rápido en Santiago – Optimus Cars SPA",
-    metaTitle: "Car Wash Profesional en Santiago | Lavado Rápido | Optimus Cars",
+    metaTitle: "Car Wash Rápido en Santiago | Optimus Cars",
     metaDescription:
       "Car wash profesional y rápido en Santiago. Lavado exprés con resultados de calidad garantizada. Optimus Cars, Eduardo Matte 1998, RM. ¡Reserva por WhatsApp!",
     paragraphs: [
@@ -169,7 +169,7 @@ export const servicios: Servicio[] = [
     nombre: "Polarizado",
     tagline: "Instalación de láminas oscuras y de control solar",
     h1: "Polarizado de Autos en Santiago – Optimus Cars SPA",
-    metaTitle: "Polarizado de Autos en Santiago | Instalación Profesional | Optimus Cars",
+    metaTitle: "Polarizado de Autos en Santiago | Optimus Cars",
     metaDescription:
       "Polarizado de autos en Santiago. Instalación profesional de láminas oscuras con garantía. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda por WhatsApp ya!",
     paragraphs: [
@@ -218,10 +218,10 @@ export const servicios: Servicio[] = [
     slug: "laminas-de-seguridad",
     nombre: "Láminas de Seguridad",
     tagline: "Láminas de Seguridad Certificadas en Santiago",
-    h1: "Instalación de Láminas de Seguridad Certificadas",
+    h1: "Instalación de Láminas de Seguridad Certificadas en Santiago",
     metaTitle: "Láminas de Seguridad Certificadas en Santiago | Optimus Cars",
     metaDescription:
-      "Láminas de seguridad certificadas con hasta 10 años de garantía. Instalación profesional Solar Gard – Saint Gobain, aprobada por PRT. ¡Cotiza por WhatsApp!",
+      "Láminas de seguridad certificadas en Santiago, con hasta 10 años de garantía: Solar Gard – Saint Gobain, aprobadas por PRT. ¡Cotiza por WhatsApp!",
     paragraphs: [
       "En Optimus Cars SPA, elevamos la protección de tu vehículo al máximo nivel. Nuestra serie premium de láminas de seguridad para vidrios está desarrollada con tecnología de punta de Solar Gard – Saint Gobain. Estas láminas están compuestas por hasta 11 capas de poliéster translúcido de alta resistencia y adhesivos de última generación, diseñados especialmente para absorber impactos extremos e intentos de vandalismo, evitando por completo que los fragmentos de vidrio se desprendan hacia el interior del habitáculo.",
       "Nuestra tecnología ofrece una resistencia al rasgado brutal que va desde los 22 kg/cm hasta los 300 kg/cm. Además de la protección física, nuestras láminas aportan seguridad activa e inteligente: cuentan con un poderoso filtro del 99% contra rayos UV (A & B) y un factor de protección solar superior a +285, protegiendo tu piel y evitando el desgaste del tapiz de tu auto.",
@@ -273,7 +273,7 @@ export const servicios: Servicio[] = [
     nombre: "Wrapping",
     tagline: "Wrapping y personalizacion con vinil",
     h1: "Wrapping de Autos en Santiago – Optimus Cars SPA",
-    metaTitle: "Wrapping de Autos en Santiago | Vinil Personalizado | Optimus Cars",
+    metaTitle: "Wrapping y Vinilos para Autos en Santiago | Optimus Cars",
     metaDescription:
       "Wrapping de autos en Santiago. Cambio de color y personalización con vinil de alta calidad. Optimus Cars SPA en Eduardo Matte 1998. ¡Consulta por WhatsApp!",
     paragraphs: [
@@ -323,7 +323,7 @@ export const servicios: Servicio[] = [
     nombre: "Sellado Cerámico",
     tagline: "Pulido de autos y sello cerámico",
     h1: "Sellado Cerámico de Autos en Santiago – Optimus Cars SPA",
-    metaTitle: "Sellado Cerámico de Autos en Santiago | Protección Premium",
+    metaTitle: "Sellado Cerámico de Autos en Santiago | Optimus Cars",
     metaDescription:
       "Sellado cerámico profesional en Santiago. Protección de pintura de larga duración y brillo espectacular. Optimus Cars SPA, Eduardo Matte 1998. ¡Agenda hoy!",
     paragraphs: [
@@ -625,7 +625,7 @@ export const servicios: Servicio[] = [
     nombre: "Pintura de Llantas",
     tagline: "Pintura de llantas y calipers",
     h1: "Pintura de Llantas en Santiago – Optimus Cars SPA",
-    metaTitle: "Pintura de Llantas en Santiago | Personalización de Rines | Optimus Cars",
+    metaTitle: "Pintura de Llantas en Santiago | Optimus Cars",
     metaDescription:
       "Pintura de llantas profesional en Santiago. Personalización y restauración estética de rines. Optimus Cars SPA, Eduardo Matte 1998. ¡Consulta por WhatsApp!",
     paragraphs: [
@@ -675,7 +675,7 @@ export const servicios: Servicio[] = [
     nombre: "Cambio de Parabrisas",
     tagline: "Cambio y reemplazo de parabrisas en Santiago",
     h1: "Cambio de Parabrisas y Vidrios en Santiago – Optimus Cars SPA",
-    metaTitle: "Cambio de Parabrisas en Santiago | Vidrios Automotrices | Optimus Cars",
+    metaTitle: "Cambio de Parabrisas en Santiago | Optimus Cars",
     metaDescription:
       "Cambio de parabrisas en Santiago: parabrisas y lunetas homologadas con sellado de uretano de curado rápido. Servicio a domicilio en toda la RM.",
     paragraphs: [
@@ -780,12 +780,12 @@ export const servicios: Servicio[] = [
     slug: "aire-acondicionado",
     nombre: "Aire Acondicionado y Calefacción",
     tagline: "Recarga de gas R134a a domicilio en Santiago y toda la RM",
-    h1: "Recarga de Aire Acondicionado a Domicilio en Santiago – Gas R134a | Optimus Cars SPA",
-    metaTitle: "Recarga de Aire Acondicionado a Domicilio en Santiago | Gas R134a | Optimus Cars",
+    h1: "Recarga de Aire Acondicionado a Domicilio en Santiago – Gas R134a",
+    metaTitle: "Recarga de Aire Acondicionado en Santiago | Optimus Cars",
     metaDescription:
       "Recarga de aire acondicionado a domicilio en Santiago: gas R134a certificado y detección de fugas con UV en las 52 comunas de la RM. ¡Cotiza por WhatsApp!",
     paragraphs: [
-      "¿Tu aire acondicionado no enfría lo suficiente? En Optimus Cars SPA nos especializamos en la recarga de gas refrigerante R134a para automóviles con servicio a domicilio en Santiago y toda la Región Metropolitana. No necesitas llevar tu auto al taller: nuestros técnicos se desplazan hasta tu casa, oficina o el lugar donde estés con equipos portátiles de recuperación y carga de gas refrigerante certificado. Atendemos las 52 comunas de la RM, desde Santiago Centro hasta Puente Alto, Maipú, Las Condes, Providencia, Ñuñoa y todas las comunas de la Región Metropolitana. La recarga de gas es el servicio más solicitado antes de la temporada de calor en Santiago, cuando las temperaturas superan los 33°C y un aire acondicionado que no enfría correctamente se convierte en un problema de comodidad y seguridad para el conductor y sus pasajeros.",
+      "¿Tu aire acondicionado no enfría lo suficiente? En Optimus Cars SPA nos especializamos en la recarga de gas refrigerante R134a para automóviles con servicio a domicilio en Santiago y toda la Región Metropolitana. No necesitas llevar tu auto al taller: nuestros técnicos se desplazan hasta tu casa, oficina o el lugar donde estés con equipos portátiles de recuperación y carga de gas refrigerante certificado. Atendemos las 52 comunas de la RM, desde Santiago Centro hasta Puente Alto, Maipú, Las Condes, Providencia, Ñuñoa y todas las comunas de la Región Metropolitana. La recarga de gas es el servicio más solicitado antes de la temporada de calor: cuando hay mucho calor en Santiago y las temperaturas superan los 33°C, un aire acondicionado que no enfría correctamente se convierte en un problema de comodidad y seguridad para el conductor y sus pasajeros.",
       "Nuestro proceso técnico de recarga de gas R134a es completo y profesional. Comienza con un diagnóstico computarizado del sistema utilizando trazador UV para detectar fugas en mangueras, juntas, válvulas y conexiones del circuito refrigerante. Una vez descartadas las fugas, recuperamos el gas residual del sistema, realizamos un vacío profundo de 30 minutos para eliminar humedad y aire acumulados, hacemos una prueba de estanqueidad para confirmar que no hay pérdidas, y finalmente cargamos la cantidad exacta de gas refrigerante R134a según el peso recomendado por el fabricante del vehículo. El proceso termina con una verificación de presiones alta y baja, medición de temperatura de salida y control visual del funcionamiento del electroventilador. Todo este procedimiento toma entre 60 y 90 minutos y se realiza íntegramente en el lugar donde te encuentres, ya sea en tu domicilio, lugar de trabajo o en nuestro taller en Eduardo Matte 1998.",
       "La recarga de gas refrigerante R134a tiene un valor desde $35.000, incluye diagnóstico de fugas con trazador UV, recuperación del gas residual, vacío del sistema, carga exacta de refrigerante nuevo y verificación completa de presiones. Trabajamos exclusivamente con gas R134a certificado, compatible con las normativas ambientales chilenas vigentes y con la mayoría de los vehículos del mercado nacional. Cumplimos estrictamente con las regulaciones del Ministerio del Medio Ambiente para la recuperación y reciclaje de gases refrigerantes, evitando la emisión de sustancias nocivas para la capa de ozono. Agenda tu recarga de aire acondicionado a domicilio por WhatsApp al 56945398710 y recibe cotización sin costo, asesoría personalizada y coordinación inmediata de visita. Horarios de atención: lunes a viernes de 9:30 a 19:00, sábados de 9:30 a 16:00 y domingos de 10:00 a 16:00 en la Región Metropolitana.",
     ],
@@ -1146,7 +1146,7 @@ export const servicios: Servicio[] = [
     nombre: "Vidrios y Parabrisas",
     tagline: "Cambio, reposición y pulido de cristales automotrices",
     h1: "Vidrios y Parabrisas en Santiago – Optimus Cars SPA",
-    metaTitle: "Vidrios y Parabrisas en Santiago | Cambio, Pulido y Reposición | Optimus Cars SPA",
+    metaTitle: "Vidrios y Parabrisas en Santiago | Optimus Cars",
     metaDescription:
       "Vidrios y parabrisas en Santiago: cambio de parabrisas, vidrios laterales y pulido de cristales homologados, con servicio a domicilio en la RM.",
     paragraphs: [

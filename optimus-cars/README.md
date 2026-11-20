@@ -10,7 +10,15 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 - **Fotos de la tienda en optimuscars.cl, con enlace a cada producto:** las fotos de R2 se sirven desde el dominio propio `fotos.optimuscars.cl` (bucket `optimus`). El home ("Destacados de nuestra tienda"), `/productos` ("Fotos de cada modelo" y la lista de modelos) y las páginas de servicio ("Productos relacionados en nuestra tienda") muestran fotos que enlazan a la ficha de cada producto en `tienda.optimuscars.cl/producto/<id>/`. **Los productos salen del panel de la tienda** (`tienda.optimuscars.cl/admin`): al construir el sitio se descarga `https://tienda.optimuscars.cl/catalogo-optimuscars.json`, y en el navegador `ProductosTienda.astro` lo vuelve a leer y actualiza precios, fotos y productos sin volver a publicar. Los destacados del home son los marcados como "Destacado" en el panel. Copia de respaldo en `src/data/catalogo-tienda.json` (`node scripts/catalogo-tienda.mjs`); selección por servicio en `src/data/tiendaR2.ts`. `robots.txt` anuncia también el sitemap de la tienda.
 
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
-- **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet, y la sesión del panel `/admin` exige el secreto `ADMIN_SESSION_SECRET` (o `ADMIN_PASSWORD`) en Cloudflare: ya no usa un valor del código.
+- **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet. Se eliminaron el panel `/admin`, las APIs de la tienda antigua (`functions/`) y las conexiones a D1 y R2: el sitio quedó 100 % estático, sin contraseñas ni datos que proteger.
+- **Blog de trabajos realizados (`/blog`):** 10 artículos (9 con trabajos reales de Nuestros Trabajos y una guía de Recarga de Aire Acondicionado), con fotos, visor, filtro por servicio, schema `BlogPosting`, enlace a la ficha del trabajo, a la landing del servicio y a la tienda. "Blog" en el menú; las landings de servicio muestran "Del blog" y las fichas enlazan a su artículo.
+- **SEO + GEO (buscadores e IA):**
+  - `src/data/entidad.ts`: en todas las páginas, el negocio (`AutoRepair`) con las 52 comunas (`areaServed`), su catálogo de servicios, la garantía de láminas, el precio desde $35.000 de la recarga y su tienda (`OnlineStore` tienda.optimuscars.cl, con Optimus Cars SPA como organización matriz).
+  - Las landings de servicio, Desabolladura y Servicio a Domicilio tienen schema `Service` enlazado al negocio.
+  - `robots.txt` permite explícitamente a Google/Gemini, Bing/Copilot, ChatGPT, Apple (Siri), Amazon (Alexa), Perplexity y Claude; `llms.txt` resume los datos clave.
+- **Botón flotante de Instagram** (`InstagramFlotante.astro`, solo HTML/CSS) sobre el de la tienda, enlazado a instagram.com/optimuscars (evento GA4 `click_instagram`).
+- **Aire acondicionado:** frase "hay mucho calor" en el texto del servicio, en el `alt` del banner y de la foto de recarga; la galería del servicio ya no muestra fotos de parabrisas.
+- **Optimización:** títulos de servicios en 60 caracteres o menos con "Santiago"; H2 de las landings con intención local; `alt` de galería con "en Santiago"; inicio con un solo H1; enlaces rotos de `/auto` corregidos; 6 imágenes de más de 300 KB comprimidas (mismo nombre).
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
 - **Buscador inteligente de servicios** en el hero del home.
 - **Galería de videos** `/videos` (primer video: llantas negro satinado).
@@ -61,6 +69,7 @@ src/
 │   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
 │   ├── catalogo-tienda.json # Catálogo de tienda.optimuscars.cl (166 productos: nombre, precio, fotos R2 y URL de la ficha)
 │   ├── tiendaR2.ts        # Destacados del home y productos de la tienda por servicio
+│   ├── blog.ts            # Artículos del blog de trabajos realizados (fotos tomadas de las fichas)
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -77,7 +86,8 @@ src/
 │   ├── videos.astro            # Galería de videos de trabajos (filtro por categoría, VideoObject)
 │   ├── nuestros-trabajos.astro # Landing Nuestros Trabajos: fichas de los vehículos trabajados
 │   ├── nuestros-trabajos/[slug].astro # Ficha de cada vehículo: fotos con visor, descripción, servicio, modalidad y comuna
-│   ├── admin.astro             # Panel admin de la tienda (noindex, con contraseña)
+│   ├── blog/index.astro        # Blog de trabajos realizados: listado con filtro por servicio
+│   ├── blog/[slug].astro       # Artículo del blog: secciones con fotos y visor, ficha del trabajo, servicio y tienda
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
 │   ├── desabolladura-y-pintura.astro # Landing desabolladura y pintura
 │   ├── [servicio].astro        # Landing de servicio (24 páginas)
@@ -91,7 +101,7 @@ src/
 public/
 ├── robots.txt              # Reglas de crawleo
 ├── _redirects              # Redirecciones 301 de Cloudflare Pages
-├── _headers                # Headers de seguridad (clickjacking, nosniff, HSTS, Referrer/Permissions-Policy) y no-store en /admin
+├── _headers                # Headers de seguridad (clickjacking, nosniff, HSTS, Referrer/Permissions-Policy) 
 ├── llms.txt                # Resumen del negocio para LLMs
 ├── site.webmanifest        # Manifest PWA + favicons/android-chrome
 ├── videos/                 # Videos de trabajos (.mp4) y sus portadas (.webp), con nombre SEO
@@ -111,39 +121,29 @@ public/
 │   ├── productos/          # Foto principal Pisos Calce Perfecto 5D Ultra (+ versión 640 y OG)
 │   ├── humedad/            # 11 fotos del servicio Extracción de Humedad y Secado de Alfombra (.webp)
 │   ├── trabajos/           # Fotos de Nuestros Trabajos (.webp, nombre con palabras clave y la comuna al final)
-│   ├── tienda/             # 28 miniaturas antiguas de productos (.webp, ya sin uso en el catálogo); las fotos nuevas se suben desde el panel a R2
+│   ├── tienda/             # 28 miniaturas antiguas de productos (.webp, sin uso)
 │   │   └── fotos/          # 84 fotos del catálogo Optimus Trexon (3 por producto, 1000×1000 WebP, con banda Optimus, modelo y año)
 │   └── icon.webp           # Favicon
 └── ...
 database/
-├── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
-├── optimus_productos_seed.sql # Tabla y catálogo inicial de la tienda (generado)
-└── fotos-tienda-catalogo-trexon.sql # Pone las 84 fotos nuevas en D1 (portada + galería); aplicar una vez tras publicar
-functions/                  # Cloudflare Pages Functions (API de la tienda)
-├── _lib/tienda.ts          # D1, R2, validación y sesión del panel admin
-├── api/productos.ts        # GET catálogo público
-├── api/admin/              # Login, CRUD de productos y subida de fotos (protegido)
-│   ├── login.ts
-│   ├── _middleware.ts      # Exige sesión en /api/admin/*
-│   ├── imagenes.ts         # POST foto → R2 (carpeta tienda/)
-│   └── productos/          # GET/POST y PUT/DELETE :id
-└── imagenes-tienda/[nombre].ts  # GET foto desde R2 (público)
+└── schema.sql              # Esquema Cloudflare D1 (contactos, cotizaciones; uso futuro)
 docs/
 └── publicaciones-google.md  # Textos listos para el Perfil de Empresa de Google (uno por vehículo de Nuestros Trabajos)
 scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
-├── seed-tienda.mjs         # Genera database/optimus_productos_seed.sql desde productosTienda.ts
-└── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
+├── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
+└── catalogo-pdf.mjs        # Genera el catálogo PDF de la tienda (public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf)
 ```
 
-## Páginas generadas (144 HTML + sitemap)
+## Páginas generadas (154 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/admin`, `/404` |
+| Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/blog`, `/404` |
 | Nuestros Trabajos (fichas) | 14 | `/nuestros-trabajos/:slug` |
+| Blog (artículos) | 10 | `/blog/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
@@ -162,13 +162,15 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 141 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad`, `/admin` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 318 URLs: 151 de optimuscars.cl (incluidas las 54 comunas y los 11 del blog) y 167 de tienda.optimuscars.cl (portada y fichas de producto, con sus fotos); `/carroceria` queda fuera porque redirige. Las URLs de la tienda se aceptan si `optimuscars.cl` está verificado como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
 - **Imágenes:** formato WebP optimizado, lazy loading, bordes neón
 
 ## Banners (afiches) de servicios
+
+- **Afiches bajo el Hero (`src/data/afiches.ts` + `AfichesServicio.astro`):** 8 afiches WebP en `public/imagen/afiches/` (900×1200, nombres con palabras clave). Láminas de Seguridad (2), Aire Acondicionado (1, también en `/aire-acondicionado/carga-gas`), Vidrios y Parabrisas (2; uno en Cambio de Parabrisas, Vidrios Laterales y Pulido de Vidrios), Desabolladura y Pintura (2) y Servicio a Domicilio (1). También van primeros en la Galería de su categoría (el de domicilio en Láminas) y en el sitemap con su página. Para sumar uno: convertirlo a WebP en esa carpeta y agregarlo en `afiches.ts`.
 
 - Afiches verticales que se muestran completos (sin recortar) al inicio de la landing del servicio, configurados en `[servicio].astro` (`bannerMap` + `posterVertical` con su tamaño real) y, para subservicios, en `[servicio]/[sub].astro` (`subBannerMap` + `subPosterVertical`). Cada uno tiene un recorte 1200×630 como `og:image` (`ogPorServicio` / `subOg`) y va primero en el sitemap de imágenes de su página (`banners` en `sitemap.xml.ts`).
 - **Recarga de Aire Acondicionado:** `/aire-acondicionado` y `/aire-acondicionado/carga-gas` (`public/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, 1024×1536). La foto anterior de recarga de gas sigue en la galería de la página.
@@ -202,6 +204,16 @@ scripts/
 - **Videos publicados:** pintura de llantas negro satinado, efecto plástico (18 s, vertical; enlazado a su ficha).
 - **Evento GA4:** `video_start` (una vez por video y página, con `video_id` y `video_title`).
 
+## Blog de trabajos realizados
+
+- **Datos:** `src/data/blog.ts` (un objeto por artículo; el primero del arreglo es el más nuevo). Páginas: `src/pages/blog/index.astro` (listado con filtro por servicio) y `src/pages/blog/[slug].astro` (artículo).
+- **Regla de contenido:** solo lo que muestran las fotos, lo que dicen las fichas de Nuestros Trabajos o lo que ya publica la landing del servicio. No inventar precios, marcas ni garantías.
+- **Fotos:** se toman de las fichas con `foto('slug-del-trabajo', índice)`; si la foto no existe, el build falla. Cada artículo debe tener fotos que correspondan a lo que cuenta cada sección (revisar por el nombre SEO del archivo).
+- **SEO:** `metaTitle` con "| Optimus Cars" al final y máximo 60 caracteres; `descripcion` de 70 a 160 caracteres; un H1 (el título) y un H2 por sección. Schema `BlogPosting` + `BreadcrumbList` (artículo) y `Blog` (listado).
+- **Se genera solo:** la página del artículo, su tarjeta en `/blog`, el bloque "Del blog" en la landing del servicio (`servicio`), el enlace "Lee el artículo" en las fichas de los `trabajos` que cuenta, la tienda relacionada (`TIENDA_POR_SERVICIO`) y el sitemap con sus fotos. A mano: una línea en `public/llms.txt` (sección "Blog de trabajos realizados") y las cifras de este README.
+- **Artículos publicados (20-11-2026):** recarga de aire acondicionado a domicilio (guía, con los afiches del servicio); láminas de seguridad a domicilio (Hyundai i20 2027 en Maipú y Kia Rio 5 en Conchalí); láminas de 8 o 12 micras (Toyota Hilux y RAV4 2027); polarizado nanocerámico (BMW 550i 2013); láminas en 4x4 (Suzuki Jimny 2026 y Jeep Wrangler Rubicon); pintura de llantas negro satinado (Jeep Patriot y llantas de 7 rayos); cambio de parabrisas (BMW 218 2022); cambio de óptico a domicilio (Exeed LX 2023, Lo Barnechea); limpieza de tapicería (Hyundai Tucson); vinilos (gráficas del Jimny 2026 y zócalos del Rubicon).
+- **Pendiente:** un artículo de recarga de aire acondicionado con un trabajo real (hoy la galería del servicio solo tiene afiches; faltan fotos de una recarga hecha).
+
 ## Nuestros Trabajos
 
 - **Páginas:** `/nuestros-trabajos` (landing con las fichas) y `/nuestros-trabajos/:slug` (ficha de cada vehículo: fotos con visor, descripción, puntos del trabajo, enlace al servicio, modalidad —taller o domicilio— y comuna, con cotización por WhatsApp; esos clics llegan como `click_whatsapp` con `ubicacion` `trabajo_whatsapp` o `trabajos_whatsapp`).
@@ -231,106 +243,24 @@ scripts/
 
 ## Tienda en línea
 
-> **Desde noviembre 2026 la tienda está en [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sitio aparte (repositorio `bboymak3/tiendaoptimus`, 166 productos, carrito y pedido por WhatsApp, más el bot de pedidos de `sgc-tienda`). En este sitio `/tienda` redirige con 301 y todos los enlaces apuntan allá; `/productos` sigue como landing de Pisos Calce Perfecto 5D. Lo que sigue describe la tienda antigua: el panel `/admin`, la tabla D1 y las fotos en R2 siguen existiendo pero ya no alimentan ninguna página pública.
+La tienda es **[tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sitio aparte: productos, precios, fotos, carrito, pedidos por WhatsApp y el asistente con IA (OptimusBot, de `sgc-tienda`) se manejan allá, no en este repositorio.
 
-- **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los del panel `/admin`.
-
-- **Páginas:** `/productos` (landing *Alfombras 5D Ultra*: intro, 7 beneficios, tabla comparativa vs alfombras tradicionales, modelos disponibles, cierre con consulta por WhatsApp), `/tienda` (catálogo, carrito, pedido por WhatsApp) y `/admin` (panel). Acceso desde el menú ("Tienda"), el botón "Tienda en Línea" del hero del home, el bloque de productos del home (antes de "Nuestras Redes"), el modal del home y el botón flotante.
-- **Lista de precios del proveedor (PDF):** no se publica. Se retiró del sitio (`/descargas/` también bloqueado en `robots.txt`).
-- **Datos:** tabla `optimus_productos` en Cloudflare D1 (`generico_db`, binding `DB` en `wrangler.toml`; base compartida, por eso el prefijo `optimus_`). El catálogo inicial son los 29 productos de la lista *Calce Perfecto (Trexon)* del proveedor.
-- **Panel admin (`/admin`):** crear, editar, ocultar, marcar "Próximamente", destacar, poner precio oferta y eliminar productos. Los cambios se ven en la tienda en menos de un minuto, sin volver a publicar el sitio. **Fotos:** botón "Subir foto" para la foto principal (portada; en el celular permite usar la cámara) y "Agregar fotos" para la galería de la ficha (varias a la vez, hasta 9 más, con botones para quitar ✕ y mover ←). Cada foto se achica en el navegador a máx. 1200 px en WebP (o JPG) y se guarda en R2. También se puede pegar un enlace (`https://...` o `/imagen/...`) para la portada.
-- **Contraseña del panel:** configurar en Cloudflare Pages → Settings → Variables and Secrets los secretos `ADMIN_PASSWORD` (contraseña) y `ADMIN_SESSION_SECRET` (texto largo aleatorio). Sin `ADMIN_SESSION_SECRET` ni `ADMIN_PASSWORD` el panel no inicia sesión (la sesión nunca se firma con un valor del código).
-- **Si la API no responde**, la tienda muestra el catálogo base de `src/data/productosTienda.ts`, que también es el HTML que indexa Google.
-- **Reiniciar el catálogo** (solo si la tabla está vacía): `node --experimental-strip-types scripts/seed-tienda.mjs` y luego `npx wrangler d1 execute generico_db --remote --file=database/optimus_productos_seed.sql`.
-- **Probar en local con la API:** `npm run build && npx wrangler pages dev dist` (usa una copia local de D1).
-- **Ficha del producto:** al tocar la foto, el nombre o "Ver ficha" de una tarjeta se abre la ficha (pantalla completa en móvil, ventana de dos columnas en escritorio) con: galería de fotos (miniaturas, flechas, deslizar con el dedo y teclado; la tarjeta muestra "N fotos" cuando hay más de una), categoría, nombre, año (sale del nombre, ej. "2026"), precio (con oferta tachada si hay), aviso de disponibilidad, opción de instalación (solo el producto, en taller o a domicilio; el valor se confirma por WhatsApp), botones Comprar ahora (agrega y abre el carrito), Agregar al carrito, Cotizar y Agendar (WhatsApp con el producto y la instalación elegida), Compartir (menú del teléfono o copia el enlace), sellos y descripción. Abajo, "También para tu {vehículo}" con los otros productos del mismo auto (o de la misma marca). Cada ficha tiene enlace directo: `/tienda?p=CODIGO` (ej. `/tienda?p=CP-03`). Las fotos que no cargan se sacan solas de la galería.
-- **Fotos del catálogo:** 3 por producto (juego completo, detalle del piso delantero y asientos traseros o vista diagonal; en los protectores de cabina: vista completa, superior y detalle del borde), en `public/imagen/tienda/fotos/` con nombre SEO (`pisos-calce-perfecto-5d-ultra-{marca-modelo}-2026-{vista}.webp`). La primera es la portada (`imagen_url`) y las otras dos van en `imagenes`. Kia Sorento 2026 no tiene fotos (sigue "Próximamente"). En producción se cargan en D1 con `npx wrangler d1 execute generico_db --remote --file=database/fotos-tienda-catalogo-trexon.sql`, **después** de publicar el sitio; solo cambia `imagen_url` e `imagenes`.
-- **Datos de la galería:** columna `imagenes` de `optimus_productos` (JSON con las URLs; la portada sigue en `imagen_url`). La columna se agrega sola la primera vez que la API arranca con la versión nueva (migración en `asegurarTabla`), sin borrar datos.
-- **Pedido:** el carrito se guarda en el navegador del cliente; al enviar se abre WhatsApp con productos, cantidades, instalación elegida (si la hay, con valor a confirmar), total, nombre, comuna y comentario. No hay pago en línea.
-- **Productos "Próximamente":** se muestran con el botón deshabilitado (hoy, Kia Sorento 2026: molde no disponible).
-
-### Rastreo e indexación de la tienda (SEO)
-
-Lo que permite que Google y otros buscadores encuentren e indexen la tienda (verificado en el build):
-
-| Elemento | `/tienda` | `/productos` |
-|----------|-----------|--------------|
-| URL canónica | `https://optimuscars.cl/tienda` | `https://optimuscars.cl/productos` |
-| Meta robots | `index, follow` | `index, follow` |
-| Título | Tienda en Línea: Pisos Calce Perfecto 5D y Protectores | Alfombras 5D Ultra a la Medida – Pisos Calce Perfecto |
-| Schema.org | `ItemList` con 29 `Product` (precio CLP, disponibilidad, SKU, imagen) + `BreadcrumbList` | `Product` "Alfombras 5D Ultra" (alias "Pisos Calce Perfecto 5D Ultra") con `AggregateOffer` ($143.000–$169.000, marca Trexon) + `BreadcrumbList` |
-| Sitemap | Prioridad 0.8, 29 imágenes (foto principal + miniaturas) | Prioridad 0.8, foto principal |
-| HTML inicial | Los 29 productos ya vienen en el HTML (no dependen de JavaScript) | Modelos disponibles por marca |
-| Imagen al compartir (Open Graph) | `/imagen/productos/pisos-calce-perfecto-5d-ultra-og.jpg` (1200×630) | La misma |
-
-- **`robots.txt`:** permite todo el sitio, bloquea `/admin`, `/api/` y `/descargas/` e indica el sitemap. Las fotos subidas (`/imagenes-tienda/...`) sí se pueden rastrear.
-- **`llms.txt`:** describe `/productos` y `/tienda` para asistentes de IA.
-- **`/admin`:** `noindex, nofollow` y fuera del sitemap.
-- **Enlaces internos hacia la tienda:** menú, hero del home, bloque de productos del home, modal de productos, botón flotante (todas las páginas) y landing `/productos`.
-- **Ojo:** los cambios hechos en el panel admin (precios, nombres, productos nuevos) se ven en la tienda al instante, pero el HTML que lee Google y el schema salen de `src/data/productosTienda.ts`. Si se cambia el catálogo de forma permanente, actualizar también ese archivo para que Google vea los mismos datos.
-- **Después de publicar:** en Google Search Console, enviar `https://optimuscars.cl/sitemap.xml` y usar "Inspeccionar URL" → "Solicitar indexación" en `/tienda` y `/productos`.
-
-### Catálogo inicial (lista Calce Perfecto, modelos 2026)
-
-| Código | Modelo | Categoría | Precio | Estado |
-|--------|--------|-----------|--------|--------|
-| CP-01 | Toyota Yaris | Pisos 5 asientos | $143.000 | Disponible |
-| CP-02 | Toyota Corolla Sedan | Pisos 5 asientos | $143.000 | Disponible |
-| CP-03 | Toyota Hilux | Pisos 5 asientos | $143.000 | Disponible |
-| CP-04 | Toyota RAV4 | Pisos 5 asientos | $143.000 | Disponible |
-| CP-05 | Toyota Corolla Cross | Pisos 5 asientos | $143.000 | Disponible |
-| CP-06 | Toyota Fortuner | Pisos 7 asientos | $169.000 | Disponible |
-| CP-07 | Toyota 4Runner | Pisos 7 asientos | $169.000 | Disponible |
-| CP-08 | Hyundai Tucson | Pisos 5 asientos | $143.000 | Disponible |
-| CP-09 | Hyundai Santa Fe | Pisos 7 asientos | $169.000 | Disponible |
-| CP-10 | Nissan Kicks | Pisos 5 asientos | $143.000 | Disponible |
-| CP-11 | Nissan Versa | Pisos 5 asientos | $143.000 | Disponible |
-| CP-12 | Mitsubishi L200 | Pisos 5 asientos | $143.000 | Disponible |
-| CP-13 | Mitsubishi Montero | Pisos 7 asientos | $169.000 | Disponible |
-| CP-14 | Jetour X70 | Pisos 7 asientos | $169.000 | Disponible |
-| CP-15 | Jetour X70 Plus | Pisos 7 asientos | $169.000 | Disponible |
-| CP-16 | Ford Ranger | Pisos 5 asientos | $143.000 | Disponible |
-| CP-17 | Ford F-150 | Pisos 5 asientos | $143.000 | Disponible |
-| CP-18 | Ford Territory | Pisos 5 asientos | $143.000 | Disponible |
-| CP-19 | Kia Sportage | Pisos 5 asientos | $143.000 | Disponible |
-| CP-20 | Kia Sorento | Pisos 7 asientos | $169.000 | Próximamente |
-| CP-21 | Kia Soluto | Pisos 5 asientos | $143.000 | Disponible |
-| CP-22 | Citroen C-Elysée | Pisos 5 asientos | $143.000 | Disponible |
-| CP-23 | Peugeot 5008 | Pisos 5 asientos | $143.000 | Disponible |
-| CP-24 | Peugeot 3008 | Pisos 5 asientos | $143.000 | Disponible |
-| CP-25 | Chery Tiggo 8 Pro | Pisos 7 asientos | $169.000 | Disponible |
-| CP-26 | Toyota Prado | Pisos 7 asientos | $169.000 | Disponible |
-| CP-27 | Chevrolet Silverado | Pisos 5 asientos | $143.000 | Disponible |
-| CP-28 | Toyota Hilux | Protector de cabina | $143.000 | Disponible |
-| CP-29 | Mitsubishi L200 | Protector de cabina | $143.000 | Disponible |
-
-Precios de venta = lista del proveedor + 30% (5 asientos y protector de cabina $143.000, 7 asientos $169.000). El PDF del proveedor no se publica. Los precios vigentes son los del panel `/admin`.
-
-### API (Cloudflare Pages Functions)
-
-| Método | Ruta | Acceso | Uso |
-|--------|------|--------|-----|
-| `GET` | `/api/productos` | Público (caché 30 s) | Productos visibles de la tienda |
-| `POST` | `/api/admin/login` | Público | Inicia sesión con `{ "clave": "..." }` (cookie de 12 h) |
-| `DELETE` | `/api/admin/login` | Público | Cierra la sesión |
-| `GET` | `/api/admin/productos` | Sesión | Todos los productos, incluidos los ocultos |
-| `POST` | `/api/admin/productos` | Sesión | Crea un producto |
-| `PUT` | `/api/admin/productos/:id` | Sesión | Edita un producto (incluye `imagenes`: arreglo de URLs de la galería) |
-| `DELETE` | `/api/admin/productos/:id` | Sesión | Elimina un producto |
-| `POST` | `/api/admin/imagenes` | Sesión | Sube una foto (cuerpo = archivo JPG/PNG/WebP, máx. 4 MB); responde `{ url }` |
-| `GET` | `/imagenes-tienda/:nombre` | Público (caché 1 año) | Entrega una foto guardada en R2 |
-
-Campos de `optimus_productos`: `codigo`, `nombre`, `categoria`, `descripcion`, `presentacion`, `precio` y `precio_oferta` (pesos sin decimales; acepta "99.990"), `imagen_url`, `activo`, `disponible`, `destacado`, `orden`.
+- **En este sitio solo hay enlaces:** menú ("Tienda"), botón "Tienda en Línea" del hero, bloque de productos del home, modal de productos, botón flotante (todas las páginas), landing `/productos` y buscador. `/tienda` redirige con 301 a la tienda.
+- **`/productos`:** landing *Alfombras 5D Ultra* (intro, 7 beneficios, tabla comparativa, modelos disponibles por marca, schema `Product`). Sus modelos y precios salen de `src/data/productosTienda.ts` (29 modelos Calce Perfecto 2026: 5 asientos y protector de cabina $143.000, 7 asientos $169.000; Kia Sorento "Próximamente"). Si cambian en la tienda, actualizarlos aquí también.
+- **Fotos originales del catálogo para otros sistemas:** la carpeta `catalogo-fotos-tienda/` (en la raíz del repositorio, fuera de `optimus-cars/`) tiene las 84 fotos JPG originales en 28 carpetas, una por producto, con `README.md` y `catalogo.json` (código, nombre, categoría, precio sin instalación, enlace a la ficha y URL pública WebP de cada foto) para bots u otras IA. El repositorio es privado: quien no tenga acceso debe usar las URL públicas de `catalogo.json`. Los precios de ese índice salen de `productosTienda.ts`; los vigentes son los de tienda.optimuscars.cl.
+- **Catálogo PDF de la tienda:** `public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf` (166 productos, 12 por hoja A4, fotos, código, precio y enlace a cada ficha; se descarga en https://optimuscars.cl/productos-optimuscars-santiago-los-mejores-del-mercado.pdf). Se regenera con `node scripts/catalogo-tienda.mjs` (productos y precios vigentes) y `node scripts/catalogo-pdf.mjs`. Botón "Descargar catálogo PDF" en `/productos`; para la tienda, el bloque listo para pegar está en `docs/tienda-boton-catalogo-pdf.html`. `_headers` fuerza la descarga.
+- **Precios referenciales:** las secciones de productos de la tienda en optimuscars.cl (`ProductosTienda.astro`) y `/productos` muestran "Todos los precios son referenciales…", igual que el PDF. Para la tienda, la franja de aviso lista para pegar está en `docs/tienda-aviso-precios-referenciales.html`.
+- **Lista de precios del proveedor (PDF):** no se publica (`/descargas/` bloqueado en `robots.txt`).
+- **Tienda antigua (eliminada en noviembre 2026):** la página `/tienda`, el panel `/admin`, la API en `functions/` y los scripts del catálogo. En Cloudflare queda sin uso la tabla `optimus_productos` de la base D1 `generico_db` (se puede borrar). **El bucket R2 `optimus` NO se borra:** sirve las fotos de la tienda en `fotos.optimuscars.cl`.
+- **Después de publicar cambios en `/productos`:** en Google Search Console, "Inspeccionar URL" → "Solicitar indexación".
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (144 páginas)
-npm run preview    # Previsualiza el build local (sin API de la tienda)
-npx wrangler pages dev dist   # Build + API de la tienda con D1 local
-npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
+npm run build      # Genera dist/ estático (154 páginas)
+npm run preview    # Previsualiza el build local
 ```
 
 ## Deploy en Cloudflare Pages
@@ -340,10 +270,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 3. Output directory: `dist`
 4. Deploy automático al push a `main`
 5. Proyecto Pages: `autolavadopremiun` (ver `wrangler.toml`)
-6. Functions: carpeta `functions/` (se publica junto al sitio)
-7. Base de datos: D1 `generico_db` con binding `DB`, definido en `wrangler.toml`
-8. Fotos de la tienda: bucket R2 `optimus` con binding `IMAGENES` (carpeta `tienda/`), definido en `wrangler.toml`
-9. Secretos del panel: `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en Settings → Variables and Secrets
+6. Sitio 100 % estático: sin Functions, sin conexiones a D1 ni R2 y sin secretos que configurar (las fotos de la tienda se cargan desde `fotos.optimuscars.cl`, el dominio público del bucket R2 `optimus`)
 
 ## Redirecciones (`public/_redirects`)
 
@@ -353,6 +280,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 | `autolavadopremiun.pages.dev/*` | `optimuscars.cl/:splat` (301) |
 | `recargadeaireacondicionado.cl/*` (y `www.`) | `optimuscars.cl/aire-acondicionado/` (301) |
 | `/carroceria` | `/desabolladura-y-pintura` (301) |
+| `/tienda`, `/tienda/*` | `https://tienda.optimuscars.cl/` (301) |
 
 ## Variables de Entorno
 
@@ -361,8 +289,6 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 | `PUBLIC_WHATSAPP_NUMBER` | Número WhatsApp sin + | `56945398710` |
 | `PUBLIC_PHONE` | Teléfono para Schema.org | `+56945398710` |
 | `PUBLIC_SITE_URL` | URL del sitio | `https://optimuscars.cl` |
-| `ADMIN_PASSWORD` | Secreto en Cloudflare: contraseña del panel `/admin` | Hash de respaldo en `functions/_lib/tienda.ts` |
-| `ADMIN_SESSION_SECRET` | Secreto en Cloudflare: clave para firmar la sesión del panel | Usa `ADMIN_PASSWORD`; si tampoco existe, el panel no inicia sesión |
 
 ## Diseño
 
@@ -383,7 +309,7 @@ npx tsc -p functions/tsconfig.json   # Revisa los tipos de functions/
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (144 páginas, 141 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (154 páginas, 318 URLs en el sitemap: 151 propias + 167 de la tienda).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.

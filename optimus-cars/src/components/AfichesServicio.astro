@@ -1,0 +1,26 @@
+---
+// Afiches del servicio, debajo de la foto del Hero de la landing. Datos en src/data/afiches.ts.
+import { afichesPorPagina } from '../data/afiches';
+
+interface Props { ruta: string }
+const ruta = Astro.props.ruta.replace(/\/$/, '') || '/';
+const afiches = afichesPorPagina[ruta] || [];
+---
+{afiches.length > 0 && (
+  <section class="bg-black pb-8 sm:pb-10" aria-label="Afiches del servicio">
+    <div class={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-4 ${afiches.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+      {afiches.map((a) => (
+        <img
+          src={a.src}
+          alt={a.alt}
+          title={a.alt.split(':')[0]}
+          class="block w-full max-w-md mx-auto h-auto rounded-2xl shadow-[0_0_40px_rgba(204,255,0,0.12)]"
+          loading="lazy"
+          decoding="async"
+          width="900"
+          height="1200"
+        />
+      ))}
+    </div>
+  </section>
+)}

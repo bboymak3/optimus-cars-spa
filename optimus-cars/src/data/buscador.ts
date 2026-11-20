@@ -76,6 +76,13 @@ const extras: EntradaBuscador[] = [
     terminos: [['nuestros trabajos', 3], ['trabajos fotos ejemplos resultados antes despues clientes', 2]],
   },
   {
+    titulo: 'Blog de trabajos realizados',
+    descripcion: 'Trabajos reales contados paso a paso: aire acondicionado, láminas, polarizado, parabrisas y más',
+    url: '/blog',
+    tipo: 'Página',
+    terminos: [['blog', 3], ['blog articulos articulo noticias consejos guia paso a paso trabajos realizados antes despues', 2]],
+  },
+  {
     titulo: 'Videos de trabajos',
     descripcion: 'Mira en video trabajos reales hechos en Optimus Cars',
     url: '/videos',

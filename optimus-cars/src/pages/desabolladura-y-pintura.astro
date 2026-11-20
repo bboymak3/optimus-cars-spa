@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NEGOCIO_ID, areaServedComunas } from '../data/entidad';
 import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import AfichesServicio from '../components/AfichesServicio.astro';
 import { galeriaCategorias } from '../data/galeria';
 import { comunas } from '../data/comunas';
 import ComunaSearch from '../components/ComunaSearch.astro';
@@ -36,15 +38,32 @@ const keywords = [
   'desabolladura y pintura providencia', 'desabolladura y pintura san bernardo',
   'desabolladura y pintura puente alto', 'desabolladura y cuadratura',
 ];
+const servicioSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Desabolladura y Pintura',
+  serviceType: 'Desabolladura y pintura automotriz',
+  description: 'Desabolladura y pintura de autos en Santiago: sin pintura, en frío, express y a domicilio, en Eduardo Matte 1998.',
+  url: 'https://optimuscars.cl/desabolladura-y-pintura',
+  provider: { '@id': NEGOCIO_ID },
+  areaServed: areaServedComunas(),
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: 'https://optimuscars.cl/desabolladura-y-pintura',
+    servicePhone: { '@type': 'ContactPoint', telephone: '+56945398710', contactType: 'Cotizaciones por WhatsApp', availableLanguage: 'es' },
+    serviceLocation: { '@id': NEGOCIO_ID },
+  },
+};
 ---
 
 <BaseLayout
-  title="Desabolladura y Pintura de Autos en Santiago | Optimus Cars SPA"
+  title="Desabolladura y Pintura en Santiago | Optimus Cars"
   description="Desabolladura y pintura de autos en Santiago: sin pintura, en frío, express y a domicilio. Optimus Cars SPA, Eduardo Matte 1998. ¡Cotiza por WhatsApp!"
   canonical="/desabolladura-y-pintura"
   geoPlacename="Santiago"
   geoLat="-33.4489"
   geoLng="-70.6693"
+  schema={servicioSchema}
 >
   <!-- Hero con banner 4:3 -->
   <section class="relative pt-28 pb-4 sm:pb-6 lg:pt-36 lg:pb-8 bg-black">
@@ -82,6 +101,9 @@ const keywords = [
       </div>
     </div>
   </section>
+
+  <!-- Afiches del servicio, debajo de la foto del Hero -->
+  <AfichesServicio ruta="/desabolladura-y-pintura" />
 
   <!-- Contenido SEO descriptivo con fotos entre párrafos -->
   <section class="py-16 lg:py-24 bg-neutral-950">

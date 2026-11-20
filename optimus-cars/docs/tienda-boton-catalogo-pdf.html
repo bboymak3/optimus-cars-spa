@@ -1,0 +1,23 @@
+<!--
+  Botón "Descargar catálogo PDF" para tienda.optimuscars.cl
+  CÓMO USARLO: pega TODO este bloque justo antes de </body> en el index.html de la tienda y vuelve a subirla a Cloudflare.
+  - El PDF está publicado en optimuscars.cl y se descarga directo (no se abre en otra pestaña).
+  - Botón flotante abajo a la IZQUIERDA (abajo a la derecha está el robot del chat), sin JavaScript y con estilos propios (prefijo "oc-").
+  - Para actualizar el PDF: en el repositorio optimus-cars-spa, `node scripts/catalogo-tienda.mjs` y luego `node scripts/catalogo-pdf.mjs`.
+-->
+<style>
+  .oc-pdf{position:fixed;left:16px;bottom:16px;z-index:2147482999;display:inline-flex;align-items:center;gap:8px;
+    padding:12px 16px;border-radius:999px;background:#0a0a0a;color:#ccff00;border:2px solid #ccff00;
+    font:700 14px/1 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;text-decoration:none;
+    box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .oc-pdf svg{width:18px;height:18px;flex:none}
+  .oc-pdf:hover{background:#ccff00;color:#0a0a0a}
+  .oc-pdf:focus-visible{outline:3px solid #7CB342;outline-offset:3px}
+  @media (max-width:480px){.oc-pdf{padding:11px 13px;font-size:13px}.oc-pdf .oc-largo{display:none}}
+</style>
+<a class="oc-pdf" href="https://optimuscars.cl/productos-optimuscars-santiago-los-mejores-del-mercado.pdf"
+   download="productos-optimuscars-santiago-los-mejores-del-mercado.pdf"
+   aria-label="Descargar el catálogo de productos en PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+  <span>Catálogo PDF<span class="oc-largo"> de productos</span></span>
+</a>
