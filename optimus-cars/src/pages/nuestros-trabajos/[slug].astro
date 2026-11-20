@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import { trabajos, modalidadTexto, CATEGORIAS_TRABAJO, type Trabajo } from '../../data/trabajos';
+import { articulosPorTrabajo } from '../../data/blog';
 
 export function getStaticPaths() {
   return trabajos.map((t) => ({ params: { slug: t.slug }, props: { trabajo: t } }));
@@ -12,6 +13,7 @@ const t = trabajo;
 const siteUrl = 'https://optimuscars.cl';
 const whatsappNumber = '56945398710';
 const otros = trabajos.filter((o) => o.slug !== t.slug).slice(0, 3);
+const articulosDelTrabajo = articulosPorTrabajo(t.slug);
 
 const title = `${t.vehiculo}: ${t.servicio} en ${t.comuna}`;
 const description = t.resumen;
@@ -97,6 +99,9 @@ const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
             <a href={t.servicioUrl} class="btn-neon-outline text-sm">Ver servicio</a>
             <a href="/nuestros-trabajos" class="btn-neon-outline text-sm">Más trabajos</a>
           </div>
+          {articulosDelTrabajo.map((art) => (
+            <a href={`/blog/${art.slug}`} data-evento="trabajo_blog" class="inline-flex items-center gap-2 mt-5 text-sm font-bold text-neon hover:underline">Lee el artículo: {art.titulo} →</a>
+          ))}
         </div>
 
         <button type="button" class="trabajo-foto block w-full neon-glow-card rounded-2xl overflow-hidden" data-idx="0" aria-label="Ampliar foto principal">

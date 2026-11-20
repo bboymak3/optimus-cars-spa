@@ -6,6 +6,7 @@ import { subcategorias } from '../data/subcategorias';
 import { galeriaCategorias } from '../data/galeria';
 import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
+import { articulos } from '../data/blog';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
 const SITE_URL = 'https://optimuscars.cl';
@@ -31,6 +32,7 @@ export const GET: APIRoute = async () => {
     '/productos',
     '/nuestros-trabajos',
     '/videos',
+    '/blog',
   ];
 
   // Páginas de servicios
@@ -51,10 +53,14 @@ export const GET: APIRoute = async () => {
   // Fichas de vehículos de Nuestros Trabajos
   const trabajoPages = trabajos.map((t) => `/nuestros-trabajos/${t.slug}`);
 
+  // Artículos del blog de trabajos realizados
+  const blogPages = articulos.map((a) => `/blog/${a.slug}`);
+
   // Combinar todas las URLs
   const allPaths = [
     ...staticPages,
     ...trabajoPages,
+    ...blogPages,
     ...servicioPages,
     ...subPages,
     ...marcaPages,
@@ -283,6 +289,14 @@ export const GET: APIRoute = async () => {
     imagesByPath.set(`/nuestros-trabajos/${t.slug}`, t.fotos.map((f) => ({ loc: `${SITE_URL}${f.src}`, title: f.alt })));
   });
 
+  // BLOG — portada y fotos de cada artículo (sin repetir)
+  articulos.forEach((a) => {
+    const fotos = [a.portada, ...a.secciones.flatMap((s) => s.fotos || [])];
+    const unicas = fotos.filter((f, i) => fotos.findIndex((g) => g.src === f.src) === i);
+    imagesByPath.set(`/blog/${a.slug}`, unicas.map((f) => ({ loc: `${SITE_URL}${f.src}`, title: f.alt })));
+  });
+  imagesByPath.set('/blog', articulos.map((a) => ({ loc: `${SITE_URL}${a.portada.src}`, title: a.titulo })));
+
   // ========================================
   // BANNERS (afiches) de servicios: primero en la lista de imágenes de su página
   // ========================================
@@ -364,6 +378,8 @@ function getPriority(path: string): string {
   if (path === '/productos') return '0.8';
   if (path === '/nuestros-trabajos') return '0.8';
   if (path === '/videos') return '0.7';
+  if (path === '/blog') return '0.8';
+  if (path.startsWith('/blog/')) return '0.7';
   if (path.startsWith('/nuestros-trabajos/')) return '0.7';
   if (path === '/contacto') return '0.7';
   if (path === '/desabolladura-y-pintura') return '0.7';
@@ -389,6 +405,7 @@ function getChangefreq(path: string): string {
   if (path.startsWith('/vehiculos/')) return 'weekly';
   if (path === '/nuestros-trabajos') return 'weekly';
   if (path === '/videos') return 'weekly';
+  if (path === '/blog') return 'weekly';
   if (path.startsWith('/comunas/')) return 'monthly';
   return 'monthly';
 }

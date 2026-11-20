@@ -1,0 +1,108 @@
+---
+// Blog de trabajos realizados: listado de artículos (datos en src/data/blog.ts).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { articulos, fechaTexto } from '../../data/blog';
+
+const siteUrl = 'https://optimuscars.cl';
+const etiquetas = [...new Set(articulos.map((a) => a.etiqueta))];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      name: 'Blog de trabajos realizados – Optimus Cars SPA',
+      url: `${siteUrl}/blog`,
+      inLanguage: 'es-CL',
+      publisher: { '@type': 'Organization', name: 'Optimus Cars SPA', url: siteUrl },
+      blogPost: articulos.map((a) => ({
+        '@type': 'BlogPosting',
+        headline: a.titulo,
+        url: `${siteUrl}/blog/${a.slug}`,
+        datePublished: a.fecha,
+        image: `${siteUrl}${a.portada.src}`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Blog de Trabajos Realizados | Optimus Cars Santiago"
+  description="Trabajos reales de Optimus Cars contados paso a paso: recarga de aire acondicionado, láminas de seguridad, polarizado, parabrisas, llantas y más."
+  canonical="/blog"
+  ogImage={articulos[0].portada.src}
+  schema={schema}
+>
+  <section class="relative pt-32 pb-10 lg:pt-40 lg:pb-12 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-6" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700">/</li>
+          <li class="text-neon font-medium">Blog</li>
+        </ol>
+      </nav>
+      <h1 class="text-4xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4">Blog de <span class="neon-text">trabajos realizados</span></h1>
+      <p class="text-lg text-neutral-300 max-w-3xl">Te contamos paso a paso trabajos reales de nuestro taller en Eduardo Matte 1998, Santiago, y de nuestro servicio a domicilio, con las fotos de cada uno.</p>
+      <div class="flex flex-wrap gap-2 mt-6" role="group" aria-label="Filtrar por servicio">
+        <button type="button" class="blog-filtro px-3 py-1.5 text-xs font-bold rounded-md border border-neon/50 text-neon bg-neon/10" data-etiqueta="">Todos ({articulos.length})</button>
+        {etiquetas.map((e) => (
+          <button type="button" class="blog-filtro px-3 py-1.5 text-xs font-bold rounded-md border border-neutral-700 text-neutral-300 hover:text-neon" data-etiqueta={e}>{e} ({articulos.filter((a) => a.etiqueta === e).length})</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="sr-only">Artículos</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {articulos.map((a, i) => (
+          <a href={`/blog/${a.slug}`} class="blog-tarjeta neon-glow-card rounded-2xl overflow-hidden group flex flex-col bg-neutral-950" data-etiqueta={a.etiqueta}>
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src={a.portada.src} alt={a.portada.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading={i < 3 ? 'eager' : 'lazy'} width="900" height="1200" />
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neon">{a.etiqueta}</span>
+                <span class="text-neutral-700">·</span>
+                <time datetime={a.fecha} class="text-[11px] text-neutral-500">{fechaTexto(a.fecha)}</time>
+              </div>
+              <h3 class="text-lg font-black text-white leading-snug mb-2">{a.titulo}</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed flex-1">{a.descripcion}</p>
+              <span class="mt-4 text-sm font-bold text-neon">Leer artículo →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>
+
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('.blog-filtro');
+  const tarjetas = document.querySelectorAll<HTMLElement>('.blog-tarjeta');
+  filtros.forEach((b) =>
+    b.addEventListener('click', () => {
+      const e = b.dataset.etiqueta || '';
+      tarjetas.forEach((t) => { t.style.display = !e || t.dataset.etiqueta === e ? '' : 'none'; });
+      filtros.forEach((f) => {
+        const activo = f === b;
+        f.classList.toggle('border-neon/50', activo); f.classList.toggle('text-neon', activo); f.classList.toggle('bg-neon/10', activo);
+        f.classList.toggle('border-neutral-700', !activo); f.classList.toggle('text-neutral-300', !activo);
+      });
+    })
+  );
+</script>

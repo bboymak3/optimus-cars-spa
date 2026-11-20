@@ -153,6 +153,14 @@ Cuando el usuario envía un **video** (de un vehículo ya publicado o de otro tr
 Si se crea un servicio o una categoría nueva, sumar en `sinonimos` las palabras con que la gente
 describiría el problema (ej. "olor a humedad", "vidrio trizado").
 
+## 5b. Blog de trabajos realizados (opcional)
+
+Si el trabajo da para contarlo paso a paso, se puede sumar un artículo en `src/data/blog.ts`
+(ver la sección "Blog de trabajos realizados" del README): `foto('slug-de-la-ficha', índice)` para las
+fotos, `trabajos: ['slug-de-la-ficha']` para que la ficha enlace al artículo y `servicio` con el slug
+de la landing. Solo lo que muestran las fotos o dice la ficha; `metaTitle` con "| Optimus Cars" y
+máximo 60 caracteres. Sumar la línea en `public/llms.txt`.
+
 ## 6. Verificar antes de subir
 
 ```bash

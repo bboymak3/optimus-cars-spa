@@ -14,6 +14,7 @@ import MarcaSlider from '../components/MarcaSlider.astro';
 import VidriosInteractivo from '../components/VidriosInteractivo.astro';
 import ProductosTienda from '../components/ProductosTienda.astro';
 import { TIENDA_POR_SERVICIO } from '../data/tiendaR2';
+import { articulosPorServicio } from '../data/blog';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({
@@ -797,6 +798,26 @@ const combinedSchema = faqSchema && serviceSchema
       </div>
     </div>
   </section>
+
+  <!-- Artículos del blog sobre este servicio -->
+  {articulosPorServicio(servicio.slug).length > 0 && (
+    <section class="py-14 lg:py-16 bg-neutral-950" aria-labelledby="blog-servicio">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="blog-servicio" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-6">Del blog: trabajos reales de <span class="neon-text">{servicio.nombre}</span></h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {articulosPorServicio(servicio.slug).map((a) => (
+            <a href={`/blog/${a.slug}`} data-evento="servicio_blog" class="neon-glow-card rounded-xl overflow-hidden group block bg-black">
+              <div class="aspect-[4/3] overflow-hidden"><img src={a.portada.src} alt={a.portada.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" /></div>
+              <div class="p-4">
+                <p class="text-sm font-bold text-white leading-snug">{a.titulo}</p>
+                <span class="inline-block mt-2 text-xs font-bold text-neon">Leer artículo →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Productos de la tienda relacionados con el servicio -->
   <ProductosTienda seleccion={{ tipo: 'ids', valor: TIENDA_POR_SERVICIO[servicio.slug] || [] }} titulo="Productos relacionados en nuestra tienda" evento="servicio_tienda" />

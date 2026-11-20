@@ -11,6 +11,7 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
 - **Seguridad:** headers de seguridad en `_headers` (clickjacking, nosniff, HSTS, Referrer-Policy, Permissions-Policy), firma de integridad (SRI) en Leaflet. Se eliminaron el panel `/admin`, las APIs de la tienda antigua (`functions/`) y las conexiones a D1 y R2: el sitio quedó 100 % estático, sin contraseñas ni datos que proteger.
+- **Blog de trabajos realizados (`/blog`):** 10 artículos (9 con trabajos reales de Nuestros Trabajos y una guía de Recarga de Aire Acondicionado), con fotos, visor, filtro por servicio, schema `BlogPosting`, enlace a la ficha del trabajo, a la landing del servicio y a la tienda. "Blog" en el menú; las landings de servicio muestran "Del blog" y las fichas enlazan a su artículo.
 - **Nuestros Trabajos:** fichas de Hyundai i20 2027 (láminas 8 micras, a domicilio, Maipú), Jeep Patriot (llantas negro satinado), BMW 550i 2013 (polarizado nanocerámico), Suzuki Jimny 2026 (láminas nanocerámicas), Jeep Wrangler Rubicon (vinilo protector en zócalos), Hyundai Tucson (limpieza de tapicería), Toyota Hilux doble cabina (láminas 12 micras), llantas negro satinado, Toyota RAV4 2027, Exeed LX 2023 (a domicilio, Lo Barnechea), BMW 218 2022 y Suzuki Jimny 2026; categoría de servicio obligatoria, filtros y fotos en la Galería por categoría.
 - **Buscador inteligente de servicios** en el hero del home.
 - **Galería de videos** `/videos` (primer video: llantas negro satinado).
@@ -61,6 +62,7 @@ src/
 │   ├── productosTienda.ts # Catálogo base de la tienda (29 productos de la lista Calce Perfecto)
 │   ├── catalogo-tienda.json # Catálogo de tienda.optimuscars.cl (166 productos: nombre, precio, fotos R2 y URL de la ficha)
 │   ├── tiendaR2.ts        # Destacados del home y productos de la tienda por servicio
+│   ├── blog.ts            # Artículos del blog de trabajos realizados (fotos tomadas de las fichas)
 │   └── testimonios.ts     # 16 reseñas reales del perfil de Google (interruptor MOSTRAR_RESENAS)
 ├── layouts/
 │   └── BaseLayout.astro   # Layout global + Google Analytics + eventos de conversión + exit-toast
@@ -77,6 +79,8 @@ src/
 │   ├── videos.astro            # Galería de videos de trabajos (filtro por categoría, VideoObject)
 │   ├── nuestros-trabajos.astro # Landing Nuestros Trabajos: fichas de los vehículos trabajados
 │   ├── nuestros-trabajos/[slug].astro # Ficha de cada vehículo: fotos con visor, descripción, servicio, modalidad y comuna
+│   ├── blog/index.astro        # Blog de trabajos realizados: listado con filtro por servicio
+│   ├── blog/[slug].astro       # Artículo del blog: secciones con fotos y visor, ficha del trabajo, servicio y tienda
 │   ├── servicio-a-domicilio.astro  # Landing servicio a domicilio (52 comunas)
 │   ├── desabolladura-y-pintura.astro # Landing desabolladura y pintura
 │   ├── [servicio].astro        # Landing de servicio (24 páginas)
@@ -125,12 +129,13 @@ scripts/
 └── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
 ```
 
-## Páginas generadas (143 HTML + sitemap)
+## Páginas generadas (154 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
-| Home + estáticas | 13 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/404` |
+| Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/blog`, `/404` |
 | Nuestros Trabajos (fichas) | 14 | `/nuestros-trabajos/:slug` |
+| Blog (artículos) | 10 | `/blog/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
 | Subcategorías | 18 | `/:parent/:slug` (ej. `/aire-acondicionado/carga-gas`) |
 | Marcas de vehículos | 20 | `/vehiculos/:brand` |
@@ -149,7 +154,7 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 141 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 152 URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -188,6 +193,16 @@ scripts/
 - **Agregar un video:** `bash scripts/video-trabajo.sh <video.mp4> <nombre-seo-comuna> <segundo_portada>` (deja `public/videos/<nombre>.mp4` y `.webp`) y sumar el objeto al inicio de `videos` en `src/data/videos.ts`. Pasos completos en la skill **Fichas vehículos** (sección Videos).
 - **Videos publicados:** pintura de llantas negro satinado, efecto plástico (18 s, vertical; enlazado a su ficha).
 - **Evento GA4:** `video_start` (una vez por video y página, con `video_id` y `video_title`).
+
+## Blog de trabajos realizados
+
+- **Datos:** `src/data/blog.ts` (un objeto por artículo; el primero del arreglo es el más nuevo). Páginas: `src/pages/blog/index.astro` (listado con filtro por servicio) y `src/pages/blog/[slug].astro` (artículo).
+- **Regla de contenido:** solo lo que muestran las fotos, lo que dicen las fichas de Nuestros Trabajos o lo que ya publica la landing del servicio. No inventar precios, marcas ni garantías.
+- **Fotos:** se toman de las fichas con `foto('slug-del-trabajo', índice)`; si la foto no existe, el build falla. Cada artículo debe tener fotos que correspondan a lo que cuenta cada sección (revisar por el nombre SEO del archivo).
+- **SEO:** `metaTitle` con "| Optimus Cars" al final y máximo 60 caracteres; `descripcion` de 70 a 160 caracteres; un H1 (el título) y un H2 por sección. Schema `BlogPosting` + `BreadcrumbList` (artículo) y `Blog` (listado).
+- **Se genera solo:** la página del artículo, su tarjeta en `/blog`, el bloque "Del blog" en la landing del servicio (`servicio`), el enlace "Lee el artículo" en las fichas de los `trabajos` que cuenta, la tienda relacionada (`TIENDA_POR_SERVICIO`) y el sitemap con sus fotos. A mano: una línea en `public/llms.txt` (sección "Blog de trabajos realizados") y las cifras de este README.
+- **Artículos publicados (20-11-2026):** recarga de aire acondicionado a domicilio (guía, con los afiches del servicio); láminas de seguridad a domicilio (Hyundai i20 2027 en Maipú y Kia Rio 5 en Conchalí); láminas de 8 o 12 micras (Toyota Hilux y RAV4 2027); polarizado nanocerámico (BMW 550i 2013); láminas en 4x4 (Suzuki Jimny 2026 y Jeep Wrangler Rubicon); pintura de llantas negro satinado (Jeep Patriot y llantas de 7 rayos); cambio de parabrisas (BMW 218 2022); cambio de óptico a domicilio (Exeed LX 2023, Lo Barnechea); limpieza de tapicería (Hyundai Tucson); vinilos (gráficas del Jimny 2026 y zócalos del Rubicon).
+- **Pendiente:** un artículo de recarga de aire acondicionado con un trabajo real (hoy la galería del servicio solo tiene afiches; faltan fotos de una recarga hecha).
 
 ## Nuestros Trabajos
 
@@ -232,7 +247,7 @@ La tienda es **[tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sit
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (143 páginas)
+npm run build      # Genera dist/ estático (154 páginas)
 npm run preview    # Previsualiza el build local
 ```
 
@@ -282,7 +297,7 @@ npm run preview    # Previsualiza el build local
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (143 páginas, 141 URLs en el sitemap).
+- Las cifras de este README se verificaron con `npm run build` (154 páginas, 152 URLs en el sitemap).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.

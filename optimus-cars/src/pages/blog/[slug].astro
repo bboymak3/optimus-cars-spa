@@ -1,0 +1,216 @@
+---
+// Artículo del blog de trabajos realizados. Datos en src/data/blog.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import ProductosTienda from '../../components/ProductosTienda.astro';
+import { articulos, fechaTexto, type ArticuloBlog } from '../../data/blog';
+import { trabajos } from '../../data/trabajos';
+import { TIENDA_POR_SERVICIO, TIENDA_URL } from '../../data/tiendaR2';
+
+export function getStaticPaths() {
+  return articulos.map((a) => ({ params: { slug: a.slug }, props: { articulo: a } }));
+}
+
+const { articulo: a } = Astro.props as { articulo: ArticuloBlog };
+const siteUrl = 'https://optimuscars.cl';
+const url = `${siteUrl}/blog/${a.slug}`;
+const whatsappNumber = '56945398710';
+const fichas = a.trabajos.map((s) => trabajos.find((t) => t.slug === s)).filter((t): t is NonNullable<typeof t> => !!t);
+const otros = articulos.filter((o) => o.slug !== a.slug && o.servicio === a.servicio).concat(articulos.filter((o) => o.slug !== a.slug && o.servicio !== a.servicio)).slice(0, 3);
+
+// Todas las fotos del artículo, en orden, para el visor
+const fotos = [a.portada, ...a.secciones.flatMap((s) => s.fotos || [])];
+let n = 0;
+const secciones = a.secciones.map((s) => ({ ...s, fotos: (s.fotos || []).map((f) => ({ ...f, idx: ++n })) }));
+
+const waTexto = `Hola! Leí el artículo "${a.titulo}" y quiero cotizar ${a.servicioNombre.toLowerCase()} para mi auto.`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: a.titulo,
+      description: a.descripcion,
+      url,
+      mainEntityOfPage: url,
+      image: fotos.map((f) => `${siteUrl}${f.src}`),
+      datePublished: a.fecha,
+      dateModified: a.fecha,
+      inLanguage: 'es-CL',
+      articleSection: a.etiqueta,
+      author: { '@type': 'Organization', name: 'Optimus Cars SPA', url: siteUrl },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Optimus Cars SPA',
+        url: siteUrl,
+        logo: { '@type': 'ImageObject', url: `${siteUrl}/imagen/banner/logo.png` },
+      },
+      about: { '@type': 'Service', name: a.servicioNombre, url: `${siteUrl}/${a.servicio}` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+        { '@type': 'ListItem', position: 3, name: a.titulo, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={a.metaTitle} description={a.descripcion} canonical={`/blog/${a.slug}`} ogImage={a.portada.src} schema={schema}>
+  <article>
+    <header class="relative pt-32 pb-10 lg:pt-40 lg:pb-14 overflow-hidden carbon-texture">
+      <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+            <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+            <li class="text-neutral-700">/</li>
+            <li><a href="/blog" class="hover:text-neon transition-colors">Blog</a></li>
+            <li class="text-neutral-700">/</li>
+            <li class="text-neon font-medium line-clamp-1">{a.etiqueta}</li>
+          </ol>
+        </nav>
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div class="min-w-0">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <a href={`/${a.servicio}`} class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{a.etiqueta}</a>
+              <time datetime={a.fecha} class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider border border-neon/30 text-neon rounded-md">{fechaTexto(a.fecha)}</time>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black leading-[1.1] tracking-tight mb-5 text-white">{a.titulo}</h1>
+            {a.intro.map((p) => <p class="text-neutral-300 leading-relaxed mb-4">{p}</p>)}
+            <div class="flex flex-wrap gap-3 mt-6">
+              <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waTexto)}`} target="_blank" rel="noopener noreferrer" data-evento="blog_whatsapp" class="btn-neon text-sm">Cotizar por WhatsApp</a>
+              <a href={`/${a.servicio}`} data-evento="blog_servicio" class="btn-neon-outline text-sm">Ver servicio de {a.servicioNombre}</a>
+            </div>
+          </div>
+          <button type="button" class="blog-foto block w-full neon-glow-card rounded-2xl overflow-hidden" data-idx="0" aria-label="Ampliar foto principal">
+            <img src={a.portada.src} alt={a.portada.alt} class="w-full max-h-[560px] object-cover" loading="eager" fetchpriority="high" width="900" height="1200" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-black py-12 lg:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {secciones.map((s) => (
+          <section class="mb-12">
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-4">{s.h2}</h2>
+            {s.parrafos.map((p) => <p class="text-neutral-300 leading-relaxed mb-4">{p}</p>)}
+            {s.lista && (
+              <ul class="space-y-2 my-5">
+                {s.lista.map((item) => (
+                  <li class="flex items-start gap-2 text-neutral-300">
+                    <svg class="w-4 h-4 text-neon mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.fotos.length > 0 && (
+              <div class={`grid gap-3 mt-5 ${s.fotos.length === 1 ? 'grid-cols-1 max-w-md' : s.fotos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`}>
+                {s.fotos.map((f) => (
+                  <figure class="m-0">
+                    <button type="button" class="blog-foto block w-full neon-glow-card rounded-xl overflow-hidden group aspect-[3/4]" data-idx={f.idx} aria-label={`Ampliar: ${f.alt}`}>
+                      <img src={f.src} alt={f.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
+                    </button>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
+        <aside class="neon-glow-card rounded-2xl p-6 sm:p-8 bg-neutral-950" aria-label="Cotiza este servicio">
+          <p class="text-xl sm:text-2xl font-black text-white mb-2">¿Quieres este resultado en tu auto?</p>
+          <p class="text-neutral-400 mb-5">Cotiza {a.servicioNombre.toLowerCase()} en nuestro taller de Eduardo Matte 1998, Santiago, o a domicilio en la Región Metropolitana.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waTexto)}`} target="_blank" rel="noopener noreferrer" data-evento="blog_whatsapp_final" class="btn-neon text-sm">Cotizar por WhatsApp</a>
+            <a href={`/${a.servicio}`} data-evento="blog_servicio_final" class="btn-neon-outline text-sm">Ver servicio</a>
+            <a href={TIENDA_URL} data-evento="blog_tienda" class="btn-neon-outline text-sm">Ir a la tienda</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {fichas.length > 0 && (
+    <section class="py-12 lg:py-16 bg-neutral-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl sm:text-2xl font-black text-white mb-6">Mira la ficha completa del trabajo</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          {fichas.map((t) => (
+            <a href={`/nuestros-trabajos/${t.slug}`} class="neon-glow-card rounded-xl overflow-hidden group block">
+              <div class="aspect-[4/3] overflow-hidden"><img src={t.fotos[0].src} alt={t.fotos[0].alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" /></div>
+              <div class="p-3">
+                <p class="text-sm font-bold text-white leading-tight"><span class="text-[#CCFF00]">{t.marca}</span> {t.modelo}</p>
+                <p class="text-xs text-neutral-500 mt-0.5">{t.servicio} · {t.comuna}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ProductosTienda seleccion={{ tipo: 'ids', valor: TIENDA_POR_SERVICIO[a.servicio] || [] }} titulo="Productos relacionados en nuestra tienda" evento="blog_tienda_productos" />
+
+  <section class="py-12 lg:py-16 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl sm:text-2xl font-black text-white mb-6">Más artículos del blog</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {otros.map((o) => (
+          <a href={`/blog/${o.slug}`} class="neon-glow-card rounded-xl overflow-hidden group block bg-black">
+            <div class="aspect-[4/3] overflow-hidden"><img src={o.portada.src} alt={o.portada.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" /></div>
+            <div class="p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-neon mb-1">{o.etiqueta}</p>
+              <p class="text-sm font-bold text-white leading-snug">{o.titulo}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <a href="/blog" class="inline-block mt-6 text-sm font-bold text-neon hover:underline">Ver todos los artículos →</a>
+    </div>
+  </section>
+
+  <!-- Visor de fotos -->
+  <div id="blog-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="blog-modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Cerrar">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="blog-modal-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Foto anterior">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="blog-modal-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-neutral-900/80 border border-neutral-700 text-white hover:text-neon" aria-label="Foto siguiente">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <img id="blog-modal-img" class="max-w-full max-h-[88vh] object-contain rounded-lg" src={a.portada.src} alt={a.portada.alt} width="900" height="1200" />
+  </div>
+
+  <WhatsAppCTA />
+</BaseLayout>
+
+<script is:inline define:vars={{ fotos }}>
+(function () {
+  var modal = document.getElementById('blog-modal');
+  var img = document.getElementById('blog-modal-img');
+  var idx = 0, ultimo = null;
+  function mostrar(i) { idx = (i + fotos.length) % fotos.length; img.src = fotos[idx].src; img.alt = fotos[idx].alt; }
+  function abrir(i) { ultimo = document.activeElement; mostrar(i); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; document.getElementById('blog-modal-close').focus(); }
+  function cerrar() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; if (ultimo) ultimo.focus(); }
+  document.querySelectorAll('.blog-foto').forEach(function (b) { b.addEventListener('click', function () { abrir(Number(b.getAttribute('data-idx'))); }); });
+  document.getElementById('blog-modal-close').addEventListener('click', cerrar);
+  document.getElementById('blog-modal-prev').addEventListener('click', function (e) { e.stopPropagation(); mostrar(idx - 1); });
+  document.getElementById('blog-modal-next').addEventListener('click', function (e) { e.stopPropagation(); mostrar(idx + 1); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'ArrowLeft') mostrar(idx - 1);
+    if (e.key === 'ArrowRight') mostrar(idx + 1);
+  });
+})();
+</script>
