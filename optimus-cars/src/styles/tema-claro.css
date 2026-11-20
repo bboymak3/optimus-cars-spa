@@ -1,0 +1,153 @@
+/*
+  TEMA CLARO "GRIS METALIZADO" (botón TemaToggle.astro; se activa con <html data-tema="claro">).
+  El sitio está hecho en oscuro con clases de Tailwind (bg-black, text-white, text-neutral-*...). Esta capa
+  las remapea solo cuando el tema claro está activo; el tema oscuro queda exactamente igual.
+  Fondo: gris claro con reflejos y "flake" como pintura metalizada de auto.
+  Zonas que deben seguir oscuras (texto sobre fotos, etiquetas sobre imágenes, botones de color, modales de fotos):
+  se detectan por sus clases (bg-black/xx, from-black/xx, .sobre-foto...) y conservan sus colores.
+*/
+
+html[data-tema="claro"] {
+  --metal-1: #eef0f3;
+  --metal-2: #c3c8ce;
+  --metal-3: #f7f8fa;
+  --metal-4: #aab0b8;
+  --tinta: #15181c;
+  --tinta-2: #2b3036;
+  --tinta-3: #444b53;
+  --tinta-4: #5a626b;
+  --acento: #3f6212; /* verde lima oscuro: contraste AA sobre gris claro */
+  color-scheme: light;
+}
+
+/* ---------- Fondo metalizado ---------- */
+html[data-tema="claro"] body {
+  color: var(--tinta);
+  background-color: #d5d9de;
+  background-image:
+    /* flake metálico (ruido muy fino) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+    /* reflejos de la carrocería */
+    linear-gradient(115deg, var(--metal-1) 0%, var(--metal-2) 16%, var(--metal-3) 30%, var(--metal-4) 46%, var(--metal-1) 60%, var(--metal-2) 76%, var(--metal-3) 90%, #b9bec5 100%);
+  background-attachment: fixed, fixed;
+  background-size: 160px 160px, 100% 100%;
+}
+/* Brillo que recorre la "pintura" lentamente */
+html[data-tema="claro"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.15) 52%, transparent 65%);
+  background-size: 250% 100%;
+  animation: tema-brillo 9s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+@keyframes tema-brillo { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-tema="claro"] body::before { animation: none; } }
+
+/* ---------- Fondos de secciones y tarjetas (dejan ver el metalizado) ---------- */
+html[data-tema="claro"] .bg-black,
+html[data-tema="claro"] .bg-neutral-950 { background-color: rgba(246, 247, 249, 0.42); }
+html[data-tema="claro"] .bg-neutral-900,
+html[data-tema="claro"] .bg-neutral-800 { background-color: rgba(255, 255, 255, 0.62); }
+html[data-tema="claro"] .bg-neutral-900\/50,
+html[data-tema="claro"] .bg-neutral-800\/50,
+html[data-tema="claro"] .bg-neutral-900\/80,
+html[data-tema="claro"] .bg-neutral-950\/95,
+html[data-tema="claro"] .bg-neutral-900\/95 { background-color: rgba(255, 255, 255, 0.55); }
+html[data-tema="claro"] .carbon-texture { background-color: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Textos ---------- */
+html[data-tema="claro"] .text-white { color: var(--tinta); }
+html[data-tema="claro"] .text-neutral-200,
+html[data-tema="claro"] .text-neutral-300 { color: var(--tinta-2); }
+html[data-tema="claro"] .text-neutral-400 { color: var(--tinta-3); }
+html[data-tema="claro"] .text-neutral-500,
+html[data-tema="claro"] .text-neutral-600,
+html[data-tema="claro"] .text-neutral-700 { color: var(--tinta-4); }
+html[data-tema="claro"] .text-neon,
+html[data-tema="claro"] .neon-text,
+html[data-tema="claro"] .neon-text-subtle { color: var(--acento); text-shadow: none; }
+html[data-tema="claro"] .hover\:text-neon:hover,
+html[data-tema="claro"] .hover\:text-white:hover { color: var(--acento); }
+
+/* ---------- Bordes ---------- */
+html[data-tema="claro"] .border-neutral-700,
+html[data-tema="claro"] .border-neutral-800,
+html[data-tema="claro"] .border-neutral-800\/50,
+html[data-tema="claro"] .border-neutral-700\/50 { border-color: rgba(21, 24, 28, 0.16); }
+
+/* ---------- Componentes ---------- */
+html[data-tema="claro"] .neon-glow-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(214, 218, 223, 0.85) 100%);
+  border-color: rgba(63, 98, 18, 0.28);
+  box-shadow: 0 6px 22px rgba(30, 41, 59, 0.12);
+}
+html[data-tema="claro"] .neon-glow-card:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(225, 229, 233, 0.95) 100%);
+  border-color: rgba(63, 98, 18, 0.55);
+}
+html[data-tema="claro"] .btn-neon-outline { border-color: var(--acento); color: var(--acento); }
+html[data-tema="claro"] .btn-neon-outline:hover { background: rgba(63, 98, 18, 0.1); }
+html[data-tema="claro"] .neon-border { border-color: rgba(63, 98, 18, 0.3); }
+html[data-tema="claro"] .section-divider { background: linear-gradient(90deg, transparent, rgba(63, 98, 18, 0.35), transparent); }
+html[data-tema="claro"] ::selection { background: rgba(63, 98, 18, 0.25); color: var(--tinta); }
+
+/* Encabezado y menú móvil: claros, con vidrio esmerilado */
+html[data-tema="claro"] header.fixed {
+  background-color: rgba(236, 238, 241, 0.86);
+  border-bottom-color: rgba(21, 24, 28, 0.25);
+}
+html[data-tema="claro"] #mobile-menu { background-color: rgba(240, 242, 245, 0.97); }
+html[data-tema="claro"] header .bg-black\/95,
+html[data-tema="claro"] header .bg-neutral-950\/95,
+html[data-tema="claro"] header .bg-neutral-900\/95 { background-color: rgba(244, 245, 247, 0.98); }
+html[data-tema="claro"] header .text-white,
+html[data-tema="claro"] #mobile-menu .text-white { color: var(--tinta); }
+
+/* Pie de página */
+html[data-tema="claro"] footer { background-color: rgba(228, 231, 235, 0.75); }
+
+/* Paneles translúcidos (bg-black/xx que NO están sobre una foto): pasan a vidrio claro */
+html[data-tema="claro"] [class*="bg-black/"]:not(.absolute):not(.fixed):not(header):not([class*="bg-black/0"]):not(.sobre-foto *) {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Zonas que siguen oscuras ----------
+   Capas sobre fotos (absolutas), degradados oscuros, botones de color, visores de fotos y el Hero (.sobre-foto). */
+html[data-tema="claro"] :is([class*="bg-black/"].absolute, [class*="from-black/"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-[#"], .sobre-foto, [role="dialog"].fixed):not(header *):not(#mobile-menu *) :is(.text-white, .text-neutral-200, .text-neutral-300),
+html[data-tema="claro"] :is([class*="bg-black/"].absolute, [class*="from-black/"], [class*="bg-red-"], [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-[#"]):not(header *):is(.text-white, .text-neutral-200, .text-neutral-300),
+html[data-tema="claro"] .sobre-foto :is(h1, h2) {
+  color: #fff;
+}
+html[data-tema="claro"] :is([class*="bg-black/"].absolute, [class*="from-black/"], .sobre-foto, [role="dialog"].fixed):not(header *) :is(.text-neutral-400, .text-neutral-500),
+html[data-tema="claro"] [class*="bg-black/"].absolute:is(.text-neutral-400, .text-neutral-500) {
+  color: #d4d4d4;
+}
+html[data-tema="claro"] :is([class*="bg-black/"].absolute, [class*="from-black/"], .sobre-foto, [role="dialog"].fixed):not(header *) :is(.text-neon, .neon-text),
+html[data-tema="claro"] [class*="bg-black/"].absolute:is(.text-neon, .neon-text) {
+  color: #ccff00;
+}
+/* Texto que va encima de una foto o de una capa oscura hermana (tarjetas con foto, bandas con imagen de fondo) */
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) :is(.text-white, .text-neutral-200, .text-neutral-300, h1, h2, h3),
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative):is(.text-white, .text-neutral-200, .text-neutral-300) {
+  color: #fff;
+}
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) :is(.text-neutral-400, .text-neutral-500) { color: #d4d4d4; }
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) :is(.text-neon, .neon-text) { color: #ccff00; }
+/* Tarjetas y paneles dentro de bandas con foto: conservan su estilo oscuro original */
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) .neon-glow-card {
+  background: linear-gradient(145deg, rgba(204, 255, 0, 0.03) 0%, rgba(0, 0, 0, 0.8) 100%);
+  border-color: rgba(204, 255, 0, 0.2);
+  box-shadow: none;
+}
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) [class*="bg-black/"]:not(.absolute) { background-color: rgba(0, 0, 0, 0.6); }
+html[data-tema="claro"] :is(img, [class*="from-black/"], [class*="bg-black/"].absolute, .absolute:has(> img), .absolute:has(> [class*="from-black/"])) ~ :is(.absolute, .relative) .btn-neon-outline { border-color: #ccff00; color: #ccff00; }
+html[data-tema="claro"] .sobre-foto .btn-neon-outline { border-color: #ccff00; color: #ccff00; }
+html[data-tema="claro"] .sobre-foto .neon-text { text-shadow: 0 0 7px rgba(204, 255, 0, 0.5); }
+/* Visores de fotos a pantalla completa: siguen negros */
+html[data-tema="claro"] [role="dialog"].fixed .bg-neutral-950,
+html[data-tema="claro"] [role="dialog"].fixed .bg-black { background-color: #0a0a0a; }
+html[data-tema="claro"] [role="dialog"].fixed .bg-neutral-900\/80 { background-color: rgba(23, 23, 23, 0.8); }

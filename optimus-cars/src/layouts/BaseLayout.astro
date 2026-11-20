@@ -9,6 +9,7 @@ import InfoAireAcondicionadoModal from '../components/InfoAireAcondicionadoModal
 import TiendaFlotante from '../components/TiendaFlotante.astro';
 import InstagramFlotante from '../components/InstagramFlotante.astro';
 import '../styles/global.css';
+import '../styles/tema-claro.css';
 
 export interface Props {
   title: string;
@@ -29,6 +30,8 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <!-- Tema guardado (oscuro por defecto / claro gris metalizado): se aplica antes de pintar para que no parpadee -->
+    <script is:inline>try{if(localStorage.getItem('optimus-tema')==='claro')document.documentElement.setAttribute('data-tema','claro')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 

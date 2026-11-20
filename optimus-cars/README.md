@@ -292,6 +292,8 @@ npm run preview    # Previsualiza el build local
 
 ## Diseño
 
+- **Tema claro "gris metalizado" (botón sol/luna en el header):** `TemaToggle.astro` + `src/styles/tema-claro.css`. El oscuro sigue siendo el predeterminado; el elegido se guarda en el navegador (`localStorage` "optimus-tema") y se aplica antes de pintar (script en el `<head>` de `BaseLayout.astro`). La capa claro remapea las clases de color (bg-black, text-white, text-neutral-*…) solo con `<html data-tema="claro">`: fondo gris con reflejos y flake metálico y un brillo que recorre la página (se desactiva con "reducir movimiento"). Lo que va sobre fotos (Hero `.sobre-foto`, bandas con imagen de fondo, tarjetas con foto, visores) conserva sus colores oscuros. Evento GA4 `cambiar_tema`.
+
 - **Paleta:** fondo negro, texto blanco, acento verde neón (#39FF14), púrpura (#c084fc)
 - **Estilos custom:** `neon-glow-card`, `neon-border`, `btn-neon`, `btn-neon-outline`, `wa-pulse`, `hero-gradient`, `carbon-texture`
 - **Mobile-first:** navegación inferior fija con 3 botones (Llamar, Galería, WhatsApp)

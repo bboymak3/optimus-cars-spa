@@ -1,0 +1,62 @@
+---
+// Botón para cambiar entre el tema oscuro (por defecto) y el tema claro "gris metalizado".
+// El tema se guarda en el navegador (localStorage "optimus-tema") y se aplica antes de pintar
+// la página con el script del <head> de BaseLayout.astro. Estilos del tema claro: src/styles/tema-claro.css
+interface Props { clase?: string }
+const { clase = '' } = Astro.props;
+---
+<button
+  type="button"
+  class={`tema-toggle inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${clase}`}
+  aria-pressed="false"
+  aria-label="Cambiar a tema claro gris metalizado"
+  title="Cambiar tema: oscuro / gris metalizado"
+  data-evento="cambiar_tema"
+>
+  <!-- Sol: se ve en el tema oscuro (pasar a claro) -->
+  <svg class="tema-icono-sol w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" /><path stroke-linecap="round" d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
+  </svg>
+  <!-- Luna: se ve en el tema claro (volver a oscuro) -->
+  <svg class="tema-icono-luna w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+  </svg>
+</button>
+
+<style is:global>
+  .tema-toggle { border-color: rgba(204, 255, 0, 0.45); color: #ccff00; background: rgba(0, 0, 0, 0.35); }
+  .tema-toggle:hover { background: rgba(204, 255, 0, 0.12); }
+  .tema-toggle:focus-visible { outline: 3px solid #ccff00; outline-offset: 2px; }
+  .tema-icono-luna { display: none; }
+  html[data-tema="claro"] .tema-icono-sol { display: none; }
+  html[data-tema="claro"] .tema-icono-luna { display: block; }
+  html[data-tema="claro"] .tema-toggle { border-color: rgba(30, 41, 59, 0.35); color: #1e293b; background: rgba(255, 255, 255, 0.55); }
+  html[data-tema="claro"] .tema-toggle:hover { background: rgba(255, 255, 255, 0.85); }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__temaToggleListo) return;
+    window.__temaToggleListo = true;
+    function actualizar() {
+      var claro = document.documentElement.getAttribute('data-tema') === 'claro';
+      document.querySelectorAll('.tema-toggle').forEach(function (b) {
+        b.setAttribute('aria-pressed', claro ? 'true' : 'false');
+        b.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro gris metalizado');
+      });
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', claro ? '#c9cdd2' : '#CCFF00');
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.tema-toggle') : null;
+      if (!b) return;
+      var claro = document.documentElement.getAttribute('data-tema') !== 'claro';
+      if (claro) document.documentElement.setAttribute('data-tema', 'claro');
+      else document.documentElement.removeAttribute('data-tema');
+      try { localStorage.setItem('optimus-tema', claro ? 'claro' : 'oscuro'); } catch (err) {}
+      actualizar();
+      if (typeof window.gtag === 'function') window.gtag('event', 'cambiar_tema', { tema: claro ? 'claro' : 'oscuro' });
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', actualizar); else actualizar();
+  })();
+</script>
