@@ -12,7 +12,7 @@ export const NEGOCIO_ID = `${SITE}/#negocio`;
 export const TIENDA = 'https://tienda.optimuscars.cl/';
 export const TIENDA_ID = `${TIENDA}#tienda`;
 export const WEBSITE_ID = `${SITE}/#sitio`;
-export const INSTAGRAM = 'https://www.instagram.com/optimuscars/';
+export const INSTAGRAM = 'https://www.instagram.com/optimuscars.cl/';
 
 const NO_SERVICIO = ['optimus-cars-spa', 'resenas', 'agendamiento', 'carroceria'];
 
@@ -92,7 +92,7 @@ export const negocioSchema = {
   priceRange: '$$',
   paymentAccepted: 'Efectivo, Transferencia, Tarjeta de débito, Tarjeta de crédito',
   currenciesAccepted: 'CLP',
-  sameAs: [INSTAGRAM, 'https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6', 'https://maps.app.goo.gl/RDtYxFQTbKJR5Rct8', TIENDA],
+  sameAs: [INSTAGRAM, 'https://maps.app.goo.gl/GPy9juBAGtU9B5haA', 'https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6', 'https://maps.app.goo.gl/RDtYxFQTbKJR5Rct8', TIENDA],
   subOrganization: { '@id': TIENDA_ID },
   areaServed: areaServedComunas(),
   knowsAbout: [
