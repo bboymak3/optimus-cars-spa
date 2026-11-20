@@ -12,7 +12,7 @@ export const NEGOCIO_ID = `${SITE}/#negocio`;
 export const TIENDA = 'https://tienda.optimuscars.cl/';
 export const TIENDA_ID = `${TIENDA}#tienda`;
 export const WEBSITE_ID = `${SITE}/#sitio`;
-export const INSTAGRAM = 'https://www.instagram.com/optimuscars/';
+export const INSTAGRAM = 'https://www.instagram.com/optimuscars.cl/';
 
 const NO_SERVICIO = ['optimus-cars-spa', 'resenas', 'agendamiento', 'carroceria'];
 
