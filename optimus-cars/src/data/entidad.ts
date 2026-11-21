@@ -98,6 +98,8 @@ export const negocioSchema = {
   knowsAbout: [
     'Recarga de aire acondicionado automotriz', 'Gas refrigerante R134a', 'Láminas de seguridad para autos', 'Polarizado de autos',
     'Cambio de parabrisas', 'Desabolladura y pintura', 'Pintura de llantas', 'Wrapping y vinilos', 'Sellado cerámico', 'Car wash',
+    'Mantenimiento estético de flotas corporativas', 'Habilitación de camionetas para faena minera', 'Láminas de seguridad con certificado por patente',
+    'Rotulación vehicular corporativa', 'Puesta a punto pre-devolución de leasing',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -113,6 +115,17 @@ export const negocioSchema = {
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Desabolladura y Pintura', url: `${SITE}/desabolladura-y-pintura` } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Servicio a Domicilio en las 52 comunas', url: `${SITE}/servicio-a-domicilio` } },
       { '@type': 'OfferCatalog', name: 'Pisos Calce Perfecto 5D (Tienda Optimus Cars)', url: `${TIENDA}?cat=pisos-calce-perfecto-5d` },
+      // Línea B2B: flotas corporativas, leasing y contratistas de la minería (src/data/b2b.ts)
+      {
+        '@type': 'OfferCatalog',
+        name: 'Empresas y Flotas: servicios B2B para flotas, leasing y minería',
+        url: `${SITE}/flotas-y-mineria/`,
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Convenios para flotas corporativas y minería', url: `${SITE}/flotas-y-mineria/` } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Habilitación estándar minero para camionetas 4x4', url: `${SITE}/habilitacion-estandar-minero/` } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Puesta a punto pre-devolución de leasing', url: `${SITE}/pre-devolucion-leasing-flotas/` } },
+        ],
+      },
     ],
   },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '74', bestRating: '5' },

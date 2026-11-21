@@ -1,0 +1,166 @@
+---
+// Landing B2B: habilitación de camionetas 4x4 y SUV para faenas mineras (HSEC / acreditación vehicular).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import B2BHero from '../components/b2b/B2BHero.astro';
+import B2BTienda from '../components/b2b/B2BTienda.astro';
+import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
+import B2BCierre from '../components/b2b/B2BCierre.astro';
+import B2BQuienesSomos from '../components/b2b/B2BQuienesSomos.astro';
+import ServiciosDetalle from '../components/ServiciosDetalle.astro';
+import { wa, schemaB2B, TIENDA_URL, TIENDA_PISOS } from '../data/b2b';
+
+const ruta = '/habilitacion-estandar-minero/';
+const title = 'Habilitación de Camionetas para Faena Minera | Optimus Cars';
+const description = 'Láminas de seguridad con certificado por patente, Pisos 5D de alto tráfico y rotulación para aprobar garitas mineras. Hilux, L200, Ranger y más, en Santiago.';
+const imagen = '/imagen/trabajos/toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago.webp';
+const waHabilitacion = wa('Hola Optimus Cars, necesito cotizar la habilitación para faena minera (láminas de seguridad con certificado, pisos 5D y rotulación). Patente(s) y modelo(s): ');
+
+const modelos = ['Toyota Hilux', 'Mitsubishi L200', 'Maxus T60', 'Ford Ranger', 'Chevrolet Silverado'];
+
+const micrajes = [
+  ['4 micras', 'Protección de entrada: retiene astillas y dificulta el quiebre del vidrio.'],
+  ['8 micras', 'Mayor resistencia al impacto de piedras en caminos de ripio.'],
+  ['12 micras', 'Máxima retención del vidrio ante golpes y volcamientos: la más pedida en faena.'],
+];
+
+const pasos = [
+  ['Cotización por patente', 'Nos envías patente, modelo y requisitos de la faena. Respondemos con el pack y los plazos.'],
+  ['Instalación', 'En nuestro taller de Santiago Centro o en tu patio, por patente o por flota completa.'],
+  ['Certificado técnico', 'Entregamos el certificado de las láminas por patente para la acreditación vehicular.'],
+  ['Garita aprobada', 'Tu camioneta queda lista para la inspección de ingreso y la revisión técnica.'],
+];
+
+const faqs = [
+  { q: '¿Entregan certificado de las láminas de seguridad por patente?', a: 'Sí. Al terminar la instalación entregamos un certificado técnico por patente con el detalle de las láminas instaladas, válido para la acreditación vehicular en faena y para presentar en la Planta de Revisión Técnica. Las láminas tienen 10 años de garantía.' },
+  { q: '¿Qué micraje de lámina de seguridad piden en minería?', a: 'Instalamos láminas de 4, 8 y 12 micras. En faena y caminos de ripio la más solicitada es la de 12 micras por su mayor retención del vidrio ante impactos de piedras y volcamientos. Te recomendamos revisar el estándar de cada yacimiento: te ayudamos a elegir según sus requisitos.' },
+  { q: '¿Para qué camionetas tienen Pisos Calce Perfecto 5D?', a: 'Tenemos Pisos Calce Perfecto 5D a la medida para Toyota Hilux, Mitsubishi L200, Ford Ranger, Ford F-150 y Chevrolet Silverado, además de protectores de cabina para Hilux y L200. Para otros modelos, como Maxus T60, consúltanos por WhatsApp. El catálogo completo está en tienda.optimuscars.cl.' },
+  { q: '¿Hacen la rotulación según la norma de cada yacimiento?', a: 'Sí. Instalamos logos de empresa (adhesivos o magnéticos), adhesivos reflectantes de alta visibilidad y numeración interna según lo que exija cada faena. Envíanos el estándar gráfico del mandante y lo replicamos en toda la flota.' },
+];
+
+const schema = schemaB2B({
+  ruta,
+  nombre: 'Habilitación de camionetas 4x4 para faena minera',
+  descripcion: description,
+  tipo: 'Habilitación y acreditación vehicular para minería',
+  imagen,
+  servicios: ['Láminas de seguridad certificadas de 4, 8 y 12 micras con certificado por patente', 'Pisos Calce Perfecto 5D de alto tráfico', 'Rotulación, adhesivos reflectantes y numeración interna'],
+  faqs,
+});
+---
+
+<BaseLayout title={title} description={description} canonical={ruta} ogImage={imagen} schema={schema}>
+  <B2BHero
+    etiqueta="HSEC · Acreditación vehicular"
+    imagen={imagen}
+    alt="Toyota Hilux doble cabina con láminas de seguridad de 12 micras, lista para acreditación en faena minera"
+    texto="Habilitación técnica y certificación de camionetas 4x4 y SUV de faena para aprobar inspecciones y garitas de control minero. Láminas de seguridad con certificado por patente, pisos de alto tráfico y rotulación según la norma del yacimiento."
+    waHref={waHabilitacion}
+    waTexto="Cotizar habilitación por patente o flota"
+    migas="Habilitación Estándar Minero"
+    secundarioHref={TIENDA_URL}
+    secundarioTexto="Pisos 5D para faena en la Tienda Online"
+    secundarioExterno
+  >
+    Camionetas listas para <span class="neon-text">garitas y faenas mineras</span>
+  </B2BHero>
+
+  <!-- Modelos -->
+  <section class="py-10 bg-neutral-950 border-b border-neutral-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center gap-4">
+      <h2 class="text-sm font-bold uppercase tracking-widest text-neon flex-none">Habilitamos</h2>
+      <ul class="flex flex-wrap gap-2">
+        {modelos.map((m) => (
+          <li class="px-3 py-1.5 rounded-lg border border-neutral-700 text-sm text-neutral-200">{m}</li>
+        ))}
+        <li class="px-3 py-1.5 rounded-lg border border-neutral-700 text-sm text-neutral-400">y otras 4x4 y SUV de faena</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pack Habilitación Faena -->
+  <section class="py-14 lg:py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon">Pack Habilitación Faena</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 mb-3">Tres servicios para <span class="neon-text">aprobar la inspección</span></h2>
+        <p class="text-neutral-400">Pensado para Prevencionistas de Riesgos (HSEC) y Encargados de Acreditación Vehicular: un solo proveedor, un certificado por patente.</p>
+      </div>
+
+      <!-- 1. Láminas -->
+      <article class="neon-glow-card rounded-2xl overflow-hidden grid lg:grid-cols-2 mb-6">
+        <img src="/imagen/trabajos/luneta-cabina-toyota-hilux-doble-cabina-lamina-12-micras-santiago.webp" alt="Luneta de cabina de Toyota Hilux con lámina de seguridad de 12 micras para faena minera" class="w-full h-full object-cover aspect-[4/3] lg:aspect-auto" loading="lazy" width="900" height="700" />
+        <div class="p-6 sm:p-8">
+          <span class="text-neon font-black text-sm">01</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white mt-1 mb-3">Láminas de seguridad certificadas</h3>
+          <p class="text-neutral-300 leading-relaxed mb-4">Alto micraje contra la proyección de piedras en caminos de ripio y para retener el vidrio en caso de volcamiento. Filtro UV de 99% para jornadas largas en altura. Entregamos <strong class="text-white">certificado técnico por patente</strong>, válido para la acreditación en faena y la Planta de Revisión Técnica, con <strong class="text-white">10 años de garantía</strong>.</p>
+          <dl class="grid grid-cols-3 gap-2 mb-6">
+            {micrajes.map(([m, d]) => (
+              <div class="rounded-lg border border-neon/25 bg-neon/5 p-3">
+                <dt class="text-neon font-black text-sm">{m}</dt>
+                <dd class="text-[11px] sm:text-xs text-neutral-400 mt-1 leading-snug">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="flex flex-col gap-3">
+            <a href={TIENDA_URL} target="_blank" rel="noopener" data-evento="tienda_b2b" class="btn-neon text-sm py-3.5 px-6 justify-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              Ver Catálogo de Pisos 5D para Faena en Tienda Online
+            </a>
+            <a href="/laminas-de-seguridad/" class="btn-neon-outline text-sm py-3 px-6 justify-center">Más sobre láminas de seguridad</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- 2. Pisos 5D -->
+        <article class="neon-glow-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-detalle-piso-delantero.webp" alt="Piso delantero Calce Perfecto 5D de alto tráfico en Toyota Hilux 2026, bandeja termoformada impermeable" class="w-full aspect-[16/10] object-cover" loading="lazy" width="800" height="500" />
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-neon font-black text-sm">02</span>
+            <h3 class="text-xl font-black text-white mt-1 mb-3">Pisos Calce Perfecto 5D de alto tráfico</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-5 flex-1">Bandejas termoformadas a la medida e impermeables: protegen el tapiz original del barro, la nieve y las botas con punta de acero, y se lavan en minutos entre turnos.</p>
+            <a href={TIENDA_PISOS} target="_blank" rel="noopener" data-evento="tienda_b2b" class="btn-neon text-sm py-3 px-6 justify-center">Ver Pisos 5D en la Tienda Online</a>
+          </div>
+        </article>
+        <!-- 3. Rotulación -->
+        <article class="neon-glow-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="/imagen/trabajos/suzuki-jimny-4x4-grafica-vinilo-terraventura-taller-optimus-santiago.webp" alt="Suzuki Jimny 4x4 con gráfica de vinilo instalada en el taller Optimus Cars, ejemplo de gráfica vehicular" class="w-full aspect-[16/10] object-cover" loading="lazy" width="800" height="500" />
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-neon font-black text-sm">03</span>
+            <h3 class="text-xl font-black text-white mt-1 mb-3">Rotulación y gráfica vehicular</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-5 flex-1">Logos de empresa adhesivos o magnéticos, adhesivos reflectantes de alta visibilidad y numeración interna según la normativa de cada yacimiento.</p>
+            <a href="/wrapping/" class="btn-neon-outline text-sm py-3 px-6 justify-center">Ver wrapping y vinilos</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="py-14 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">De la cotización a la <span class="neon-text">garita aprobada</span></h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {pasos.map(([t, d], i) => (
+          <li class="neon-glow-card rounded-xl p-5">
+            <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center text-neon text-sm font-black mb-3">{i + 1}</span>
+            <h3 class="text-base font-bold text-white mb-1">{t}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ServiciosDetalle ids={['laminas','wrapping','autolavado','aire','vidrios','desabolladura']} etiqueta="Nuestros servicios" texto="Además del Pack Habilitación Faena, tu camioneta puede salir del taller con todo lo que pide la operación." b2b fondo="bg-black">
+    <Fragment slot="titulo">Más servicios para <span class="neon-text">camionetas de faena</span></Fragment>
+  </ServiciosDetalle>
+
+  <B2BQuienesSomos titulo="El aliado técnico de tus camionetas de faena" />
+
+  <B2BTienda titulo="Pisos 5D para faena: compra directa o por volumen" boton="Ver Catálogo de Pisos 5D en Tienda Online" href={TIENDA_PISOS} />
+
+  <B2BRespaldo titulo="Documentación para acreditarnos como proveedor" />
+
+  <B2BCierre faqs={faqs} actual={ruta} waHref={waHabilitacion} waTexto="Cotizar habilitación por WhatsApp" titulo="Habilita tu camioneta para faena" />
+</BaseLayout>

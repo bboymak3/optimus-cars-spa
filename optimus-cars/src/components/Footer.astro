@@ -1,4 +1,5 @@
 ---
+import { paginasB2B } from '../data/b2b';
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const currentYear = new Date().getFullYear();
 ---
@@ -55,6 +56,13 @@ const currentYear = new Date().getFullYear();
           <li><a href="/vehiculos/hyundai" class="text-sm text-neutral-400 hover:text-neon transition-colors">Hyundai</a></li>
           <li><a href="/vehiculos/kia" class="text-sm text-neutral-400 hover:text-neon transition-colors">Kia</a></li>
           <li><a href="/vehiculos/bmw" class="text-sm text-neutral-400 hover:text-neon transition-colors">BMW</a></li>
+        </ul>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white mt-8 mb-4">Empresas y Flotas</h3>
+        <ul class="space-y-2.5">
+          {paginasB2B.map((p) => (
+            <li><a href={p.href} class="text-sm text-neutral-400 hover:text-neon transition-colors">{p.nombre}</a></li>
+          ))}
+          <li><a href="https://tienda.optimuscars.cl/" target="_blank" rel="noopener" class="text-sm text-neon hover:underline">Tienda Online</a></li>
         </ul>
       </div>
 

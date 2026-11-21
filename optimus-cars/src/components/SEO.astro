@@ -33,7 +33,13 @@ import { trabajos } from '../data/trabajos';
 import { entidadGraph } from '../data/entidad';
 
 const siteUrl = 'https://optimuscars.cl';
-const canonicalURL = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
+// Cloudflare Pages sirve cada página en su ruta con barra final (/quienes-somos/ = dist/quienes-somos/index.html);
+// la versión sin barra redirige. Canonical, og:url y migas de pan usan siempre la URL final con barra.
+const conBarra = (p: string) => {
+  const ruta = p.split(/[?#]/)[0] || '/';
+  return ruta === '/' || ruta.endsWith('/') || /\.[a-z0-9]+$/i.test(ruta) ? ruta : `${ruta}/`;
+};
+const canonicalURL = `${siteUrl}${conBarra(canonical || Astro.url.pathname)}`;
 // Evita repetir la marca cuando el título ya la incluye
 const fullTitle = /optimus cars/i.test(title) ? title : `${title} | Optimus Cars SPA`;
 
@@ -49,6 +55,9 @@ const crumbNames: Record<string, string> = {
   'desabolladura-y-pintura': 'Desabolladura y Pintura',
   'nuestros-trabajos': 'Nuestros Trabajos',
   videos: 'Videos',
+  'flotas-y-mineria': 'Empresas y Flotas',
+  'habilitacion-estandar-minero': 'Habilitación Estándar Minero',
+  'pre-devolucion-leasing-flotas': 'Pre-devolución de Leasing',
   ...Object.fromEntries(servicios.map((sv) => [sv.slug, sv.nombre])),
 };
 const sectionIndex: Record<string, { name: string; path: string }> = {
@@ -75,7 +84,10 @@ const autoCrumbs = pathForCrumbs
     if (i === 0 && arr.length > 1 && sectionIndex[seg]) return sectionIndex[seg];
     return { name: segmentName(seg, i > 0 ? arr[i - 1] : undefined) || humanize(seg), path };
   });
-const crumbs = [{ name: 'Inicio', path: '/' }, ...(breadcrumbs || autoCrumbs)];
+// Las landings B2B cuelgan de "Empresas y Flotas" (/flotas-y-mineria/)
+const B2B_HIJAS = ['/habilitacion-estandar-minero', '/pre-devolucion-leasing-flotas'];
+const crumbsB2B = !breadcrumbs && B2B_HIJAS.includes(pathForCrumbs) ? [{ name: 'Empresas y Flotas', path: '/flotas-y-mineria' }] : [];
+const crumbs = [{ name: 'Inicio', path: '/' }, ...crumbsB2B, ...(breadcrumbs || autoCrumbs)];
 const breadcrumbSchema = crumbs.length > 1 && !noindex
   ? {
       "@context": "https://schema.org",
@@ -84,7 +96,7 @@ const breadcrumbSchema = crumbs.length > 1 && !noindex
         "@type": "ListItem",
         "position": i + 1,
         "name": c.name,
-        "item": `${siteUrl}${c.path === '/' ? '/' : c.path}`,
+        "item": `${siteUrl}${conBarra(c.path)}`,
       })),
     }
   : undefined;
@@ -97,7 +109,7 @@ const breadcrumbSchema = crumbs.length > 1 && !noindex
 <title>{fullTitle}</title>
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
-<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="canonical" href={canonicalURL} />
 
 <meta name="theme-color" content="#CCFF00" />

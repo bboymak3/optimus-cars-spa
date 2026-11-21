@@ -22,7 +22,7 @@ const {
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {guiasTienda.map((g) => (
           <li>
-            <a href={g.url} data-evento={evento} class="neon-glow-card group flex items-center gap-3 h-full rounded-xl p-3 bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+            <a href={g.url} target="_blank" rel="noopener" data-evento={evento} class="neon-glow-card group flex items-center gap-3 h-full rounded-xl p-3 bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
               {g.foto && <img src={g.foto} alt={g.corto} width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 flex-none rounded-lg object-contain bg-white p-1" />}
               <span class="min-w-0">
                 <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors">{g.titulo}</span>
@@ -33,7 +33,7 @@ const {
         ))}
       </ul>
       <div class="text-center mt-8">
-        <a href={BLOG_TIENDA_URL} data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">Ver todas las guías</a>
+        <a href={BLOG_TIENDA_URL} target="_blank" rel="noopener" data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">Ver todas las guías</a>
       </div>
     </div>
   </section>

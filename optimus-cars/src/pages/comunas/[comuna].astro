@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import B2BBanda from '../../components/b2b/B2BBanda.astro';
+import { COMUNAS_INDUSTRIALES } from '../../data/b2b';
 import { comunas } from '../../data/comunas';
 import { galeriaCategorias } from '../../data/galeria';
 
@@ -538,6 +540,8 @@ const shopLocation = { lat: -33.4713548, lng: -70.6384554 }; // Eduardo Matte 19
       </div>
     </div>
   </section>
+
+  {COMUNAS_INDUSTRIALES.includes(comuna.slug) && <B2BBanda comuna={comuna.nombre} />}
 
   <WhatsAppCTA />
 </BaseLayout>

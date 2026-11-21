@@ -1,0 +1,32 @@
+---
+// Franja "Empresas y Flotas" con enlaces a las 3 landings B2B. Va en el inicio y en las páginas de
+// comunas industriales (Quilicura, Pudahuel, Maipú, Lampa, Huechuraba, San Bernardo, Puente Alto).
+import { paginasB2B, TIENDA_URL } from '../../data/b2b';
+interface Props { comuna?: string }
+const { comuna } = Astro.props;
+const titulo = comuna ? `Flotas y empresas en ${comuna}` : 'Empresas, flotas y minería';
+const texto = comuna
+  ? `¿Tu empresa opera en ${comuna}? Hacemos operativos en terreno en tu patio: car wash técnico, sanitización de cabinas, aire acondicionado, láminas de seguridad con certificado por patente y rotulación, con factura y Orden de Compra.`
+  : 'Convenios para flotas corporativas, rent-a-car, leasing y contratistas de la minería: operativos en terreno en toda la Región Metropolitana o atención prioritaria en nuestro taller de Santiago Centro, con factura y Orden de Compra.';
+---
+
+<section class="py-14 lg:py-20 bg-neutral-950 border-y border-neutral-800/50" aria-labelledby="b2b-banda-titulo">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon">Línea B2B</span>
+        <h2 id="b2b-banda-titulo" class="text-2xl sm:text-3xl font-black text-white mt-2 mb-3">{titulo}</h2>
+        <p class="text-neutral-400">{texto}</p>
+      </div>
+      <a href={TIENDA_URL} target="_blank" rel="noopener" class="btn-neon-outline text-sm py-3 px-5 justify-center flex-none">Equipamiento en Tienda Online</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      {paginasB2B.map((p) => (
+        <a href={p.href} class="neon-glow-card rounded-xl p-5 block group">
+          <h3 class="text-lg font-bold text-white mb-1 group-hover:text-neon transition-colors">{p.nombre} →</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">{p.corto}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

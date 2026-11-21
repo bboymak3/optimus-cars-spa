@@ -139,11 +139,12 @@ scripts/
 └── catalogo-pdf.mjs        # Genera el catálogo PDF de la tienda (public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf)
 ```
 
-## Páginas generadas (154 HTML + sitemap)
+## Páginas generadas (157 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
 | Home + estáticas | 14 | `/`, `/auto`, `/galeria`, `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/politicas-de-privacidad`, `/servicio-a-domicilio`, `/desabolladura-y-pintura`, `/productos`, `/nuestros-trabajos`, `/videos`, `/blog`, `/404` |
+| Empresas y Flotas (B2B) | 3 | `/flotas-y-mineria/`, `/habilitacion-estandar-minero/`, `/pre-devolucion-leasing-flotas/` |
 | Nuestros Trabajos (fichas) | 14 | `/nuestros-trabajos/:slug` |
 | Blog (artículos) | 10 | `/blog/:slug` |
 | Servicios | 24 | `/:slug` (ej. `/autolavado`, `/aire-acondicionado`, `/vidrios-y-parabrisas`) |
@@ -164,7 +165,9 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 331 URLs: 151 de optimuscars.cl (incluidas las 54 comunas y los 11 del blog) y 180 de tienda.optimuscars.cl (portada, fichas de producto con sus fotos y las guías del blog); `/carroceria` queda fuera porque redirige. Las URLs de la tienda se aceptan si `optimuscars.cl` está verificado como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
+- **URL canónica con barra final:** Cloudflare Pages sirve cada página en `/<ruta>/` (`dist/<ruta>/index.html`) y la versión sin barra redirige. `SEO.astro` normaliza canonical, `og:url` y migas de pan a la URL con barra, y el sitemap usa el mismo formato
+- **Meta robots:** `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` en todas las páginas indexables
+- **Sitemap:** `/sitemap.xml` dinámico (`src/pages/sitemap.xml.ts`, propio en vez de `@astrojs/sitemap` porque incluye fotos y videos) — 334 URLs: 154 de optimuscars.cl (incluidas las 3 landings B2B, las 54 comunas y los 11 del blog) y 180 de tienda.optimuscars.cl (portada, fichas de producto con sus fotos y las guías del blog de la tienda); `/carroceria` queda fuera porque redirige. Las URLs de la tienda son válidas según sitemaps.org porque el `robots.txt` de tienda.optimuscars.cl declara `Sitemap: https://optimuscars.cl/sitemap.xml` (envío entre hosts); además conviene tener `optimuscars.cl` como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -242,6 +245,17 @@ scripts/
   - Jeep Wrangler Unlimited Rubicon 4x4 — instalación de láminas de seguridad polarizadas, en taller, Santiago; categoría Láminas de seguridad y polarizado (8 fotos).
 - **Privacidad:** antes de publicar, difuminar las patentes legibles (del cliente o de autos vecinos), el número de la casa en trabajos a domicilio y los nombres que se vean en pantallas. Las capturas de pantalla que el cliente envía para mostrar un cambio no se publican.
 - **Vehículos del home ("Trabajamos con tu vehículo"):** fichas compactas, 2 columnas en móvil y 4 en escritorio, 8 visibles y el resto con "Ver más vehículos".
+
+## Empresas y Flotas (B2B)
+
+Línea para flotas corporativas, leasing, rent-a-car y contratistas de la minería. Datos compartidos en `src/data/b2b.ts`
+(páginas, comunas industriales, enlaces de WhatsApp y tienda, schema `Service` + `FAQPage`); componentes en `src/components/b2b/`.
+
+- **`/flotas-y-mineria/`** (hub): operativos en terreno en comunas industriales y atención prioritaria en taller, servicios de convenio (car wash técnico, sanitización de cabinas, aire acondicionado, rotulación), cómo funciona el convenio, respaldo administrativo (F30/F30-1, OC, HSEC) y banner de la tienda
+- **`/habilitacion-estandar-minero/`**: Pack Habilitación Faena (láminas 4/8/12 micras con certificado por patente, Pisos 5D de alto tráfico, rotulación) con el botón "Ver Catálogo de Pisos 5D para Faena en Tienda Online"
+- **`/pre-devolucion-leasing-flotas/`**: checklist de recuperación estética (desabolladura y pintura, vidrios, llantas, detailing interior) e inspección pre-devolución
+- **Enlazado:** desplegable "Empresas y Flotas" en el menú (escritorio y móvil), columna en el footer, franja `B2BBanda` en el inicio y en las comunas industriales (`COMUNAS_INDUSTRIALES`), y `OfferCatalog` B2B en el schema del negocio (`entidad.ts`)
+- **Enlaces a la tienda:** todos con `target="_blank" rel="noopener"` y sin `nofollow` (ambos sitios son de Optimus Cars SPA)
 
 ## Tienda en línea
 

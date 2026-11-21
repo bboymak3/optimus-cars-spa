@@ -2,6 +2,46 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const seoTitle = 'Quiénes Somos | Optimus Cars SPA - Centro Automotriz en Santiago';
+// Documentación para empresas (proveedor habilitado para cotizar, vender y prestar servicios a empresas y mineras)
+const documentacion = [
+  {
+    titulo: 'Legal y tributaria',
+    texto: 'Acreditan que Optimus Cars SPA existe formalmente y está habilitada para facturar en Chile.',
+    items: [
+      ['Constitución de la sociedad y vigencia', 'Escritura pública o certificado actualizado de Tu Empresa en un Día, inscripción en el Registro de Comercio y certificado de vigencia de poderes de los representantes legales.'],
+      ['Inicio de actividades y giro', 'Certificado del Servicio de Impuestos Internos (SII) con el giro comercial que corresponde a los servicios que prestamos.'],
+      ['Carpeta tributaria electrónica', 'Emitida por el SII: acredita el cumplimiento tributario y las declaraciones de IVA (Formulario 29) y renta (Formulario 22).'],
+      ['Patente municipal', 'Comprobante de pago al día en la municipalidad de nuestro domicilio comercial en Santiago.'],
+      ['Datos bancarios', 'Certificado de titularidad de cuenta corriente a nombre de la empresa para el pago de facturas.'],
+    ],
+  },
+  {
+    titulo: 'Financiera y comercial',
+    texto: 'Respaldo financiero y experiencia real para cumplir con cada contrato.',
+    items: [
+      ['Estados financieros', 'Balances generales y estados de resultados de los últimos años, firmados por contador.'],
+      ['Informes comerciales', 'Certificado de comportamiento comercial y deuda (DICOM o Boletín Comercial) sin morosidades vigentes.'],
+      ['Experiencia comprobable', 'Contratos anteriores, órdenes de compra, facturas emitidas y cartas de recomendación de clientes en servicios similares.'],
+    ],
+  },
+  {
+    titulo: 'Laboral y previsional',
+    texto: 'Para trabajar en régimen de subcontratación (Ley 20.123) con la tranquilidad de la empresa mandante.',
+    items: [
+      ['Certificado F30', 'Certificado de Antecedentes Laborales y Previsionales de la Dirección del Trabajo, sin multas ni deudas previsionales.'],
+      ['Certificado F30-1', 'Certificado de Cumplimiento de Obligaciones Laborales y Previsionales, que entregamos mensualmente durante el contrato para acreditar el pago de sueldos y cotizaciones del personal asignado.'],
+    ],
+  },
+  {
+    titulo: 'Seguridad y salud ocupacional (SSO)',
+    texto: 'Cumplimos los requisitos de seguridad que exigen las empresas y la industria minera.',
+    items: [
+      ['Adhesión y siniestralidad', 'Certificado de nuestro organismo administrador de la Ley 16.744 con la tasa de accidentabilidad y la cotización adicional.'],
+      ['Sistema de gestión de seguridad', 'Reglamento Interno de Orden, Higiene y Seguridad (RIOHS), matriz de identificación de peligros y evaluación de riesgos (MIPER) y registros de capacitación (ODI / Derecho a Saber).'],
+    ],
+  },
+];
+const waDocumentacion = 'https://wa.me/56945398710?text=' + encodeURIComponent('Hola Optimus Cars, somos una empresa y necesitamos su documentación de proveedor para cotizar/contratar servicios.');
 const seoDescription = 'Conoce Optimus Cars SPA: centro automotriz en Eduardo Matte 1998, Santiago. Más de 15 servicios, 5.0 en Google y 10 años de garantía en láminas.';
 ---
 
@@ -92,6 +132,43 @@ const seoDescription = 'Conoce Optimus Cars SPA: centro automotriz en Eduardo Ma
           <h3 class="text-base font-bold text-white mb-2">Precios Justos</h3>
           <p class="text-sm text-neutral-400 leading-relaxed">Ofrecemos la mejor relación calidad-precio del mercado santiaguino. Aceptamos efectivo, transferencia y tarjeta para tu mayor comodidad y transparencia en cada transacción.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentación para empresas -->
+  <section id="documentacion-empresas" class="py-16 lg:py-24 bg-neutral-950" aria-labelledby="doc-empresas-titulo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-neon mb-3">Proveedor para empresas</span>
+        <h2 id="doc-empresas-titulo" class="text-2xl sm:text-3xl font-black text-white mb-4">Documentación al día para <span class="neon-text">empresas y mineras</span></h2>
+        <p class="text-neutral-300 leading-relaxed">Contamos con la documentación que exigen las empresas, mineras e instituciones de Santiago y de todo Chile para cotizar, comprar y contratar nuestros servicios. Se la enviamos a tu área de abastecimiento o de contratos cuando la necesite.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {documentacion.map((g, i) => (
+          <div class="neon-glow-card rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center text-neon text-sm font-black">{i + 1}</span>
+              <h3 class="text-lg font-bold text-white">{g.titulo}</h3>
+            </div>
+            <p class="text-sm text-neutral-400 mb-4">{g.texto}</p>
+            <ul class="space-y-3">
+              {g.items.map(([nombre, detalle]) => (
+                <li class="flex gap-3">
+                  <svg class="w-5 h-5 text-neon flex-none mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                  <span class="text-sm text-neutral-300 leading-relaxed"><strong class="text-white">{nombre}.</strong> {detalle}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="text-center mt-10">
+        <a href={waDocumentacion} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-neon text-black font-bold text-sm uppercase tracking-wide hover:brightness-110 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-2.4-1c-1.7-1-3.4-2.9-4.3-4.8-.4-.9-.6-1.7-.4-2.3.1-.5.5-.9.8-1.2.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 1.9c0 .2.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.3.6.8 1.2 1.3 1.7.6.5 1.1.9 1.8 1.2.3.1.5.1.6-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .3 0 .8-.2 1.3Z"/></svg>
+          Solicitar documentación de proveedor
+        </a>
+        <p class="text-xs text-neutral-500 mt-3">Enviamos los documentos directamente a tu empresa; no se publican en el sitio.</p>
       </div>
     </div>
   </section>
