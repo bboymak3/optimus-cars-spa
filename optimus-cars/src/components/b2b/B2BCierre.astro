@@ -5,6 +5,9 @@ import { paginasB2B } from '../../data/b2b';
 interface Props { faqs: { q: string; a: string }[]; actual: string; waHref: string; waTexto: string; titulo: string }
 const { faqs, actual, waHref, waTexto, titulo } = Astro.props;
 const otras = paginasB2B.filter((p) => p.href !== actual);
+// Cadena: cada landing enlaza a la siguiente (la última vuelve a la primera)
+const idx = paginasB2B.findIndex((p) => p.href === actual);
+const siguiente = paginasB2B[(idx + 1) % paginasB2B.length];
 ---
 
 <section class="py-14 lg:py-20 bg-black">
@@ -29,7 +32,15 @@ const otras = paginasB2B.filter((p) => p.href !== actual);
     <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">{titulo}</h2>
     <p class="text-neutral-400 mb-7">Respondemos por WhatsApp con una propuesta por patente o por flota, con factura y Orden de Compra.</p>
     <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm py-4 px-8 justify-center">{waTexto}</a>
-    <div class="grid sm:grid-cols-2 gap-4 mt-12 text-left">
+    <a href={siguiente.href} class="mt-12 flex items-center justify-between gap-4 rounded-2xl border-2 border-neon/60 bg-neon/10 p-5 sm:p-6 text-left hover:bg-neon/15 transition-colors">
+      <span>
+        <span class="block text-xs font-bold uppercase tracking-widest text-neon">Siguiente en Empresas y Flotas</span>
+        <span class="block text-lg sm:text-xl font-black text-white mt-1">{siguiente.nombre}</span>
+        <span class="block text-sm text-neutral-400 mt-1">{siguiente.corto}</span>
+      </span>
+      <span class="text-3xl text-neon flex-none" aria-hidden="true">→</span>
+    </a>
+    <div class="grid sm:grid-cols-2 gap-4 mt-6 text-left">
       {otras.map((p) => (
         <a href={p.href} class="neon-glow-card rounded-xl p-5 block hover:border-neon/50 transition-colors">
           <span class="text-xs font-bold uppercase tracking-widest text-neon">Empresas y Flotas</span>

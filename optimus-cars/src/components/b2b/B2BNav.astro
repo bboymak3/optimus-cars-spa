@@ -1,0 +1,33 @@
+---
+// Navegación en cadena entre las 3 landings B2B (Flotas y Minería → Habilitación Estándar Minero →
+// Pre-devolución de Leasing → Flotas y Minería). Va bajo el hero de cada una; B2BCierre agrega el enlace "Siguiente".
+import { paginasB2B } from '../../data/b2b';
+interface Props { actual: string }
+const { actual } = Astro.props;
+---
+
+<nav class="bg-neutral-950 border-b border-neutral-800/50" aria-label="Empresas y Flotas">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex flex-wrap items-center gap-2 py-3">
+      {paginasB2B.map((p, i) => {
+        const esActual = p.href === actual;
+        return (
+          <li class="flex-none flex items-center gap-2">
+            <a
+              href={p.href}
+              aria-current={esActual ? 'page' : undefined}
+              class:list={[
+                'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-colors border',
+                esActual ? 'bg-neon text-black border-neon' : 'text-neutral-300 border-neutral-700 hover:text-neon hover:border-neon/50',
+              ]}
+            >
+              <span class:list={['w-5 h-5 rounded-full text-[11px] flex items-center justify-center', esActual ? 'bg-black text-neon' : 'bg-neutral-800 text-neutral-300']}>{i + 1}</span>
+              {p.nombre}
+            </a>
+            {i < paginasB2B.length - 1 && <span class="text-neutral-600" aria-hidden="true">→</span>}
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</nav>
