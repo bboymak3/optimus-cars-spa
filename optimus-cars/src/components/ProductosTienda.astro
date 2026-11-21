@@ -36,7 +36,7 @@ const productos = seleccionar(seleccion);
       <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" data-tienda-seleccion={JSON.stringify(seleccion)} data-tienda-evento={evento}>
         {productos.map((p) => (
           <li>
-            <a href={p.url} data-evento={evento} class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+            <a href={p.url} target="_blank" rel="noopener" data-evento={evento} class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
               <img src={p.fotos[0]} alt={`${p.nombre} - Tienda Optimus Cars`} width="400" height="400" loading="lazy" decoding="async" class="w-full aspect-square object-contain bg-white p-2" />
               <span class="block p-3">
                 <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors line-clamp-2">{p.nombre}</span>
@@ -49,7 +49,7 @@ const productos = seleccionar(seleccion);
       </ul>
       <p class="text-center text-xs text-neutral-500 mt-6">Todos los precios son referenciales y pueden cambiar sin previo aviso. Confirma el precio vigente en tienda.optimuscars.cl o por WhatsApp.</p>
       <div class="text-center mt-4">
-        <a href={verTodoUrl} data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">{verTodoTexto}</a>
+        <a href={verTodoUrl} target="_blank" rel="noopener" data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">{verTodoTexto}</a>
       </div>
     </div>
   </section>
@@ -85,7 +85,7 @@ const productos = seleccionar(seleccion);
           const ev = esc(ul.dataset.tiendaEvento || 'foto_tienda');
           ul.innerHTML = lista.map((p) => `
             <li>
-              <a href="${esc(p.url)}" data-evento="${ev}" class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+              <a href="${esc(p.url)}" target="_blank" rel="noopener" data-evento="${ev}" class="neon-glow-card group block h-full rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
                 <img src="${esc(okUrl(p.fotos[0], 'https://fotos.optimuscars.cl/') ? p.fotos[0] : '')}" alt="${esc(p.nombre)} - Tienda Optimus Cars" width="400" height="400" loading="lazy" decoding="async" class="w-full aspect-square object-contain bg-white p-2" />
                 <span class="block p-3">
                   <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors line-clamp-2">${esc(p.nombre)}</span>

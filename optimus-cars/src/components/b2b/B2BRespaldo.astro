@@ -1,0 +1,34 @@
+---
+// Respaldo administrativo y cumplimiento B2B. El detalle de los documentos está en /quienes-somos/#documentacion-empresas
+// (los documentos se envían a cada empresa; no se publican).
+interface Props { titulo?: string }
+const { titulo = 'Respaldo administrativo para tu área de compras' } = Astro.props;
+const puntos = [
+  ['Empresa formal con facturación electrónica', 'Optimus Cars SPA está constituida en Chile, con inicio de actividades y giro en el SII. Emitimos factura electrónica por cada servicio.'],
+  ['Carpeta tributaria al día', 'Carpeta tributaria electrónica, patente municipal y certificado de cuenta corriente a nombre de la empresa.'],
+  ['Cumplimiento laboral (F30 y F30-1)', 'Certificados de la Dirección del Trabajo para operar en régimen de subcontratación (Ley 20.123).'],
+  ['Órdenes de Compra y estándares HSEC', 'Trabajamos con Orden de Compra (OC), y nuestra documentación de seguridad (Ley 16.744, RIOHS, MIPER, ODI) está lista para procesos de acreditación de proveedores como SICEP y el ingreso por garitas de control.'],
+];
+---
+
+<section class="py-14 lg:py-20 bg-neutral-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-neon">Cumplimiento B2B</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 mb-3">{titulo}</h2>
+      <p class="text-neutral-400">Entregamos los antecedentes que pide tu área de abastecimiento o de contratos antes de la primera Orden de Compra.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {puntos.map(([t, d]) => (
+        <div class="neon-glow-card rounded-xl p-5 flex gap-4">
+          <svg class="w-6 h-6 text-neon flex-none mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">{t}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <a href="/quienes-somos/#documentacion-empresas" class="inline-flex items-center gap-2 mt-6 text-sm font-bold text-neon hover:underline">Ver la documentación de proveedor completa →</a>
+  </div>
+</section>

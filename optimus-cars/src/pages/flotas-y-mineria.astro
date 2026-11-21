@@ -1,0 +1,168 @@
+---
+// Landing B2B principal: flotas corporativas y contratistas de la minería (Santiago, Región Metropolitana).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import B2BHero from '../components/b2b/B2BHero.astro';
+import B2BTienda from '../components/b2b/B2BTienda.astro';
+import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
+import B2BCierre from '../components/b2b/B2BCierre.astro';
+import { wa, schemaB2B, COMUNAS_INDUSTRIALES, paginasB2B } from '../data/b2b';
+import { comunas } from '../data/comunas';
+
+const ruta = '/flotas-y-mineria/';
+const title = 'Flotas y Minería en Santiago: Convenios B2B | Optimus Cars';
+const description = 'Car wash técnico, sanitización de cabinas, aire acondicionado y rotulación para flotas y contratistas mineros en Santiago. En terreno o en taller, con OC.';
+const imagen = '/imagen/autolavado/autolavado-mano-motor-detallado-13.webp';
+const waConvenio = wa('Hola Optimus Cars, somos una empresa con flota y queremos solicitar un convenio por volumen (car wash técnico, sanitización, aire acondicionado o rotulación).');
+
+const industriales = COMUNAS_INDUSTRIALES.map((slug) => comunas.find((c) => c.slug === slug)).filter(Boolean) as { nombre: string; slug: string }[];
+
+const servicios = [
+  {
+    titulo: 'Car wash técnico para flotas',
+    texto: 'Lavado de chasis y motor, y descontaminación de polvo fino y sílice de faena. Protege componentes, facilita la inspección y deja la camioneta lista para circular en ciudad.',
+    href: '/car-wash/',
+    img: '/imagen/autolavado/autolavado-mano-motor-detallado-13.webp',
+    alt: 'Motor limpio tras el lavado técnico de motor en el taller Optimus Cars, Santiago Centro',
+  },
+  {
+    titulo: 'Sanitización de cabinas por cambio de turno',
+    texto: 'Limpieza profunda de tapices, volante, tablero y alfombras entre turnos 7x7 o 14x14, para que cada conductor reciba una cabina limpia y sin olores.',
+    href: '/limpieza-de-tapiz/',
+    img: '/imagen/trabajos/limpieza-tapiceria-hyundai-tucson-asientos-limpios-vista-lateral-santiago.webp',
+    alt: 'Cabina sanitizada con asientos limpios tras limpieza profunda de tapiz en Santiago',
+  },
+  {
+    titulo: 'Aire acondicionado de flota',
+    texto: 'Recarga de gas R134a, detección de fugas con trazador UV y control de presiones. Clave en verano, cuando hay mucho calor en Santiago y en faena.',
+    href: '/aire-acondicionado/',
+    img: '/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp',
+    alt: 'Recarga de aire acondicionado automotriz para vehículos de flota en Santiago',
+  },
+  {
+    titulo: 'Wrapping y rotulación corporativa',
+    texto: 'Logos de empresa, numeración interna, franjas y adhesivos reflectantes de alta visibilidad, con diseño previo y vinilo de calidad automotriz.',
+    href: '/wrapping/',
+    img: '/imagen/trabajos/suzuki-jimny-franjas-vinilo-amarillo-negro-vista-lateral-santiago.webp',
+    alt: 'Suzuki Jimny 4x4 con franjas de vinilo instaladas por Optimus Cars, ejemplo de gráfica vehicular en Santiago',
+  },
+];
+
+const pasos = [
+  ['Diagnóstico de flota', 'Nos cuentas cuántos vehículos, modelos, ubicación y frecuencia. Si es necesario, visitamos tu patio.'],
+  ['Propuesta por volumen', 'Precios por unidad y por paquete, calendario de atención y documentación de proveedor.'],
+  ['Orden de Compra', 'Trabajamos con OC y factura electrónica. Coordinamos ingreso a tus instalaciones según tus normas HSEC.'],
+  ['Operativo y reporte', 'Atendemos en tu patio o en nuestro taller, y entregamos el detalle por patente de lo realizado.'],
+];
+
+const faqs = [
+  { q: '¿Atienden flotas directamente en los patios de la empresa?', a: 'Sí. Hacemos operativos en terreno en los patios y centros de operación de nuestros clientes en Santiago, especialmente en comunas industriales como Quilicura, Pudahuel, Maipú, Lampa, Huechuraba y San Bernardo. También damos atención prioritaria a flotas en nuestro taller de Eduardo Matte 1998, Santiago Centro.' },
+  { q: '¿Trabajan con Orden de Compra y factura?', a: 'Sí. Optimus Cars SPA es una empresa formalmente constituida en Chile, emite factura electrónica y trabaja con Orden de Compra (OC). Entregamos la documentación de proveedor que pida tu área de compras: carpeta tributaria, F30, F30-1 y antecedentes de seguridad.' },
+  { q: '¿Qué servicios incluye un convenio de flota?', a: 'Los más pedidos son car wash técnico (chasis, motor y descontaminación de polvo fino o sílice), sanitización de cabinas para cambios de turno 7x7 o 14x14, recarga y mantención de aire acondicionado, y wrapping o rotulación corporativa. También podemos sumar láminas de seguridad, pisos 5D y puesta a punto estética.' },
+  { q: '¿Pueden trabajar con contratistas de la minería?', a: 'Sí. Preparamos camionetas para faena (láminas de seguridad con certificado por patente, pisos de alto tráfico y rotulación) y nuestra documentación laboral y de seguridad está lista para procesos de acreditación de proveedores como SICEP y el ingreso por garitas de control.' },
+];
+
+const schema = schemaB2B({
+  ruta,
+  nombre: 'Servicios automotrices B2B para flotas y minería en Santiago',
+  descripcion: description,
+  tipo: 'Mantenimiento estético y habilitación de flotas corporativas',
+  imagen,
+  servicios: ['Car wash técnico de chasis y motor', 'Sanitización de cabinas por cambio de turno', 'Recarga y mantención de aire acondicionado', 'Wrapping y rotulación corporativa', 'Operativos móviles en terreno'],
+  faqs,
+});
+---
+
+<BaseLayout title={title} description={description} canonical={ruta} ogImage={imagen} schema={schema}>
+  <B2BHero
+    etiqueta="Empresas · Flotas · Minería"
+    imagen={imagen}
+    alt="Motor recién lavado en el taller Optimus Cars de Santiago: car wash técnico para flotas"
+    texto="Habilitación, estética y mantenimiento preventivo para flotas corporativas y empresas contratistas de la minería en la Región Metropolitana. Vamos a tus patios operativos o te damos atención prioritaria en nuestro taller."
+    waHref={waConvenio}
+    waTexto="Solicitar convenio por volumen"
+    migas="Flotas y Minería"
+    secundarioHref="#servicios-convenio"
+    secundarioTexto="Ver servicios de convenio"
+  >
+    Soluciones integrales para <span class="neon-text">flotas corporativas y minería</span> en Santiago
+  </B2BHero>
+
+  <!-- Operativos móviles -->
+  <section class="py-14 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon">Operativos móviles en terreno</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 mb-3">Tu flota no deja de operar: <span class="neon-text">vamos a tu patio</span></h2>
+        <p class="text-neutral-400">Nuestro equipo móvil atiende varias camionetas en una misma jornada, en tu centro de operación, sin que tus conductores pierdan horas en traslados.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="neon-glow-card rounded-xl p-6">
+          <h3 class="text-lg font-bold text-white mb-2">En tus patios operativos</h3>
+          <p class="text-sm text-neutral-400 mb-4">Operativos programados en comunas industriales de Santiago y en todas las comunas de la Región Metropolitana.</p>
+          <div class="flex flex-wrap gap-2">
+            {industriales.map((c) => (
+              <a href={`/comunas/${c.slug}/`} class="px-3 py-1.5 rounded-lg border border-neon/30 bg-neon/5 text-sm text-neutral-200 hover:text-neon hover:border-neon/60 transition-colors">{c.nombre}</a>
+            ))}
+          </div>
+        </div>
+        <div class="neon-glow-card rounded-xl p-6">
+          <h3 class="text-lg font-bold text-white mb-2">Atención prioritaria en taller</h3>
+          <p class="text-sm text-neutral-400 mb-4">Eduardo Matte 1998, Santiago Centro. Bloques horarios reservados para flotas, con entrega el mismo día en la mayoría de los servicios.</p>
+          <ul class="text-sm text-neutral-300 space-y-1.5">
+            <li>Lun a Vie 9:30–19:00 · Sáb 9:30–16:00 · Dom 10:00–16:00</li>
+            <li>Recepción y entrega por patente, con registro fotográfico</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios de convenio -->
+  <section id="servicios-convenio" class="py-14 lg:py-20 bg-black scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">Servicios de <span class="neon-text">convenio</span></h2>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {servicios.map((s) => (
+          <article class="neon-glow-card rounded-xl overflow-hidden flex flex-col">
+            <img src={s.img} alt={s.alt} class="w-full aspect-[16/9] object-cover" loading="lazy" width="800" height="450" />
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-white mb-2">{s.titulo}</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed flex-1">{s.texto}</p>
+              <a href={s.href} class="mt-4 text-sm font-bold text-neon hover:underline">Ver servicio →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5 mt-5">
+        {paginasB2B.filter((p) => p.href !== ruta).map((p) => (
+          <a href={p.href} class="neon-glow-card rounded-xl p-5 block">
+            <h3 class="text-base font-bold text-white mb-1">{p.nombre} →</h3>
+            <p class="text-sm text-neutral-400">{p.corto}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="py-14 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">Cómo funciona un <span class="neon-text">convenio de flota</span></h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {pasos.map(([t, d], i) => (
+          <li class="neon-glow-card rounded-xl p-5">
+            <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center text-neon text-sm font-black mb-3">{i + 1}</span>
+            <h3 class="text-base font-bold text-white mb-1">{t}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <B2BTienda titulo="Equipamiento rápido para tu flota" texto="Pisos Calce Perfecto 5D de uso rudo, protectores de cabina y accesorios para camionetas 4x4. Revisa el catálogo y cotiza por volumen para todas tus patentes." boton="Comprar equipamiento en la Tienda Online" />
+
+  <B2BRespaldo />
+
+  <B2BCierre faqs={faqs} actual={ruta} waHref={waConvenio} waTexto="Solicitar convenio por WhatsApp" titulo="Cotiza el convenio para tu flota" />
+</BaseLayout>

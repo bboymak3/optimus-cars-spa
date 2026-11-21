@@ -1,0 +1,42 @@
+---
+// Cierre de las landings B2B: preguntas frecuentes visibles (las mismas del schema FAQPage),
+// CTA final por WhatsApp y enlaces a las otras líneas B2B.
+import { paginasB2B } from '../../data/b2b';
+interface Props { faqs: { q: string; a: string }[]; actual: string; waHref: string; waTexto: string; titulo: string }
+const { faqs, actual, waHref, waTexto, titulo } = Astro.props;
+const otras = paginasB2B.filter((p) => p.href !== actual);
+---
+
+<section class="py-14 lg:py-20 bg-black">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl sm:text-3xl font-black text-white mb-6">Preguntas <span class="neon-text">frecuentes</span></h2>
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="neon-glow-card rounded-xl p-5 group">
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-4 font-bold text-white">
+            <h3 class="text-base">{f.q}</h3>
+            <span class="text-neon text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="text-sm text-neutral-300 leading-relaxed mt-3">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-14 lg:py-20 bg-neutral-950 border-t border-neutral-800/50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">{titulo}</h2>
+    <p class="text-neutral-400 mb-7">Respondemos por WhatsApp con una propuesta por patente o por flota, con factura y Orden de Compra.</p>
+    <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm py-4 px-8 justify-center">{waTexto}</a>
+    <div class="grid sm:grid-cols-2 gap-4 mt-12 text-left">
+      {otras.map((p) => (
+        <a href={p.href} class="neon-glow-card rounded-xl p-5 block hover:border-neon/50 transition-colors">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Empresas y Flotas</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-1">{p.nombre} →</h3>
+          <p class="text-sm text-neutral-400">{p.corto}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

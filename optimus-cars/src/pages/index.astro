@@ -19,6 +19,7 @@ import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 import ProductosTienda from '../components/ProductosTienda.astro';
 import { DESTACADOS_TIENDA, urlCategoriaTienda } from '../data/tiendaR2';
 import ComunaSearch from '../components/ComunaSearch.astro';
+import B2BBanda from '../components/b2b/B2BBanda.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
 const seoDescription = 'Centro automotriz en Santiago: láminas de seguridad con 10 años de garantía, polarizado, autolavado, aire acondicionado y parabrisas. A domicilio en la RM.';
@@ -499,13 +500,16 @@ const posters = [
     </div>
   </section>
 
+  <!-- EMPRESAS Y FLOTAS (línea B2B: flotas, minería y leasing) -->
+  <B2BBanda />
+
   <!-- ========================================= -->
   <!-- PRODUCTOS: PISOS CALCE PERFECTO 5D ULTRA  -->
   <!-- ========================================= -->
   <section id="productos-destacados" class="py-16 lg:py-20 bg-black">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="neon-glow-card rounded-2xl overflow-hidden bg-neutral-950 border border-neon/30 shadow-[0_0_40px_rgba(204,255,0,0.12)] grid md:grid-cols-2 items-center">
-        <a href={urlCategoriaTienda('pisos-calce-perfecto-5d')} data-evento="seccion_productos" class="block" aria-label="Ver Pisos Calce Perfecto 5D Ultra en la tienda">
+        <a href={urlCategoriaTienda('pisos-calce-perfecto-5d')} target="_blank" rel="noopener" data-evento="seccion_productos" class="block" aria-label="Ver Pisos Calce Perfecto 5D Ultra en la tienda">
           <img src={FOTO_PRODUCTO_640} alt="Pisos Calce Perfecto 5D Ultra - protección premium para tu auto - Optimus Cars SPA" width="640" height="640" loading="lazy" class="w-full aspect-square object-cover" />
         </a>
         <div class="p-6 sm:p-8 text-center md:text-left">
@@ -513,8 +517,8 @@ const posters = [
           <h2 class="text-2xl sm:text-3xl font-black text-white">Pisos Calce Perfecto <span class="neon-text">5D Ultra</span></h2>
           <p class="text-sm sm:text-base text-neutral-300 mt-3 leading-relaxed">A la medida de tu auto, resistentes al agua y fáciles de limpiar. Modelos 2026 de Toyota, Hyundai, Nissan, Ford, Kia y más. <strong class="text-white">Desde $143.000.</strong></p>
           <div class="flex flex-col gap-2.5 mt-6">
-            <a href="/productos" data-evento="seccion_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
-            <a href="https://tienda.optimuscars.cl/" data-evento="seccion_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
+            <a href="/productos" target="_blank" rel="noopener" data-evento="seccion_productos" class="btn-neon text-sm inline-flex items-center justify-center">Ver productos</a>
+            <a href="https://tienda.optimuscars.cl/" target="_blank" rel="noopener" data-evento="seccion_productos" class="btn-neon-outline text-sm inline-flex items-center justify-center">Ir a la tienda en línea</a>
           </div>
         </div>
       </div>

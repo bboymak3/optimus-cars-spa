@@ -10,9 +10,14 @@ import { articulos } from '../data/blog';
 import { afichesPorPagina } from '../data/afiches';
 import { productosTiendaR2, TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
+import { paginasB2B } from '../data/b2b';
 
 const SITE_URL = 'https://optimuscars.cl';
 const SERVICIO_PATHS = new Set(servicios.map((s) => `/${s.slug}`));
+// Landings B2B (flotas, minería y leasing); se guardan sin barra aquí y la barra final se agrega al escribir <loc>
+const B2B_PATHS = paginasB2B.map((p) => p.href.replace(/\/$/, ''));
+// Cloudflare Pages sirve cada página en su ruta con barra final (dist/<ruta>/index.html): esa es la URL canónica
+const conBarra = (p: string) => (p === '/' || p.endsWith('/') ? p : `${p}/`);
 
 interface ImageEntry {
   loc: string;
@@ -35,6 +40,7 @@ export const GET: APIRoute = async () => {
     '/nuestros-trabajos',
     '/videos',
     '/blog',
+    ...B2B_PATHS,
   ];
 
   // Páginas de servicios
@@ -335,9 +341,31 @@ export const GET: APIRoute = async () => {
   });
 
   // ========================================
+  // LANDINGS B2B (flotas, minería y leasing): fotos reales que usa cada página
+  // ========================================
+  imagesByPath.set('/flotas-y-mineria', [
+    { loc: `${SITE_URL}/imagen/autolavado/autolavado-mano-motor-detallado-13.webp`, title: 'Car wash técnico de motor para flotas en Santiago' },
+    { loc: `${SITE_URL}/imagen/trabajos/limpieza-tapiceria-hyundai-tucson-asientos-limpios-vista-lateral-santiago.webp`, title: 'Sanitización de cabinas para cambio de turno' },
+    { loc: `${SITE_URL}/imagen/calefaccionsantiago/banner-recarga-aire-acondicionado-auto-santiago.webp`, title: 'Aire acondicionado para flotas en Santiago' },
+    { loc: `${SITE_URL}/imagen/trabajos/suzuki-jimny-franjas-vinilo-amarillo-negro-vista-lateral-santiago.webp`, title: 'Rotulación y wrapping corporativo' },
+  ]);
+  imagesByPath.set('/habilitacion-estandar-minero', [
+    { loc: `${SITE_URL}/imagen/trabajos/toyota-hilux-doble-cabina-laminas-seguridad-polarizadas-12-micras-santiago.webp`, title: 'Toyota Hilux con láminas de seguridad de 12 micras para faena minera' },
+    { loc: `${SITE_URL}/imagen/trabajos/luneta-cabina-toyota-hilux-doble-cabina-lamina-12-micras-santiago.webp`, title: 'Luneta de Hilux con lámina de seguridad de 12 micras' },
+    { loc: `${SITE_URL}/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-detalle-piso-delantero.webp`, title: 'Pisos Calce Perfecto 5D de alto tráfico para Toyota Hilux' },
+  ]);
+  imagesByPath.set('/pre-devolucion-leasing-flotas', [
+    { loc: `${SITE_URL}/imagen/pintura/pintura-carroceria-santiago-chile-3.webp`, title: 'Pintura de carrocería antes de la devolución de leasing' },
+    { loc: `${SITE_URL}/imagen/pintura/pintura-reparacion-piezas-auto-2.webp`, title: 'Desabolladura y pintura computarizada para flotas' },
+    { loc: `${SITE_URL}/imagen/trabajos/llantas-aleacion-pintadas-negro-satinado-optimus-santiago.webp`, title: 'Restauración de llantas para devolución de leasing' },
+  ]);
+
+  // ========================================
   // TIENDA EN LÍNEA (tienda.optimuscars.cl, de Optimus Cars SPA): portada y fichas de producto con sus fotos.
   // Google acepta URLs de otro subdominio en este sitemap si el dominio optimuscars.cl está verificado
   // como propiedad de dominio en Search Console; la tienda además publica su propio sitemap (ver robots.txt).
+  // Validez según sitemaps.org (envío entre hosts): el robots.txt de tienda.optimuscars.cl declara
+  // `Sitemap: https://optimuscars.cl/sitemap.xml`, lo que autoriza a este sitemap a listar sus URLs.
   // ========================================
   const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL))];
   productosTiendaR2.forEach((p) => {
@@ -374,7 +402,7 @@ export const GET: APIRoute = async () => {
 
     return `
   <url>
-    <loc>${path.startsWith('https://') ? escapeXml(path) : SITE_URL + path}</loc>
+    <loc>${path.startsWith('https://') ? escapeXml(path) : SITE_URL + conBarra(path)}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${imageXml}${videoXml}
@@ -401,6 +429,7 @@ function getPriority(path: string): string {
   if (path.startsWith('https://tienda.optimuscars.cl/')) return '0.6';
   if (path === '/') return '1.0';
   if (path === '/servicio-a-domicilio') return '0.9';
+  if (B2B_PATHS.includes(path)) return '0.9';
   if (path === '/auto') return '0.9';
   if (path === '/galeria') return '0.8';
   if (path === '/productos') return '0.8';
@@ -425,6 +454,7 @@ function getPriority(path: string): string {
 function getChangefreq(path: string): string {
   if (path.startsWith('https://tienda.optimuscars.cl/')) return 'weekly';
   if (path === '/') return 'daily';
+  if (B2B_PATHS.includes(path)) return 'weekly';
   if (SERVICIO_PATHS.has(path)) return 'weekly';
   if (path.startsWith('/aire-acondicionado')) return 'weekly';
   if (path.startsWith('/vidrios-y-parabrisas')) return 'weekly';

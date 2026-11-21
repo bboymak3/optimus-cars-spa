@@ -1,0 +1,137 @@
+---
+// Landing B2B: puesta a punto estética antes de devolver vehículos en leasing operativo o rent-a-car.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import B2BHero from '../components/b2b/B2BHero.astro';
+import B2BTienda from '../components/b2b/B2BTienda.astro';
+import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
+import B2BCierre from '../components/b2b/B2BCierre.astro';
+import { wa, schemaB2B } from '../data/b2b';
+
+const ruta = '/pre-devolucion-leasing-flotas/';
+const title = 'Pre-devolución de Leasing para Flotas | Optimus Cars';
+const description = 'Evita cobros al devolver camionetas en leasing: desabolladura y pintura, pulido de vidrios, llantas y detailing interior antes de la entrega en Santiago.';
+const imagen = '/imagen/pintura/pintura-carroceria-santiago-chile-3.webp';
+const waInspeccion = wa('Hola Optimus Cars, queremos agendar una inspección pre-devolución de leasing para nuestra flota. Cantidad de vehículos y fecha de devolución: ');
+
+const checklist = [
+  {
+    titulo: 'Desabolladura y pintura computarizada',
+    texto: 'Reparamos golpes leves, abolladuras y rayones de ripio con igualación computarizada del color de fábrica, para que la pieza no se note en la inspección de devolución.',
+    href: '/desabolladura-y-pintura/',
+    img: '/imagen/pintura/pintura-reparacion-piezas-auto-2.webp',
+    alt: 'Reparación y pintura de pieza de carrocería con color igualado antes de devolver un vehículo en leasing',
+  },
+  {
+    titulo: 'Vidrios y parabrisas',
+    texto: 'Pulido técnico para quitar rayas de plumillas con tierra, sarro y opacidad sin cambiar el cristal, y reparación de piquetes por piedras antes de que se transformen en trizaduras.',
+    href: '/pulido-de-vidrios/',
+    img: '/imagen/trabajos/cambio-parabrisas-bmw-218-2022-taller-santiago.webp',
+    alt: 'Trabajo de parabrisas en el taller Optimus Cars de Santiago Centro',
+  },
+  {
+    titulo: 'Pintura y restauración de llantas',
+    texto: 'Recuperamos llantas raspadas u oxidadas en faena o en ciudad, con pintura del tono original o el que pida el contrato.',
+    href: '/pintura-de-llantas/',
+    img: '/imagen/trabajos/llantas-aleacion-pintadas-negro-satinado-optimus-santiago.webp',
+    alt: 'Llantas de aleación restauradas y pintadas en el taller Optimus Cars, Santiago',
+  },
+  {
+    titulo: 'Detailing interior y sanitización',
+    texto: 'Limpieza profunda de tapices, alfombras y plásticos, y eliminación de olores para entregar la cabina impecable.',
+    href: '/estetica-interior/',
+    img: '/imagen/trabajos/asiento-trasero-limpio-hyundai-tucson-limpieza-tapiz-santiago.webp',
+    alt: 'Asiento trasero limpio después de la limpieza profunda de tapiz antes de la devolución del vehículo',
+  },
+];
+
+const pasos = [
+  ['Inspección previa', 'Revisamos cada vehículo como lo hará la empresa de leasing y te entregamos el detalle por patente.'],
+  ['Presupuesto por unidad', 'Separamos lo que conviene reparar de lo que no, para que compares contra el cobro estimado del contrato.'],
+  ['Puesta a punto', 'Carrocería, vidrios, llantas e interior en nuestro taller de Santiago Centro, con plazos acordados.'],
+  ['Entrega impecable', 'El vehículo llega a la devolución limpio y reparado, con factura y registro fotográfico.'],
+];
+
+const faqs = [
+  { q: '¿Por qué hacer una puesta a punto antes de devolver un vehículo en leasing?', a: 'Al terminar un contrato de leasing operativo de 24 o 36 meses, la empresa de leasing inspecciona cada vehículo y cobra los daños que superan el desgaste normal: abolladuras, rayones, vidrios rayados, llantas dañadas o tapices sucios. Repararlos antes en un taller suele costar menos que el cobro de la devolución.' },
+  { q: '¿Qué revisan en la inspección pre-devolución?', a: 'Revisamos carrocería (golpes, abolladuras y rayones de ripio), vidrios y parabrisas (rayas de plumillas, piquetes y opacidad), llantas (raspaduras y óxido) e interior (manchas, olores y desgaste). Te entregamos el detalle por patente con lo que conviene reparar.' },
+  { q: '¿Atienden rent-a-car y flotas completas?', a: 'Sí. Trabajamos con administradores de flota, rent-a-car y empresas con leasing operativo. Coordinamos plazos según la fecha de devolución, emitimos factura electrónica y trabajamos con Orden de Compra.' },
+  { q: '¿Dónde se hace el trabajo?', a: 'La inspección puede hacerse en tus instalaciones en Santiago. Las reparaciones de carrocería y pintura se hacen en nuestro taller de Eduardo Matte 1998, Santiago Centro; la limpieza interior y algunos trabajos de vidrios también pueden hacerse en terreno.' },
+];
+
+const schema = schemaB2B({
+  ruta,
+  nombre: 'Puesta a punto estética pre-devolución de leasing',
+  descripcion: description,
+  tipo: 'Reacondicionamiento estético de vehículos de flota y leasing',
+  imagen,
+  servicios: ['Desabolladura y pintura computarizada', 'Pulido de vidrios y reparación de piquetes', 'Pintura y restauración de llantas', 'Detailing interior y sanitización'],
+  faqs,
+});
+---
+
+<BaseLayout title={title} description={description} canonical={ruta} ogImage={imagen} schema={schema}>
+  <B2BHero
+    etiqueta="Leasing operativo · Rent-a-car"
+    imagen={imagen}
+    alt="Pintura de carrocería en el taller Optimus Cars para reparar daños antes de la devolución de un vehículo en leasing"
+    texto="Evita multas y cobros al devolver camionetas y vehículos en leasing de 24 o 36 meses: una puesta a punto estética integral antes de la entrega cuesta menos que el castigo financiero de la inspección."
+    waHref={waInspeccion}
+    waTexto="Agendar inspección pre-devolución"
+    migas="Pre-devolución de Leasing"
+    secundarioHref="#checklist"
+    secundarioTexto="Ver checklist de recuperación"
+  >
+    Devuelve tu flota en leasing <span class="neon-text">sin cobros por daños</span>
+  </B2BHero>
+
+  <!-- Checklist -->
+  <section id="checklist" class="py-14 lg:py-20 bg-black scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon">Checklist de recuperación estética</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 mb-3">Lo que revisa la empresa de leasing, <span class="neon-text">reparado antes</span></h2>
+        <p class="text-neutral-400">Para Administradores de Flota, rent-a-car y empresas con contratos de leasing operativo.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {checklist.map((c) => (
+          <article class="neon-glow-card rounded-xl overflow-hidden flex flex-col">
+            <img src={c.img} alt={c.alt} class="w-full aspect-[16/9] object-cover" loading="lazy" width="800" height="450" />
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5 text-neon flex-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                {c.titulo}
+              </h3>
+              <p class="text-sm text-neutral-400 leading-relaxed flex-1">{c.texto}</p>
+              <a href={c.href} class="mt-4 text-sm font-bold text-neon hover:underline">Ver servicio →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="py-14 lg:py-20 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">Así funciona la <span class="neon-text">pre-devolución</span></h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {pasos.map(([t, d], i) => (
+          <li class="neon-glow-card rounded-xl p-5">
+            <span class="w-8 h-8 rounded-lg bg-neon/10 border border-neon/20 flex items-center justify-center text-neon text-sm font-black mb-3">{i + 1}</span>
+            <h3 class="text-base font-bold text-white mb-1">{t}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="text-center mt-10">
+        <a href={waInspeccion} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm py-3.5 px-7 justify-center">Agendar inspección por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <B2BTienda titulo="Equipamiento para las unidades que se quedan" texto="Para la flota que renuevas: Pisos Calce Perfecto 5D a la medida y protectores de cabina que cuidan el interior desde el primer día y facilitan la próxima devolución." boton="Equipar mi flota en la Tienda Online" />
+
+  <B2BRespaldo />
+
+  <B2BCierre faqs={faqs} actual={ruta} waHref={waInspeccion} waTexto="Agendar inspección pre-devolución" titulo="Agenda la inspección antes de la devolución" />
+</BaseLayout>

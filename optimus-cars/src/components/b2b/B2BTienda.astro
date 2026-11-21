@@ -1,0 +1,48 @@
+---
+// Banner de equipamiento de flota con acceso directo a tienda.optimuscars.cl (Pisos Calce Perfecto 5D,
+// protectores de cabina y accesorios). Enlace sin nofollow: la tienda es de Optimus Cars SPA.
+import { TIENDA_URL } from '../../data/b2b';
+interface Props { titulo?: string; texto?: string; boton?: string; href?: string }
+const {
+  titulo = 'Equipamiento de flota en nuestra tienda online',
+  texto = 'Pisos Calce Perfecto 5D de uso rudo, protectores de cabina y accesorios para camionetas 4x4. Compra por unidad o cotiza por volumen para toda tu flota.',
+  boton = 'Ir a la Tienda Online',
+  href = TIENDA_URL,
+} = Astro.props;
+const fotos = [
+  { src: '/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-juego-completo.webp', alt: 'Pisos Calce Perfecto 5D para Toyota Hilux 2026, juego completo para camioneta de flota' },
+  { src: '/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-juego-completo.webp', alt: 'Pisos Calce Perfecto 5D para Mitsubishi L200 2026, juego completo' },
+  { src: '/imagen/tienda/fotos/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-detalle-piso-delantero.webp', alt: 'Piso delantero Calce Perfecto 5D en Ford Ranger 2026, bandeja termoformada impermeable' },
+];
+---
+
+<section class="py-14 lg:py-20 bg-black">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="neon-glow-card rounded-2xl overflow-hidden grid lg:grid-cols-2">
+      <div class="p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon mb-3">Tienda Optimus Cars</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">{titulo}</h2>
+        <p class="text-neutral-300 leading-relaxed mb-6">{texto}</p>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-neutral-300 mb-7">
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>Toyota Hilux</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>Mitsubishi L200</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>Ford Ranger y F-150</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>Chevrolet Silverado</li>
+        </ul>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href={href} target="_blank" rel="noopener" data-evento="tienda_b2b" class="btn-neon text-sm py-3.5 px-6 justify-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            {boton}
+          </a>
+          <a href="/productos-optimuscars-santiago-los-mejores-del-mercado.pdf" download class="btn-neon-outline text-sm py-3.5 px-6 justify-center">Descargar catálogo PDF</a>
+        </div>
+        <p class="text-xs text-neutral-500 mt-4">¿Otro modelo, como Maxus T60? Consúltanos por WhatsApp. Precios referenciales; cotización por volumen con factura.</p>
+      </div>
+      <div class="grid grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 gap-1 bg-neutral-900 min-h-[180px]">
+        {fotos.map((f) => (
+          <img src={f.src} alt={f.alt} class="w-full h-full object-cover aspect-square lg:aspect-auto" loading="lazy" width="600" height="600" />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
