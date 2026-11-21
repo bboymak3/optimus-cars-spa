@@ -61,7 +61,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
             class="w-12 h-12 sm:w-[58px] sm:h-[58px] lg:w-[53px] lg:h-[53px] rounded-full object-cover ring-1 ring-neon/30 group-hover:ring-neon/60 transition-all duration-300"
             loading="eager"
           />
-          <div class="lg:hidden xl:block">
+          <div class="hidden min-[480px]:block lg:hidden xl:block">
             <span class="block text-lg sm:text-2xl lg:text-lg xl:text-xl font-extrabold tracking-tight leading-tight whitespace-nowrap">
               <span class="text-white">Optimus</span> <span class="neon-text">Cars</span>
             </span>
@@ -77,14 +77,13 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
             <div class="relative group">
               <a
                 href={link.href}
-                class:list={[
-                  'px-2 py-2 text-xs font-medium transition-all duration-200 rounded-lg whitespace-nowrap inline-flex items-center gap-1',
-                  enB2B ? 'text-neon bg-neon/10' : 'text-neutral-300 hover:text-white hover:bg-neutral-800/50',
-                ]}
+                class:list={['btn-flotas mx-1', enB2B && 'btn-flotas-activo']}
                 aria-haspopup="true"
+                aria-label="Flotas: Empresas y Flotas (flotas corporativas, minería y leasing)"
               >
-                <span class="xl:hidden">Empresas</span><span class="hidden xl:inline">{link.label}</span>
-                <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                Flotas
+                <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
               </a>
               <div class="absolute top-full left-0 pt-2 hidden group-hover:block group-focus-within:block z-[60]">
                 <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-2 shadow-2xl w-[300px]">
@@ -255,6 +254,10 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
 
       <!-- Mobile: solo hamburguesa -->
       <div class="lg:hidden flex items-center gap-1">
+        <a href="/flotas-y-mineria/" class:list={['btn-flotas mr-1', enB2B && 'btn-flotas-activo']} aria-label="Flotas: Empresas y Flotas">
+          <svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          Flotas
+        </a>
         <TemaToggle />
         <button
           id="mobile-menu-btn"
@@ -433,3 +436,19 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
     icon?.classList.toggle('rotate-180');
   });
 </script>
+
+<style is:global>
+  /* Botón "Flotas" (igual que en tienda.optimuscars.cl): verde con borde blanco y rayas diagonales blancas */
+  .btn-flotas {
+    display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap;
+    padding: 6px 12px; border-radius: 999px; border: 2px solid #fff; color: #fff;
+    font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-decoration: none;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0 2px, transparent 2px 8px), #7cb342;
+    box-shadow: 0 2px 10px rgba(124,179,66,.35); transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn-flotas:hover { transform: translateY(-1px); background: repeating-linear-gradient(135deg, rgba(255,255,255,.28) 0 2px, transparent 2px 8px), #689f38; }
+  .btn-flotas:focus-visible { outline: 3px solid #ccff00; outline-offset: 2px; }
+  .btn-flotas-activo { box-shadow: 0 0 0 2px #ccff00, 0 2px 10px rgba(124,179,66,.45); }
+  @media (max-width: 380px) { .btn-flotas { padding: 5px 9px; font-size: 11px; gap: 4px; } .btn-flotas svg:first-child { width: 14px; height: 14px; } }
+  @media (max-width: 340px) { .btn-flotas svg:first-child { display: none; } }
+</style>

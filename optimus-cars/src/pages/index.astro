@@ -19,7 +19,7 @@ import { FOTO_PRODUCTO_640 } from '../data/productosTienda';
 import ProductosTienda from '../components/ProductosTienda.astro';
 import { DESTACADOS_TIENDA, urlCategoriaTienda } from '../data/tiendaR2';
 import ComunaSearch from '../components/ComunaSearch.astro';
-import B2BBanda from '../components/b2b/B2BBanda.astro';
+import FlotasDestacado from '../components/b2b/FlotasDestacado.astro';
 import ServiciosDetalle from '../components/ServiciosDetalle.astro';
 
 const seoTitle = 'Láminas de Seguridad, Polarizado & Autolavado en Santiago | Optimus Cars SPA';
@@ -126,6 +126,9 @@ const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.ima
       </div>
     </div>
   </section>
+
+  <!-- NUEVO SERVICIO PARA FLOTAS (empresas, minería y leasing) → /flotas-y-mineria/ -->
+  <FlotasDestacado />
 
   <!-- ============================================ -->
   <!-- BLOQUE 1: POLARIZADO Y LÁMINAS DE SEGURIDAD (H1) -->
@@ -492,9 +495,6 @@ const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.ima
       </div>
     </div>
   </section>
-
-  <!-- EMPRESAS Y FLOTAS (línea B2B: flotas, minería y leasing) -->
-  <B2BBanda />
 
   <!-- ========================================= -->
   <!-- PRODUCTOS: PISOS CALCE PERFECTO 5D ULTRA  -->
