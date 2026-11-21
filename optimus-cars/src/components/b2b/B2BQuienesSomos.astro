@@ -1,0 +1,63 @@
+---
+// "Quiénes somos" para empresas: perfil corporativo de Optimus Cars SPA en las landings B2B.
+// Solo datos ya publicados en /quienes-somos/ y en el schema del negocio (fundación, experiencia del equipo,
+// dirección, horarios, calificación en Google, cobertura y garantía).
+interface Props { titulo?: string; foco?: string }
+const {
+  titulo = 'Un proveedor automotriz serio para tu flota',
+  foco = 'Atendemos a empresas con la misma exigencia que a cada cliente particular: diagnóstico claro, plazos comprometidos, detalle por patente y una sola contraparte para todos los servicios de estética y habilitación de tu flota.',
+} = Astro.props;
+const cifras = [
+  ['+20 años', 'de experiencia del equipo en estética, láminas y polarizado'],
+  ['15+', 'servicios automotrices en un solo proveedor'],
+  ['5,0 ★', 'en Google, con 74 reseñas verificadas'],
+  ['52', 'comunas de la Región Metropolitana con atención en terreno'],
+];
+const compromisos = [
+  ['Una sola contraparte', 'Coordinamos toda tu flota en un solo canal: cotización, calendario, ejecución y facturación.'],
+  ['Trazabilidad por patente', 'Recepción y entrega por patente, con el detalle de lo realizado en cada vehículo.'],
+  ['Garantía por escrito', 'Hasta 10 años de garantía en láminas de seguridad y respaldo en cada servicio.'],
+  ['Formalidad comercial', 'Factura electrónica, Orden de Compra y documentación de proveedor al día.'],
+];
+---
+
+<section class="py-16 lg:py-24 bg-neutral-950 border-t border-neutral-800/50" aria-labelledby="b2b-quienes-titulo">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div class="sobre-foto relative rounded-2xl overflow-hidden neon-glow-card aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]">
+        <img src="/imagen/banner/bannerprincipal.webp" alt="Fachada del taller Optimus Cars SPA en Eduardo Matte 1998, Santiago Centro" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="960" height="1280" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-neon mb-1">Nuestro taller</p>
+          <p class="text-lg font-bold text-white">Eduardo Matte 1998, Santiago Centro</p>
+          <p class="text-sm text-neutral-300">Lun a Vie 9:30–19:00 · Sáb 9:30–16:00 · Dom 10:00–16:00</p>
+        </div>
+      </div>
+      <div>
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Quiénes somos</span>
+        <h2 id="b2b-quienes-titulo" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-5">{titulo}</h2>
+        <p class="text-neutral-300 leading-relaxed mb-4">
+          <strong class="text-white">Optimus Cars SPA</strong> es un centro automotriz integral fundado en Santiago en octubre de 2024 por un equipo con más de 20 años de experiencia en detailing, láminas de seguridad, polarizado y mecánica ligera. Desde nuestro taller en Eduardo Matte 1998 y con equipos móviles, atendemos vehículos en las 52 comunas de la Región Metropolitana.
+        </p>
+        <p class="text-neutral-300 leading-relaxed mb-8">{foco}</p>
+        <dl class="grid grid-cols-2 gap-3 mb-8">
+          {cifras.map(([n, d]) => (
+            <div class="rounded-xl border border-neon/20 bg-neon/5 p-4">
+              <dt class="text-2xl font-black neon-text">{n}</dt>
+              <dd class="text-xs text-neutral-400 mt-1 leading-snug">{d}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/quienes-somos/" class="btn-neon-outline text-sm py-3 px-6 justify-center">Conoce más sobre Optimus Cars</a>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+      {compromisos.map(([t, d]) => (
+        <div class="neon-glow-card rounded-xl p-5">
+          <h3 class="text-base font-bold text-white mb-1">{t}</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">{d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

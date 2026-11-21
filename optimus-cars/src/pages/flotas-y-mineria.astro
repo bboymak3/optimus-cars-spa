@@ -5,6 +5,8 @@ import B2BHero from '../components/b2b/B2BHero.astro';
 import B2BTienda from '../components/b2b/B2BTienda.astro';
 import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
 import B2BCierre from '../components/b2b/B2BCierre.astro';
+import B2BQuienesSomos from '../components/b2b/B2BQuienesSomos.astro';
+import ServiciosDetalle from '../components/ServiciosDetalle.astro';
 import { wa, schemaB2B, COMUNAS_INDUSTRIALES, paginasB2B } from '../data/b2b';
 import { comunas } from '../data/comunas';
 
@@ -110,7 +112,7 @@ const schema = schemaB2B({
           <p class="text-sm text-neutral-400 mb-4">Eduardo Matte 1998, Santiago Centro. Bloques horarios reservados para flotas, con entrega el mismo día en la mayoría de los servicios.</p>
           <ul class="text-sm text-neutral-300 space-y-1.5">
             <li>Lun a Vie 9:30–19:00 · Sáb 9:30–16:00 · Dom 10:00–16:00</li>
-            <li>Recepción y entrega por patente, con registro fotográfico</li>
+            <li>Recepción y entrega por patente, con el detalle de cada servicio</li>
           </ul>
         </div>
       </div>
@@ -144,6 +146,10 @@ const schema = schemaB2B({
     </div>
   </section>
 
+  <ServiciosDetalle ids={['autolavado','aire','wrapping','laminas','desabolladura','vidrios','llantas','pulido']} etiqueta="Nuestros servicios" texto="Todos los servicios de nuestro taller están disponibles en convenio para tu flota, en terreno o en Santiago Centro." b2b fondo="bg-black">
+    <Fragment slot="titulo">Servicios para <span class="neon-text">tu flota</span></Fragment>
+  </ServiciosDetalle>
+
   <!-- Cómo funciona -->
   <section class="py-14 lg:py-20 bg-neutral-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -159,6 +165,8 @@ const schema = schemaB2B({
       </ol>
     </div>
   </section>
+
+  <B2BQuienesSomos titulo="Un proveedor integral para la flota de tu empresa" />
 
   <B2BTienda titulo="Equipamiento rápido para tu flota" texto="Pisos Calce Perfecto 5D de uso rudo, protectores de cabina y accesorios para camionetas 4x4. Revisa el catálogo y cotiza por volumen para todas tus patentes." boton="Comprar equipamiento en la Tienda Online" />
 

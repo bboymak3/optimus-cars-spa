@@ -5,6 +5,8 @@ import B2BHero from '../components/b2b/B2BHero.astro';
 import B2BTienda from '../components/b2b/B2BTienda.astro';
 import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
 import B2BCierre from '../components/b2b/B2BCierre.astro';
+import B2BQuienesSomos from '../components/b2b/B2BQuienesSomos.astro';
+import ServiciosDetalle from '../components/ServiciosDetalle.astro';
 import { wa, schemaB2B, TIENDA_URL, TIENDA_PISOS } from '../data/b2b';
 
 const ruta = '/habilitacion-estandar-minero/';
@@ -149,6 +151,12 @@ const schema = schemaB2B({
       </ol>
     </div>
   </section>
+
+  <ServiciosDetalle ids={['laminas','wrapping','autolavado','aire','vidrios','desabolladura']} etiqueta="Nuestros servicios" texto="Además del Pack Habilitación Faena, tu camioneta puede salir del taller con todo lo que pide la operación." b2b fondo="bg-black">
+    <Fragment slot="titulo">Más servicios para <span class="neon-text">camionetas de faena</span></Fragment>
+  </ServiciosDetalle>
+
+  <B2BQuienesSomos titulo="El aliado técnico de tus camionetas de faena" />
 
   <B2BTienda titulo="Pisos 5D para faena: compra directa o por volumen" boton="Ver Catálogo de Pisos 5D en Tienda Online" href={TIENDA_PISOS} />
 
