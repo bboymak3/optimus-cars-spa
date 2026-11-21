@@ -45,6 +45,7 @@
 
 - [Alfombras 5D Ultra (Pisos Calce Perfecto)](/productos): Alfombras 3D con bordes elevados que protegen el piso original del agua, barro, polvo y desgaste; resistentes al agua y fáciles de limpiar. Pisos a la medida para Toyota, Hyundai, Nissan, Mitsubishi, Jetour, Ford, Kia, Citroën, Peugeot, Chery y Chevrolet (modelos 2026). 5 asientos $143.000, 7 asientos $169.000.
 - [Tienda en línea](https://tienda.optimuscars.cl/): 166 productos (Pisos Calce Perfecto 5D, protectores de cabina, accesorios 4x4, audio, iluminación y seguridad), cada uno con su ficha en https://tienda.optimuscars.cl/producto/<id>/ ; carrito y pedido por WhatsApp. Sitemap: https://tienda.optimuscars.cl/sitemap.xml
+- [Guías de productos](https://tienda.optimuscars.cl/blog/): 12 guías del blog de la tienda, una por grupo (pisos 5D, protección de tolva, barras, pisaderas, defensas, iluminación, audio, cámaras, seguridad, carga y remolque, llantas, mantención), con la definición, el precio y el link a la ficha de cada producto.
 
 ## Nuestros Trabajos
 

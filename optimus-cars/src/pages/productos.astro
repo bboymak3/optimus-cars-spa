@@ -4,6 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { productosIniciales, FOTO_PRODUCTO, OG_PRODUCTO } from '../data/productosTienda';
 import ProductosTienda from '../components/ProductosTienda.astro';
+import GuiasTienda from '../components/GuiasTienda.astro';
 import { productoPorNombre, urlCategoriaTienda } from '../data/tiendaR2';
 
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
@@ -276,6 +277,9 @@ const schema = {
 
   <!-- 5b. Fotos de cada modelo (R2), con enlace a su ficha en la tienda -->
   <ProductosTienda seleccion={{ tipo: 'categorias', valor: ['pisos-calce-perfecto-5d', 'protectores-de-cabina'] }} titulo="Fotos de cada modelo" subtitulo="Toca un modelo para verlo y comprarlo en la tienda en línea." verTodoUrl={urlCategoriaTienda('pisos-calce-perfecto-5d')} verTodoTexto="Ver todos los pisos en la tienda" evento="productos_fotos" fondo="bg-neutral-950" />
+
+  <!-- 5c. Guías de productos (blog de la tienda) -->
+  <GuiasTienda evento="productos_guias" />
 
   <!-- 6. Cierre -->
   <section class="py-16 lg:py-20 bg-neutral-950 carbon-texture">

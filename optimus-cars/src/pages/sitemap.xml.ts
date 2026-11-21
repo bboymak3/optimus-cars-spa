@@ -8,7 +8,7 @@ import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
 import { articulos } from '../data/blog';
 import { afichesPorPagina } from '../data/afiches';
-import { productosTiendaR2, TIENDA_URL } from '../data/tiendaR2';
+import { productosTiendaR2, TIENDA_URL, guiasTienda, BLOG_TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 import { paginasB2B } from '../data/b2b';
 
@@ -367,7 +367,8 @@ export const GET: APIRoute = async () => {
   // Validez según sitemaps.org (envío entre hosts): el robots.txt de tienda.optimuscars.cl declara
   // `Sitemap: https://optimuscars.cl/sitemap.xml`, lo que autoriza a este sitemap a listar sus URLs.
   // ========================================
-  const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL))];
+  const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL)),
+    ...(guiasTienda.length ? [BLOG_TIENDA_URL, ...guiasTienda.map((g) => g.url)] : [])];
   productosTiendaR2.forEach((p) => {
     if (p.url) imagesByPath.set(p.url, (p.fotos || []).slice(0, 3).map((f) => ({ loc: f, title: `${p.nombre} - Tienda Optimus Cars` })));
   });
