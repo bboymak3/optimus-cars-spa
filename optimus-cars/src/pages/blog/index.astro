@@ -2,6 +2,7 @@
 // Blog de trabajos realizados: listado de artículos (datos en src/data/blog.ts).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import GuiasTienda from '../../components/GuiasTienda.astro';
 import { articulos, fechaTexto } from '../../data/blog';
 
 const siteUrl = 'https://optimuscars.cl';
@@ -87,6 +88,8 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <GuiasTienda titulo="También en el blog de la tienda" subtitulo="Guías de productos: qué es cada accesorio, para qué sirve y cuánto cuesta." fondo="bg-neutral-950" evento="blog_guias_tienda" />
 
   <WhatsAppCTA />
 </BaseLayout>

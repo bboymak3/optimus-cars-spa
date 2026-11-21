@@ -1,0 +1,40 @@
+---
+// Guías de productos del blog de la tienda (tienda.optimuscars.cl/blog/): una por grupo,
+// con la definición de cada producto. Se muestran en /productos y en /blog.
+import { guiasTienda, BLOG_TIENDA_URL } from '../data/tiendaR2';
+
+interface Props { titulo?: string; subtitulo?: string; fondo?: string; evento?: string }
+const {
+  titulo = 'Guías de productos: qué es cada accesorio',
+  subtitulo = 'En el blog de nuestra tienda explicamos para qué sirve cada producto, con su foto y precio.',
+  fondo = 'bg-black',
+  evento = 'guias_tienda',
+} = Astro.props;
+---
+{guiasTienda.length > 0 && (
+  <section class={`py-14 lg:py-16 ${fondo}`} aria-labelledby={`guias-${evento}`}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/30 rounded-full bg-neon/10 mb-3">Blog de la tienda</span>
+        <h2 id={`guias-${evento}`} class="text-2xl sm:text-3xl font-black text-white">{titulo}</h2>
+        {subtitulo && <p class="text-neutral-400 mt-2 text-sm sm:text-base">{subtitulo}</p>}
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {guiasTienda.map((g) => (
+          <li>
+            <a href={g.url} data-evento={evento} class="neon-glow-card group flex items-center gap-3 h-full rounded-xl p-3 bg-neutral-950 border border-neutral-800 hover:border-neon/40 transition-colors">
+              {g.foto && <img src={g.foto} alt={g.corto} width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 flex-none rounded-lg object-contain bg-white p-1" />}
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-white leading-snug group-hover:text-neon transition-colors">{g.titulo}</span>
+                <span class="block mt-1 text-[11px] text-neutral-500">{g.productos} producto{g.productos === 1 ? '' : 's'} definidos →</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="text-center mt-8">
+        <a href={BLOG_TIENDA_URL} data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">Ver todas las guías</a>
+      </div>
+    </div>
+  </section>
+)}

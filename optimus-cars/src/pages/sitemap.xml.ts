@@ -8,7 +8,7 @@ import { FOTO_PRODUCTO } from '../data/productosTienda';
 import { trabajos } from '../data/trabajos';
 import { articulos } from '../data/blog';
 import { afichesPorPagina } from '../data/afiches';
-import { productosTiendaR2, TIENDA_URL } from '../data/tiendaR2';
+import { productosTiendaR2, TIENDA_URL, guiasTienda, BLOG_TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 
 const SITE_URL = 'https://optimuscars.cl';
@@ -339,7 +339,8 @@ export const GET: APIRoute = async () => {
   // Google acepta URLs de otro subdominio en este sitemap si el dominio optimuscars.cl está verificado
   // como propiedad de dominio en Search Console; la tienda además publica su propio sitemap (ver robots.txt).
   // ========================================
-  const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL))];
+  const tiendaPaths = [TIENDA_URL, ...productosTiendaR2.map((p) => p.url).filter((u) => u && u.startsWith(TIENDA_URL)),
+    ...(guiasTienda.length ? [BLOG_TIENDA_URL, ...guiasTienda.map((g) => g.url)] : [])];
   productosTiendaR2.forEach((p) => {
     if (p.url) imagesByPath.set(p.url, (p.fotos || []).slice(0, 3).map((f) => ({ loc: f, title: `${p.nombre} - Tienda Optimus Cars` })));
   });

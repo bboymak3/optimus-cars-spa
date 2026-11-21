@@ -7,6 +7,7 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
+- **Guías de productos del blog de la tienda:** `/productos` y `/blog` muestran el bloque "Guías de productos" (`GuiasTienda.astro`) con las 12 guías de `tienda.optimuscars.cl/blog/` (una por grupo de productos, con la definición de cada producto); la lista viene en `catalogo-optimuscars.json` (`guias`) y se lee en `src/data/tiendaR2.ts` (`guiasTienda`). Las guías también van en el sitemap.
 - **Fotos de la tienda en optimuscars.cl, con enlace a cada producto:** las fotos de R2 se sirven desde el dominio propio `fotos.optimuscars.cl` (bucket `optimus`). El home ("Destacados de nuestra tienda"), `/productos` ("Fotos de cada modelo" y la lista de modelos) y las páginas de servicio ("Productos relacionados en nuestra tienda") muestran fotos que enlazan a la ficha de cada producto en `tienda.optimuscars.cl/producto/<id>/`. **Los productos salen del panel de la tienda** (`tienda.optimuscars.cl/admin`): al construir el sitio se descarga `https://tienda.optimuscars.cl/catalogo-optimuscars.json`, y en el navegador `ProductosTienda.astro` lo vuelve a leer y actualiza precios, fotos y productos sin volver a publicar. Los destacados del home son los marcados como "Destacado" en el panel. Copia de respaldo en `src/data/catalogo-tienda.json` (`node scripts/catalogo-tienda.mjs`); selección por servicio en `src/data/tiendaR2.ts`. `robots.txt` anuncia también el sitemap de la tienda.
 
 - **Tienda en línea mudada a [tienda.optimuscars.cl](https://tienda.optimuscars.cl/)** (repositorio `bboymak3/tiendaoptimus`, 166 productos): todos los enlaces del sitio (menú, hero, home, modal, botón flotante, `/productos`, buscador) llevan allá y `/tienda` redirige con 301. Se quitaron la página `/tienda` y su chatbot.
@@ -55,6 +56,7 @@ src/
 │   ├── VideoCard.astro            # Tarjeta de video (portada, carga al dar play, evento GA4 video_start)
 │   ├── HumedadModal.astro         # Home: tarjeta + modal (galería y descripción) del servicio Extracción de Humedad
 │   ├── ProductosTienda.astro      # Grilla de fotos de productos (R2) con enlace a su ficha en tienda.optimuscars.cl
+│   ├── GuiasTienda.astro          # Guías de productos del blog de la tienda (tienda.optimuscars.cl/blog/), en /productos y /blog
 │   └── TiendaFlotante.astro       # Botón flotante con efecto de onda hacia tienda.optimuscars.cl (todas las páginas)
 ├── data/              # Datos estáticos (TypeScript)
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
@@ -162,7 +164,7 @@ scripts/
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
 - **Directorio comercial:** enlace de salida a [En-Santiago.com](https://en-santiago.com) en el footer de todas las páginas
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
-- **Sitemap:** `/sitemap.xml` dinámico — 318 URLs: 151 de optimuscars.cl (incluidas las 54 comunas y los 11 del blog) y 167 de tienda.optimuscars.cl (portada y fichas de producto, con sus fotos); `/carroceria` queda fuera porque redirige. Las URLs de la tienda se aceptan si `optimuscars.cl` está verificado como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico — 331 URLs: 151 de optimuscars.cl (incluidas las 54 comunas y los 11 del blog) y 180 de tienda.optimuscars.cl (portada, fichas de producto con sus fotos y las guías del blog); `/carroceria` queda fuera porque redirige. Las URLs de la tienda se aceptan si `optimuscars.cl` está verificado como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp

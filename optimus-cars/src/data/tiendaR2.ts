@@ -56,6 +56,12 @@ export const productosTiendaR2: ProductoTiendaR2[] = (catalogo.productos as Prod
 const porId = new Map(productosTiendaR2.map((p) => [p.id, p]));
 
 export const categoriasTienda = catalogo.categorias as { id: string; nombre: string; url: string }[];
+
+/** Guías del blog de la tienda (tienda.optimuscars.cl/blog/<guia>/): qué es cada producto, por grupo. */
+export interface GuiaTienda { slug: string; titulo: string; corto: string; url: string; productos: number; foto: string | null }
+export const BLOG_TIENDA_URL = `${TIENDA_URL}blog/`;
+export const guiasTienda: GuiaTienda[] = ((catalogo as { guias?: GuiaTienda[] }).guias || [])
+  .filter((g) => typeof g.url === 'string' && g.url.startsWith(BLOG_TIENDA_URL));
 export const urlCategoriaTienda = (id: string) => `${TIENDA_URL}?cat=${encodeURIComponent(id)}`;
 
 export function productosPorIds(ids: string[]): ProductoTiendaR2[] {
