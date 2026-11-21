@@ -5,6 +5,7 @@ import B2BHero from '../components/b2b/B2BHero.astro';
 import B2BTienda from '../components/b2b/B2BTienda.astro';
 import B2BRespaldo from '../components/b2b/B2BRespaldo.astro';
 import B2BCierre from '../components/b2b/B2BCierre.astro';
+import B2BNav from '../components/b2b/B2BNav.astro';
 import B2BQuienesSomos from '../components/b2b/B2BQuienesSomos.astro';
 import ServiciosDetalle from '../components/ServiciosDetalle.astro';
 import { wa, schemaB2B, TIENDA_URL, TIENDA_PISOS } from '../data/b2b';
@@ -63,6 +64,8 @@ const schema = schemaB2B({
   >
     Camionetas listas para <span class="neon-text">garitas y faenas mineras</span>
   </B2BHero>
+
+  <B2BNav actual={ruta} />
 
   <!-- Modelos -->
   <section class="py-10 bg-neutral-950 border-b border-neutral-800/50">
