@@ -43,15 +43,16 @@ const navLinks = [
 ];
 // En escritorio los enlaces secundarios van dentro del desplegable "Más" para que el menú quepa en una línea
 const navPrincipal = navLinks.filter((l) => !l.secundario);
+const linkB2B = navLinks.find((l) => l.b2b)!;
 const navSecundario = navLinks.filter((l) => l.secundario);
 const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.replace(/\/$/, ''));
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b-2 border-white/60">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto pl-2 pr-3 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-24 lg:h-20">
-      <!-- Logo + Nombre centrado y prominente -->
-      <div class="flex-1 lg:flex-none flex items-center justify-center lg:justify-start">
+      <!-- Logo a la izquierda y botón Flotas a su lado -->
+      <div class="flex-1 lg:flex-none flex items-center justify-start gap-2 sm:gap-3 min-w-0">
         <a href="/" class="flex items-center gap-3 sm:gap-4 group" aria-label="Optimus Cars SPA - Inicio">
           <img
             src="/imagen/banner/logo.webp"
@@ -68,16 +69,15 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
             <span class="hidden sm:block lg:hidden text-[10px] sm:text-xs font-medium tracking-[0.25em] text-neutral-500 uppercase -mt-0.5">Estética Automotriz Premium</span>
           </div>
         </a>
-      </div>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-1 lg:ml-auto" aria-label="Navegación principal">
-        {navPrincipal.map((link) => (
-          link.b2b ? (
-            <div class="relative group">
+        <!-- Botón Flotas junto al logo: en celular enlace directo; en escritorio con desplegable de las 3 landings B2B -->
+        <a href="/flotas-y-mineria/" class:list={['btn-flotas lg:hidden', enB2B && 'btn-flotas-activo']} aria-label="Flotas: Empresas y Flotas">
+          <svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          Flotas
+        </a>
+            <div class="relative group hidden lg:block">
               <a
-                href={link.href}
-                class:list={['btn-flotas mx-1', enB2B && 'btn-flotas-activo']}
+                href={linkB2B.href}
+                class:list={['btn-flotas', enB2B && 'btn-flotas-activo']}
                 aria-haspopup="true"
                 aria-label="Flotas: Empresas y Flotas (flotas corporativas, minería y leasing)"
               >
@@ -96,7 +96,12 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                 </div>
               </div>
             </div>
-          ) : link.hasDropdown ? (
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 lg:ml-auto" aria-label="Navegación principal">
+        {navPrincipal.map((link) => (
+          link.b2b ? null : link.hasDropdown ? (
             <div class="relative group">
               <a
                 href={link.href}
@@ -254,10 +259,6 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
 
       <!-- Mobile: solo hamburguesa -->
       <div class="lg:hidden flex items-center gap-1">
-        <a href="/flotas-y-mineria/" class:list={['btn-flotas mr-1', enB2B && 'btn-flotas-activo']} aria-label="Flotas: Empresas y Flotas">
-          <svg class="w-4 h-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
-          Flotas
-        </a>
         <TemaToggle />
         <button
           id="mobile-menu-btn"
