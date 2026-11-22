@@ -10,7 +10,8 @@ import ComunaSearch from '../components/ComunaSearch.astro';
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
 const whatsappMsg = encodeURIComponent('Hola! Quiero información sobre desabolladura y pintura en Optimus Cars SPA.');
 const galCat = galeriaCategorias.find(c => c.slug === 'pintura');
-const imagenes = galCat ? galCat.imagenes : [];
+// Primero las fotos de vehículos reales de Nuestros Trabajos (categoría pintura), luego la galería
+const imagenes = galCat ? [...(galCat.trabajos || []), ...galCat.imagenes] : [];
 
 const beneficios = [
   { title: 'Desabolladura sin pintura', desc: 'Eliminamos abolladuras preservando la pintura original de fábrica de tu vehículo, ahorrando tiempo y dinero.' },

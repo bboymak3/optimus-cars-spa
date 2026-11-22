@@ -54,6 +54,47 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'honda-city-desabolladura-sin-pintura-puertas-santiago',
+    vehiculo: 'Honda City',
+    marca: 'Honda',
+    modelo: 'City',
+    servicio: 'Desabolladura sin pintura en puertas',
+    servicioUrl: '/desabolladura-y-pintura',
+    categoria: 'pintura',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Desabolladura sin pintura (PDR) en las puertas de un Honda City: abolladuras eliminadas conservando la pintura original, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Honda City llegó a nuestro taller de Santiago con varias abolladuras en la puerta delantera, una de ellas bajo el espejo, y otra en la puerta trasera. Bajo el panel de líneas de luz las deformaciones se notaban claramente, aunque la pintura no estaba dañada.',
+      'Por eso las reparamos con desabolladura sin pintura (PDR): desmontamos la puerta delantera, la fijamos en el soporte de trabajo y, guiados por la lámpara LED, empujamos el metal desde adentro y lo nivelamos con martillo y punzón hasta que las líneas de luz se vieron rectas de nuevo. Las puertas quedaron lisas y con su pintura de fábrica, sin masilla ni repintado.',
+    ],
+    detalles: [
+      'Desabolladura sin pintura (PDR)',
+      'Puerta delantera y puerta trasera',
+      'Se conserva la pintura original de fábrica, sin masilla ni repintado',
+      'Control con lámpara LED y panel de líneas',
+      'Desmontaje de la puerta para trabajar el metal por dentro',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/honda-city-puerta-delantera-reparada-desabolladura-sin-pintura-santiago.webp', alt: 'Honda City con la puerta delantera reparada con desabolladura sin pintura en el taller de Santiago' },
+      { src: '/imagen/trabajos/puerta-delantera-honda-city-sin-abolladuras-pintura-original-santiago.webp', alt: 'Puerta delantera del Honda City sin abolladuras y con su pintura original, Santiago' },
+      { src: '/imagen/trabajos/puerta-trasera-honda-city-reparada-desabolladura-sin-pintura-santiago.webp', alt: 'Puerta trasera del Honda City reparada con desabolladura sin pintura, Santiago' },
+      { src: '/imagen/trabajos/abolladuras-puerta-delantera-honda-city-antes-reparacion-santiago.webp', alt: 'Abolladuras en la puerta delantera del Honda City antes de la reparación, Santiago' },
+      { src: '/imagen/trabajos/golpe-puerta-delantera-honda-city-bajo-espejo-antes-santiago.webp', alt: 'Golpe en la puerta delantera del Honda City bajo el espejo, antes de repararlo, Santiago' },
+      { src: '/imagen/trabajos/abolladuras-vistas-con-panel-led-lineas-honda-city-santiago.webp', alt: 'Abolladuras de la puerta del Honda City marcadas por el reflejo de líneas del panel LED, Santiago' },
+      { src: '/imagen/trabajos/deteccion-abolladuras-panel-reflejo-lineas-desabolladura-santiago.webp', alt: 'Detección de abolladuras con el panel de líneas antes de la desabolladura sin pintura, Santiago' },
+      { src: '/imagen/trabajos/abolladura-puerta-trasera-honda-city-antes-desabolladura-santiago.webp', alt: 'Abolladura en la puerta trasera del Honda City antes de la desabolladura, Santiago' },
+      { src: '/imagen/trabajos/desmontaje-puerta-delantera-honda-city-desabolladura-santiago.webp', alt: 'Honda City con la puerta delantera desmontada para trabajarla por dentro, taller de Santiago' },
+      { src: '/imagen/trabajos/puerta-honda-city-montada-en-soporte-desabolladura-taller-santiago.webp', alt: 'Puerta del Honda City montada en el soporte de trabajo del taller para la desabolladura, Santiago' },
+      { src: '/imagen/trabajos/tecnico-desabolladura-sin-pintura-panel-led-puerta-honda-city-santiago.webp', alt: 'Técnico trabajando la puerta del Honda City bajo la lámpara LED de desabolladura, Santiago' },
+      { src: '/imagen/trabajos/desabolladura-sin-pintura-martillo-punzon-lampara-led-santiago.webp', alt: 'Desabolladura sin pintura con martillo, punzón y lámpara LED sobre la puerta, Santiago' },
+      { src: '/imagen/trabajos/tecnico-optimus-cars-nivelando-abolladura-puerta-honda-city-santiago.webp', alt: 'Técnico de Optimus Cars nivelando una abolladura de la puerta del Honda City, Santiago' },
+      { src: '/imagen/trabajos/martillo-y-punzon-tecnica-pdr-desabolladura-sin-pintura-santiago.webp', alt: 'Martillo y punzón de la técnica PDR de desabolladura sin pintura, Santiago' },
+    ],
+  },
+  {
     slug: 'hyundai-i20-2027-laminas-seguridad-certificadas-8-micras-domicilio-maipu',
     vehiculo: 'Hyundai i20 2027',
     marca: 'Hyundai',
