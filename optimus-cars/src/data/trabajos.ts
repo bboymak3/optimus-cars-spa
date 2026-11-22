@@ -58,16 +58,17 @@ export const trabajos: Trabajo[] = [
     vehiculo: 'Yamaha R15 V4',
     marca: 'Yamaha',
     modelo: 'R15 V4',
-    servicio: 'Pintura de llantas de moto en rojo candy',
+    servicio: 'Pintura de llantas en rojo candy, detalles en vinilo negro y rojo y cera Blend',
     servicioUrl: '/pintura-de-llantas',
     categoria: 'scaliper',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
-      'Llantas de una Yamaha R15 V4 pintadas en rojo candy de alto brillo, capa por capa, en nuestro taller de Santiago.',
+      'Yamaha R15 V4 con llantas pintadas en rojo candy, detalles en vinilo negro y rojo y cera Blend, en nuestro taller de Santiago.',
     descripcion: [
       'Esta Yamaha R15 V4 llegó a nuestro taller de Santiago para darle a sus llantas un color que combinara con el carenado rojo de la moto. Desmontamos la llanta delantera y la trasera y protegimos los rodamientos y la válvula antes de pintar.',
       'El color se construyó por capas: primero un fondo negro brillante, después una base metalizada y, encima, el rojo candy aplicado con pistola hasta lograr un acabado profundo y de alto brillo. Con las llantas montadas de nuevo, la moto quedó con un rojo que hace juego con el carenado y resalta los discos de freno.',
+      'Para completar el trabajo agregamos detalles en vinilo negro y rojo y terminamos con una aplicación de cera de la marca Blend, que realza el brillo de la pintura y la protege.',
     ],
     detalles: [
       'Pintura de llanta delantera y trasera de moto',
@@ -75,6 +76,8 @@ export const trabajos: Trabajo[] = [
       'Pintura por capas: fondo negro, base metalizada y color',
       'Rodamientos y válvula protegidos durante la pintura',
       'Llantas desmontadas y vueltas a montar en la moto',
+      'Detalles en vinilo negro y rojo',
+      'Aplicación de cera Blend para brillo y protección',
       'Trabajo realizado en taller · Santiago',
     ],
     fotos: [

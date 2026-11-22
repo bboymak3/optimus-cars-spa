@@ -30,7 +30,7 @@ export const videos: Video[] = [
     slug: 'yamaha-r15-v4-llantas-pintadas-rojo-candy-santiago',
     titulo: 'Yamaha R15 V4 con llantas pintadas en rojo candy',
     descripcion:
-      'Recorrido por la Yamaha R15 V4 terminada: llanta delantera y trasera pintadas en rojo candy de alto brillo, a juego con el carenado, en nuestro taller de Santiago.',
+      'Recorrido por la Yamaha R15 V4 terminada: llantas pintadas en rojo candy de alto brillo, detalles en vinilo negro y rojo y cera Blend, en nuestro taller de Santiago.',
     categoria: 'scaliper',
     trabajo: 'yamaha-r15-v4-pintura-llantas-rojo-candy-santiago',
     duracion: 21,
