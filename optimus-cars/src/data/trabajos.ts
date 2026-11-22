@@ -54,6 +54,45 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'yamaha-r15-v4-pintura-llantas-rojo-candy-santiago',
+    vehiculo: 'Yamaha R15 V4',
+    marca: 'Yamaha',
+    modelo: 'R15 V4',
+    servicio: 'Pintura de llantas de moto en rojo candy',
+    servicioUrl: '/pintura-de-llantas',
+    categoria: 'scaliper',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Llantas de una Yamaha R15 V4 pintadas en rojo candy de alto brillo, capa por capa, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Yamaha R15 V4 llegó a nuestro taller de Santiago para darle a sus llantas un color que combinara con el carenado rojo de la moto. Desmontamos la llanta delantera y la trasera y protegimos los rodamientos y la válvula antes de pintar.',
+      'El color se construyó por capas: primero un fondo negro brillante, después una base metalizada y, encima, el rojo candy aplicado con pistola hasta lograr un acabado profundo y de alto brillo. Con las llantas montadas de nuevo, la moto quedó con un rojo que hace juego con el carenado y resalta los discos de freno.',
+    ],
+    detalles: [
+      'Pintura de llanta delantera y trasera de moto',
+      'Rojo candy de alto brillo a juego con el carenado',
+      'Pintura por capas: fondo negro, base metalizada y color',
+      'Rodamientos y válvula protegidos durante la pintura',
+      'Llantas desmontadas y vueltas a montar en la moto',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/yamaha-r15-v4-llantas-pintadas-rojo-candy-taller-santiago.webp', alt: 'Moto Yamaha R15 V4 con sus llantas pintadas en rojo candy, terminada en el taller Optimus Cars de Santiago' },
+      { src: '/imagen/trabajos/llanta-delantera-yamaha-r15-rojo-candy-brillante-santiago.webp', alt: 'Llanta delantera de la Yamaha R15 V4 pintada en rojo candy brillante, montada en la moto, Santiago' },
+      { src: '/imagen/trabajos/llanta-trasera-yamaha-r15-pintura-roja-terminada-santiago.webp', alt: 'Llanta trasera de la Yamaha R15 V4 con la pintura roja terminada y el neumático montado, Santiago' },
+      { src: '/imagen/trabajos/par-llantas-moto-yamaha-r15-pintadas-rojo-candy-santiago.webp', alt: 'Llanta delantera y trasera de la Yamaha R15 recién pintadas en rojo candy, Santiago' },
+      { src: '/imagen/trabajos/llanta-delantera-moto-pintada-rojo-candy-acabado-brillo-santiago.webp', alt: 'Llanta delantera de moto pintada en rojo candy con acabado de alto brillo, Santiago' },
+      { src: '/imagen/trabajos/llanta-trasera-moto-pintada-rojo-candy-terminada-santiago.webp', alt: 'Llanta trasera de moto pintada en rojo candy y terminada, frente al taller de Santiago' },
+      { src: '/imagen/trabajos/llanta-moto-fondo-negro-brillante-antes-del-color-santiago.webp', alt: 'Llanta de la moto con fondo negro brillante antes de aplicar el color, Santiago' },
+      { src: '/imagen/trabajos/llanta-moto-primera-capa-color-metalizado-santiago.webp', alt: 'Llanta de la moto con la primera capa de color metalizado, Santiago' },
+      { src: '/imagen/trabajos/pintor-aplicando-color-llanta-moto-pistola-santiago.webp', alt: 'Pintor aplicando el color metalizado a la llanta de la moto con pistola, Santiago' },
+      { src: '/imagen/trabajos/pintura-llanta-moto-yamaha-r15-con-pistola-santiago.webp', alt: 'Pintura con pistola de la llanta de la Yamaha R15, con mascarilla y guantes, Santiago' },
+      { src: '/imagen/trabajos/llanta-moto-base-roja-metalizada-secando-santiago.webp', alt: 'Llanta de la moto con la base roja metalizada aplicada, secando en el soporte, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-rojo-candy-llanta-moto-yamaha-r15-santiago.webp', alt: 'Aplicación del rojo candy de alto brillo sobre la llanta de la Yamaha R15, Santiago' },
+    ],
+  },
+  {
     slug: 'honda-city-desabolladura-sin-pintura-puertas-santiago',
     vehiculo: 'Honda City',
     marca: 'Honda',
