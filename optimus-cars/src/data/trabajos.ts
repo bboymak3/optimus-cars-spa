@@ -54,6 +54,45 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'dongfeng-nammi-2027-polarizado-nanoceramico-santiago',
+    vehiculo: 'Dongfeng Nammi 2027',
+    marca: 'Dongfeng',
+    modelo: 'Nammi 2027',
+    servicio: 'Polarizado nanocerámico',
+    servicioUrl: '/polarizado',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Polarizado nanocerámico en un Dongfeng Nammi 2027 eléctrico: vidrios laterales y luneta, instalado en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Dongfeng Nammi 2027, un hatchback eléctrico, llegó a nuestro taller de Santiago con los vidrios de fábrica para instalarle polarizado nanocerámico en los vidrios laterales y la luneta trasera.',
+      'Desmontamos los vidrios de las puertas para limpiarlos y cubrirlos con la lámina de borde a borde, y en la luneta aplicamos el polarizado desde el interior, fijándolo con espátula. El auto quedó con un tono parejo en todos los vidrios, más privacidad y menos calor dentro de la cabina.',
+    ],
+    detalles: [
+      'Polarizado nanocerámico',
+      'Vidrios laterales y luneta trasera',
+      'Vidrios de puerta desmontados para cubrir el vidrio completo',
+      'Más privacidad y menos calor en la cabina',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/dongfeng-nammi-2027-polarizado-nanoceramico-vista-trasera-santiago.webp', alt: 'Dongfeng Nammi 2027 con polarizado nanocerámico en todos los vidrios, en el taller Optimus Cars de Santiago' },
+      { src: '/imagen/trabajos/dongfeng-nammi-polarizado-nanoceramico-vidrios-laterales-santiago.webp', alt: 'Vidrios laterales del Dongfeng Nammi con polarizado nanocerámico terminado, Santiago' },
+      { src: '/imagen/trabajos/dongfeng-nammi-2027-lamina-nanoceramica-puertas-delanteras-santiago.webp', alt: 'Dongfeng Nammi 2027 con lámina nanocerámica en los vidrios de las puertas, Santiago' },
+      { src: '/imagen/trabajos/vidrios-laterales-dongfeng-nammi-polarizado-terminado-santiago.webp', alt: 'Vista lateral del Dongfeng Nammi con el polarizado nanocerámico terminado, Santiago' },
+      { src: '/imagen/trabajos/luneta-dongfeng-nammi-polarizado-nanoceramico-santiago.webp', alt: 'Luneta trasera del Dongfeng Nammi con polarizado nanocerámico, Santiago' },
+      { src: '/imagen/trabajos/dongfeng-nammi-luneta-polarizada-vista-trasera-lateral-santiago.webp', alt: 'Dongfeng Nammi con la luneta polarizada, vista trasera lateral, Santiago' },
+      { src: '/imagen/trabajos/dongfeng-nammi-vidrios-sin-polarizar-antes-santiago.webp', alt: 'Dongfeng Nammi con los vidrios sin polarizar antes del trabajo, Santiago' },
+      { src: '/imagen/trabajos/dongfeng-nammi-puerta-delantera-antes-polarizado-santiago.webp', alt: 'Puerta delantera del Dongfeng Nammi antes del polarizado, Santiago' },
+      { src: '/imagen/trabajos/luneta-dongfeng-nammi-antes-del-polarizado-santiago.webp', alt: 'Luneta trasera del Dongfeng Nammi antes de instalar el polarizado, Santiago' },
+      { src: '/imagen/trabajos/vidrio-puerta-desmontado-instalacion-polarizado-dongfeng-nammi-santiago.webp', alt: 'Vidrio de puerta del Dongfeng Nammi desmontado para instalar la lámina en el vidrio completo, Santiago' },
+      { src: '/imagen/trabajos/limpieza-vidrio-desmontado-antes-polarizado-nanoceramico-santiago.webp', alt: 'Limpieza del vidrio desmontado antes de aplicar el polarizado nanocerámico, Santiago' },
+      { src: '/imagen/trabajos/instalacion-lamina-nanoceramica-luneta-dongfeng-nammi-santiago.webp', alt: 'Instalación de la lámina nanocerámica en la luneta del Dongfeng Nammi, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-polarizado-luneta-espatula-dongfeng-nammi-santiago.webp', alt: 'Aplicación del polarizado en la luneta del Dongfeng Nammi con espátula, Santiago' },
+    ],
+  },
+  {
     slug: 'yamaha-r15-v4-pintura-llantas-rojo-candy-santiago',
     vehiculo: 'Yamaha R15 V4',
     marca: 'Yamaha',
