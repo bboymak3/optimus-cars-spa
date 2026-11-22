@@ -27,6 +27,17 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'yamaha-r15-v4-llantas-pintadas-rojo-candy-santiago',
+    titulo: 'Yamaha R15 V4 con llantas pintadas en rojo candy',
+    descripcion:
+      'Recorrido por la Yamaha R15 V4 terminada: llantas pintadas en rojo candy de alto brillo, detalles en vinilo negro y rojo y cera Blend, en nuestro taller de Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'yamaha-r15-v4-pintura-llantas-rojo-candy-santiago',
+    duracion: 21,
+    fecha: '2026-11-22',
+    vertical: true,
+  },
+  {
     slug: 'pintura-llantas-negro-satinado-efecto-plastico-optimus-cars-santiago',
     titulo: 'Pintura de llantas negro satinado, efecto plástico',
     descripcion:
