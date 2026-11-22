@@ -302,7 +302,7 @@ const seoDescription = 'Fotos de nuestros trabajos: autolavado, láminas de segu
   // Handle hash navigation for direct category links
   if (window.location.hash) {
     const hash = window.location.hash.replace('#', '');
-    const matchingTab = document.querySelector(`[data-filter="${hash}"]`);
+    const matchingTab = /^[a-z0-9-]+$/i.test(hash) ? document.querySelector(`[data-filter="${hash}"]`) : null;
     if (matchingTab) matchingTab.dispatchEvent(new Event('click'));
   }
 </script>
