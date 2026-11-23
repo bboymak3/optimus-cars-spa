@@ -54,6 +54,42 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'mazda-3-2021-correccion-barniz-sellado-ceramico-ppf-santiago',
+    vehiculo: 'Mazda 3 2021',
+    marca: 'Mazda',
+    modelo: '3 2021',
+    servicio: 'Corrección de barniz, sellado cerámico y PPF en Piano Black',
+    servicioUrl: '/pulido-de-autos',
+    categoria: 'pulidos',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Mazda 3 2021 con corrección de barniz, sellado cerámico y PPF en las piezas Piano Black, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Mazda 3 2021 rojo llegó a nuestro taller de Santiago para recuperar el brillo de su pintura y protegerla. Partimos con una descontaminación con clay bar para retirar las partículas adheridas al barniz y luego hicimos la corrección de barniz, puliendo capot, techo, puertas y zaga para eliminar micro rayas y opacidad.',
+      'Con la pintura corregida aplicamos un sellado cerámico que deja un brillo profundo, tipo espejo, y protege el barniz del sol y la suciedad. Para terminar instalamos PPF (film de protección de pintura) en las molduras Piano Black de los pilares, una superficie que se raya con facilidad.',
+    ],
+    detalles: [
+      'Descontaminación de pintura con clay bar',
+      'Corrección de barniz: micro rayas y opacidad',
+      'Sellado cerámico en toda la carrocería',
+      'PPF en las molduras Piano Black',
+      'Brillo profundo tipo espejo',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/mazda-3-2021-correccion-barniz-sellado-ceramico-capot-santiago.webp', alt: 'Mazda 3 2021 con el barniz corregido y sellado cerámico, capot con reflejo nítido en el taller Optimus Cars de Santiago' },
+      { src: '/imagen/trabajos/mazda-3-2021-pintura-roja-brillo-sellado-ceramico-santiago.webp', alt: 'Mazda 3 2021 rojo con brillo profundo tras la corrección de barniz y el sellado cerámico, Santiago' },
+      { src: '/imagen/trabajos/capot-mazda-3-reflejo-espejo-correccion-barniz-santiago.webp', alt: 'Capot del Mazda 3 con reflejo tipo espejo después de la corrección de barniz, Santiago' },
+      { src: '/imagen/trabajos/mazda-3-capot-optico-brillo-profundo-ceramico-santiago.webp', alt: 'Capot y óptico del Mazda 3 con brillo profundo y protección cerámica, Santiago' },
+      { src: '/imagen/trabajos/mazda-3-costado-puertas-brillo-ceramico-santiago.webp', alt: 'Costado y puertas traseras del Mazda 3 con sellado cerámico, Santiago' },
+      { src: '/imagen/trabajos/mazda-3-zaga-pilar-trasero-sellado-ceramico-santiago.webp', alt: 'Zaga y pilar trasero del Mazda 3 con la pintura corregida y sellada, Santiago' },
+      { src: '/imagen/trabajos/mazda-3-puerta-delantera-ppf-piano-black-pilares-santiago.webp', alt: 'Puerta delantera del Mazda 3 con PPF en las molduras Piano Black de los pilares, Santiago' },
+      { src: '/imagen/trabajos/descontaminacion-pintura-clay-bar-techo-mazda-3-santiago.webp', alt: 'Descontaminación de la pintura con clay bar en el techo del Mazda 3 antes del pulido, Santiago' },
+      { src: '/imagen/trabajos/mazda-3-capot-correccion-barniz-pulido-santiago.webp', alt: 'Capot del Mazda 3 durante la corrección de barniz, Santiago' },
+    ],
+  },
+  {
     slug: 'dongfeng-nammi-2027-polarizado-nanoceramico-santiago',
     vehiculo: 'Dongfeng Nammi 2027',
     marca: 'Dongfeng',
