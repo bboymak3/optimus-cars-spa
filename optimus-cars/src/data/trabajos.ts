@@ -54,6 +54,43 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'jac-js8-2026-laminas-seguridad-certificadas-8-micras-domicilio-maipu',
+    vehiculo: 'JAC JS8 2026',
+    marca: 'JAC',
+    modelo: 'JS8 2026',
+    servicio: 'Instalación de láminas de seguridad certificadas 8 micras',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'domicilio',
+    comuna: 'Maipú',
+    resumen:
+      'Láminas de seguridad certificadas de 8 micras en una JAC JS8 2026, instaladas a domicilio en Maipú, frente a la casa del cliente.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Maipú para instalar láminas de seguridad certificadas de 8 micras en esta JAC JS8 2026. Todo el trabajo se hizo frente a la casa del cliente, sin que tuviera que llevar el SUV al taller.',
+      'Desarmamos los paneles interiores de las puertas para aplicar la lámina en el vidrio completo, de borde a borde, en los vidrios laterales y la luneta trasera. Al terminar medimos la transmisión de luz con un medidor Tint-Chek. El resultado: vidrios protegidos contra impactos y portonazos, con más privacidad y menos calor dentro de la cabina.',
+    ],
+    detalles: [
+      'Láminas de seguridad certificadas de 8 micras',
+      'Vidrios laterales y luneta trasera',
+      'Desarme de paneles de puerta para cubrir el vidrio completo',
+      'Medición de transmisión de luz con medidor Tint-Chek',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado a domicilio · Maipú',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/jac-js8-2026-laminas-seguridad-8-micras-domicilio-maipu.webp', alt: 'JAC JS8 2026 con láminas de seguridad certificadas de 8 micras instaladas a domicilio en Maipú' },
+      { src: '/imagen/trabajos/jac-js8-vista-lateral-lamina-seguridad-certificada-maipu.webp', alt: 'Vista lateral de la JAC JS8 2026 con lámina de seguridad certificada en los vidrios, Maipú' },
+      { src: '/imagen/trabajos/vidrios-laterales-jac-js8-lamina-seguridad-instalada-maipu.webp', alt: 'Vidrios laterales de la JAC JS8 con la lámina de seguridad instalada, Maipú' },
+      { src: '/imagen/trabajos/puerta-trasera-jac-js8-lamina-seguridad-8-micras-maipu.webp', alt: 'Puerta trasera de la JAC JS8 con lámina de seguridad de 8 micras en el vidrio, Maipú' },
+      { src: '/imagen/trabajos/medicion-transmision-luz-tint-chek-lamina-jac-js8-maipu.webp', alt: 'Medición de transmisión de luz con medidor Tint-Chek en el vidrio de la JAC JS8, Maipú' },
+      { src: '/imagen/trabajos/luneta-jac-js8-lamina-seguridad-terminada-maipu.webp', alt: 'Luneta trasera de la JAC JS8 con la lámina de seguridad terminada, Maipú' },
+      { src: '/imagen/trabajos/luneta-jac-js8-antes-instalacion-lamina-maipu.webp', alt: 'Luneta trasera de la JAC JS8 antes de instalar la lámina de seguridad, Maipú' },
+      { src: '/imagen/trabajos/instalacion-laminas-seguridad-a-domicilio-jac-js8-maipu.webp', alt: 'Técnico instalando láminas de seguridad a domicilio en la JAC JS8 con las puertas abiertas, Maipú' },
+      { src: '/imagen/trabajos/puertas-desarmadas-jac-js8-instalacion-lamina-maipu.webp', alt: 'Puertas de la JAC JS8 desarmadas para instalar la lámina de seguridad en el vidrio completo, Maipú' },
+      { src: '/imagen/trabajos/desarme-puerta-trasera-jac-js8-lamina-vidrio-completo-maipu.webp', alt: 'Puerta trasera de la JAC JS8 sin panel interior durante la instalación de la lámina, Maipú' },
+    ],
+  },
+  {
     slug: 'mazda-3-2021-correccion-barniz-sellado-ceramico-ppf-santiago',
     vehiculo: 'Mazda 3 2021',
     marca: 'Mazda',
