@@ -54,6 +54,45 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-rush-2018-laminas-seguridad-8-micras-pulido-focos-domicilio-pudahuel',
+    vehiculo: 'Toyota Rush 2018',
+    marca: 'Toyota',
+    modelo: 'Rush 2018',
+    servicio: 'Láminas de seguridad certificadas 8 micras y pulido de focos',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'domicilio',
+    comuna: 'Pudahuel',
+    resumen:
+      'Toyota Rush 2018 con láminas de seguridad certificadas de 8 micras y pulido de focos, todo a domicilio en Pudahuel.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Pudahuel para instalar láminas de seguridad certificadas de 8 micras en esta Toyota Rush 2018. Aplicamos la lámina en los vidrios laterales y la luneta trasera, sin que el cliente tuviera que mover el auto de su casa.',
+      'En la misma visita hicimos el pulido de focos: los ópticos estaban opacos y rayados por el sol. Protegimos la carrocería con cinta, lijamos al agua y pulimos cada foco hasta dejarlos cristalinos de nuevo, con mejor iluminación de noche y una apariencia renovada.',
+    ],
+    detalles: [
+      'Láminas de seguridad certificadas de 8 micras',
+      'Vidrios laterales y luneta trasera',
+      'Pulido y restauración de ambos focos delanteros',
+      'Carrocería protegida con cinta durante el pulido',
+      'Focos de opacos a cristalinos',
+      'Trabajo realizado a domicilio · Pudahuel',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/toyota-rush-2018-laminas-seguridad-8-micras-domicilio-pudahuel.webp', alt: 'Toyota Rush 2018 con láminas de seguridad certificadas de 8 micras instaladas a domicilio en Pudahuel' },
+      { src: '/imagen/trabajos/toyota-rush-vista-lateral-lamina-seguridad-certificada-pudahuel.webp', alt: 'Vista lateral de la Toyota Rush 2018 con lámina de seguridad certificada en los vidrios, Pudahuel' },
+      { src: '/imagen/trabajos/luneta-toyota-rush-lamina-seguridad-instalada-pudahuel.webp', alt: 'Luneta trasera de la Toyota Rush con la lámina de seguridad instalada, Pudahuel' },
+      { src: '/imagen/trabajos/foco-derecho-toyota-rush-pulido-terminado-pudahuel.webp', alt: 'Foco delantero de la Toyota Rush después del pulido, cristalino, Pudahuel' },
+      { src: '/imagen/trabajos/foco-izquierdo-toyota-rush-pulido-cristalino-pudahuel.webp', alt: 'Foco delantero izquierdo de la Toyota Rush pulido y transparente, Pudahuel' },
+      { src: '/imagen/trabajos/foco-toyota-rush-restaurado-brillo-pudahuel.webp', alt: 'Foco de la Toyota Rush restaurado con brillo y transparencia, Pudahuel' },
+      { src: '/imagen/trabajos/foco-toyota-rush-despues-pulido-transparente-pudahuel.webp', alt: 'Foco de la Toyota Rush transparente después del pulido a domicilio, Pudahuel' },
+      { src: '/imagen/trabajos/foco-toyota-rush-antes-pulido-opaco-pudahuel.webp', alt: 'Foco de la Toyota Rush opaco antes del pulido, Pudahuel' },
+      { src: '/imagen/trabajos/foco-opaco-rayado-toyota-rush-antes-pulido-pudahuel.webp', alt: 'Foco opaco y rayado de la Toyota Rush antes de la restauración, Pudahuel' },
+      { src: '/imagen/trabajos/pulido-focos-toyota-rush-enmascarado-cinta-pudahuel.webp', alt: 'Foco de la Toyota Rush con la carrocería protegida con cinta para el pulido, Pudahuel' },
+      { src: '/imagen/trabajos/lijado-foco-toyota-rush-pulido-a-domicilio-pudahuel.webp', alt: 'Lijado al agua del foco de la Toyota Rush durante el pulido a domicilio, Pudahuel' },
+      { src: '/imagen/trabajos/restauracion-foco-izquierdo-toyota-rush-proceso-pudahuel.webp', alt: 'Restauración del foco izquierdo de la Toyota Rush durante el proceso de pulido, Pudahuel' },
+    ],
+  },
+  {
     slug: 'jac-js8-2026-laminas-seguridad-certificadas-8-micras-domicilio-maipu',
     vehiculo: 'JAC JS8 2026',
     marca: 'JAC',
