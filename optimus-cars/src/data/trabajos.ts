@@ -54,6 +54,40 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'audi-q5-2015-laminas-seguridad-certificadas-12-micras-domicilio-puente-alto',
+    vehiculo: 'Audi Q5 2015',
+    marca: 'Audi',
+    modelo: 'Q5 2015',
+    servicio: 'Instalación de láminas de seguridad certificadas 12 micras',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'domicilio',
+    comuna: 'Puente Alto',
+    resumen:
+      'Láminas de seguridad certificadas de 12 micras en una Audi Q5 2015, instaladas a domicilio en Puente Alto, frente a la casa del cliente.',
+    descripcion: [
+      'Fuimos con nuestro servicio a domicilio hasta Puente Alto para instalar láminas de seguridad certificadas de 12 micras en esta Audi Q5 2015. Todo el trabajo se hizo frente a la casa del cliente, sin que tuviera que llevar el SUV al taller.',
+      'Con las puertas abiertas, desmontamos los vidrios para aplicar la lámina sobre una mesa de trabajo y cubrir el vidrio completo, de borde a borde. Así quedaron protegidos los vidrios laterales y la luneta trasera: más resistencia ante impactos y portonazos, más privacidad y menos calor dentro de la cabina.',
+    ],
+    detalles: [
+      'Láminas de seguridad certificadas de 12 micras',
+      'Vidrios laterales y luneta trasera',
+      'Vidrios desmontados para cubrir el vidrio completo',
+      'Protección contra impactos, portonazos y rayos UV',
+      'Trabajo realizado a domicilio · Puente Alto',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/audi-q5-2015-laminas-seguridad-certificadas-12-micras-domicilio-puente-alto.webp', alt: 'Audi Q5 2015 con láminas de seguridad certificadas de 12 micras instaladas a domicilio en Puente Alto' },
+      { src: '/imagen/trabajos/audi-q5-vista-lateral-izquierda-laminas-seguridad-12-micras-puente-alto.webp', alt: 'Costado izquierdo de la Audi Q5 con láminas de seguridad de 12 micras en los vidrios, Puente Alto' },
+      { src: '/imagen/trabajos/audi-q5-2015-vista-trasera-tres-cuartos-laminas-seguridad-puente-alto.webp', alt: 'Vista trasera tres cuartos de la Audi Q5 2015 con las láminas de seguridad terminadas, Puente Alto' },
+      { src: '/imagen/trabajos/luneta-trasera-audi-q5-lamina-seguridad-puente-alto.webp', alt: 'Luneta trasera de la Audi Q5 con lámina de seguridad, Puente Alto' },
+      { src: '/imagen/trabajos/vidrio-desmontado-audi-q5-aplicacion-lamina-seguridad-puente-alto.webp', alt: 'Vidrio de la Audi Q5 desmontado sobre la mesa de trabajo para aplicar la lámina de seguridad, Puente Alto' },
+      { src: '/imagen/trabajos/instalacion-lamina-seguridad-a-domicilio-audi-q5-puertas-abiertas-puente-alto.webp', alt: 'Instalación de láminas de seguridad a domicilio en la Audi Q5 con las puertas abiertas, Puente Alto' },
+      { src: '/imagen/trabajos/tecnico-instalando-lamina-puerta-trasera-audi-q5-puente-alto.webp', alt: 'Técnico de Optimus Cars instalando la lámina en la puerta trasera de la Audi Q5, Puente Alto' },
+      { src: '/imagen/trabajos/puertas-delanteras-abiertas-audi-q5-instalacion-lamina-puente-alto.webp', alt: 'Puertas de la Audi Q5 abiertas durante la instalación de la lámina de seguridad, Puente Alto' },
+    ],
+  },
+  {
     slug: 'toyota-rush-2018-laminas-seguridad-8-micras-pulido-focos-domicilio-pudahuel',
     vehiculo: 'Toyota Rush 2018',
     marca: 'Toyota',
