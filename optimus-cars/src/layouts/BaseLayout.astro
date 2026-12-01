@@ -22,9 +22,11 @@ export interface Props {
   geoLng?: string;
   noindex?: boolean;
   schema?: object;
+  /** Home: Instagram y Google van en la barra superior en vez de flotantes */
+  perfilesEnNav?: boolean;
 }
 
-const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, noindex, schema } = Astro.props;
+const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, noindex, schema, perfilesEnNav = false } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -110,15 +112,15 @@ const { title, description, canonical, ogImage, geoPlacename, geoLat, geoLng, no
     />
   </head>
   <body class="bg-black text-white min-h-screen flex flex-col">
-    <Header />
+    <Header perfiles={perfilesEnNav} />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
     <BottomNav />
     <TiendaFlotante />
-    <InstagramFlotante />
-    <GoogleFlotante />
+    {!perfilesEnNav && <InstagramFlotante />}
+    {!perfilesEnNav && <GoogleFlotante />}
     <script is:inline src="/perfiles-modal.js" defer></script>
 
     <!-- Modals globales -->
