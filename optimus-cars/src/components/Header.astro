@@ -1,5 +1,10 @@
 ---
 import TemaToggle from './TemaToggle.astro';
+import PerfilesNav from './PerfilesNav.astro';
+
+// perfiles: muestra los botones de Instagram y Google al lado del botón de tema (solo el home)
+interface Props { perfiles?: boolean }
+const { perfiles = false } = Astro.props;
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 import { paginasB2B } from '../data/b2b';
@@ -245,7 +250,8 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
             </div>
           </div>
         </div>
-        <TemaToggle clase="ml-2" />
+        {perfiles && <PerfilesNav clase="ml-2" />}
+        <TemaToggle clase="ml-2 shrink-0" />
         <a
           href={whatsappLink}
           target="_blank"
@@ -259,6 +265,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
 
       <!-- Mobile: solo hamburguesa -->
       <div class="lg:hidden flex items-center gap-1">
+        {perfiles && <PerfilesNav clase="mr-0.5" />}
         <TemaToggle />
         <button
           id="mobile-menu-btn"
