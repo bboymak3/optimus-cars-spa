@@ -47,7 +47,7 @@ const productos = seleccionar(seleccion);
           </li>
         ))}
       </ul>
-      <p class="text-center text-xs text-neutral-500 mt-6">Todos los precios son referenciales y pueden cambiar sin previo aviso. Confirma el precio vigente en tienda.optimuscars.cl o por WhatsApp.</p>
+      <p class="text-center text-xs text-neutral-400 mt-6">Todos los precios son referenciales y pueden cambiar sin previo aviso. Confirma el precio vigente en tienda.optimuscars.cl o por WhatsApp.</p>
       <div class="text-center mt-4">
         <a href={verTodoUrl} target="_blank" rel="noopener" data-evento={evento} class="btn-neon-outline text-sm inline-flex items-center justify-center">{verTodoTexto}</a>
       </div>
@@ -64,7 +64,8 @@ const productos = seleccionar(seleccion);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const precio = (p) => (p.precio != null ? '$' + Number(p.precio).toLocaleString('es-CL') : 'Precio a consultar');
     const okUrl = (u, base) => typeof u === 'string' && u.startsWith(base);
-    fetch(CATALOGO_URL, { mode: 'cors' })
+    // Se descarga recién cuando una grilla de productos se acerca a la pantalla (no pesa en la carga inicial)
+    const actualizar = () => fetch(CATALOGO_URL, { mode: 'cors' })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
         const todos = (d.productos || []).filter((p) => Array.isArray(p.fotos) && p.fotos.length && okUrl(p.url, 'https://tienda.optimuscars.cl/'));
@@ -97,5 +98,13 @@ const productos = seleccionar(seleccion);
         });
       })
       .catch(() => { /* se queda la versión publicada */ });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) { obs.disconnect(); actualizar(); }
+      }, { rootMargin: '600px 0px' });
+      listas.forEach((ul) => obs.observe(ul));
+    } else {
+      window.addEventListener('load', actualizar);
+    }
   })();
 </script>

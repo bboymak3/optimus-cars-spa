@@ -28,8 +28,8 @@ const indice = (src: string) => fotos.findIndex((f) => f.src === src);
   <div class="neon-glow-card rounded-2xl overflow-hidden bg-black/70 backdrop-blur-md">
     <div class="grid grid-cols-3 gap-1">
       {portada.map((p) => (
-        <button type="button" data-abrir-humedad={indice(p.foto.src)} class="relative aspect-[3/4] sm:aspect-[4/3] overflow-hidden group" aria-label={`Ver foto: ${p.foto.alt}`}>
-          <img src={p.foto.src} alt={p.foto.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="900" height="1200" />
+        <button type="button" data-abrir-humedad={indice(p.foto.src)} class="relative aspect-[3/4] sm:aspect-[4/3] overflow-hidden group" aria-label={`${p.etiqueta}: ver foto, ${p.foto.alt}`}>
+          <img src={p.foto.src.replace(/\.webp$/, '-420.webp')} srcset={`${p.foto.src.replace(/\.webp$/, '-420.webp')} 420w, ${p.foto.src} 900w`} sizes="(min-width: 640px) 25vw, 50vw" alt={p.foto.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="900" height="1200" />
           <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-neon">{p.etiqueta}</span>
         </button>
       ))}
@@ -58,7 +58,7 @@ const indice = (src: string) => fotos.findIndex((f) => f.src === src);
 
     <!-- Galería -->
     <div class="relative bg-black select-none" id="hm-visor">
-      <img id="hm-foto" src={fotos[0].src} alt={fotos[0].alt} width="900" height="1200" class="w-full h-[48vh] sm:h-[56vh] object-contain" />
+      <img id="hm-foto" src={fotos[0].src} alt={fotos[0].alt} width="900" height="1200" loading="lazy" decoding="async" class="w-full h-[48vh] sm:h-[56vh] object-contain" />
       <button type="button" id="hm-prev" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/70 border border-neutral-700 text-white hover:text-neon" aria-label="Foto anterior">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
       </button>
