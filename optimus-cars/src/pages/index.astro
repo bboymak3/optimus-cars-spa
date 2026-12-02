@@ -134,10 +134,13 @@ const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.ima
     <!-- Banner de fondo a todo lo ancho - más visible -->
     <div class="absolute inset-0 z-0">
       <img
-        src="/imagen/banner/bannerlaminasdeseguridad.webp"
+        src="/imagen/banner/bannerlaminasdeseguridad-1024.webp"
+        srcset="/imagen/banner/bannerlaminasdeseguridad-640.webp 640w, /imagen/banner/bannerlaminasdeseguridad-1024.webp 1024w"
+        sizes="100vw"
         alt="Láminas de seguridad certificadas en Santiago - Optimus Cars SPA"
         class="w-full h-full object-cover"
-        loading="eager"
+        loading="lazy"
+        decoding="async"
         width="1920"
         height="900"
       />
@@ -807,7 +810,7 @@ const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.ima
       </div>
 
       <div class="max-w-4xl mx-auto">
-        <a href="https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,870m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9662c5c765cbb25f:0xa0808eea6bcbed3a!8m2!3d-33.4713548!4d-70.6384554!16s%2Fg%2F11wqyr0925?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block neon-glow-card rounded-2xl overflow-hidden group" aria-label="Abrir Optimus Cars SPA en Google Maps">
+        <a href="https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,870m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9662c5c765cbb25f:0xa0808eea6bcbed3a!8m2!3d-33.4713548!4d-70.6384554!16s%2Fg%2F11wqyr0925?entry=ttu&g_ep=EgoyMDI2MDcxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block neon-glow-card rounded-2xl overflow-hidden group">
           <div class="relative">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8!2d-70.6406449!3d-33.4713548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c5c765cbb25f%3A0xa0808eea6bcbed3a!2sOptimus%20Cars%20SPA!5e0!3m2!1ses!2scl!4v1752734400000!5m2!1ses!2scl"
@@ -1121,7 +1124,7 @@ const desabolladuraImgs = galeriaCategorias.find(c => c.slug === 'pintura')!.ima
 
         <!-- Card 2: Cambio de Vidrios Laterales -->
         <div class="neon-glow-card rounded-2xl flex flex-col overflow-hidden">
-          <img src="/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars.jpeg" alt="Cambio de vidrios laterales a domicilio en Santiago" class="w-full h-48 object-cover" loading="lazy" width="640" height="320" />
+          <img src="/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars-800.webp" srcset="/imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars-800.webp 800w, /imagen/calefaccionsantiago/cambio-de-parabrisas-en-santiago-servicio-a-domicilio-optimuscars-1536.webp 1536w" sizes="(min-width: 768px) 33vw, 100vw" alt="Cambio de vidrios laterales a domicilio en Santiago" class="w-full h-48 object-cover" loading="lazy" width="640" height="320" />
           <div class="p-6 flex flex-col flex-1">
           <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20 shrink-0 mb-4">
             <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 12h16M4 19h16M9 5v14M15 5v14" /></svg>

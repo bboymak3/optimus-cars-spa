@@ -7,6 +7,7 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–noviembre 2026)
 
+- **PageSpeed (móvil):** el mapa de comunas (Leaflet + teselas de OpenStreetMap) y el catálogo de la tienda se cargan recién cuando se acercan a la pantalla (`ComunaSearch.astro`, `ProductosTienda.astro`); imágenes con `srcset` y versiones livianas `<nombre>-<ancho>.webp` creadas con `scripts/variantes-imagen.py` (banner principal 640/960, banner de láminas 640/1024, foto de vidrios 800/1536, fotos de humedad 420 y logo 96 px); contraste, links del pie y nombres accesibles corregidos. En Lighthouse local (móvil, con compresión): rendimiento 77 → 85, accesibilidad 93 → 100, peso del home 1.309 → 732 KiB. El CSS se mantiene como archivo aparte (`inlineStylesheets: 'auto'`): incrustado empeoraba el FCP.
 - **Barra superior más delgada:** 60 px en celular y escritorio (antes 96/80 px), igual que la de tienda.optimuscars.cl; logo de 44 px. La barra de categorías fija de `/galeria` se ajustó a la nueva altura (`top-[62px]`).
 - **Instagram y Google en la barra superior del home:** en `/` los dos botones van al lado del botón de tema claro/oscuro (`PerfilesNav.astro`, celular y escritorio) y abren los mismos modales; en el home no se muestran los flotantes (`BaseLayout` con `perfilesEnNav`). El resto de las páginas mantiene los botones flotantes.
 - **Guías de productos del blog de la tienda:** `/productos` y `/blog` muestran el bloque "Guías de productos" (`GuiasTienda.astro`) con las 12 guías de `tienda.optimuscars.cl/blog/` (una por grupo de productos, con la definición de cada producto); la lista viene en `catalogo-optimuscars.json` (`guias`) y se lee en `src/data/tiendaR2.ts` (`guiasTienda`). Las guías también van en el sitemap.
@@ -138,6 +139,7 @@ scripts/
 ├── optimize_galerila.py    # Script de optimización/renombrado de fotos a WebP
 ├── video-trabajo.sh        # Optimiza un video de trabajo (MP4 ≤720 px, faststart) y genera su portada WebP
 ├── foto-trabajo.py         # Convierte fotos de Nuestros Trabajos a WebP 1200 px con nombre SEO (valida el nombre)
+├── variantes-imagen.py     # Versiones livianas <nombre>-<ancho>.webp para srcset (PageSpeed); --cuadrado para logos
 ├── catalogo-tienda.mjs     # Actualiza src/data/catalogo-tienda.json desde tienda.optimuscars.cl
 └── catalogo-pdf.mjs        # Genera el catálogo PDF de la tienda (public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf)
 ```
