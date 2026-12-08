@@ -1048,14 +1048,14 @@ export const servicios: Servicio[] = [
     h1: "Reseñas de Clientes – Optimus Cars SPA en Santiago",
     metaTitle: "Reseñas de Optimus Cars SPA | Opiniones de Clientes en Santiago",
     metaDescription:
-      "Reseñas reales de clientes de Optimus Cars SPA en Santiago. Calificación 5.0 en Google. Opiniones sobre autolavado, detailing y más. ¡Lee las reseñas!",
+      "Reseñas reales de clientes de Optimus Cars SPA en Santiago. Calificación 4.9 en Google. Opiniones sobre autolavado, detailing y más. ¡Lee las reseñas!",
     paragraphs: [
-      "Las reseñas de nuestros clientes son el mejor testimonio de la calidad y dedicación que ponemos en cada servicio en Optimus Cars SPA. Con una calificación de 5.0 sobre 5 en Google, nos enorgullece saber que cientos de conductores en Santiago confían en nosotros para el cuidado de sus vehículos. Cada reseña refleja experiencias reales de personas que han probado nuestros servicios de autolavado, detailing, polarizado, sellado cerámico y todos los demás servicios que ofrecemos en nuestro centro automotriz integral de Eduardo Matte 1998.",
+      "Las reseñas de nuestros clientes son el mejor testimonio de la calidad y dedicación que ponemos en cada servicio en Optimus Cars SPA. Con una calificación de 4.9 sobre 5 en Google, nos enorgullece saber que cientos de conductores en Santiago confían en nosotros para el cuidado de sus vehículos. Cada reseña refleja experiencias reales de personas que han probado nuestros servicios de autolavado, detailing, polarizado, sellado cerámico y todos los demás servicios que ofrecemos en nuestro centro automotriz integral de Eduardo Matte 1998.",
       "Nuestros clientes destacan consistentemente la calidad del trabajo realizado, la atención personalizada de nuestro equipo, los tiempos de entrega cumplidos y la relación calidad-precio de nuestros servicios. En las reseñas de Google es frecuente leer comentarios sobre el brillo excepcional logrado con el pulido y sellado cerámico, la precisión de las instalaciones de polarizado y láminas de seguridad, y la comodidad del sistema de agendamiento por WhatsApp que elimina las esperas. Estos comentarios nos motivan a mantener y superar los estándares que nos han posicionado como referentes en la Región Metropolitana.",
       "En Optimus Cars SPA valoramos cada opinión, tanto las positivas como las constructivas, porque son la base de nuestra mejora continua. Desde nuestra apertura el 30 de octubre de 2024, hemos construido una comunidad de clientes fieles que no solo regresan regularmente, sino que recomiendan nuestros servicios a familiares y amigos. Si aún no nos has probado, te invitamos a leer las reseñas de Google y descubrir por qué Optimus Cars SPA es el centro automotriz con mejor evaluación en Santiago. Y si ya eres cliente, tu opinión cuenta: déjanos tu reseña y ayúdanos a crecer.",
     ],
     beneficios: [
-      { title: "Calificación 5.0/5", desc: "Una de las mejores valoraciones entre centros automotrices en Santiago según Google." },
+      { title: "Calificación 4.9/5", desc: "Una de las mejores valoraciones entre centros automotrices en Santiago según Google." },
       { title: "Cientos de opiniones", desc: "Reseñas verificadas de clientes reales que avalan la calidad de nuestros servicios." },
       { title: "Transparencia total", desc: "Publicamos y respetamos todas las opiniones, demostrando confianza en nuestro trabajo." },
       { title: "Mejora continua", desc: "Cada reseña nos ayuda a identificar oportunidades de mejora y crecer como empresa." },
@@ -1064,7 +1064,7 @@ export const servicios: Servicio[] = [
     faq: [
       {
         q: "¿Cuál es la calificación promedio de Optimus Cars en Google?",
-        a: "Optimus Cars SPA mantiene una calificación de 5.0 sobre 5 estrellas en Google, basada en más de 70 reseñas verificadas de clientes reales, y siguen aumentando. Esta valoración nos posiciona como uno de los centros automotrices mejor evaluados de Santiago y la Región Metropolitana.",
+        a: "Optimus Cars SPA mantiene una calificación de 4.9 sobre 5 estrellas en Google, basada en más de 100 reseñas verificadas de clientes reales, y siguen aumentando. Esta valoración nos posiciona como uno de los centros automotrices mejor evaluados de Santiago y la Región Metropolitana.",
       },
       {
         q: "¿Puedo dejar mi reseña si ya fui cliente?",
