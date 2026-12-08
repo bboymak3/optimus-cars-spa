@@ -260,6 +260,13 @@ export const GET: APIRoute = async () => {
   });
 
   // ========================================
+  // SERVICIOS ELECTROMECÁNICOS — foto real de cada página
+  // ========================================
+  serviciosElectromecanicos.forEach((e) => {
+    imagesByPath.set(`/${e.slug}`, [{ loc: `${SITE_URL}${e.imagen}`, title: e.alt }]);
+  });
+
+  // ========================================
   // AUTO (página de todos los vehículos)
   // ========================================
   const autoImgs: ImageEntry[] = [
