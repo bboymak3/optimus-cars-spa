@@ -21,30 +21,41 @@ html[data-tema="claro"] {
 }
 
 /* ---------- Fondo metalizado ---------- */
+/* El fondo va en una capa fija propia (body::after) en vez de background-attachment: fixed,
+   que obligaba a repintar toda la pantalla en cada scroll; así el scroll es fluido en celulares. */
 html[data-tema="claro"] body {
   color: var(--tinta);
   background-color: #d5d9de;
+}
+html[data-tema="claro"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
   background-image:
     /* flake metálico (ruido muy fino) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
     /* reflejos de la carrocería */
     linear-gradient(115deg, var(--metal-1) 0%, var(--metal-2) 16%, var(--metal-3) 30%, var(--metal-4) 46%, var(--metal-1) 60%, var(--metal-2) 76%, var(--metal-3) 90%, #b9bec5 100%);
-  background-attachment: fixed, fixed;
   background-size: 160px 160px, 100% 100%;
 }
-/* Brillo que recorre la "pintura" lentamente */
+/* Brillo que recorre la "pintura" lentamente: se mueve con transform (lo anima la tarjeta gráfica,
+   sin repintar), en vez de background-position + mix-blend-mode que repintaban la pantalla en cada cuadro */
 html[data-tema="claro"] body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: -75%;
+  width: 250%;
   pointer-events: none;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.15) 52%, transparent 65%);
-  background-size: 250% 100%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0.08) 52%, transparent 65%);
   animation: tema-brillo 9s ease-in-out infinite;
-  mix-blend-mode: soft-light;
+  will-change: transform;
 }
-@keyframes tema-brillo { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+@keyframes tema-brillo { 0% { transform: translateX(30%); } 100% { transform: translateX(-30%); } }
 @media (prefers-reduced-motion: reduce) { html[data-tema="claro"] body::before { animation: none; } }
 
 /* ---------- Fondos de secciones y tarjetas (dejan ver el metalizado) ---------- */
@@ -101,6 +112,8 @@ html[data-tema="claro"] header.fixed {
   border-bottom-color: rgba(21, 24, 28, 0.25);
 }
 html[data-tema="claro"] #mobile-menu { background-color: rgba(240, 242, 245, 0.97); }
+/* En celular la barra no lleva desenfoque (ver Header.astro): fondo casi opaco */
+@media (max-width: 1023px) { html[data-tema="claro"] header.fixed { background-color: rgba(236, 238, 241, 0.97); } }
 html[data-tema="claro"] header .bg-black\/95,
 html[data-tema="claro"] header .bg-neutral-950\/95,
 html[data-tema="claro"] header .bg-neutral-900\/95 { background-color: rgba(244, 245, 247, 0.98); }
