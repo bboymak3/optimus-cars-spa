@@ -128,7 +128,7 @@ export const negocioSchema = {
       },
     ],
   },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '74', bestRating: '5' },
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '102', bestRating: '5' },
 };
 
 export const websiteSchema = {

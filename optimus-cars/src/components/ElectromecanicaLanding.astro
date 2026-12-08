@@ -8,6 +8,8 @@ import WhatsAppCTA from './WhatsAppCTA.astro';
 import ComunaSearch from './ComunaSearch.astro';
 import { serviciosElectromecanicos, getServicioElectromecanico } from '../data/electromecanica';
 import { NEGOCIO_ID, SITE, areaServedComunas } from '../data/entidad';
+import { trabajos } from '../data/trabajos';
+import { marcas } from '../data/marcas';
 
 interface Props {
   slug: string;
@@ -36,8 +38,11 @@ const schema = {
         streetAddress: 'Eduardo Matte 1998',
         addressLocality: 'Santiago',
         addressRegion: 'Región Metropolitana',
+        postalCode: '8320000',
         addressCountry: 'CL',
       },
+      geo: { '@type': 'GeoCoordinates', latitude: -33.4713548, longitude: -70.6384554 },
+      hasMap: 'https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,17z',
       makesOffer: { '@id': `${url}#servicio` },
     },
     {
@@ -70,6 +75,25 @@ const schema = {
 };
 
 const chevron = 'M19 9l-7 7-7-7';
+
+// Ubicación del taller
+const DIRECCION = 'Eduardo Matte 1998, 8320000 Santiago, Región Metropolitana, Chile';
+const MAPS_URL = 'https://www.google.com/maps/place/Optimus+Cars+SPA/@-33.4713548,-70.6384554,17z';
+const WAZE_URL = 'https://waze.com/ul?ll=-33.4713548,-70.6384554&navigate=yes';
+const MAPA_EMBED = 'https://maps.google.com/maps?q=Optimus%20Cars%20SPA%2C%20Eduardo%20Matte%201998%2C%20Santiago&z=16&output=embed';
+
+// Galería: una foto real por cada vehículo de Nuestros Trabajos (primero las categorías afines al servicio)
+const primero = s.galeriaPrimero || [];
+const fotosGaleria = [...trabajos]
+  .sort((a, b) => Number(primero.includes(b.categoria)) - Number(primero.includes(a.categoria)))
+  .slice(0, 8)
+  .map((t) => ({ ...t.fotos[0], vehiculo: t.vehiculo, servicio: t.servicio, comuna: t.comuna, slug: t.slug }));
+
+// Vehículos que atendemos (modal): marcas con su foto o la del primer modelo que tenga
+const marcasModal = marcas.map((m) => {
+  const conFoto = m.modelos.find((mo) => mo.imagen);
+  return { nombre: m.nombre, slug: m.slug, imagen: m.imagen || conFoto?.imagen, modelos: m.modelos.map((mo) => mo.nombre) };
+});
 ---
 
 <BaseLayout
@@ -164,6 +188,110 @@ const chevron = 'M19 9l-7 7-7-7';
       )}
     </div>
   </section>
+
+  <!-- Ubicación del taller -->
+  <section class="py-16 lg:py-20 bg-neutral-950" aria-labelledby="ubicacion-taller">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
+      <div class="neon-glow-card rounded-2xl p-6 sm:p-8 flex flex-col">
+        <span class="inline-block self-start px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Ubicación del taller</span>
+        <h2 id="ubicacion-taller" class="text-2xl sm:text-3xl font-black text-white mb-4">Visítanos en <span class="neon-text">Santiago Centro</span></h2>
+        <address class="not-italic text-neutral-300 text-base leading-relaxed mb-5 flex gap-3">
+          <svg class="w-5 h-5 text-neon shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          <span><strong class="text-white">Optimus Cars SPA</strong><br />{DIRECCION}</span>
+        </address>
+        <div class="text-sm text-neutral-400 leading-relaxed mb-6 flex gap-3">
+          <svg class="w-5 h-5 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Lunes a viernes 9:30–19:00 · Sábado 9:30–16:00 · Domingo 10:00–16:00</span>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-auto">
+          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="btn-neon text-xs px-5 py-2.5" data-evento="electro_como_llegar">Cómo llegar (Google Maps)</a>
+          <a href={WAZE_URL} target="_blank" rel="noopener noreferrer" class="btn-neon-outline text-xs px-5 py-2.5" data-evento="electro_waze">Abrir en Waze</a>
+        </div>
+      </div>
+      <div class="neon-glow-card rounded-2xl overflow-hidden min-h-[300px]">
+        <iframe src={MAPA_EMBED} title={`Mapa: ${DIRECCION}`} class="w-full h-full min-h-[300px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trabajos realizados (fotos reales) + modal de vehículos que atendemos -->
+  <section class="py-16 lg:py-24 bg-black" aria-labelledby="trabajos-realizados">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Fotos reales</span>
+        <h2 id="trabajos-realizados" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">Galería de <span class="neon-text">trabajos realizados</span></h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">Vehículos reales que atendimos en nuestro taller de Santiago Centro y en terreno. Toca una foto para verla en grande.</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {fotosGaleria.map((f, i) => (
+          <button type="button" class="em-foto neon-glow-card rounded-xl overflow-hidden group text-left" data-indice={i}>
+            <span class="block aspect-[3/4] overflow-hidden bg-neutral-900">
+              <img src={f.src} alt={f.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="900" height="1200" />
+            </span>
+            <span class="block p-3">
+              <span class="block text-sm font-bold text-white">{f.vehiculo}</span>
+              <span class="block text-[11px] text-neutral-400 leading-snug mt-0.5">{f.comuna}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 mt-10">
+        <button type="button" id="em-abrir-vehiculos" class="btn-neon text-sm px-6 py-3" data-evento="electro_vehiculos">Vehículos que atendemos</button>
+        <a href="/nuestros-trabajos" class="btn-neon-outline text-sm px-6 py-3">Ver todos nuestros trabajos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor de fotos -->
+  <dialog id="em-visor" role="dialog" aria-label="Foto de trabajo realizado" class="fixed m-auto w-[min(92vw,900px)] max-h-[92vh] p-0 bg-black text-white rounded-2xl border border-neutral-700 backdrop:bg-black/90">
+    <figure class="relative">
+      <img id="em-visor-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black" />
+      <figcaption id="em-visor-txt" class="p-4 text-sm text-neutral-300"></figcaption>
+      <button type="button" data-cerrar class="absolute top-3 right-3 w-10 h-10 rounded-full bg-neutral-900/90 border border-neutral-700 flex items-center justify-center hover:text-neon" aria-label="Cerrar"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      <button type="button" data-paso="-1" class="absolute left-3 top-[40%] w-10 h-10 rounded-full bg-neutral-900/90 border border-neutral-700 flex items-center justify-center hover:text-neon" aria-label="Foto anterior"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+      <button type="button" data-paso="1" class="absolute right-3 top-[40%] w-10 h-10 rounded-full bg-neutral-900/90 border border-neutral-700 flex items-center justify-center hover:text-neon" aria-label="Foto siguiente"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+    </figure>
+  </dialog>
+
+  <!-- Modal: vehículos que atendemos -->
+  <dialog id="em-vehiculos" role="dialog" aria-labelledby="em-vehiculos-titulo" class="fixed m-auto w-[min(94vw,1000px)] max-h-[88vh] p-0 bg-neutral-950 text-white rounded-2xl border border-neutral-700 backdrop:bg-black/85">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 bg-neutral-950 border-b border-neutral-800">
+      <h2 id="em-vehiculos-titulo" class="text-lg sm:text-xl font-black">Vehículos que <span class="neon-text">atendemos</span></h2>
+      <button type="button" data-cerrar class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center hover:text-neon" aria-label="Cerrar"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="p-5">
+      <p class="text-sm text-neutral-400 mb-5">Atendemos {s.nombre.toLowerCase()} en autos, camionetas, SUV y vehículos de flota de todas estas marcas, en el taller o en terreno.</p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {marcasModal.map((m) => (
+          <li>
+            <a href={`/vehiculos/${m.slug}`} class="neon-glow-card rounded-xl overflow-hidden group block h-full">
+              {m.imagen && <span class="block aspect-[16/10] overflow-hidden bg-neutral-900"><img src={m.imagen} alt={`${m.nombre} atendido por Optimus Cars SPA`} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" /></span>}
+              <span class="block p-3">
+                <span class="block text-sm font-bold text-white group-hover:text-neon transition-colors">{m.nombre}</span>
+                <span class="block text-[11px] text-neutral-400 leading-snug mt-1">{m.modelos.slice(0, 5).join(' · ')}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </dialog>
+
+  <script is:inline define:vars={{ fotosGaleria }}>
+    (function () {
+      var visor = document.getElementById('em-visor'), img = document.getElementById('em-visor-img'), txt = document.getElementById('em-visor-txt');
+      var vehiculos = document.getElementById('em-vehiculos'), actual = 0;
+      function mostrar(i) { actual = (i + fotosGaleria.length) % fotosGaleria.length; var f = fotosGaleria[actual]; img.src = f.src; img.alt = f.alt; txt.textContent = f.vehiculo + ' · ' + f.servicio + ' · ' + f.comuna; }
+      document.querySelectorAll('.em-foto').forEach(function (b) { b.addEventListener('click', function () { mostrar(+b.dataset.indice); visor.showModal(); }); });
+      visor.querySelectorAll('[data-paso]').forEach(function (b) { b.addEventListener('click', function () { mostrar(actual + +b.dataset.paso); }); });
+      visor.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') mostrar(actual + 1); if (e.key === 'ArrowLeft') mostrar(actual - 1); });
+      document.getElementById('em-abrir-vehiculos').addEventListener('click', function () { vehiculos.showModal(); });
+      [visor, vehiculos].forEach(function (d) {
+        d.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      });
+    })();
+  </script>
 
   <!-- FAQ -->
   <section class="py-16 lg:py-24 bg-neutral-950">
