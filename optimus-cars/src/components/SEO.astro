@@ -27,6 +27,7 @@ const {
 
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
+import { serviciosElectromecanicos } from '../data/electromecanica';
 import { subcategorias } from '../data/subcategorias';
 import { marcas } from '../data/marcas';
 import { trabajos } from '../data/trabajos';
@@ -59,6 +60,7 @@ const crumbNames: Record<string, string> = {
   'habilitacion-estandar-minero': 'Habilitación Estándar Minero',
   'pre-devolucion-leasing-flotas': 'Pre-devolución de Leasing',
   ...Object.fromEntries(servicios.map((sv) => [sv.slug, sv.nombre])),
+  ...Object.fromEntries(serviciosElectromecanicos.map((e) => [e.slug, e.nombre])),
 };
 const sectionIndex: Record<string, { name: string; path: string }> = {
   vehiculos: { name: 'Vehículos', path: '/auto' },

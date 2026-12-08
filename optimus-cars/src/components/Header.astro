@@ -8,6 +8,7 @@ const { perfiles = false } = Astro.props;
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 import { paginasB2B } from '../data/b2b';
+import { serviciosElectromecanicos } from '../data/electromecanica';
 
 // Láminas de Seguridad primero en el menú
 const sortedServicios = [...servicios].sort((a, b) => {
@@ -31,10 +32,13 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 const navLinks = [
   // Inicio y Galería van en "Más" en escritorio (el logo ya lleva al inicio); en móvil se ven todos
   { label: 'Inicio', href: '/', secundario: true },
-  { label: 'Servicios', href: '/#servicios', hasDropdown: true },
+  // tipo identifica cada desplegable (el texto visible puede cambiar sin romper el menú)
+  { label: 'Servicios Autolavado', href: '/#servicios', hasDropdown: true, tipo: 'servicios' },
+  { label: 'Servicios Electromecánicos', href: '/scanner-automotriz', hasDropdown: true, tipo: 'electro' },
   { label: 'Galería', href: '/galeria', secundario: true },
   { label: 'Nuestros Trabajos', href: '/nuestros-trabajos' },
-  { label: 'Blog', href: '/blog' },
+  // Blog y Tienda Online van en "Más" en escritorio para que quepa el menú electromecánico; en móvil se ven igual
+  { label: 'Blog', href: '/blog', secundario: true },
   { label: 'Videos', href: '/videos', secundario: true },
   { label: 'Quiénes Somos', href: '/quienes-somos', secundario: true },
   { label: 'Preguntas Frecuentes', href: '/preguntas-frecuentes', secundario: true },
@@ -42,8 +46,8 @@ const navLinks = [
   { label: 'Empresas y Flotas', href: '/flotas-y-mineria/', b2b: true },
   { label: 'Servicio a Domicilio', href: '/servicio-a-domicilio' },
   // Tienda Online: pestaña nueva y sin nofollow (tienda.optimuscars.cl es de Optimus Cars SPA)
-  { label: 'Tienda Online', href: 'https://tienda.optimuscars.cl/', externo: true },
-  { label: 'Comunas', href: '/comunas/santiago', hasDropdown: true },
+  { label: 'Tienda Online', href: 'https://tienda.optimuscars.cl/', externo: true, secundario: true },
+  { label: 'Comunas', href: '/comunas/santiago', hasDropdown: true, tipo: 'comunas' },
   { label: 'Políticas de Privacidad', href: '/politicas-de-privacidad', secundario: true },
 ];
 // En escritorio los enlaces secundarios van dentro del desplegable "Más" para que el menú quepa en una línea
@@ -117,11 +121,14 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                     : 'text-neutral-300 hover:text-white hover:bg-neutral-800/50',
                 ]}
               >
-                {link.label}
+                {link.tipo === 'servicios' || link.tipo === 'electro' ? (
+                  // Dos líneas ("Servicios" / "Autolavado") para que ambos menús quepan en la barra
+                  <span class="text-left leading-[1.15]"><span class="block text-[10px] text-neutral-500">{link.label.split(' ')[0]}</span>{' '}{link.label.split(' ').slice(1).join(' ')}</span>
+                ) : link.label}
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </a>
               <div class="absolute top-full left-0 pt-2 hidden group-hover:block z-[60]">
-                {link.label === 'Servicios' ? (
+                {link.tipo === 'servicios' ? (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
                     {/* 1. Láminas de Seguridad (destacado) */}
                     <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8 hover:bg-neon/15'}`}>
@@ -188,6 +195,18 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                       ))}
                     </div>
                   </div>
+                ) : link.tipo === 'electro' ? (
+                  <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
+                    {serviciosElectromecanicos.map((e) => (
+                      <a href={`/${e.slug}`} class={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group/item ${currentPath.replace(/\/$/, '') === `/${e.slug}` ? 'bg-neon/10 text-neon' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>
+                        <svg class="w-4 h-4 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={e.icono}/></svg>
+                        <span class="flex-1 min-w-0">
+                          <span class="text-xs font-semibold block">{e.nombre}</span>
+                          <span class="text-[10px] text-neutral-500 block">{e.tagline}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 ) : (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[240px] max-h-[400px] overflow-y-auto">
                     <div class="grid grid-cols-2 gap-1">
@@ -245,7 +264,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
           <div class="absolute top-full right-0 pt-2 hidden group-hover:block group-focus-within:block z-[60]">
             <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-2 shadow-2xl min-w-[210px]">
               {navSecundario.map((link) => (
-                <a href={link.href} class={`block px-3 py-2 text-xs rounded-lg transition-colors ${currentPath === link.href ? 'text-neon bg-neon/10' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>{link.label}</a>
+                <a href={link.href} {...(link.externo ? { target: '_blank', rel: 'noopener', 'data-evento': 'menu_tienda' } : {})} class={`block px-3 py-2 text-xs rounded-lg transition-colors ${currentPath === link.href ? 'text-neon bg-neon/10' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>{link.label}</a>
               ))}
             </div>
           </div>
@@ -300,7 +319,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
               ))}
             </div>
           </details>
-        ) : link.hasDropdown && link.label === 'Servicios' ? (
+        ) : link.hasDropdown && link.tipo === 'servicios' ? (
           <div>
             <button
               id="mobile-servicios-btn"
@@ -370,7 +389,22 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
               </div>
             </div>
           </div>
-        ) : link.hasDropdown && link.label === 'Comunas' ? (
+        ) : link.hasDropdown && link.tipo === 'electro' ? (
+          <details class="group/electro">
+            <summary class="list-none cursor-pointer w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 text-neutral-300 hover:text-white hover:bg-neutral-800/50">
+              {link.label}
+              <svg class="w-4 h-4 transition-transform group-open/electro:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="pl-4 pb-2 space-y-0.5">
+              {serviciosElectromecanicos.map((e) => (
+                <a href={`/${e.slug}`} class={`block px-4 py-2.5 rounded-lg transition-colors ${currentPath.replace(/\/$/, '') === `/${e.slug}` ? 'text-neon bg-neon/10' : 'text-neutral-400 hover:text-neon hover:bg-neutral-900'}`}>
+                  <span class="block text-sm font-bold text-neutral-200">{e.nombre}</span>
+                  <span class="block text-[11px] text-neutral-500 leading-snug">{e.tagline}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ) : link.hasDropdown && link.tipo === 'comunas' ? (
           <div>
             <button
               id="mobile-comunas-btn"

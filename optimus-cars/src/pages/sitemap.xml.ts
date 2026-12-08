@@ -11,9 +11,11 @@ import { afichesPorPagina } from '../data/afiches';
 import { productosTiendaR2, TIENDA_URL, guiasTienda, BLOG_TIENDA_URL } from '../data/tiendaR2';
 import { videos, videoSrc, videoPoster, type Video } from '../data/videos';
 import { paginasB2B } from '../data/b2b';
+import { serviciosElectromecanicos } from '../data/electromecanica';
 
 const SITE_URL = 'https://optimuscars.cl';
-const SERVICIO_PATHS = new Set(servicios.map((s) => `/${s.slug}`));
+// Servicios electromecánicos (páginas propias en src/pages/): misma prioridad y frecuencia que los servicios
+const SERVICIO_PATHS = new Set([...servicios.map((s) => `/${s.slug}`), ...serviciosElectromecanicos.map((e) => `/${e.slug}`)]);
 // Landings B2B (flotas, minería y leasing); se guardan sin barra aquí y la barra final se agrega al escribir <loc>
 const B2B_PATHS = paginasB2B.map((p) => p.href.replace(/\/$/, ''));
 // Cloudflare Pages sirve cada página en su ruta con barra final (dist/<ruta>/index.html): esa es la URL canónica
@@ -71,6 +73,7 @@ export const GET: APIRoute = async () => {
     ...trabajoPages,
     ...blogPages,
     ...servicioPages,
+    ...serviciosElectromecanicos.map((e) => `/${e.slug}`),
     ...subPages,
     ...marcaPages,
     ...comunaPages,

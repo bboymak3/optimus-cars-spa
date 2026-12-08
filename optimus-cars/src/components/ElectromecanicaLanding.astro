@@ -1,0 +1,218 @@
+---
+// Landing de un servicio electromecánico (src/data/electromecanica.ts).
+// Reutiliza el diseño de las páginas de servicio ([servicio].astro): hero, contenido, grilla,
+// FAQ, buscador de comunas y CTA. Title y H1 no usan "domicilio" para no competir con
+// /servicio-a-domicilio; la atención en terreno se explica en el cuerpo y enlaza a esa página.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from './WhatsAppCTA.astro';
+import ComunaSearch from './ComunaSearch.astro';
+import { serviciosElectromecanicos, getServicioElectromecanico } from '../data/electromecanica';
+import { NEGOCIO_ID, SITE, areaServedComunas } from '../data/entidad';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const s = getServicioElectromecanico(slug);
+if (!s) throw new Error(`Servicio electromecánico desconocido: ${slug}`);
+
+const url = `${SITE}/${s.slug}/`;
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '56945398710';
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Quiero cotizar ${s.nombre.toLowerCase()} en Optimus Cars SPA.`)}`;
+const otros = serviciosElectromecanicos.filter((o) => o.slug !== s.slug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AutoRepair',
+      '@id': NEGOCIO_ID,
+      name: 'Optimus Cars SPA',
+      url: SITE,
+      telephone: '+56945398710',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Eduardo Matte 1998',
+        addressLocality: 'Santiago',
+        addressRegion: 'Región Metropolitana',
+        addressCountry: 'CL',
+      },
+      makesOffer: { '@id': `${url}#servicio` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${url}#servicio`,
+      name: s.h1,
+      serviceType: s.nombre,
+      description: s.metaDescription,
+      url,
+      image: `${SITE}${s.imagen}`,
+      provider: { '@id': NEGOCIO_ID },
+      brand: { '@id': NEGOCIO_ID },
+      areaServed: areaServedComunas(),
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: url,
+        servicePhone: { '@type': 'ContactPoint', telephone: '+56945398710', contactType: 'Cotizaciones por WhatsApp', availableLanguage: 'es' },
+        serviceLocation: { '@id': NEGOCIO_ID },
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: s.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+const chevron = 'M19 9l-7 7-7-7';
+---
+
+<BaseLayout
+  title={s.metaTitle}
+  description={s.metaDescription}
+  canonical={`/${s.slug}`}
+  geoPlacename="Santiago"
+  geoLat="-33.4489"
+  geoLng="-70.6693"
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 overflow-hidden carbon-texture">
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+          <li><a href="/" class="hover:text-neon transition-colors">Inicio</a></li>
+          <li class="text-neutral-700" aria-hidden="true">/</li>
+          <li class="text-neutral-400">Servicios Electromecánicos</li>
+          <li class="text-neutral-700" aria-hidden="true">/</li>
+          <li class="text-neon font-medium" aria-current="page">{s.nombre}</li>
+        </ol>
+      </nav>
+      <div class="grid lg:grid-cols-[1fr_minmax(0,380px)] gap-10 items-center">
+        <div class="max-w-3xl">
+          <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-6">{s.tagline}</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.08] tracking-tight text-white mb-6">{s.h1}</h1>
+          <p class="text-lg text-neutral-400 max-w-xl leading-relaxed mb-8">{s.tagline}. En <strong class="text-white">Optimus Cars SPA</strong>, Eduardo Matte 1998, Santiago Centro.</p>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-neon text-sm inline-flex" data-evento="electro_whatsapp">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Cotizar {s.nombre}
+          </a>
+        </div>
+        <figure class="neon-glow-card rounded-2xl overflow-hidden max-w-sm w-full mx-auto lg:mx-0">
+          <img src={s.imagen} alt={s.alt} width={s.imagenAncho} height={s.imagenAlto} class="w-full h-auto object-cover" fetchpriority="high" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido del portafolio -->
+  <section class="py-16 lg:py-20 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {s.parrafos.map((p) => (
+        <p class="text-neutral-300 text-base leading-relaxed mb-6">{p}</p>
+      ))}
+      <div class="neon-glow-card rounded-xl p-5 border-l-4 border-neon">
+        <p class="text-sm text-neutral-300 leading-relaxed"><strong class="text-neon">{s.destacado.titulo}:</strong> {s.destacado.texto}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-16 lg:py-24 bg-neutral-950 carbon-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-10 text-center">
+        ¿Qué incluye el servicio de <span class="neon-text">{s.nombre}</span>?
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {s.incluye.map((b) => (
+          <div class="neon-glow-card rounded-xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">{b.titulo}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Taller y terreno -->
+  <section class="py-16 lg:py-20 bg-black">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-6">
+        En nuestro taller de Santiago Centro <span class="neon-text">o en terreno</span>
+      </h2>
+      <p class="text-neutral-300 text-base leading-relaxed mb-4">
+        Atendemos {s.nombre.toLowerCase()} en nuestro taller de <strong class="text-white">Eduardo Matte 1998, Santiago Centro</strong>, y también nos trasladamos con el equipo necesario hasta tu casa, oficina o base de operaciones. Trabajamos con vehículos particulares, flotas de empresa y contratistas mineros.
+      </p>
+      <p class="text-neutral-300 text-base leading-relaxed mb-6">
+        Revisa la cobertura y cómo agendar la <a href="/servicio-a-domicilio" class="text-neon font-semibold underline underline-offset-4 hover:text-white">atención en terreno en las 52 comunas de la Región Metropolitana</a>.
+      </p>
+      {s.enlaces.length > 0 && (
+        <ul class="space-y-3">
+          {s.enlaces.map((e) => (
+            <li class="text-sm text-neutral-400 leading-relaxed flex gap-2">
+              <span class="text-neon" aria-hidden="true">›</span>
+              <span>{e.contexto} <a href={e.href} class="text-neon font-semibold hover:text-white underline underline-offset-4" {...(e.externo ? { target: '_blank', rel: 'noopener' } : {})}>{e.texto}</a>.</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 lg:py-24 bg-neutral-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black text-white mb-10 text-center">
+        Preguntas frecuentes sobre <span class="neon-text">{s.nombre}</span> en Santiago
+      </h2>
+      <div class="space-y-3">
+        {s.faq.map((item) => (
+          <details class="neon-glow-card rounded-xl overflow-hidden group">
+            <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+              <span class="text-sm font-semibold text-white pr-4">{item.q}</span>
+              <svg class="w-5 h-5 text-neon shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comunas -->
+  <ComunaSearch servicioNombre={s.nombre} />
+
+  <!-- Keywords -->
+  <section class="py-10 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 justify-center">
+        {s.keywords.map((kw) => (
+          <span class="px-3 py-1 text-[10px] font-semibold tracking-wider uppercase text-neutral-400 bg-neutral-900 rounded-md border border-neutral-800">{kw}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Otros servicios electromecánicos -->
+  <section class="py-16 bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-white mb-6">Otros servicios electromecánicos</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {otros.map((o) => (
+          <a href={`/${o.slug}`} class="neon-glow-card rounded-xl p-4 group block">
+            <span class="block text-sm font-bold text-white group-hover:text-neon transition-colors">{o.nombre}</span>
+            <span class="block text-xs text-neutral-400 mt-1">{o.tagline}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WhatsAppCTA />
+</BaseLayout>
