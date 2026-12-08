@@ -331,6 +331,9 @@ const combinedSchema = faqSchema && serviceSchema
       {servicio.paragraphs.map((p: string) => (
         <p class="text-neutral-300 text-base leading-relaxed mb-6">{p}</p>
       ))}
+      {servicio.slug === 'mecanica-ligera' && (
+        <p class="text-neutral-300 text-base leading-relaxed mb-6">Si necesitas una revisión más profunda del sistema de frenado (sensores ABS, purga completa, rectificado de discos o calipers), revisa nuestro servicio de <a href="/diagnostico-reparacion-frenos" class="text-neon font-semibold underline underline-offset-4 hover:text-white">diagnóstico y reparación de frenos</a>. Y si hay una luz de falla encendida en el tablero, la leemos con <a href="/scanner-automotriz" class="text-neon font-semibold underline underline-offset-4 hover:text-white">scanner automotriz</a>.</p>
+      )}
     </div>
   </section>
 

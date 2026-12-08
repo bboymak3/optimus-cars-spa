@@ -6,6 +6,7 @@ import AfichesServicio from '../components/AfichesServicio.astro';
 import ComunaSearch from '../components/ComunaSearch.astro';
 import { servicios } from '../data/servicios';
 import { galeriaCategorias } from '../data/galeria';
+import { serviciosElectromecanicos } from '../data/electromecanica';
 
 const seoTitle = 'Servicio Automotriz a Domicilio en Santiago | Optimus Cars';
 const seoDescription = 'Servicios a domicilio en las 52 comunas de la RM: láminas de seguridad, autolavado, pulido, aire acondicionado, parabrisas y más. Agenda por WhatsApp.';
@@ -164,6 +165,32 @@ const servicioSchema = {
                 <p class="text-sm text-neutral-400 leading-relaxed">{s.desc}</p>
               </div>
             </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios electromecánicos: también en terreno; cada tarjeta lleva a su página -->
+  <section class="py-16 lg:py-20 bg-black carbon-texture" aria-labelledby="electro-domicilio">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-neon border border-neon/20 rounded-full bg-neon/5 mb-4">Nuevos servicios</span>
+        <h2 id="electro-domicilio" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
+          Servicios electromecánicos a <span class="neon-text">domicilio</span>
+        </h2>
+        <p class="text-neutral-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+          Diagnóstico con scanner, electricidad, partida, carga, frenos, luces, radios y cierre centralizado: vamos con el equipo necesario a tu casa, oficina o base de operaciones, y también te atendemos en nuestro taller de Eduardo Matte 1998, Santiago Centro.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {serviciosElectromecanicos.map((e) => (
+          <a href={`/${e.slug}`} class="neon-glow-card rounded-xl p-6 group hover:border-neon/30 transition-all duration-300 block">
+            <div class="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-neon/10 border border-neon/20">
+              <svg class="w-6 h-6 text-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={e.icono} /></svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2 group-hover:text-neon transition-colors">{e.nombre}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{e.tagline}.</p>
           </a>
         ))}
       </div>

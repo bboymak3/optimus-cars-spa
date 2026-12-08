@@ -23,9 +23,9 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
     <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/10 to-transparent"></div>
   </div>
 
-  <!-- Floating Neon Orbs -->
-  <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-neon/5 rounded-full blur-3xl animate-float pointer-events-none"></div>
-  <div class="absolute bottom-1/4 left-1/6 w-64 h-64 bg-neon/8 rounded-full blur-3xl animate-float pointer-events-none" style="animation-delay: -3s;"></div>
+  <!-- Floating Neon Orbs: degradado radial en vez de blur-3xl (mover un elemento con filtro de desenfoque causaba tirones en celulares) -->
+  <div class="absolute top-1/4 right-1/4 w-[32rem] h-[32rem] rounded-full animate-float pointer-events-none" style="background: radial-gradient(circle, rgba(204,255,0,0.05) 0%, rgba(204,255,0,0.03) 35%, transparent 70%);"></div>
+  <div class="absolute bottom-1/4 left-1/6 w-[26rem] h-[26rem] rounded-full animate-float pointer-events-none" style="animation-delay: -3s; background: radial-gradient(circle, rgba(204,255,0,0.08) 0%, rgba(204,255,0,0.04) 35%, transparent 70%);"></div>
 
   <!-- Content -->
   <div class="relative z-10 w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">

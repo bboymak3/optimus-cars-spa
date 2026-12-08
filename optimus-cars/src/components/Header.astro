@@ -8,6 +8,7 @@ const { perfiles = false } = Astro.props;
 import { comunas } from '../data/comunas';
 import { servicios } from '../data/servicios';
 import { paginasB2B } from '../data/b2b';
+import { serviciosElectromecanicos } from '../data/electromecanica';
 
 // Láminas de Seguridad primero en el menú
 const sortedServicios = [...servicios].sort((a, b) => {
@@ -31,10 +32,13 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 const navLinks = [
   // Inicio y Galería van en "Más" en escritorio (el logo ya lleva al inicio); en móvil se ven todos
   { label: 'Inicio', href: '/', secundario: true },
-  { label: 'Servicios', href: '/#servicios', hasDropdown: true },
+  // tipo identifica cada desplegable (el texto visible puede cambiar sin romper el menú)
+  { label: 'Servicios Autolavado', href: '/#servicios', hasDropdown: true, tipo: 'servicios' },
+  { label: 'Servicios Electromecánicos', href: '/scanner-automotriz', hasDropdown: true, tipo: 'electro' },
   { label: 'Galería', href: '/galeria', secundario: true },
   { label: 'Nuestros Trabajos', href: '/nuestros-trabajos' },
-  { label: 'Blog', href: '/blog' },
+  // Blog y Tienda Online van en "Más" en escritorio para que quepa el menú electromecánico; en móvil se ven igual
+  { label: 'Blog', href: '/blog', secundario: true },
   { label: 'Videos', href: '/videos', secundario: true },
   { label: 'Quiénes Somos', href: '/quienes-somos', secundario: true },
   { label: 'Preguntas Frecuentes', href: '/preguntas-frecuentes', secundario: true },
@@ -42,18 +46,22 @@ const navLinks = [
   { label: 'Empresas y Flotas', href: '/flotas-y-mineria/', b2b: true },
   { label: 'Servicio a Domicilio', href: '/servicio-a-domicilio' },
   // Tienda Online: pestaña nueva y sin nofollow (tienda.optimuscars.cl es de Optimus Cars SPA)
-  { label: 'Tienda Online', href: 'https://tienda.optimuscars.cl/', externo: true },
-  { label: 'Comunas', href: '/comunas/santiago', hasDropdown: true },
+  { label: 'Tienda Online', href: 'https://tienda.optimuscars.cl/', externo: true, secundario: true },
+  { label: 'Comunas', href: '/comunas/santiago', hasDropdown: true, tipo: 'comunas' },
   { label: 'Políticas de Privacidad', href: '/politicas-de-privacidad', secundario: true },
 ];
 // En escritorio los enlaces secundarios van dentro del desplegable "Más" para que el menú quepa en una línea
 const navPrincipal = navLinks.filter((l) => !l.secundario);
 const linkB2B = navLinks.find((l) => l.b2b)!;
 const navSecundario = navLinks.filter((l) => l.secundario);
+// En escritorio estos textos van en dos líneas ("Servicios" / "Autolavado") para que todo quepa en la barra
+const DOS_LINEAS = ['Servicios Autolavado', 'Servicios Electromecánicos', 'Nuestros Trabajos', 'Servicio a Domicilio'];
+const partir = (t: string) => [t.slice(0, t.lastIndexOf(' ')), t.slice(t.lastIndexOf(' ') + 1)];
 const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.replace(/\/$/, ''));
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b-2 border-white/60">
+<!-- En celular, fondo casi opaco y sin desenfoque (backdrop-blur en una barra fija causa tirones al hacer scroll) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/95 lg:bg-black/80 lg:backdrop-blur-xl border-b-2 border-white/60">
   <div class="max-w-7xl mx-auto pl-2 pr-3 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-[60px]">
       <!-- Logo a la izquierda y botón Flotas a su lado -->
@@ -117,11 +125,13 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                     : 'text-neutral-300 hover:text-white hover:bg-neutral-800/50',
                 ]}
               >
-                {link.label}
+                {DOS_LINEAS.includes(link.label) ? (
+                  <span class="text-left leading-[1.15]"><span class="block text-[10px] text-neutral-500">{partir(link.label)[0]}</span>{' '}{partir(link.label)[1]}</span>
+                ) : link.label}
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </a>
               <div class="absolute top-full left-0 pt-2 hidden group-hover:block z-[60]">
-                {link.label === 'Servicios' ? (
+                {link.tipo === 'servicios' ? (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
                     {/* 1. Láminas de Seguridad (destacado) */}
                     <a href="/laminas-de-seguridad/" class={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors relative overflow-hidden ${currentPath === '/laminas-de-seguridad' ? 'bg-neon/15' : 'bg-neon/8 hover:bg-neon/15'}`}>
@@ -188,6 +198,18 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                       ))}
                     </div>
                   </div>
+                ) : link.tipo === 'electro' ? (
+                  <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[300px]">
+                    {serviciosElectromecanicos.map((e) => (
+                      <a href={`/${e.slug}`} class={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group/item ${currentPath.replace(/\/$/, '') === `/${e.slug}` ? 'bg-neon/10 text-neon' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>
+                        <svg class="w-4 h-4 text-neon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={e.icono}/></svg>
+                        <span class="flex-1 min-w-0">
+                          <span class="text-xs font-semibold block">{e.nombre}</span>
+                          <span class="text-[10px] text-neutral-500 block">{e.tagline}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 ) : (
                   <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-3 shadow-2xl min-w-[240px] max-h-[400px] overflow-y-auto">
                     <div class="grid grid-cols-2 gap-1">
@@ -211,7 +233,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
             ]}
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
-            {link.label}
+            <span class="text-left leading-[1.15]"><span class="block text-[10px] opacity-75">{partir(link.label)[0]}</span>{' '}{partir(link.label)[1]}</span>
           </a>
           ) : (
           <a
@@ -224,7 +246,9 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
                 : 'text-neutral-300 hover:text-white hover:bg-neutral-800/50',
             ]}
           >
-            {link.externo ? (<><span class="xl:hidden">Tienda</span><span class="hidden xl:inline">{link.label}</span></>) : link.label}
+            {link.externo ? (<><span class="xl:hidden">Tienda</span><span class="hidden xl:inline">{link.label}</span></>) : DOS_LINEAS.includes(link.label) ? (
+              <span class="inline-block text-left leading-[1.15]"><span class="block text-[10px] text-neutral-500">{partir(link.label)[0]}</span>{' '}{partir(link.label)[1]}</span>
+            ) : link.label}
           </a>
           )
         ))}
@@ -245,7 +269,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
           <div class="absolute top-full right-0 pt-2 hidden group-hover:block group-focus-within:block z-[60]">
             <div class="bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/50 rounded-xl p-2 shadow-2xl min-w-[210px]">
               {navSecundario.map((link) => (
-                <a href={link.href} class={`block px-3 py-2 text-xs rounded-lg transition-colors ${currentPath === link.href ? 'text-neon bg-neon/10' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>{link.label}</a>
+                <a href={link.href} {...(link.externo ? { target: '_blank', rel: 'noopener', 'data-evento': 'menu_tienda' } : {})} class={`block px-3 py-2 text-xs rounded-lg transition-colors ${currentPath === link.href ? 'text-neon bg-neon/10' : 'text-neutral-300 hover:text-neon hover:bg-neon/5'}`}>{link.label}</a>
               ))}
             </div>
           </div>
@@ -300,7 +324,7 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
               ))}
             </div>
           </details>
-        ) : link.hasDropdown && link.label === 'Servicios' ? (
+        ) : link.hasDropdown && link.tipo === 'servicios' ? (
           <div>
             <button
               id="mobile-servicios-btn"
@@ -370,7 +394,22 @@ const enB2B = paginasB2B.some((p) => p.href.replace(/\/$/, '') === currentPath.r
               </div>
             </div>
           </div>
-        ) : link.hasDropdown && link.label === 'Comunas' ? (
+        ) : link.hasDropdown && link.tipo === 'electro' ? (
+          <details class="group/electro">
+            <summary class="list-none cursor-pointer w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 text-neutral-300 hover:text-white hover:bg-neutral-800/50">
+              {link.label}
+              <svg class="w-4 h-4 transition-transform group-open/electro:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="pl-4 pb-2 space-y-0.5">
+              {serviciosElectromecanicos.map((e) => (
+                <a href={`/${e.slug}`} class={`block px-4 py-2.5 rounded-lg transition-colors ${currentPath.replace(/\/$/, '') === `/${e.slug}` ? 'text-neon bg-neon/10' : 'text-neutral-400 hover:text-neon hover:bg-neutral-900'}`}>
+                  <span class="block text-sm font-bold text-neutral-200">{e.nombre}</span>
+                  <span class="block text-[11px] text-neutral-500 leading-snug">{e.tagline}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ) : link.hasDropdown && link.tipo === 'comunas' ? (
           <div>
             <button
               id="mobile-comunas-btn"

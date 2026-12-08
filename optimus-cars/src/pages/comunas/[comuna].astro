@@ -4,6 +4,7 @@ import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import B2BBanda from '../../components/b2b/B2BBanda.astro';
 import { COMUNAS_INDUSTRIALES } from '../../data/b2b';
 import { comunas } from '../../data/comunas';
+import { serviciosElectromecanicos } from '../../data/electromecanica';
 import { galeriaCategorias } from '../../data/galeria';
 
 export function getStaticPaths() {
@@ -306,6 +307,28 @@ const shopLocation = { lat: -33.4713548, lng: -70.6384554 }; // Eduardo Matte 19
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Servicios electromecánicos (enlaces a sus páginas; no cambia el enfoque de la comuna) -->
+  <section class="py-16 lg:py-20 bg-neutral-950" aria-labelledby="electro-comuna">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="electro-comuna" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3 text-center">
+        Servicios electromecánicos en <span class="neon-text">{comuna.nombre}</span>
+      </h2>
+      <p class="text-neutral-400 text-sm text-center max-w-2xl mx-auto mb-8">
+        Diagnóstico y reparación eléctrica y mecánica en nuestro taller de Eduardo Matte 1998, Santiago Centro, o en terreno para clientes de {comuna.nombre}.
+      </p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {serviciosElectromecanicos.map((e) => (
+          <li>
+            <a href={`/${e.slug}`} class="neon-glow-card rounded-xl p-4 group block h-full">
+              <span class="block text-sm font-bold text-white group-hover:text-neon transition-colors">{e.nombre}</span>
+              <span class="block text-xs text-neutral-400 mt-1">{e.tagline}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

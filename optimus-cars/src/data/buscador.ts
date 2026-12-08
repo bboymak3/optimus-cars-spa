@@ -4,6 +4,7 @@
 // ("vidrio trizado", "olor a humedad", "no enfría") para llevarla al servicio correcto.
 import { servicios } from './servicios';
 import { subcategorias } from './subcategorias';
+import { serviciosElectromecanicos } from './electromecanica';
 
 export interface EntradaBuscador {
   titulo: string;
@@ -37,6 +38,15 @@ const sinonimos: Record<string, string[]> = {
   'mecanica-ligera': ['mecanica', 'mantencion', 'aceite', 'cambio aceite', 'frenos', 'pastillas', 'bateria', 'afinamiento', 'filtros', 'revision'],
   carroceria: ['carroceria', 'abolladura', 'choque', 'golpe', 'chocado', 'desabollar', 'parachoques', 'granizo'],
   'paneles-led': ['led', 'pantalla', 'panel', 'publicidad', 'letrero'],
+  // Servicios electromecánicos (src/data/electromecanica.ts)
+  'scanner-automotriz': ['scanner', 'escaner', 'luz check', 'check engine', 'luz de falla', 'testigo motor', 'codigo de falla', 'diagnostico computarizado', 'dpf', 'revision pre compra'],
+  'electricidad-automotriz': ['electrico', 'electricista', 'cortocircuito', 'fusible', 'fusibles', 'rele', 'bateria se descarga', 'fuga de corriente', 'alzavidrios', 'limpiaparabrisas no funciona', 'electroventilador'],
+  'reparacion-motores-arranque': ['auto no parte', 'no arranca', 'no enciende', 'chasquido al arrancar', 'motor de partida', 'burro de arranque', 'solenoide', 'automatico', 'bendix'],
+  'instalacion-reparacion-radio-auto': ['radio', 'radio bloqueada', 'codigo radio', 'android auto', 'carplay', 'pantalla multimedia', 'camara retroceso', 'sensor estacionamiento', 'parlantes', 'sin sonido'],
+  'cierre-centralizado-automotriz': ['cierre centralizado', 'cierre centralizado no funciona', 'seguro puertas', 'actuador', 'control remoto', 'no cierra puerta', 'alarma'],
+  'reparacion-instalacion-luces-auto': ['luces no encienden', 'luz quemada', 'ampolleta', 'luces led', 'neblineros', 'luz de freno', 'intermitente', 'drl', 'barra led', 'baliza', 'revision tecnica luces'],
+  'reparacion-mantenimiento-alternador': ['alternador', 'alternador no carga', 'bateria se descarga', 'luz bateria', 'testigo bateria', 'regulador voltaje', 'carga bateria'],
+  'diagnostico-reparacion-frenos': ['frenos', 'frenos chillan', 'ruido frenos', 'testigo abs', 'abs', 'discos', 'pastillas', 'liquido de frenos', 'purga frenos', 'freno esponjoso', 'calipers'],
 };
 
 const extras: EntradaBuscador[] = [
@@ -115,6 +125,18 @@ export const entradasBuscador: EntradaBuscador[] = [
         [s.tagline, 1],
       ],
     })),
+  ...serviciosElectromecanicos.map((e): EntradaBuscador => ({
+    titulo: e.nombre,
+    descripcion: e.tagline,
+    url: `/${e.slug}`,
+    tipo: 'Servicio',
+    terminos: [
+      [e.nombre, 3],
+      ...(sinonimos[e.slug] || []).map((t): [string, number] => [t, 2.5]),
+      ...e.keywords.map((k): [string, number] => [k, 2]),
+      [e.tagline, 1],
+    ],
+  })),
   ...subcategorias
     .filter((sc) => !['marcas', 'modelos'].includes(sc.slug) && !['optimus-cars-spa', 'vehiculos'].includes(sc.parentSlug))
     .map((sc): EntradaBuscador => {
