@@ -186,6 +186,8 @@ export const GET: APIRoute = async () => {
       vinilos: '/wrapping',
       pintura: '/desabolladura-y-pintura',
       trabajos: '/nuestros-trabajos',
+      electromecanica: '/scanner-automotriz',
+      'seguridad-automotriz': '/seguridad-automotriz',
     };
     const servicePath = galeriaToPath[cat.slug] || `/${cat.slug}`;
     const serviceImages = [...(cat.trabajos || []), ...cat.imagenes].map((img) => ({

@@ -70,6 +70,8 @@ const serviceGalleryData = galeriaCategorias.map(cat => ({
     focos: '/pulido-de-focos',
     humedad: '/extraccion-de-humedad',
     trabajos: '/nuestros-trabajos',
+    electromecanica: '/scanner-automotriz',
+    'seguridad-automotriz': '/seguridad-automotriz',
   } as Record<string, string>)[cat.slug] || '/' + cat.slug,
   imagenes: cat.imagenes.slice(0, 4),
 }));
@@ -180,7 +182,7 @@ const servicioSchema = {
           Servicios electromecánicos a <span class="neon-text">domicilio</span>
         </h2>
         <p class="text-neutral-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
-          Diagnóstico con scanner, electricidad, partida, carga, frenos, luces, radios y cierre centralizado: vamos con el equipo necesario a tu casa, oficina o base de operaciones, y también te atendemos en nuestro taller de Eduardo Matte 1998, Santiago Centro.
+          Diagnóstico con scanner, electricidad, partida, carga, frenos, luces, radios, cierre centralizado, alarmas y GPS: vamos con el equipo necesario a tu casa, oficina o base de operaciones, y también te atendemos en nuestro taller de Eduardo Matte 1998, Santiago Centro.
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

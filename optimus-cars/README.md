@@ -7,6 +7,7 @@ Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwin
 
 ## Últimos cambios (octubre–diciembre 2026)
 
+- **Afiches como Hero y nueva página Seguridad Automotriz:** las páginas electromecánicas usan como Hero su afiche (`public/imagen/afiches/`, WebP 1200×900 con variantes -640/-960 para `srcset`, también como imagen para compartir); luces mantiene la foto real del Exeed. Nueva página `/seguridad-automotriz` (alarma, GPS, inmovilizador y cortacorriente) como 9.º servicio de `electromecanica.ts`, enlazada con cierre centralizado y electricidad. La Galería suma las categorías "Servicios Electromecánicos" y "Seguridad Automotriz".
 - **Servicios electromecánicos (8 páginas nuevas):** `/scanner-automotriz`, `/electricidad-automotriz`, `/reparacion-motores-arranque`, `/instalacion-reparacion-radio-auto`, `/cierre-centralizado-automotriz`, `/reparacion-instalacion-luces-auto`, `/reparacion-mantenimiento-alternador` y `/diagnostico-reparacion-frenos`, con contenido del *Portafolio de Servicios Automotrices* (datos en `src/data/electromecanica.ts`, diseño en `src/components/ElectromecanicaLanding.astro`). Cada una tiene JSON-LD AutoRepair + Service + FAQPage (+ BreadcrumbList de `SEO.astro`). Para no canibalizar, el title y el H1 no usan "domicilio": la atención en terreno se explica en el cuerpo con enlace a `/servicio-a-domicilio`. Enlaces: electricidad → aire acondicionado, alternador y arranque; frenos ↔ `/mecanica-ligera` (solo un párrafo en su cuerpo); luces → pulido de focos. `/servicio-a-domicilio` y cada comuna tienen una sección nueva con las 8 tarjetas; el buscador del home y `llms.txt` también los incluyen. Ninguna página existente cambió su title, H1 ni meta description (comparado página por página contra el build anterior).
 - **Servicios electromecánicos: ubicación, galería y vehículos:** cada página suma la ubicación del taller (Eduardo Matte 1998, 8320000 Santiago, Región Metropolitana, Chile) con horario, mapa y botones a Google Maps y Waze (código postal y coordenadas también en el JSON-LD); una galería de trabajos realizados con fotos reales de Nuestros Trabajos (un vehículo por ficha, primero los afines al servicio según `galeriaPrimero`) con visor de fotos; y el modal "Vehículos que atendemos" con las 20 marcas enlazadas a `/vehiculos/<marca>`. Cuando lleguen fotos de trabajos electromecánicos se agregan como fichas en `src/data/trabajos.ts` y aparecen solas en la galería.
 - **Instagram y Google en la barra de todas las páginas:** los botones de `PerfilesNav.astro` (antes solo en el home) ahora van en la barra superior de todo el sitio y ya no hay botones flotantes de Instagram/Google (`BaseLayout` usa `perfilesEnNav = true` por defecto). En escritorio, "Nuestros Trabajos" y "Servicio a Domicilio" también se escriben en dos líneas para que todo quepa a 1024–1366 px.
@@ -72,7 +73,7 @@ src/
 │   ├── comunas.ts         # 52 comunas oficiales de la RM + 2 localidades (San Matías, Lo Chacón)
 │   ├── marcas.ts          # 20 marcas de vehículos
 │   ├── servicios.ts       # 24 servicios principales con SEO
-│   ├── electromecanica.ts # 8 servicios electromecánicos (portafolio): H1, meta, FAQ, enlaces cruzados
+│   ├── electromecanica.ts # 9 servicios electromecánicos (portafolio): H1, meta, FAQ, enlaces cruzados
 │   ├── subcategorias.ts   # 18 subcategorías de servicios
 │   ├── galeria.ts         # 11 categorías y fotos de galería (incluye "Ópticos y Focos" y "Extracción de Humedad"; "Nuestros Trabajos" se arma sola desde trabajos.ts)
 │   ├── buscador.ts        # Índice del buscador: servicios + subservicios + páginas útiles, con sinónimos por servicio
@@ -151,7 +152,7 @@ scripts/
 └── catalogo-pdf.mjs        # Genera el catálogo PDF de la tienda (public/productos-optimuscars-santiago-los-mejores-del-mercado.pdf)
 ```
 
-## Páginas generadas (172 HTML + sitemap)
+## Páginas generadas (173 HTML + sitemap)
 
 | Tipo | Cantidad | Ruta |
 |------|----------|------|
@@ -180,7 +181,7 @@ scripts/
 - **Créditos del desarrollador:** "Sitio web desarrollado por [makeseo.app](https://makeseo.app)" en la barra inferior del footer, junto a En-Santiago.com, en todas las páginas (incluidas tienda, productos, servicios, subcategorías, comunas, vehículos, Nuestros Trabajos y galería; el panel `/admin` tiene su propio pie con los mismos dos enlaces). En móvil el footer deja espacio al final para que la barra inferior y los botones flotantes no tapen estos enlaces
 - **URL canónica con barra final:** Cloudflare Pages sirve cada página en `/<ruta>/` (`dist/<ruta>/index.html`) y la versión sin barra redirige. `SEO.astro` normaliza canonical, `og:url` y migas de pan a la URL con barra, y el sitemap usa el mismo formato
 - **Meta robots:** `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` en todas las páginas indexables
-- **Sitemap:** `/sitemap.xml` dinámico (`src/pages/sitemap.xml.ts`, propio en vez de `@astrojs/sitemap` porque incluye fotos y videos) — 349 URLs: 169 de optimuscars.cl (incluidas las 3 landings B2B, los 8 servicios electromecánicos, las 54 comunas y los 11 del blog) y 180 de tienda.optimuscars.cl (portada, fichas de producto con sus fotos y las guías del blog de la tienda); `/carroceria` queda fuera porque redirige. Las URLs de la tienda son válidas según sitemaps.org porque el `robots.txt` de tienda.optimuscars.cl declara `Sitemap: https://optimuscars.cl/sitemap.xml` (envío entre hosts); además conviene tener `optimuscars.cl` como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
+- **Sitemap:** `/sitemap.xml` dinámico (`src/pages/sitemap.xml.ts`, propio en vez de `@astrojs/sitemap` porque incluye fotos y videos) — 350 URLs: 170 de optimuscars.cl (incluidas las 3 landings B2B, los 9 servicios electromecánicos, las 54 comunas y los 11 del blog) y 180 de tienda.optimuscars.cl (portada, fichas de producto con sus fotos y las guías del blog de la tienda); `/carroceria` queda fuera porque redirige. Las URLs de la tienda son válidas según sitemaps.org porque el `robots.txt` de tienda.optimuscars.cl declara `Sitemap: https://optimuscars.cl/sitemap.xml` (envío entre hosts); además conviene tener `optimuscars.cl` como **propiedad de dominio** en Search Console. URLs indexables con imágenes (incluye `/nuestros-trabajos` y cada ficha de vehículo con sus fotos) (excluye `/politicas-de-privacidad` y `/404`, noindex)
 - **robots.txt:** permite crawleo completo, apunta al sitemap
 - **SEO local:** meta tags GEO, coordenadas, 52 páginas de comuna
 - **Servicio a domicilio:** sección Cobertura Total RM en home y todas las fichas de vehículos, con modal de agendamiento por WhatsApp
@@ -295,7 +296,7 @@ La tienda es **[tienda.optimuscars.cl](https://tienda.optimuscars.cl/)**, un sit
 ```bash
 npm install
 npm run dev        # Servidor local en localhost:4321
-npm run build      # Genera dist/ estático (172 páginas)
+npm run build      # Genera dist/ estático (173 páginas)
 npm run preview    # Previsualiza el build local
 ```
 
@@ -347,7 +348,7 @@ npm run preview    # Previsualiza el build local
 ## Notas de mantenimiento
 
 - Si se agregan servicios, subcategorías, comunas o marcas en `src/data/`, las páginas y el sitemap se generan solos en el build; actualizar las cifras de este README.
-- Las cifras de este README se verificaron con `npm run build` (172 páginas, 349 URLs en el sitemap: 169 propias + 180 de la tienda).
+- Las cifras de este README se verificaron con `npm run build` (173 páginas, 350 URLs en el sitemap: 170 propias + 180 de la tienda).
 - Ubicación del taller (Google Maps): -33.4713548, -70.6384554. Se usa en el schema y en el marcador del mapa de comunas.
 - Mapa de comunas (`ComunaSearch.astro`, Leaflet): fondo de OpenStreetMap (`tile.openstreetmap.org`, gratis, sin API key) oscurecido con CSS (clase `optimus-tiles`). No usar los fondos de CARTO (`basemaps.cartocdn.com`): desde 2026 exigen API key y muestran "API KEY REQUIRED" sobre el mapa. OpenStreetMap pide mantener la atribución visible y es para tráfico moderado; si el sitio crece mucho, pasar a un proveedor con cuenta (MapTiler, Stadia o Mapbox).
 - Reseñas: para agregar nuevas, sumarlas en `src/data/testimonios.ts` copiando el texto tal cual aparece en Google. Si cambia la calificación o el total, actualizar `ratingValue`/`reviewCount` en `SEO.astro`, `comunas/[comuna].astro` y `vehiculos/[brand].astro`, y el texto de `ResenasGoogle.astro`.
