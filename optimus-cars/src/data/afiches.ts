@@ -17,6 +17,15 @@ export const AFICHE = {
   vidriosEquipo: A('pulido-de-parabrisas-cambio-de-vidrios-reparacion-santiago-optimus-cars', 'Cambio de vidrios, pulido de parabrisas y reparación de daños menores en Santiago - Optimus Cars'),
   laminasPuerta: A('laminas-de-seguridad-santiago-instalacion-en-puerta-garantia-10-anos', 'Láminas de seguridad en Santiago: técnicos de Optimus Cars instalando la lámina en el vidrio de la puerta, con 10 años de garantía'),
   laminasCertificado: A('laminas-de-seguridad-certificado-oficial-control-solar-santiago', 'Láminas de seguridad con certificado oficial y control solar en Santiago: instalación en el taller de Optimus Cars'),
+  // Servicios electromecánicos (afiches apaisados 1200×900, con variantes -640/-960): Hero de cada landing
+  scanner: A('scanner-automotriz-diagnostico-computarizado-multimarca-santiago', 'Afiche de Optimus Cars: técnico usando un scanner automotriz multimarca para el diagnóstico computarizado de motor, ABS, Airbag y transmisión en Santiago'),
+  electricidad: A('electricidad-automotriz-fugas-bateria-cortocircuitos-reles-santiago', 'Afiche de Optimus Cars: técnico midiendo con multímetro bajo el capó para detectar fugas de batería, cortocircuitos y fallas de relés en Santiago'),
+  motorArranque: A('reparacion-cambio-motor-arranque-solenoide-carbones-santiago', 'Afiche de Optimus Cars: técnico con un motor de arranque para reparación de solenoide, carbones e inducido en Santiago'),
+  alternador: A('reparacion-mantenimiento-alternador-sistema-de-carga-santiago', 'Afiche de Optimus Cars: alternador revisado con multímetro para la reparación y mantenimiento del sistema de carga en Santiago'),
+  frenos: A('diagnostico-reparacion-frenos-pastillas-discos-abs-santiago', 'Afiche de Optimus Cars: cambio de pastillas, discos y revisión del caliper de freno con el auto en elevador en Santiago'),
+  radio: A('instalacion-desbloqueo-radio-auto-carplay-android-auto-santiago', 'Afiche de Optimus Cars: instalación de radio multimedia con Apple CarPlay y Android Auto en el tablero de un auto en Santiago'),
+  cierreCentralizado: A('instalacion-reparacion-cierre-centralizado-actuadores-santiago', 'Afiche de Optimus Cars: puerta desarmada para reparar el actuador del cierre centralizado en Santiago'),
+  seguridad: A('instalacion-gps-alarma-cortacorriente-inmovilizador-auto-santiago', 'Afiche de Optimus Cars: instalación de GPS bajo el tablero con rastreo en tiempo real en el celular, alarma y cortacorriente en Santiago'),
   aireAcondicionado: A('recarga-aire-acondicionado-calefaccion-auto-santiago-optimus-cars', 'Recarga de aire acondicionado y calefacción del auto en Santiago: técnicos de Optimus Cars midiendo presiones con manómetros, ideal cuando hay mucho calor'),
 };
 

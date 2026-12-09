@@ -43,10 +43,11 @@ const sinonimos: Record<string, string[]> = {
   'electricidad-automotriz': ['electrico', 'electricista', 'cortocircuito', 'fusible', 'fusibles', 'rele', 'bateria se descarga', 'fuga de corriente', 'alzavidrios', 'limpiaparabrisas no funciona', 'electroventilador'],
   'reparacion-motores-arranque': ['auto no parte', 'no arranca', 'no enciende', 'chasquido al arrancar', 'motor de partida', 'burro de arranque', 'solenoide', 'automatico', 'bendix'],
   'instalacion-reparacion-radio-auto': ['radio', 'radio bloqueada', 'codigo radio', 'android auto', 'carplay', 'pantalla multimedia', 'camara retroceso', 'sensor estacionamiento', 'parlantes', 'sin sonido'],
-  'cierre-centralizado-automotriz': ['cierre centralizado', 'cierre centralizado no funciona', 'seguro puertas', 'actuador', 'control remoto', 'no cierra puerta', 'alarma'],
+  'cierre-centralizado-automotriz': ['cierre centralizado', 'cierre centralizado no funciona', 'seguro puertas', 'actuador', 'control remoto', 'no cierra puerta'],
   'reparacion-instalacion-luces-auto': ['luces no encienden', 'luz quemada', 'ampolleta', 'luces led', 'neblineros', 'luz de freno', 'intermitente', 'drl', 'barra led', 'baliza', 'revision tecnica luces'],
   'reparacion-mantenimiento-alternador': ['alternador', 'alternador no carga', 'bateria se descarga', 'luz bateria', 'testigo bateria', 'regulador voltaje', 'carga bateria'],
   'diagnostico-reparacion-frenos': ['frenos', 'frenos chillan', 'ruido frenos', 'testigo abs', 'abs', 'discos', 'pastillas', 'liquido de frenos', 'purga frenos', 'freno esponjoso', 'calipers'],
+  'seguridad-automotriz': ['alarma', 'alarma auto', 'gps', 'rastreo', 'rastreador', 'cortacorriente', 'corta corriente', 'inmovilizador', 'robo de auto', 'antirrobo', 'bloqueo de motor', 'corte de motor'],
 };
 
 const extras: EntradaBuscador[] = [

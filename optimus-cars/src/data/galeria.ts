@@ -246,6 +246,21 @@ const categoriasBase: GaleriaCategoria[] = [
       { src: '/imagen/humedad/alfombra-seca-reinstalada-piso-trasero-auto-santiago.webp', alt: 'Alfombra seca reinstalada en el piso trasero del auto - Optimus Cars' },
     ],
   },
+  // Afiches de los servicios electromecánicos (cada uno es el Hero de su landing, src/data/electromecanica.ts)
+  {
+    slug: 'electromecanica',
+    nombre: 'Servicios Electromecánicos',
+    banner: AFICHE.scanner.src,
+    folder: 'afiches',
+    imagenes: [AFICHE.scanner, AFICHE.electricidad, AFICHE.motorArranque, AFICHE.alternador, AFICHE.frenos, AFICHE.radio, AFICHE.cierreCentralizado],
+  },
+  {
+    slug: 'seguridad-automotriz',
+    nombre: 'Seguridad Automotriz: Alarma, GPS, Inmovilizador y Cortacorriente',
+    banner: AFICHE.seguridad.src,
+    folder: 'afiches',
+    imagenes: [AFICHE.seguridad],
+  },
   // Fotos de los vehículos de Nuestros Trabajos (se agregan solas al sumar un vehículo en trabajos.ts)
   {
     slug: 'trabajos',
