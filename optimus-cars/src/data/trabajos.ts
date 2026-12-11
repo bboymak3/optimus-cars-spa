@@ -25,6 +25,7 @@ export const CATEGORIAS_TRABAJO = {
   vidriosparabrisas: { nombre: 'Vidrios y parabrisas', url: '/vidrios-y-parabrisas' },
   focos: { nombre: 'Ópticos y focos', url: '/pulido-de-focos' },
   humedad: { nombre: 'Extracción de humedad y secado de alfombra', url: '/extraccion-de-humedad' },
+  accesorios: { nombre: 'Instalación de accesorios', url: 'https://tienda.optimuscars.cl/?cat=pisaderas' },
 } as const;
 export type CategoriaTrabajo = keyof typeof CATEGORIAS_TRABAJO;
 
@@ -53,6 +54,43 @@ export interface Trabajo {
 }
 
 export const trabajos: Trabajo[] = [
+  {
+    slug: 'gwm-wingle-7-instalacion-pisaderas-laterales-aluminio-santiago',
+    vehiculo: 'GWM Wingle 7',
+    marca: 'GWM',
+    modelo: 'Wingle 7',
+    servicio: 'Instalación de pisaderas laterales de aluminio',
+    servicioUrl: 'https://tienda.optimuscars.cl/?cat=pisaderas',
+    categoria: 'accesorios',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pisaderas laterales de aluminio con franjas antideslizantes instaladas en ambos costados de una GWM Wingle 7, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta GWM Wingle 7 doble cabina llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para instalar pisaderas laterales. Antes de fijarlas, presentamos cada pisadera junto a la camioneta, bajo las puertas, para verificar el largo y la ubicación de los soportes.',
+      'Instalamos una pisadera de aluminio en cada costado, con franjas antideslizantes y puntas negras, alineada con la carrocería de la puerta delantera a la trasera. Así queda un escalón firme para subir y bajar de la cabina, y la camioneta gana un acabado más completo.',
+    ],
+    detalles: [
+      'Pisaderas laterales de aluminio',
+      'Franjas antideslizantes y puntas negras',
+      'Instaladas en ambos costados',
+      'Presentación y ajuste antes de fijarlas',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/gwm-wingle-7-pisaderas-laterales-aluminio-instaladas-taller-santiago.webp', alt: 'GWM Wingle 7 con pisaderas laterales de aluminio instaladas en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/gwm-wingle-7-pisadera-aluminio-lado-derecho-terminada-santiago.webp', alt: 'Costado derecho de la GWM Wingle 7 con la pisadera de aluminio terminada, Santiago' },
+      { src: '/imagen/trabajos/gwm-wingle-7-pisadera-aluminio-lado-izquierdo-terminada-santiago.webp', alt: 'Costado izquierdo de la GWM Wingle 7 con la pisadera de aluminio instalada, Santiago' },
+      { src: '/imagen/trabajos/pisadera-lateral-aluminio-puntas-negras-gwm-wingle-7-santiago.webp', alt: 'Pisadera lateral de aluminio con puntas negras instalada en la GWM Wingle 7, Santiago' },
+      { src: '/imagen/trabajos/detalle-pisadera-aluminio-antideslizante-gwm-wingle-7-santiago.webp', alt: 'Detalle de la pisadera de aluminio con franjas antideslizantes en la GWM Wingle 7, Santiago' },
+      { src: '/imagen/trabajos/pisadera-aluminio-bajo-puertas-traseras-gwm-wingle-7-santiago.webp', alt: 'Pisadera de aluminio bajo las puertas de la GWM Wingle 7 doble cabina, Santiago' },
+      { src: '/imagen/trabajos/pisadera-aluminio-presentada-antes-de-instalar-gwm-wingle-7-santiago.webp', alt: 'Pisadera de aluminio presentada junto a la GWM Wingle 7 antes de instalarla, Santiago' },
+      { src: '/imagen/trabajos/pisadera-aluminio-sobre-carton-junto-a-gwm-wingle-7-taller-santiago.webp', alt: 'Pisadera de aluminio sobre cartón junto a la GWM Wingle 7 en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/pisadera-aluminio-presentada-bajo-puertas-gwm-wingle-7-santiago.webp', alt: 'Pisadera de aluminio presentada bajo las puertas de la GWM Wingle 7 antes de la instalación, Santiago' },
+      { src: '/imagen/trabajos/gwm-wingle-7-lado-derecho-antes-de-instalar-pisadera-santiago.webp', alt: 'Costado derecho de la GWM Wingle 7 antes de instalar la pisadera, Santiago' },
+      { src: '/imagen/trabajos/gwm-wingle-7-lado-izquierdo-antes-de-instalar-pisadera-santiago.webp', alt: 'Costado izquierdo de la GWM Wingle 7 antes de instalar la pisadera, Santiago' },
+    ],
+  },
   {
     slug: 'audi-q5-2015-laminas-seguridad-certificadas-12-micras-domicilio-puente-alto',
     vehiculo: 'Audi Q5 2015',

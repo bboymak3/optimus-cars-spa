@@ -29,7 +29,7 @@ const schema = {
   about: {
     '@type': 'Service',
     name: t.servicio,
-    url: `${siteUrl}${t.servicioUrl}`,
+    url: t.servicioUrl.startsWith('http') ? t.servicioUrl : `${siteUrl}${t.servicioUrl}`,
     areaServed: { '@type': 'City', name: t.comuna },
     provider: {
       '@type': 'AutoRepair',
@@ -77,7 +77,7 @@ const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
           <div class="flex flex-wrap gap-2 mb-4">
             <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#CCFF00]/90 text-black rounded-md">{modalidadTexto(t.modalidad)}</span>
             <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider border border-neon/30 text-neon rounded-md">{t.comuna}</span>
-            <a href={CATEGORIAS_TRABAJO[t.categoria].url} class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-200 rounded-md hover:text-neon">{CATEGORIAS_TRABAJO[t.categoria].nombre}</a>
+            <a href={CATEGORIAS_TRABAJO[t.categoria].url} {...(CATEGORIAS_TRABAJO[t.categoria].url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-200 rounded-md hover:text-neon">{CATEGORIAS_TRABAJO[t.categoria].nombre}</a>
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mb-3">
             <span class="neon-text">{t.marca}</span> {t.modelo}
@@ -96,7 +96,9 @@ const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
 
           <div class="flex flex-wrap gap-3">
             <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hola! Vi el trabajo del ${t.vehiculo} (${t.servicio}) y quiero cotizar para mi auto.`)}`} target="_blank" rel="noopener noreferrer" data-evento="trabajo_whatsapp" class="btn-neon text-sm">Cotizar este servicio</a>
-            <a href={t.servicioUrl} class="btn-neon-outline text-sm">Ver servicio</a>
+            {t.servicioUrl.startsWith('http')
+              ? <a href={t.servicioUrl} target="_blank" rel="noopener" class="btn-neon-outline text-sm">Ver en la tienda online</a>
+              : <a href={t.servicioUrl} class="btn-neon-outline text-sm">Ver servicio</a>}
             <a href="/nuestros-trabajos" class="btn-neon-outline text-sm">Más trabajos</a>
           </div>
           {articulosDelTrabajo.map((art) => (
