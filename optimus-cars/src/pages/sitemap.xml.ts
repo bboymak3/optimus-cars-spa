@@ -188,6 +188,7 @@ export const GET: APIRoute = async () => {
       trabajos: '/nuestros-trabajos',
       electromecanica: '/scanner-automotriz',
       'seguridad-automotriz': '/seguridad-automotriz',
+      accesorios: '/nuestros-trabajos/gwm-wingle-7-instalacion-pisaderas-laterales-aluminio-santiago',
     };
     const servicePath = galeriaToPath[cat.slug] || `/${cat.slug}`;
     const serviceImages = [...(cat.trabajos || []), ...cat.imagenes].map((img) => ({

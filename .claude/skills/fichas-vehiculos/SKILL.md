@@ -102,6 +102,7 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 | `vidriosparabrisas` | Vidrios y parabrisas | parabrisas, vidrios |
 | `focos` | Ópticos y focos | cambio de ópticos, pulido o restauración de focos |
 | `humedad` | Extracción de humedad | humedad bajo la alfombra, secado de alfombra |
+| `accesorios` | Instalación de accesorios | pisaderas, defensas, barras y otros accesorios (sin landing propia: `servicioUrl` a la tienda en línea) |
 
 Si el servicio (`servicioUrl`) no tiene categoría propia en la Galería (ej. `/limpieza-de-tapiz`,
 `/estetica-interior`, `/detailing`), su página igual muestra las fotos del trabajo: `[servicio].astro`
@@ -114,7 +115,8 @@ Ejemplos: Jeep Wrangler y Kia Rio 5 → `laminas`; Suzuki Jimny 2026 (gráficas 
 BMW 218 2022 (cambio de parabrisas) → `vidriosparabrisas`; Exeed LX 2023 (cambio de óptico) → `focos`;
 Hyundai Tucson (limpieza de tapicería, `servicioUrl: '/limpieza-de-tapiz'`) → `autolavado`;
 Jeep Wrangler Rubicon (vinilo protector en zócalo interior, `servicioUrl: '/wrapping'`) → `vinilos`;
-Hyundai i20 2027 (láminas de seguridad 8 micras, a domicilio, Maipú) → `laminas`.
+Hyundai i20 2027 (láminas de seguridad 8 micras, a domicilio, Maipú) → `laminas`;
+GWM Wingle 7 (pisaderas laterales de aluminio, `servicioUrl: 'https://tienda.optimuscars.cl/?cat=pisaderas'`) → `accesorios`.
 Si el usuario no da el año del vehículo, publicar sin año y avisarle para que lo complete.
 Al crear una categoría nueva, sumar también su slug en los mapas de rutas de `[servicio].astro`
 (`galeriaSlugMap`), `sitemap.xml.ts` (`galeriaToPath`), `servicio-a-domicilio.astro` y `comunas/[comuna].astro`.

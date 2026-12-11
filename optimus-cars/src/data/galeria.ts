@@ -261,6 +261,14 @@ const categoriasBase: GaleriaCategoria[] = [
     folder: 'afiches',
     imagenes: [AFICHE.seguridad],
   },
+  // Instalación de accesorios (pisaderas, etc.): las fotos llegan solas desde trabajos.ts (categoria: 'accesorios')
+  {
+    slug: 'accesorios',
+    nombre: 'Instalación de Accesorios',
+    banner: '/imagen/trabajos/gwm-wingle-7-pisaderas-laterales-aluminio-instaladas-taller-santiago.webp',
+    folder: 'trabajos',
+    imagenes: [],
+  },
   // Fotos de los vehículos de Nuestros Trabajos (se agregan solas al sumar un vehículo en trabajos.ts)
   {
     slug: 'trabajos',
