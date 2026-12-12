@@ -55,6 +55,35 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'mitsubishi-pulido-parabrisas-eliminacion-rayones-plumillas-santiago',
+    vehiculo: 'Mitsubishi',
+    marca: 'Mitsubishi',
+    modelo: '',
+    servicio: 'Pulido de parabrisas y eliminación de rayones de plumillas',
+    servicioUrl: '/pulido-de-vidrios',
+    categoria: 'vidriosparabrisas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pulido de parabrisas en un Mitsubishi rojo para eliminar los rayones que dejan las plumillas, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Mitsubishi llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, con el parabrisas marcado por los rayones de las plumillas, esas líneas en arco que se notan con el sol de frente o con las luces de otros autos de noche.',
+      'Pulimos el parabrisas con pulidora rotativa y disco de pulido, trabajando el vidrio por sectores hasta eliminar los rayones. Así se recupera la visibilidad sin necesidad de cambiar el parabrisas.',
+    ],
+    detalles: [
+      'Pulido de parabrisas con pulidora rotativa',
+      'Eliminación de rayones de plumillas',
+      'Mejor visibilidad de día y de noche',
+      'Sin cambiar el parabrisas',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pulido-parabrisas-mitsubishi-eliminacion-rayones-plumillas-santiago.webp', alt: 'Pulido de parabrisas de un Mitsubishi rojo para eliminar rayones de plumillas en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/tecnico-puliendo-parabrisas-mitsubishi-rojo-taller-santiago.webp', alt: 'Técnico de Optimus Cars puliendo el parabrisas del Mitsubishi rojo con pulidora rotativa, Santiago' },
+      { src: '/imagen/trabajos/pulidora-sobre-parabrisas-mitsubishi-rayones-de-plumillas-santiago.webp', alt: 'Pulidora con disco de pulido sobre el parabrisas del Mitsubishi, eliminando rayones de plumillas, Santiago' },
+    ],
+  },
+  {
     slug: 'gwm-wingle-7-instalacion-pisaderas-laterales-aluminio-santiago',
     vehiculo: 'GWM Wingle 7',
     marca: 'GWM',
