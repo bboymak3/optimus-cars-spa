@@ -83,19 +83,19 @@ export const trabajos: Trabajo[] = [
     ],
   },
   {
-    slug: 'suzuki-revision-y-recarga-aire-acondicionado-santiago',
-    vehiculo: 'Suzuki',
+    slug: 'suzuki-celerio-revision-y-recarga-aire-acondicionado-santiago',
+    vehiculo: 'Suzuki Celerio',
     marca: 'Suzuki',
-    modelo: '',
+    modelo: 'Celerio',
     servicio: 'Revisión y recarga de gas del aire acondicionado',
     servicioUrl: '/aire-acondicionado',
     categoria: 'calefaccionsantiago',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
-      'Revisión de presiones con manómetros y recarga de gas del aire acondicionado en un Suzuki gris, en nuestro taller de Santiago.',
+      'Revisión de presiones con manómetros y recarga de gas del aire acondicionado en un Suzuki Celerio gris, en nuestro taller de Santiago.',
     descripcion: [
-      'Este Suzuki gris llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para revisar y recargar el aire acondicionado.',
+      'Este Suzuki Celerio gris llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para revisar y recargar el aire acondicionado.',
       'Colgamos el juego de manómetros del capot y lo conectamos a la toma de baja presión del sistema para medir las presiones y hacer la recarga de gas del aire acondicionado.',
     ],
     detalles: [
@@ -105,8 +105,8 @@ export const trabajos: Trabajo[] = [
       'Trabajo realizado en taller · Santiago',
     ],
     fotos: [
-      { src: '/imagen/trabajos/recarga-gas-aire-acondicionado-suzuki-manometros-taller-santiago.webp', alt: 'Recarga de gas del aire acondicionado de un Suzuki gris con manómetros en el taller de Optimus Cars, Santiago' },
-      { src: '/imagen/trabajos/revision-presiones-aire-acondicionado-suzuki-santiago.webp', alt: 'Revisión de presiones del aire acondicionado del Suzuki con manómetros conectados a la toma de baja, Santiago' },
+      { src: '/imagen/trabajos/recarga-gas-aire-acondicionado-suzuki-celerio-manometros-taller-santiago.webp', alt: 'Recarga de gas del aire acondicionado de un Suzuki Celerio gris con manómetros en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/revision-presiones-aire-acondicionado-suzuki-celerio-santiago.webp', alt: 'Revisión de presiones del aire acondicionado del Suzuki Celerio con manómetros conectados a la toma de baja, Santiago' },
     ],
   },
   {
