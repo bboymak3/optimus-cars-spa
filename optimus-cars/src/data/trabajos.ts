@@ -55,6 +55,44 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'ford-f150-platinum-instalacion-fender-guardabarros-santiago',
+    vehiculo: 'Ford F-150 Platinum',
+    marca: 'Ford',
+    modelo: 'F-150 Platinum',
+    servicio: 'Instalación de fender (extensiones de guardabarros)',
+    servicioUrl: 'https://tienda.optimuscars.cl/?cat=equipamiento',
+    categoria: 'accesorios',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Instalación de fender negro mate (extensiones de guardabarros) con luz lateral ámbar en una Ford F-150 Platinum, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Ford F-150 Platinum negra llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para instalar fender: extensiones de guardabarros en negro mate que rodean el arco de las ruedas.',
+      'Montamos cada fender ajustándolo al contorno del guardabarros y al parachoques, y conectamos la luz lateral ámbar que lleva en la punta delantera. Al terminar comprobamos que las luces encendieran. La camioneta queda con un look más robusto y los fender cubren las ruedas con neumáticos todo terreno.',
+    ],
+    detalles: [
+      'Fender (extensiones de guardabarros) en negro mate',
+      'Luz lateral ámbar conectada y probada',
+      'Ajuste al contorno del guardabarros y al parachoques',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/ford-f150-platinum-fender-guardabarros-instalados-vista-lateral-santiago.webp', alt: 'Ford F-150 Platinum negra con fender instalados, vista lateral en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/ford-f150-platinum-negra-con-fender-guardabarros-taller-optimus-santiago.webp', alt: 'Ford F-150 Platinum negra con extensiones de guardabarros en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/fender-guardabarros-negro-mate-ford-f150-platinum-vista-frontal-santiago.webp', alt: 'Fender negro mate instalado en la Ford F-150 Platinum, vista frontal, Santiago' },
+      { src: '/imagen/trabajos/luces-ambar-encendidas-en-fender-ford-f150-platinum-santiago.webp', alt: 'Luz lateral ámbar encendida en el fender de la Ford F-150 Platinum, Santiago' },
+      { src: '/imagen/trabajos/fender-guardabarros-delantero-instalado-ford-f150-platinum-santiago.webp', alt: 'Fender delantero instalado en la Ford F-150 Platinum en el taller, Santiago' },
+      { src: '/imagen/trabajos/extension-de-guardabarros-fender-sobre-rueda-ford-f150-santiago.webp', alt: 'Extensión de guardabarros sobre la rueda delantera de la Ford F-150, Santiago' },
+      { src: '/imagen/trabajos/fender-con-luz-lateral-ambar-ford-f150-platinum-santiago.webp', alt: 'Fender con luz lateral ámbar junto al óptico de la Ford F-150 Platinum, Santiago' },
+      { src: '/imagen/trabajos/fender-guardabarros-instalado-rueda-delantera-ford-f150-santiago.webp', alt: 'Fender instalado en el arco de la rueda delantera de la Ford F-150, Santiago' },
+      { src: '/imagen/trabajos/instalacion-fender-guardabarros-ford-f150-platinum-taller-optimus-santiago.webp', alt: 'Instalación del fender en la Ford F-150 Platinum en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/tecnico-conectando-luz-de-fender-ford-f150-platinum-taller-santiago.webp', alt: 'Técnico de Optimus Cars conectando la luz del fender de la Ford F-150 Platinum, Santiago' },
+      { src: '/imagen/trabajos/ajuste-de-fender-guardabarros-junto-al-parachoques-ford-f150-santiago.webp', alt: 'Ajuste del fender junto al parachoques de la Ford F-150, Santiago' },
+      { src: '/imagen/trabajos/cableado-de-luz-bajo-fender-guardabarros-ford-f150-santiago.webp', alt: 'Cableado de la luz bajo el fender de la Ford F-150 durante la instalación, Santiago' },
+      { src: '/imagen/trabajos/ford-f150-platinum-antes-de-instalar-fender-guardabarros-santiago.webp', alt: 'Guardabarros de la Ford F-150 Platinum antes de instalar el fender, Santiago' },
+    ],
+  },
+  {
     slug: 'mitsubishi-lancer-pulido-parabrisas-eliminacion-rayones-plumillas-santiago',
     vehiculo: 'Mitsubishi Lancer',
     marca: 'Mitsubishi',
