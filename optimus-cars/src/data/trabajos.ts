@@ -55,20 +55,20 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
-    slug: 'mitsubishi-pulido-parabrisas-eliminacion-rayones-plumillas-santiago',
-    vehiculo: 'Mitsubishi',
+    slug: 'mitsubishi-lancer-pulido-parabrisas-eliminacion-rayones-plumillas-santiago',
+    vehiculo: 'Mitsubishi Lancer',
     marca: 'Mitsubishi',
-    modelo: '',
+    modelo: 'Lancer',
     servicio: 'Pulido de parabrisas y eliminación de rayones de plumillas',
     servicioUrl: '/pulido-de-vidrios',
     categoria: 'vidriosparabrisas',
     modalidad: 'taller',
     comuna: 'Santiago',
     resumen:
-      'Pulido de parabrisas en un Mitsubishi rojo para eliminar los rayones que dejan las plumillas, en nuestro taller de Santiago.',
+      'Pulido de parabrisas en un Mitsubishi Lancer rojo para eliminar los rayones que dejan las plumillas, en nuestro taller de Santiago.',
     descripcion: [
-      'Este Mitsubishi llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, con el parabrisas marcado por los rayones de las plumillas, esas líneas en arco que se notan con el sol de frente o con las luces de otros autos de noche.',
-      'Pulimos el parabrisas con pulidora rotativa y disco de pulido, trabajando el vidrio por sectores hasta eliminar los rayones. Así se recupera la visibilidad sin necesidad de cambiar el parabrisas.',
+      'Este Mitsubishi Lancer llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, con el parabrisas marcado por los rayones de las plumillas, esas líneas en arco que se notan con el sol de frente o con las luces de otros autos de noche.',
+      'Pulimos el parabrisas con pulidora rotativa y disco de pulido, trabajando el vidrio por sectores hasta eliminar los rayones. Al terminar, el reflejo de las luces del taller se ve limpio y continuo sobre el vidrio, y se recupera la visibilidad sin necesidad de cambiar el parabrisas.',
     ],
     detalles: [
       'Pulido de parabrisas con pulidora rotativa',
@@ -78,9 +78,13 @@ export const trabajos: Trabajo[] = [
       'Trabajo realizado en taller · Santiago',
     ],
     fotos: [
-      { src: '/imagen/trabajos/pulido-parabrisas-mitsubishi-eliminacion-rayones-plumillas-santiago.webp', alt: 'Pulido de parabrisas de un Mitsubishi rojo para eliminar rayones de plumillas en el taller de Optimus Cars, Santiago' },
-      { src: '/imagen/trabajos/tecnico-puliendo-parabrisas-mitsubishi-rojo-taller-santiago.webp', alt: 'Técnico de Optimus Cars puliendo el parabrisas del Mitsubishi rojo con pulidora rotativa, Santiago' },
-      { src: '/imagen/trabajos/pulidora-sobre-parabrisas-mitsubishi-rayones-de-plumillas-santiago.webp', alt: 'Pulidora con disco de pulido sobre el parabrisas del Mitsubishi, eliminando rayones de plumillas, Santiago' },
+      { src: '/imagen/trabajos/mitsubishi-lancer-parabrisas-pulido-sin-rayones-de-plumillas-santiago.webp', alt: 'Parabrisas del Mitsubishi Lancer rojo pulido y sin rayones de plumillas, vista frontal en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/parabrisas-mitsubishi-lancer-terminado-despues-del-pulido-santiago.webp', alt: 'Parabrisas del Mitsubishi Lancer terminado después del pulido, con el reflejo de las luces limpio, Santiago' },
+      { src: '/imagen/trabajos/parabrisas-pulido-mitsubishi-lancer-rojo-taller-optimus-santiago.webp', alt: 'Parabrisas pulido del Mitsubishi Lancer rojo en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/reflejo-de-luces-en-parabrisas-pulido-mitsubishi-lancer-santiago.webp', alt: 'Reflejo de las luces del taller sobre el parabrisas pulido del Mitsubishi Lancer, Santiago' },
+      { src: '/imagen/trabajos/pulido-parabrisas-mitsubishi-lancer-eliminacion-rayones-plumillas-santiago.webp', alt: 'Pulido del parabrisas del Mitsubishi Lancer rojo para eliminar rayones de plumillas en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/tecnico-puliendo-parabrisas-mitsubishi-lancer-rojo-taller-santiago.webp', alt: 'Técnico de Optimus Cars puliendo el parabrisas del Mitsubishi Lancer con pulidora rotativa, Santiago' },
+      { src: '/imagen/trabajos/pulidora-sobre-parabrisas-mitsubishi-lancer-rayones-de-plumillas-santiago.webp', alt: 'Pulidora con disco de pulido sobre el parabrisas del Mitsubishi Lancer, eliminando rayones de plumillas, Santiago' },
     ],
   },
   {
