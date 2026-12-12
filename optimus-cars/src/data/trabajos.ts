@@ -55,6 +55,61 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-fj-cruiser-revision-y-recarga-aire-acondicionado-santiago',
+    vehiculo: 'Toyota FJ Cruiser',
+    marca: 'Toyota',
+    modelo: 'FJ Cruiser',
+    servicio: 'Revisión y recarga de gas del aire acondicionado',
+    servicioUrl: '/aire-acondicionado',
+    categoria: 'calefaccionsantiago',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Revisión de presiones con manómetros y recarga de gas del aire acondicionado en un Toyota FJ Cruiser, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Toyota FJ Cruiser llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para revisar y recargar el aire acondicionado.',
+      'Conectamos el juego de manómetros a las tomas de alta y baja presión del sistema para medir las presiones y, con esa lectura, hicimos la recarga de gas del aire acondicionado.',
+    ],
+    detalles: [
+      'Revisión de presiones con manómetros',
+      'Conexión a las tomas de alta y baja presión',
+      'Recarga de gas del aire acondicionado',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/toyota-fj-cruiser-revision-aire-acondicionado-manometros-santiago.webp', alt: 'Toyota FJ Cruiser con manómetros conectados para revisar el aire acondicionado en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/manometros-conectados-carga-gas-aire-acondicionado-toyota-fj-cruiser-santiago.webp', alt: 'Manómetros de alta y baja presión conectados para la carga de gas del aire acondicionado del Toyota FJ Cruiser, Santiago' },
+      { src: '/imagen/trabajos/manguera-de-baja-presion-aire-acondicionado-toyota-fj-cruiser-santiago.webp', alt: 'Manguera de baja presión conectada a la toma del aire acondicionado del Toyota FJ Cruiser, Santiago' },
+    ],
+  },
+  {
+    slug: 'suzuki-revision-y-recarga-aire-acondicionado-santiago',
+    vehiculo: 'Suzuki',
+    marca: 'Suzuki',
+    modelo: '',
+    servicio: 'Revisión y recarga de gas del aire acondicionado',
+    servicioUrl: '/aire-acondicionado',
+    categoria: 'calefaccionsantiago',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Revisión de presiones con manómetros y recarga de gas del aire acondicionado en un Suzuki gris, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Suzuki gris llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para revisar y recargar el aire acondicionado.',
+      'Colgamos el juego de manómetros del capot y lo conectamos a la toma de baja presión del sistema para medir las presiones y hacer la recarga de gas del aire acondicionado.',
+    ],
+    detalles: [
+      'Revisión de presiones con manómetros',
+      'Conexión a la toma de baja presión',
+      'Recarga de gas del aire acondicionado',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/recarga-gas-aire-acondicionado-suzuki-manometros-taller-santiago.webp', alt: 'Recarga de gas del aire acondicionado de un Suzuki gris con manómetros en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/revision-presiones-aire-acondicionado-suzuki-santiago.webp', alt: 'Revisión de presiones del aire acondicionado del Suzuki con manómetros conectados a la toma de baja, Santiago' },
+    ],
+  },
+  {
     slug: 'toyota-yaris-lavado-premium-y-lavado-de-motor-santiago',
     vehiculo: 'Toyota Yaris',
     marca: 'Toyota',
