@@ -55,6 +55,35 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'hyundai-i10-pulido-parabrisas-delantero-santiago',
+    vehiculo: 'Hyundai i10',
+    marca: 'Hyundai',
+    modelo: 'i10',
+    servicio: 'Pulido de parabrisas delantero',
+    servicioUrl: '/pulido-de-vidrios',
+    categoria: 'vidriosparabrisas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pulido del parabrisas delantero de un Hyundai i10 blanco con pulidora rotativa, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Hyundai i10 blanco llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, para pulir el parabrisas delantero.',
+      'Pulimos el vidrio con pulidora rotativa y un disco de pulido, avanzando por zonas en todo el parabrisas, para que quede más limpio y con mejor visibilidad.',
+    ],
+    detalles: [
+      'Pulido del parabrisas delantero',
+      'Pulidora rotativa con disco de pulido',
+      'Trabajo por zonas en todo el vidrio',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pulido-parabrisas-delantero-hyundai-i10-blanco-taller-santiago.webp', alt: 'Pulido del parabrisas delantero de un Hyundai i10 blanco en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/pulido-de-parabrisas-hyundai-i10-taller-optimus-santiago.webp', alt: 'Técnico de Optimus Cars puliendo el parabrisas del Hyundai i10 en el taller, Santiago' },
+      { src: '/imagen/trabajos/tecnico-puliendo-parabrisas-hyundai-i10-con-pulidora-santiago.webp', alt: 'Técnico puliendo el parabrisas del Hyundai i10 con pulidora rotativa, Santiago' },
+      { src: '/imagen/trabajos/pulidora-rotativa-sobre-parabrisas-hyundai-i10-santiago.webp', alt: 'Pulidora rotativa con disco de pulido sobre el parabrisas del Hyundai i10, Santiago' },
+    ],
+  },
+  {
     slug: 'ford-f150-platinum-instalacion-fender-guardabarros-santiago',
     vehiculo: 'Ford F-150 Platinum',
     marca: 'Ford',
