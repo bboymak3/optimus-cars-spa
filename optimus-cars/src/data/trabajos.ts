@@ -55,6 +55,38 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-yaris-lavado-premium-y-lavado-de-motor-santiago',
+    vehiculo: 'Toyota Yaris',
+    marca: 'Toyota',
+    modelo: 'Yaris',
+    servicio: 'Lavado premium y lavado de motor',
+    servicioUrl: '/autolavado',
+    categoria: 'autolavado',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Lavado premium y lavado de motor en un Toyota Yaris rojo: carrocería con brillo y vano motor limpio, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este Toyota Yaris sedán rojo llegó a nuestro taller de Eduardo Matte 1998, Santiago Centro, con la carrocería y el capot cubiertos de polvo y el vano motor sucio.',
+      'Le hicimos un lavado premium por fuera y un lavado de motor: la carrocería quedó limpia y con brillo, y en el vano motor quedaron limpios la tapa del motor, la batería, la caja del filtro de aire y las tapas plásticas.',
+    ],
+    detalles: [
+      'Lavado premium de carrocería',
+      'Lavado de motor',
+      'Tapa del motor, batería y plásticos del vano limpios',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/toyota-yaris-rojo-despues-de-lavado-premium-taller-santiago.webp', alt: 'Toyota Yaris rojo después del lavado premium en el taller de Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/toyota-yaris-sedan-rojo-vista-trasera-lavado-premium-santiago.webp', alt: 'Vista trasera del Toyota Yaris sedán rojo con brillo tras el lavado premium, Santiago' },
+      { src: '/imagen/trabajos/motor-toyota-yaris-despues-del-lavado-de-motor-santiago.webp', alt: 'Motor del Toyota Yaris limpio después del lavado de motor, Santiago' },
+      { src: '/imagen/trabajos/vano-motor-toyota-yaris-limpio-capot-abierto-santiago.webp', alt: 'Vano motor del Toyota Yaris limpio con el capot abierto, Santiago' },
+      { src: '/imagen/trabajos/bateria-y-vano-motor-limpios-toyota-yaris-santiago.webp', alt: 'Batería y vano motor limpios del Toyota Yaris tras el lavado de motor, Santiago' },
+      { src: '/imagen/trabajos/motor-toyota-yaris-antes-del-lavado-de-motor-santiago.webp', alt: 'Motor del Toyota Yaris con polvo antes del lavado de motor, Santiago' },
+      { src: '/imagen/trabajos/toyota-yaris-rojo-antes-del-lavado-premium-santiago.webp', alt: 'Toyota Yaris rojo con polvo antes del lavado premium en el taller, Santiago' },
+    ],
+  },
+  {
     slug: 'hyundai-i10-pulido-parabrisas-delantero-santiago',
     vehiculo: 'Hyundai i10',
     marca: 'Hyundai',
