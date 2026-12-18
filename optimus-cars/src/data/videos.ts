@@ -27,6 +27,17 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'instalacion-pantalla-multimedia-hyundai-i10-santiago',
+    titulo: 'Instalación de pantalla multimedia en Hyundai i10',
+    descripcion:
+      'Tablero del Hyundai i10 abierto y montaje de la nueva pantalla multimedia en la consola central, en nuestro taller de Santiago.',
+    categoria: 'accesorios',
+    trabajo: 'hyundai-i10-instalacion-pantalla-multimedia-santiago',
+    duracion: 5,
+    fecha: '2026-12-13',
+    vertical: true,
+  },
+  {
     slug: 'yamaha-r15-v4-llantas-pintadas-rojo-candy-santiago',
     titulo: 'Yamaha R15 V4 con llantas pintadas en rojo candy',
     descripcion:
