@@ -1,5 +1,7 @@
 # Optimus Cars SPA
 
+> Visión general del proyecto (malla local, infraestructura Cloudflare con D1 y R2, arquitectura, cifras y skill de vehículos): [README principal](../README.md).
+
 Sitio web de estética automotriz y detailing de alta gama en Santiago de Chile.
 Construido con [Astro 4.x](https://astro.build) + [Tailwind CSS](https://tailwindcss.com), desplegado en [Cloudflare Pages](https://pages.cloudflare.com).
 
@@ -180,8 +182,8 @@ scripts/
 - **Google Search Console:** verificación por meta tag
 - **Google Analytics:** gtag.js (G-ZRBD102289), cargado una sola vez por página desde `BaseLayout.astro`
 - **Eventos de conversión (GA4):** `click_tienda` y `click_productos` (clics hacia `tienda.optimuscars.cl` y `/productos`), con el parámetro `ubicacion` que indica desde dónde fue el clic: `menu`, `hero_tienda`, `boton_flotante_tienda`, `modal_productos`, `seccion_productos` (bloque del home), `productos_hero`, `productos_modelos`, `productos_cierre`, `tienda_hero`, `tienda_hero_foto` o `footer`; `click_trabajos` (clics hacia `/nuestros-trabajos` y sus fichas; `ubicacion`: `menu`, `index_trabajo_ficha`, `index_nuestros_trabajos`, `trabajo_ficha` o la sección); `view_item` (al abrir la ficha de un producto), `add_to_cart` y `generate_lead` (`pedido_tienda`) en la tienda; los botones Cotizar y Agendar de la ficha llegan como `click_whatsapp` con `ubicacion` `ficha_cotizar` / `ficha_agendar`; `click_whatsapp`, `click_llamar`, `click_perfil_google`, `click_mapa`, `click_directorio`, `click_desarrollador` (enlace a makeseo.app), `video_start` (al reproducir un video), `search` y `select_content` (buscador de servicios del home), `abrir_chatbot` (al abrir el asistente de la tienda), `abrir_modal` (modal del servicio Extracción de Humedad en el home), `abrir_cotizacion` y `generate_lead` (formularios de cotización de vidrios y agendamiento a domicilio). Marcar `generate_lead`, `click_whatsapp` y `click_llamar` como eventos clave en GA4
-- **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 5.0 con 74 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
-- **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (5.0, 74 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
+- **Perfil de Google:** [maps.app.goo.gl/rqVWJ3vfiEHGNvhf6](https://maps.app.goo.gl/rqVWJ3vfiEHGNvhf6) — calificación 4,9 con 102 reseñas; enlazado desde el home y las páginas de servicio, e incluido en `sameAs`
+- **Schema.org (fragmentos enriquecidos):** AutoRepair JSON-LD con horarios, servicios, rating (4,9, 102 reseñas), medios de pago, coordenadas reales del taller y `areaServed`; `Service` + `FAQPage` en cada página de servicio; `BreadcrumbList` automático en todas las páginas indexables
 - **Open Graph:** imagen 1200x630, locale es_CL, títulos por página
 - **Meta descripciones:** todas entre 70 y 160 caracteres; la marca no se repite en el `<title>`
 - **Manifest PWA:** `site.webmanifest` con idioma, alcance, iconos y accesos directos (aire acondicionado, parabrisas, láminas, domicilio)
