@@ -51,9 +51,69 @@ export interface Trabajo {
   detalles: string[];
   /** La primera foto es la portada */
   fotos: FotoTrabajo[];
+  /** Opcional: pares antes/después de la misma zona; la ficha los muestra con un deslizador */
+  antesDespues?: { titulo: string; antes: FotoTrabajo; despues: FotoTrabajo }[];
 }
 
 export const trabajos: Trabajo[] = [
+  {
+    slug: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    vehiculo: 'Fiat Fullback',
+    marca: 'Fiat',
+    modelo: 'Fullback',
+    servicio: 'Limpieza de tapiz por derrame de pintura',
+    servicioUrl: '/limpieza-de-tapiz',
+    categoria: 'autolavado',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Limpieza de tapiz de una Fiat Fullback con pintura derramada en la alfombra: desmontamos asientos y alfombra, limpiamos el piso y dejamos el interior limpio, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Fiat Fullback llegó a nuestro taller en Eduardo Matte 1998, Santiago, con pintura derramada en la tapicería del piso. La pintura había traspasado la alfombra y manchado el piso metálico del lado del copiloto.',
+      'Desmontamos los asientos y retiramos la alfombra completa para llegar al origen de la mancha. Aspiramos y limpiamos el piso metálico, retiramos los restos de pintura y pelusa de la base de la alfombra, la limpiamos y la volvimos a instalar junto con los asientos. El resultado: un interior limpio, sin la mancha de pintura a la vista. Desliza los comparadores de antes y después para ver la diferencia.',
+    ],
+    detalles: [
+      'Desmontaje de asientos y retiro de la alfombra completa',
+      'Aspirado y limpieza del piso metálico con pintura derramada',
+      'Limpieza de la alfombra delantera y trasera',
+      'Reinstalación de alfombra, asientos y cableado',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/limpieza-tapiz-fiat-fullback-asiento-conductor-terminado-santiago.webp', alt: 'Asiento del conductor y tablero de la Fiat Fullback con la tapicería limpia, en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/limpieza-tapiz-fiat-fullback-consola-central-terminada-santiago.webp', alt: 'Consola central y alfombra de la Fiat Fullback limpias después de la limpieza de tapiz, Santiago' },
+      { src: '/imagen/trabajos/piso-conductor-limpio-fiat-fullback-santiago.webp', alt: 'Piso del conductor de la Fiat Fullback con la alfombra limpia y la alfombra de goma, Santiago' },
+      { src: '/imagen/trabajos/asientos-traseros-limpios-fiat-fullback-santiago.webp', alt: 'Asientos traseros y alfombra de la Fiat Fullback limpios, vista desde la puerta trasera, Santiago' },
+      { src: '/imagen/trabajos/piso-trasero-limpio-fiat-fullback-santiago.webp', alt: 'Alfombra del piso trasero de la Fiat Fullback limpia, Santiago' },
+      { src: '/imagen/trabajos/piso-trasero-terminado-fiat-fullback-santiago.webp', alt: 'Piso trasero de la Fiat Fullback terminado tras la limpieza de tapiz, Santiago' },
+      { src: '/imagen/trabajos/derrame-pintura-piso-copiloto-fiat-fullback-santiago.webp', alt: 'Mancha de pintura derramada en el piso metálico del copiloto de la Fiat Fullback, antes de la limpieza, Santiago' },
+      { src: '/imagen/trabajos/aspirado-pintura-piso-fiat-fullback-santiago.webp', alt: 'Aspirado de restos de pintura y pelusa en el piso de la Fiat Fullback, Santiago' },
+      { src: '/imagen/trabajos/aspirado-piso-metalico-fiat-fullback-santiago.webp', alt: 'Aspirado del piso metálico de la Fiat Fullback sin alfombra, Santiago' },
+      { src: '/imagen/trabajos/piso-metalico-sin-alfombra-fiat-fullback-santiago.webp', alt: 'Piso metálico de la Fiat Fullback sin alfombra durante la limpieza, Santiago' },
+      { src: '/imagen/trabajos/alfombra-levantada-interior-fiat-fullback-santiago.webp', alt: 'Interior de la Fiat Fullback sin asientos y con la alfombra levantada, Santiago' },
+      { src: '/imagen/trabajos/alfombra-levantada-vista-frontal-fiat-fullback-santiago.webp', alt: 'Vista frontal del interior de la Fiat Fullback con la alfombra levantada, Santiago' },
+      { src: '/imagen/trabajos/alfombra-levantada-puerta-trasera-fiat-fullback-santiago.webp', alt: 'Interior de la Fiat Fullback desde la puerta trasera, sin asientos y con la alfombra levantada, Santiago' },
+      { src: '/imagen/trabajos/alfombra-trasera-sin-asientos-fiat-fullback-santiago.webp', alt: 'Alfombra trasera de la Fiat Fullback sin la banca trasera, Santiago' },
+      { src: '/imagen/trabajos/alfombra-reinstalada-piso-copiloto-fiat-fullback-santiago.webp', alt: 'Alfombra reinstalada en el piso del copiloto de la Fiat Fullback, Santiago' },
+    ],
+    antesDespues: [
+      {
+        titulo: 'Piso del copiloto',
+        antes: { src: '/imagen/trabajos/derrame-pintura-piso-copiloto-fiat-fullback-santiago.webp', alt: 'Antes: piso del copiloto de la Fiat Fullback con la mancha de pintura' },
+        despues: { src: '/imagen/trabajos/alfombra-reinstalada-piso-copiloto-fiat-fullback-santiago.webp', alt: 'Después: piso del copiloto de la Fiat Fullback limpio y con la alfombra reinstalada' },
+      },
+      {
+        titulo: 'Zona trasera',
+        antes: { src: '/imagen/trabajos/alfombra-trasera-sin-asientos-fiat-fullback-santiago.webp', alt: 'Antes: zona trasera de la Fiat Fullback sin la banca trasera, durante la limpieza' },
+        despues: { src: '/imagen/trabajos/asientos-traseros-limpios-fiat-fullback-santiago.webp', alt: 'Después: zona trasera de la Fiat Fullback limpia y con los asientos instalados' },
+      },
+      {
+        titulo: 'Tablero y consola',
+        antes: { src: '/imagen/trabajos/alfombra-levantada-vista-frontal-fiat-fullback-santiago.webp', alt: 'Antes: tablero y consola de la Fiat Fullback con la alfombra levantada' },
+        despues: { src: '/imagen/trabajos/limpieza-tapiz-fiat-fullback-consola-central-terminada-santiago.webp', alt: 'Después: consola central de la Fiat Fullback con la alfombra limpia' },
+      },
+    ],
+  },
   {
     slug: 'hyundai-i10-instalacion-pantalla-multimedia-santiago',
     vehiculo: 'Hyundai i10',
