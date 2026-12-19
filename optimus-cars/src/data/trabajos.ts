@@ -57,6 +57,45 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
+    vehiculo: 'Toyota Fortuner',
+    marca: 'Toyota',
+    modelo: 'Fortuner',
+    servicio: 'Láminas de seguridad 8 micras laterales y 4 micras parabrisas',
+    servicioUrl: '/laminas-de-seguridad',
+    categoria: 'laminas',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Instalación de láminas de seguridad en una Toyota Fortuner: 8 micras en los vidrios laterales y 4 micras en el parabrisas, en nuestro taller de Santiago.',
+    descripcion: [
+      'Esta Toyota Fortuner blanca llegó a nuestro taller en Eduardo Matte 1998, Santiago, para instalar láminas de seguridad: 8 micras en los vidrios laterales y 4 micras en el parabrisas.',
+      'Limpiamos el parabrisas, presentamos la lámina por fuera y la moldeamos con pistola de calor para que tome la curva del vidrio. Luego la instalamos por dentro, con el tablero protegido con toallas, y la alisamos con espátula hasta dejarla sin burbujas. En los videos también se ve la instalación en la luneta trasera.',
+    ],
+    detalles: [
+      'Láminas de seguridad de 8 micras en los vidrios laterales',
+      'Lámina de seguridad de 4 micras en el parabrisas',
+      'Moldeado de la lámina con pistola de calor por el exterior',
+      'Instalación por dentro con el tablero protegido',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/laminas-seguridad-toyota-fortuner-instaladas-santiago.webp', alt: 'Toyota Fortuner blanca con láminas de seguridad instaladas en el taller Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/laminas-seguridad-8-micras-laterales-toyota-fortuner-santiago.webp', alt: 'Vidrios laterales de la Toyota Fortuner con láminas de seguridad de 8 micras, Santiago' },
+      { src: '/imagen/trabajos/laminas-seguridad-toyota-fortuner-vista-frontal-santiago.webp', alt: 'Vista frontal de la Toyota Fortuner con el parabrisas y los vidrios laterales con láminas de seguridad, Santiago' },
+      { src: '/imagen/trabajos/limpieza-parabrisas-antes-lamina-toyota-fortuner-santiago.webp', alt: 'Técnico de Optimus Cars limpiando el parabrisas de la Toyota Fortuner antes de instalar la lámina, Santiago' },
+      { src: '/imagen/trabajos/presentacion-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Presentación de la lámina de seguridad sobre el parabrisas de la Toyota Fortuner, Santiago' },
+      { src: '/imagen/trabajos/termoformado-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Moldeado de la lámina del parabrisas de la Toyota Fortuner con pistola de calor, Santiago' },
+      { src: '/imagen/trabajos/moldeado-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Técnico ajustando la lámina sobre el parabrisas de la Toyota Fortuner, Santiago' },
+      { src: '/imagen/trabajos/instalacion-lamina-4-micras-parabrisas-toyota-fortuner-santiago.webp', alt: 'Instalación por dentro de la lámina de seguridad de 4 micras en el parabrisas de la Toyota Fortuner, Santiago' },
+      { src: '/imagen/trabajos/tecnicos-instalando-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Dos técnicos de Optimus Cars instalando la lámina en el parabrisas de la Toyota Fortuner, Santiago' },
+      { src: '/imagen/trabajos/ajuste-lamina-parabrisas-interior-toyota-fortuner-santiago.webp', alt: 'Ajuste de la lámina de seguridad en el parabrisas de la Toyota Fortuner desde el interior, Santiago' },
+      { src: '/imagen/trabajos/colocacion-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Colocación de la lámina en el parabrisas de la Toyota Fortuner con el tablero protegido, Santiago' },
+      { src: '/imagen/trabajos/alisado-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Alisado de la lámina de seguridad en el parabrisas de la Toyota Fortuner, Santiago' },
+      { src: '/imagen/trabajos/sellado-lamina-parabrisas-toyota-fortuner-santiago.webp', alt: 'Técnicos asentando la lámina de seguridad en el parabrisas de la Toyota Fortuner, Santiago' },
+    ],
+  },
+  {
     slug: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
     vehiculo: 'Mazda CX-5',
     marca: 'Mazda',
