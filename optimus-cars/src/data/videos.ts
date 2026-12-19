@@ -27,6 +27,94 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'panel-puerta-salpicado-pintura-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: panel de puerta salpicado de pintura',
+    descripcion:
+      'Panel de la puerta del conductor de la Fiat Fullback salpicado de pintura y el interior con los asientos desmontados, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 6,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'puesto-conductor-limpio-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: puesto del conductor limpio',
+    descripcion:
+      'Recorrido por el puesto del conductor de la Fiat Fullback con la alfombra y el asiento limpios, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 12,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'lavado-exterior-espuma-fiat-fullback-santiago',
+    titulo: 'Lavado exterior con espuma de la Fiat Fullback',
+    descripcion:
+      'Fiat Fullback roja cubierta de espuma y lavado a mano de la carrocería con guante, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 17,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'limpieza-tapiz-interior-terminado-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: interior terminado tras la limpieza de tapiz',
+    descripcion:
+      'Recorrido por el interior de la Fiat Fullback terminado: alfombra y asientos limpios después de retirar la pintura derramada, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 30,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'retiro-alfombra-derrame-pintura-fiat-fullback-santiago',
+    titulo: 'Retiro de alfombra por derrame de pintura en Fiat Fullback',
+    descripcion:
+      'Técnico de Optimus Cars retirando la alfombra de la Fiat Fullback para llegar a la pintura derramada, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 31,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'aspirado-piso-pintura-fiat-fullback-santiago',
+    titulo: 'Aspirado del piso con pintura en Fiat Fullback',
+    descripcion:
+      'Aspirado de restos de pintura y pelusa en el piso metálico de la Fiat Fullback, junto a los pedales, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 26,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'lavado-exterior-piso-sin-alfombra-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: lavado exterior y piso sin alfombra',
+    descripcion:
+      'Fiat Fullback roja con espuma de lavado y recorrido por el piso metálico sin alfombra antes de la limpieza, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 29,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'alfombra-reinstalada-fiat-fullback-santiago',
+    titulo: 'Alfombra reinstalada en Fiat Fullback',
+    descripcion:
+      'La alfombra de la Fiat Fullback ya limpia y reinstalada después de retirar la pintura derramada, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 16,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
     slug: 'instalacion-pantalla-multimedia-hyundai-i10-santiago',
     titulo: 'Instalación de pantalla multimedia en Hyundai i10',
     descripcion:

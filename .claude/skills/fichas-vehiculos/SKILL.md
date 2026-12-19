@@ -86,6 +86,10 @@ Agregar el objeto **al inicio** del arreglo `trabajos` (el más nuevo primero):
 
 - `alt` en español natural, con vehículo, acción y comuna.
 - No inventar marcas de lámina, garantías ni precios que el usuario no haya dado.
+- **Antes y después (opcional, cuando el usuario lo pida):** agregar `antesDespues: [{ titulo: 'Piso del copiloto', antes: { src, alt }, despues: { src, alt } }, …]`.
+  La ficha muestra la sección "Antes y después" con un deslizador por par (encima de los videos).
+  Cada par debe ser la **misma zona y un ángulo parecido**; las fotos pueden repetirse en `fotos`.
+  Alt con "Antes:" / "Después:" al inicio. Ejemplo: Fiat Fullback (limpieza de tapiz, 3 pares).
 
 **Categoría de servicio (`categoria`, obligatoria).** Es la clave de `CATEGORIAS_TRABAJO` en
 `trabajos.ts`, que coincide con el slug de la categoría de la Galería:

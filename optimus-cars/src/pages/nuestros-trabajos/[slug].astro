@@ -113,6 +113,32 @@ const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
     </div>
   </section>
 
+  {t.antesDespues && t.antesDespues.length > 0 && (
+    <section class="py-12 lg:py-16 bg-black" aria-labelledby="antes-despues-titulo">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="antes-despues-titulo" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">Antes y <span class="neon-text">después</span></h2>
+        <p class="text-sm text-neutral-400 mb-6">Desliza la barra para comparar.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {t.antesDespues.map((par) => (
+            <figure class="m-0">
+              <div class="ad-comparador neon-glow-card relative rounded-2xl overflow-hidden aspect-[3/4] select-none" style="--pos:50%">
+                <img src={par.despues.src} alt={par.despues.alt} class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="900" height="1200" />
+                <img src={par.antes.src} alt={par.antes.alt} class="absolute inset-0 w-full h-full object-cover" style="clip-path:inset(0 calc(100% - var(--pos)) 0 0)" loading="lazy" width="900" height="1200" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-bold">Antes</span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#CCFF00] text-black text-xs font-bold">Después</span>
+                <span class="pointer-events-none absolute inset-y-0 w-0.5 bg-[#CCFF00]" style="left:var(--pos)" aria-hidden="true">
+                  <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 w-9 h-9 rounded-full bg-[#CCFF00] text-black flex items-center justify-center text-sm font-black shadow-lg">⇆</span>
+                </span>
+                <input type="range" min="0" max="100" value="50" class="ad-rango absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" aria-label={`Comparar antes y después: ${par.titulo}`} />
+              </div>
+              <figcaption class="mt-2 text-sm font-bold text-white">{par.titulo}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   {videosTrabajo.length > 0 && (
     <section class="py-12 lg:py-16 bg-neutral-950">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -176,6 +202,10 @@ const videosTrabajo = videos.filter((v) => v.trabajo === trabajo.slug);
 
 <script is:inline define:vars={{ fotos: t.fotos }}>
 (function () {
+  document.querySelectorAll('.ad-comparador').forEach(function (c) {
+    var r = c.querySelector('.ad-rango');
+    r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
+  });
   var modal = document.getElementById('trabajo-modal');
   var img = document.getElementById('trabajo-modal-img');
   var idx = 0;
