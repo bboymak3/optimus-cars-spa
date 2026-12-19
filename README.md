@@ -230,6 +230,82 @@ No hay servidores, sistema operativo ni base de datos propia que mantener.
 | Estáticas | ~12 | `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/servicio-a-domicilio`, `/productos`, `/desabolladura-y-pintura`, `/juego` (juego "Lava el auto")… | `src/pages/*.astro` |
 | Sitemap | 1 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` |
 
+### Mapa completo del sitio
+
+```
+optimuscars.cl/
+├── /                                    Inicio
+├── SERVICIOS (landing por servicio, src/data/servicios.ts → [servicio].astro)
+│   ├── /autolavado                      ├── /a-mano  /sin-cita  /limpieza-motor  /limpieza-chasis
+│   ├── /car-wash                        ├── /a-domicilio
+│   ├── /detailing                       ├── /premium  /profesional
+│   ├── /polarizado
+│   ├── /laminas-de-seguridad            ├── /certificado  /garantizado
+│   ├── /wrapping                        ├── /vinilo-autotren
+│   ├── /sellado-ceramico                ├── /alta-gama  /sello-ceramico
+│   ├── /pulido-de-autos
+│   ├── /limpieza-de-tapiz
+│   ├── /estetica-interior
+│   ├── /extraccion-de-humedad
+│   ├── /pulido-de-focos
+│   ├── /pintura-de-llantas
+│   ├── /vidrios-y-parabrisas
+│   ├── /cambio-de-parabrisas
+│   ├── /cambio-de-vidrios-laterales
+│   ├── /pulido-de-vidrios
+│   ├── /aire-acondicionado              ├── /carga-gas
+│   ├── /mecanica-ligera                 ├── /pastillas-frenos
+│   ├── /paneles-led
+│   ├── /desabolladura-y-pintura         (página propia; /carroceria redirige aquí con 301)
+│   ├── /optimus-cars-spa                ├── /precio  /santiago-centro  /agendamiento  (páginas de marca)
+│   ├── /resenas                         reseñas de clientes
+│   └── /agendamiento                    agendar una hora
+├── SERVICIOS ELECTROMECÁNICOS (src/data/electromecanica.ts → ElectromecanicaLanding.astro)
+│   ├── /scanner-automotriz              ├── /electricidad-automotriz
+│   ├── /reparacion-motores-arranque     ├── /instalacion-reparacion-radio-auto
+│   ├── /cierre-centralizado-automotriz  ├── /reparacion-instalacion-luces-auto
+│   ├── /reparacion-mantenimiento-alternador  ├── /diagnostico-reparacion-frenos
+│   └── /seguridad-automotriz            (alarma, GPS, inmovilizador y cortacorriente)
+├── COMUNAS — malla local (src/data/comunas.ts → comunas/[comuna].astro), 54 páginas
+│   └── /comunas/<comuna>                santiago, providencia, las-condes, vitacura, lo-barnechea,
+│                                        la-reina, penalolen, nunoa, macul, san-joaquin, la-florida,
+│                                        puente-alto, la-granja, san-ramon, san-miguel, la-cisterna,
+│                                        el-bosque, pedro-aguirre-cerda, lo-espejo, cerrillos, maipu,
+│                                        estacion-central, cerro-navia, lo-prado, pudahuel,
+│                                        quinta-normal, renca, independencia, recoleta, conchali,
+│                                        huechuraba, quilicura, colina, lampa, san-bernardo, buin,
+│                                        paine, san-jose-de-maipo, pirque, calera-de-tango,
+│                                        padre-hurtado, penaflor, talagante, el-monte, isla-de-maipo,
+│                                        maria-pinto, curacavi, melipilla, alhue, san-pedro,
+│                                        la-pintana, tiltil, san-matias, lo-chacon
+├── VEHÍCULOS (src/data/marcas.ts → vehiculos/[brand].astro)
+│   ├── /auto                            "Selecciona tu vehículo" (índice de marcas)
+│   └── /vehiculos/<marca>               audi, bmw, chevrolet, ford, honda, hyundai, jeep, kia, lexus,
+│                                        mazda, mercedes-benz, mitsubishi, nissan, peugeot, porsche,
+│                                        renault, subaru, suzuki, toyota, volkswagen (20)
+├── NUESTROS TRABAJOS (src/data/trabajos.ts)
+│   ├── /nuestros-trabajos               listado con filtro por categoría
+│   └── /nuestros-trabajos/<slug>        29 fichas de vehículos reales
+├── CONTENIDO
+│   ├── /galeria                         14 categorías de fotos
+│   ├── /videos                          videos de trabajos
+│   ├── /blog  y  /blog/<slug>           10 artículos de trabajos realizados
+│   └── /juego                           juego "Lava el auto"
+├── EMPRESAS Y FLOTAS (B2B)
+│   ├── /flotas-y-mineria  →  /habilitacion-estandar-minero  →  /pre-devolucion-leasing-flotas
+├── INSTITUCIONALES
+│   ├── /quienes-somos                   historia, valores, documentación para empresas y mineras
+│   ├── /contacto                        datos, formulario a WhatsApp, mapa y preguntas sobre contacto
+│   ├── /preguntas-frecuentes            por tema: láminas, polarizado, detailing, wrapping,
+│   │                                    autolavado, pintura, ubicación/agendamiento/pagos
+│   ├── /servicio-a-domicilio            todos los servicios a domicilio + agendamiento
+│   ├── /productos                       Alfombras/Pisos 5D Ultra, modelos, fotos y guías de la tienda
+│   ├── /politicas-de-privacidad         (noindex)
+│   └── /404                             (noindex)
+├── /sitemap.xml · /robots.txt · /llms.txt · /site.webmanifest
+└── /tienda → https://tienda.optimuscars.cl/ (301, otro proyecto)
+```
+
 **Total: 181 páginas HTML** (más `/sitemap.xml`). Las cifras exactas por tipo están en
 [`optimus-cars/README.md`](optimus-cars/README.md#páginas-generadas-181-html--sitemap).
 
@@ -239,6 +315,97 @@ la página del servicio, y lo agrega al sitemap.
 
 Todas las páginas usan `BaseLayout.astro`, que incluye `SEO.astro`: title, meta description, canonical
 con barra final, Open Graph, `BreadcrumbList` y la entidad `AutoRepair`.
+
+### 4.1 Estructura interna de cada página
+
+Todas las páginas usan `BaseLayout.astro`, que incluye estas piezas:
+
+- **`Header.astro`:** barra superior de 60 px con logo y menú: Inicio, Servicios Autolavado (desplegable),
+  Servicios Electromecánicos (desplegable), Comunas (desplegable con 30 comunas y enlace a todas), Nuestros
+  Trabajos, Servicio a Domicilio, Empresas y Flotas, Tienda Online y "Más" (Galería, Blog, Videos, Quiénes
+  Somos, Preguntas Frecuentes, Contacto). A la derecha van Instagram, Google y el botón de tema claro/oscuro.
+- **`Footer.astro`:** columnas Servicios, Marcas, Empresas y Flotas y Contacto, más el directorio
+  En-Santiago.com y "Sitio web desarrollado por makeseo.app".
+- **Celular:** `BottomNav.astro` con Llamar, Galería y WhatsApp, más el botón flotante de la tienda
+  (`TiendaFlotante.astro`).
+- **`SEO.astro`:** metas, canonical, Open Graph y JSON-LD.
+
+Secciones de cada tipo de página, en orden (H1 → H2):
+
+**Home `/`** (`index.astro`)
+1. Hero con H1 "Láminas de Seguridad y Protección para tu Vehículo" y el buscador inteligente de servicios.
+2. Banda de servicio a domicilio.
+3. Bloques de servicios con su banner: láminas y polarizado, imagen interactiva de vidrios, extracción
+   de humedad, autolavado y car wash, protección y estética (desabolladura, wrapping, focos, llantas),
+   taller y soluciones (aire acondicionado, parabrisas, seguridad, paneles LED, pintura, mecánica).
+4. Empresas, flotas y minería (franja B2B).
+5. Tienda: Pisos Calce Perfecto 5D y "Destacados de nuestra tienda" (fotos desde `fotos.optimuscars.cl`).
+6. Instagram, "Nuestros Servicios en Detalle" y **Nuestros Trabajos** (6 vehículos más recientes).
+7. Carrusel de marcas, testimonios y reseñas de Google, "¿Dónde estamos?" (mapa) y preguntas frecuentes.
+8. Cobertura en la Región Metropolitana (buscador de comunas con mapa) y llamado final "¿Listo para
+   transformar tu auto?".
+
+**Landing de servicio `/<servicio>`** (`[servicio].astro`, ej. `/aire-acondicionado`)
+1. H1 con servicio + Santiago (ej. "Recarga de Aire Acondicionado a Domicilio en Santiago – Gas R134a") y afiche.
+2. Galería del servicio (incluye las fotos de Nuestros Trabajos de esa categoría).
+3. Cobertura en la Región Metropolitana (buscador de comunas).
+4. "¿Por qué elegir…?", subservicios (enlaces a `/<servicio>/<sub>`) y testimonios.
+5. Servicio a domicilio, preguntas frecuentes (schema `FAQPage`) y artículos del blog.
+6. Productos relacionados de la tienda, otros servicios y llamado final.
+
+**Subcategoría `/<servicio>/<sub>`** (ej. `/aire-acondicionado/carga-gas`): H1, beneficios, preguntas frecuentes y llamado final.
+
+**Servicio electromecánico** (`ElectromecanicaLanding.astro`, ej. `/scanner-automotriz`): H1 con afiche,
+"¿Qué incluye…?", taller o terreno, ubicación con mapa y botones a Google Maps y Waze, galería, vehículos
+que atendemos, preguntas frecuentes, cobertura en la Región Metropolitana y otros servicios electromecánicos.
+
+**Comuna `/comunas/<comuna>`** (malla local, ej. `/comunas/maipu`)
+1. H1 "Instalación de Láminas de Seguridad Certificadas en <Comuna>".
+2. "Servicios disponibles para clientes de <Comuna>": galería con 6 fotos por categoría.
+3. "Todos los Servicios para tu Vehículo" (7 tarjetas) y "Servicios electromecánicos en <Comuna>" (9).
+4. Aire acondicionado en la comuna, servicios a domicilio y "¿Por qué los clientes de <Comuna> nos eligen?".
+5. Preguntas frecuentes, "Visítanos desde <Comuna>" (mapa y ruta) y 12 comunas cercanas.
+6. "Flotas y empresas en <Comuna>" (solo en las 7 comunas industriales) y llamado final.
+
+**Marca `/vehiculos/<marca>`** (ej. `/vehiculos/toyota`): H1 con servicios para la marca, modelos
+atendidos, servicio a domicilio, servicios, Nuestros Trabajos, preguntas frecuentes y otras marcas.
+
+**Nuestros Trabajos `/nuestros-trabajos`:** H1, filtro por categoría y una tarjeta (H2) por vehículo.
+
+**Ficha de vehículo `/nuestros-trabajos/<slug>`:** H1 con el vehículo y el servicio, comuna y modalidad,
+descripción, puntos del trabajo, "Ver servicio", cotizar y agendar por WhatsApp, video del trabajo (si hay),
+fotos del trabajo con visor y otros trabajos.
+
+**Blog `/blog` y `/blog/<slug>`:** listado con filtro por servicio y guías de la tienda. Cada artículo
+trae fotos de la ficha, enlace al trabajo, a la landing del servicio y a la tienda.
+
+**Servicio a domicilio `/servicio-a-domicilio`:** todos los servicios y los electromecánicos a domicilio,
+fotos, cómo funciona, por qué elegirnos, vehículos, cobertura en la Región Metropolitana, preguntas
+frecuentes y agendamiento (modal a WhatsApp).
+
+**Quiénes somos `/quienes-somos`:** H1 "Quiénes Somos", historia ("De la pasión por los autos al centro
+automotriz de referencia"), Nuestros Valores y Documentación al día para empresas y mineras.
+
+**Contacto `/contacto`:** H1 "Contacta a Optimus Cars" con dirección, teléfono, WhatsApp, horario y mapa, y
+"Preguntas frecuentes sobre contacto".
+
+**Preguntas frecuentes `/preguntas-frecuentes`:** H1 y un H2 por tema (láminas de seguridad, polarizado y UV,
+detailing y cerámico, wrapping, autolavado, pintura de llantas y piezas, ubicación, agendamiento y pagos),
+con schema `FAQPage`.
+
+**Selector de vehículos `/auto`:** H1 "Selecciona tu Vehículo" (grilla de marcas que lleva a
+`/vehiculos/<marca>`), servicios de estética y "¿No encuentras tu vehículo?".
+
+**Galería `/galeria`:** H1 y una pestaña por categoría (14), con visor de fotos.
+
+**Productos `/productos`:** H1 "Alfombras 5D Ultra", beneficios, comparación, modelos disponibles, fotos de
+cada modelo (desde la tienda) y guías de productos.
+
+**Desabolladura y pintura `/desabolladura-y-pintura`:** H1, trabajos, cobertura en la Región Metropolitana,
+beneficios, a domicilio, preguntas frecuentes y servicios relacionados.
+
+**B2B** (`/flotas-y-mineria`, `/habilitacion-estandar-minero`, `/pre-devolucion-leasing-flotas`): tres
+landings encadenadas (1 → 2 → 3) con barra de navegación bajo el hero y enlace "Siguiente".
 
 ---
 
