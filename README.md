@@ -32,7 +32,7 @@ de datos D1 y el almacenamiento R2.
 | **Hosting** | Cloudflare: Pages, Pages Functions, D1, R2, Workers AI y DNS. Arquitectura serverless. |
 | **Código** | HTML, CSS y JavaScript generados con el **framework Astro**. Estilos con **Tailwind CSS** y datos en **TypeScript**. Scripts de imágenes y video en **Python** y **Bash**; la base de datos usa **SQL** (D1/SQLite). |
 | **Desarrollo** | Todo el sitio, la tienda, los scripts y la documentación se hicieron con **Claude Code**, el asistente de programación de Anthropic. El dueño indica qué necesita, Claude Code escribe el código y abre un PR con vista previa, y el dueño aprueba la fusión en `main`. |
-| **Contenido** | 31 vehículos reales con 282 fotos, 16 videos, 10 artículos de blog y 166 productos. |
+| **Contenido** | 32 vehículos reales con 295 fotos, 20 videos, 10 artículos de blog y 166 productos. |
 | **Repositorios** | `optimus-cars-spa` (este, sitio principal), `tiendaoptimus` (tienda) y `sgc-tienda` (OptimusBot, compartido). |
 
 ---
@@ -43,21 +43,21 @@ Cifras verificadas con `npm run build` el 19-12-2026.
 
 | Qué | Cantidad |
 |---|---|
-| Páginas HTML generadas | **183** |
-| URLs en el sitemap | **360** (180 de optimuscars.cl + 180 de tienda.optimuscars.cl) |
-| Fotos declaradas en el sitemap (`<image:image>`) | **1.969** |
-| Videos en el sitemap (`<video:video>`) | 32 etiquetas (16 videos, cada uno en `/videos` y en su ficha) |
+| Páginas HTML generadas | **184** |
+| URLs en el sitemap | **361** (181 de optimuscars.cl + 180 de tienda.optimuscars.cl) |
+| Fotos declaradas en el sitemap (`<image:image>`) | **2.008** |
+| Videos en el sitemap (`<video:video>`) | 40 etiquetas (20 videos, cada uno en `/videos` y en su ficha) |
 | **Páginas de comuna (malla local)** | **54** (las 52 comunas de la Región Metropolitana + las localidades San Matías y Lo Chacón) |
 | Landings de servicio | 24 |
 | Servicios electromecánicos (landing propia) | 9 (incluye Seguridad Automotriz) |
 | Subcategorías de servicio | 18 |
 | Landings para empresas y flotas (B2B) | 3 |
 | Páginas por marca de vehículo | 20 |
-| **Vehículos publicados en Nuestros Trabajos** | **31** fichas (25 en taller, 6 a domicilio) |
-| Fotos de vehículos trabajados | **282** (WebP con nombre SEO y comuna) |
-| Imágenes WebP en el sitio | 683 |
+| **Vehículos publicados en Nuestros Trabajos** | **32** fichas (26 en taller, 6 a domicilio) |
+| Fotos de vehículos trabajados | **295** (WebP con nombre SEO y comuna) |
+| Imágenes WebP en el sitio | 700 |
 | Artículos del blog de trabajos | 10 |
-| Videos de trabajos | 16 |
+| Videos de trabajos | 20 |
 | Categorías de la galería | 14 |
 | **Productos en la tienda en línea** | **166** en 15 categorías, con 12 guías de compra |
 
@@ -164,7 +164,7 @@ Si cambia alguno de estos datos, se actualiza **en los tres a la vez**. En el si
 | **Imágenes** | WebP con nombre SEO (servicio-vehículo-comuna), `alt` descriptivo, tamaño fijo y carga diferida; todas declaradas en el sitemap. |
 | **Open Graph** | Imagen 1200×630, título y descripción por página, `locale` es_CL. |
 | **Meta robots** | `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`. |
-| **Sitemap y robots** | `/sitemap.xml` propio con fotos y videos (360 URLs, incluida la tienda). `robots.txt` anuncia ambos sitemaps. |
+| **Sitemap y robots** | `/sitemap.xml` propio con fotos y videos (361 URLs, incluida la tienda). `robots.txt` anuncia ambos sitemaps. |
 | **Search Console y GA4** | Verificación por meta tag; eventos de conversión (WhatsApp, llamada, tienda, cotización, directorio). |
 | **IA** | `llms.txt` con el índice de servicios, comunas y trabajos para buscadores con IA. |
 
@@ -223,7 +223,7 @@ No hay servidores, sistema operativo ni base de datos propia que mantener.
 | Electromecánicos | 9 | `/scanner-automotriz`, `/seguridad-automotriz` | una página por servicio + `src/data/electromecanica.ts` |
 | Comunas (malla local) | 54 | `/comunas/maipu` | `src/pages/comunas/[comuna].astro` + `src/data/comunas.ts` |
 | Marcas de vehículos | 20 | `/vehiculos/toyota` | `src/pages/vehiculos/` + `src/data/marcas.ts` |
-| Nuestros Trabajos | 1 + 31 | `/nuestros-trabajos/<slug>` | `src/pages/nuestros-trabajos/` + `src/data/trabajos.ts` |
+| Nuestros Trabajos | 1 + 32 | `/nuestros-trabajos/<slug>` | `src/pages/nuestros-trabajos/` + `src/data/trabajos.ts` |
 | Blog de trabajos | 1 + 10 | `/blog/<slug>` | `src/pages/blog/` + `src/data/blog.ts` |
 | Empresas y flotas (B2B) | 3 | `/flotas-y-mineria` | `src/pages/*.astro` + `src/data/b2b.ts` |
 | Galería y videos | 2 | `/galeria`, `/videos` | `src/data/galeria.ts`, `src/data/videos.ts` |
@@ -285,7 +285,7 @@ optimuscars.cl/
 │                                        renault, subaru, suzuki, toyota, volkswagen (20)
 ├── NUESTROS TRABAJOS (src/data/trabajos.ts)
 │   ├── /nuestros-trabajos               listado con filtro por categoría
-│   └── /nuestros-trabajos/<slug>        31 fichas de vehículos reales
+│   └── /nuestros-trabajos/<slug>        32 fichas de vehículos reales
 ├── CONTENIDO
 │   ├── /galeria                         14 categorías de fotos
 │   ├── /videos                          videos de trabajos
@@ -306,8 +306,8 @@ optimuscars.cl/
 └── /tienda → https://tienda.optimuscars.cl/ (301, otro proyecto)
 ```
 
-**Total: 183 páginas HTML** (más `/sitemap.xml`). Las cifras exactas por tipo están en
-[`optimus-cars/README.md`](optimus-cars/README.md#páginas-generadas-183-html--sitemap).
+**Total: 184 páginas HTML** (más `/sitemap.xml`). Las cifras exactas por tipo están en
+[`optimus-cars/README.md`](optimus-cars/README.md#páginas-generadas-184-html--sitemap).
 
 **Un solo archivo de datos genera muchas páginas.** Por ejemplo, agregar un vehículo en `trabajos.ts`
 crea su ficha y su tarjeta en `/nuestros-trabajos` y en el home. También suma sus fotos a la galería y a
@@ -534,7 +534,7 @@ Herramientas que usa la skill y el resto del repositorio: `scripts/foto-trabajo.
 cd optimus-cars
 npm install
 npm run dev        # localhost:4321
-npm run build      # genera dist/ (183 páginas)
+npm run build      # genera dist/ (184 páginas)
 ```
 
 - **Producción:** al fusionar en `main`, Cloudflare Pages (`autolavadopremiun`) construye y publica

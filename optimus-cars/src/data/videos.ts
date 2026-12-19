@@ -27,6 +27,50 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'laminas-seguridad-laterales-terminadas-toyota-fortuner-santiago',
+    titulo: 'Toyota Fortuner con láminas de seguridad terminadas',
+    descripcion:
+      'Recorrido por la Toyota Fortuner con las láminas de seguridad ya instaladas en el parabrisas y los vidrios laterales, en nuestro taller de Santiago.',
+    categoria: 'laminas',
+    trabajo: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
+    duracion: 7,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'instalacion-lamina-luneta-trasera-toyota-fortuner-santiago',
+    titulo: 'Instalación de lámina de seguridad en la luneta trasera de una Toyota Fortuner',
+    descripcion:
+      'Técnico de Optimus Cars instalando y alisando la lámina de seguridad en la luneta trasera de la Toyota Fortuner, con el portalón abierto, en Santiago.',
+    categoria: 'laminas',
+    trabajo: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
+    duracion: 27,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'moldeado-lamina-parabrisas-exterior-toyota-fortuner-santiago',
+    titulo: 'Moldeado de la lámina del parabrisas de una Toyota Fortuner',
+    descripcion:
+      'Limpieza del parabrisas y moldeado de la lámina de seguridad por el exterior de la Toyota Fortuner, en nuestro taller de Santiago.',
+    categoria: 'laminas',
+    trabajo: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
+    duracion: 19,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'instalacion-lamina-parabrisas-interior-toyota-fortuner-santiago',
+    titulo: 'Instalación de lámina en el parabrisas de una Toyota Fortuner por dentro',
+    descripcion:
+      'Técnicos de Optimus Cars instalando la lámina de seguridad en el parabrisas de la Toyota Fortuner desde el interior, en Santiago.',
+    categoria: 'laminas',
+    trabajo: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
+    duracion: 8,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
     slug: 'capot-pintado-terminado-mazda-cx5-santiago',
     titulo: 'Mazda CX-5: capot pintado y terminado',
     descripcion:
