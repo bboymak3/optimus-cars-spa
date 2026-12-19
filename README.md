@@ -32,7 +32,7 @@ de datos D1 y el almacenamiento R2.
 | **Hosting** | Cloudflare: Pages, Pages Functions, D1, R2, Workers AI y DNS. Arquitectura serverless. |
 | **Código** | HTML, CSS y JavaScript generados con el **framework Astro**. Estilos con **Tailwind CSS** y datos en **TypeScript**. Scripts de imágenes y video en **Python** y **Bash**; la base de datos usa **SQL** (D1/SQLite). |
 | **Desarrollo** | Todo el sitio, la tienda, los scripts y la documentación se hicieron con **Claude Code**, el asistente de programación de Anthropic. El dueño indica qué necesita, Claude Code escribe el código y abre un PR con vista previa, y el dueño aprueba la fusión en `main`. |
-| **Contenido** | 30 vehículos reales con 272 fotos, 8 videos, 10 artículos de blog y 166 productos. |
+| **Contenido** | 30 vehículos reales con 272 fotos, 11 videos, 10 artículos de blog y 166 productos. |
 | **Repositorios** | `optimus-cars-spa` (este, sitio principal), `tiendaoptimus` (tienda) y `sgc-tienda` (OptimusBot, compartido). |
 
 ---
@@ -46,7 +46,7 @@ Cifras verificadas con `npm run build` el 19-12-2026.
 | Páginas HTML generadas | **182** |
 | URLs en el sitemap | **359** (179 de optimuscars.cl + 180 de tienda.optimuscars.cl) |
 | Fotos declaradas en el sitemap (`<image:image>`) | **1.939** |
-| Videos en el sitemap (`<video:video>`) | 16 etiquetas (8 videos, cada uno en `/videos` y en su ficha) |
+| Videos en el sitemap (`<video:video>`) | 22 etiquetas (11 videos, cada uno en `/videos` y en su ficha) |
 | **Páginas de comuna (malla local)** | **54** (las 52 comunas de la Región Metropolitana + las localidades San Matías y Lo Chacón) |
 | Landings de servicio | 24 |
 | Servicios electromecánicos (landing propia) | 9 (incluye Seguridad Automotriz) |
@@ -55,9 +55,9 @@ Cifras verificadas con `npm run build` el 19-12-2026.
 | Páginas por marca de vehículo | 20 |
 | **Vehículos publicados en Nuestros Trabajos** | **30** fichas (24 en taller, 6 a domicilio) |
 | Fotos de vehículos trabajados | **272** (WebP con nombre SEO y comuna) |
-| Imágenes WebP en el sitio | 665 |
+| Imágenes WebP en el sitio | 668 |
 | Artículos del blog de trabajos | 10 |
-| Videos de trabajos | 8 |
+| Videos de trabajos | 11 |
 | Categorías de la galería | 14 |
 | **Productos en la tienda en línea** | **166** en 15 categorías, con 12 guías de compra |
 

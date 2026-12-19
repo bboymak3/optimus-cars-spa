@@ -27,6 +27,39 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'panel-puerta-salpicado-pintura-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: panel de puerta salpicado de pintura',
+    descripcion:
+      'Panel de la puerta del conductor de la Fiat Fullback salpicado de pintura y el interior con los asientos desmontados, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 6,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'puesto-conductor-limpio-fiat-fullback-santiago',
+    titulo: 'Fiat Fullback: puesto del conductor limpio',
+    descripcion:
+      'Recorrido por el puesto del conductor de la Fiat Fullback con la alfombra y el asiento limpios, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 12,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'lavado-exterior-espuma-fiat-fullback-santiago',
+    titulo: 'Lavado exterior con espuma de la Fiat Fullback',
+    descripcion:
+      'Fiat Fullback roja cubierta de espuma y lavado a mano de la carrocería con guante, en nuestro taller de Santiago.',
+    categoria: 'autolavado',
+    trabajo: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
+    duracion: 17,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
     slug: 'limpieza-tapiz-interior-terminado-fiat-fullback-santiago',
     titulo: 'Fiat Fullback: interior terminado tras la limpieza de tapiz',
     descripcion:
