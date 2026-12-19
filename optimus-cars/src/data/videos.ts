@@ -27,6 +27,61 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'capot-pintado-terminado-mazda-cx5-santiago',
+    titulo: 'Mazda CX-5: capot pintado y terminado',
+    descripcion:
+      'Recorrido por el capot del Mazda CX-5 con la pintura nueva y brillo, después de la pintura automotriz, en Santiago.',
+    categoria: 'pintura',
+    trabajo: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    duracion: 26,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'aleron-pintado-terminado-mazda-cx5-santiago',
+    titulo: 'Mazda CX-5: alerón pintado y terminado',
+    descripcion:
+      'Alerón trasero del Mazda CX-5 con la pintura nueva y brillo, en Santiago.',
+    categoria: 'pintura',
+    trabajo: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    duracion: 13,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'lijado-capot-preparacion-pintura-mazda-cx5-santiago',
+    titulo: 'Lijado del capot del Mazda CX-5 antes de pintar',
+    descripcion:
+      'Técnico de Optimus Cars lijando el capot del Mazda CX-5 para retirar la pintura deteriorada y prepararlo para pintar, en Santiago.',
+    categoria: 'pintura',
+    trabajo: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    duracion: 25,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'aleron-mazda-cx5-pintura-descascarada-antes-santiago',
+    titulo: 'Mazda CX-5: alerón con la pintura descascarada',
+    descripcion:
+      'Alerón trasero del Mazda CX-5 con la pintura descascarada por un mal producto aplicado, antes del trabajo, en Santiago.',
+    categoria: 'pintura',
+    trabajo: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    duracion: 7,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'capot-mazda-cx5-pintura-deteriorada-antes-santiago',
+    titulo: 'Mazda CX-5: capot con la pintura deteriorada',
+    descripcion:
+      'Capot del Mazda CX-5 con la pintura opaca y manchada por un mal producto aplicado, antes del trabajo, en Santiago.',
+    categoria: 'pintura',
+    trabajo: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    duracion: 14,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
     slug: 'panel-puerta-salpicado-pintura-fiat-fullback-santiago',
     titulo: 'Fiat Fullback: panel de puerta salpicado de pintura',
     descripcion:

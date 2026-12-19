@@ -57,6 +57,54 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'mazda-cx5-pintura-automotriz-capot-aleron-santiago',
+    vehiculo: 'Mazda CX-5',
+    marca: 'Mazda',
+    modelo: 'CX-5',
+    servicio: 'Pintura automotriz de capot y alerón',
+    servicioUrl: '/desabolladura-y-pintura',
+    categoria: 'pintura',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pintura automotriz de un Mazda CX-5 con la pintura deteriorada por un mal producto aplicado: lijado, preparación y pintura nueva del capot y el alerón, en Santiago.',
+    descripcion: [
+      'Este Mazda CX-5 gris llegó a Optimus Cars con la pintura deteriorada por un mal producto aplicado en la carrocería: el capot estaba opaco y manchado, y el alerón trasero tenía la pintura descascarada.',
+      'Lijamos el capot para retirar la pintura dañada, enmascaramos el resto del vehículo con plástico y cinta, y aplicamos la pintura nueva. El alerón también quedó pintado y con brillo. Desliza los comparadores de antes y después para ver la diferencia.',
+    ],
+    detalles: [
+      'Lijado del capot para retirar la pintura deteriorada',
+      'Enmascarado del vehículo con plástico y cinta antes de pintar',
+      'Pintura nueva del capot y del alerón trasero',
+      'Terminación con brillo en el color gris del vehículo',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pintura-automotriz-mazda-cx5-capot-terminado-santiago.webp', alt: 'Mazda CX-5 gris con el capot pintado y brillante después de la pintura automotriz, Santiago' },
+      { src: '/imagen/trabajos/pintura-capot-mazda-cx5-brillo-terminado-santiago.webp', alt: 'Capot del Mazda CX-5 con pintura nueva y reflejo de brillo, Santiago' },
+      { src: '/imagen/trabajos/pintura-aleron-mazda-cx5-terminado-santiago.webp', alt: 'Alerón trasero del Mazda CX-5 pintado y terminado, Santiago' },
+      { src: '/imagen/trabajos/aleron-pintado-mazda-cx5-brillo-santiago.webp', alt: 'Alerón del Mazda CX-5 con la pintura nueva y brillo, Santiago' },
+      { src: '/imagen/trabajos/capot-mazda-cx5-pintura-nueva-brillo-despues-santiago.webp', alt: 'Capot del Mazda CX-5 con pintura nueva, después del trabajo, Santiago' },
+      { src: '/imagen/trabajos/aleron-mazda-cx5-pintura-deteriorada-antes-santiago.webp', alt: 'Alerón del Mazda CX-5 con la pintura descascarada por un mal producto, antes de pintar, Santiago' },
+      { src: '/imagen/trabajos/capot-mazda-cx5-pintura-opaca-deteriorada-antes-santiago.webp', alt: 'Capot del Mazda CX-5 con la pintura opaca y deteriorada, antes del trabajo, Santiago' },
+      { src: '/imagen/trabajos/lijado-capot-mazda-cx5-preparacion-pintura-santiago.webp', alt: 'Técnico de Optimus Cars lijando el capot del Mazda CX-5 para preparar la pintura, Santiago' },
+      { src: '/imagen/trabajos/capot-mazda-cx5-lijado-enmascarado-santiago.webp', alt: 'Capot del Mazda CX-5 lijado y el vehículo enmascarado con plástico, Santiago' },
+      { src: '/imagen/trabajos/capot-mazda-cx5-enmascarado-para-pintar-santiago.webp', alt: 'Mazda CX-5 cubierto con plástico y el capot preparado para pintar, Santiago' },
+    ],
+    antesDespues: [
+      {
+        titulo: 'Alerón trasero',
+        antes: { src: '/imagen/trabajos/aleron-mazda-cx5-pintura-deteriorada-antes-santiago.webp', alt: 'Antes: alerón del Mazda CX-5 con la pintura descascarada' },
+        despues: { src: '/imagen/trabajos/pintura-aleron-mazda-cx5-terminado-santiago.webp', alt: 'Después: alerón del Mazda CX-5 con pintura nueva y brillo' },
+      },
+      {
+        titulo: 'Capot',
+        antes: { src: '/imagen/trabajos/capot-mazda-cx5-pintura-opaca-deteriorada-antes-santiago.webp', alt: 'Antes: capot del Mazda CX-5 con la pintura opaca y deteriorada' },
+        despues: { src: '/imagen/trabajos/capot-mazda-cx5-pintura-nueva-brillo-despues-santiago.webp', alt: 'Después: capot del Mazda CX-5 con pintura nueva y brillo' },
+      },
+    ],
+  },
+  {
     slug: 'fiat-fullback-limpieza-tapiz-derrame-pintura-santiago',
     vehiculo: 'Fiat Fullback',
     marca: 'Fiat',
