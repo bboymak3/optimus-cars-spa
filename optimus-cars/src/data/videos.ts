@@ -27,6 +27,61 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    slug: 'calipers-fucsia-terminados-llanta-14-santiago',
+    titulo: 'Calipers pintados en fucsia, trabajo terminado',
+    descripcion:
+      'Caliper pintado en fucsia visto entre los rayos de la llanta de 14 pulgadas, en nuestro taller de Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    duracion: 12,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'recorrido-calipers-fucsia-ruedas-santiago',
+    titulo: 'Recorrido por las ruedas con calipers fucsia',
+    descripcion:
+      'Recorrido por las ruedas del auto celeste con los calipers pintados en fucsia, en Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    duracion: 10,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'montaje-tambor-freno-fucsia-santiago',
+    titulo: 'Montaje del tambor de freno pintado en fucsia',
+    descripcion:
+      'Técnico de Optimus Cars montando el tambor de freno trasero recién pintado en fucsia, en Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    duracion: 13,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'pintura-caliper-fucsia-con-pistola-santiago',
+    titulo: 'Pintura de caliper en fucsia con pistola',
+    descripcion:
+      'Pintura del caliper montado en fucsia con pistola, con el contorno de la rueda enmascarado con papel, en Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    duracion: 27,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
+    slug: 'pintura-tambores-freno-fucsia-santiago',
+    titulo: 'Pintura de tambores de freno en fucsia',
+    descripcion:
+      'Pintado de los tambores de freno sobre el mesón, desde el fondo blanco hasta el fucsia brillante, en nuestro taller de Santiago.',
+    categoria: 'scaliper',
+    trabajo: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    duracion: 56,
+    fecha: '2026-12-19',
+    vertical: true,
+  },
+  {
     slug: 'laminas-seguridad-laterales-terminadas-toyota-fortuner-santiago',
     titulo: 'Toyota Fortuner con láminas de seguridad terminadas',
     descripcion:

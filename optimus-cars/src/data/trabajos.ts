@@ -57,6 +57,46 @@ export interface Trabajo {
 
 export const trabajos: Trabajo[] = [
   {
+    slug: 'pintura-calipers-tambores-freno-fucsia-santiago',
+    vehiculo: 'Calipers y tambores de freno en fucsia',
+    marca: 'Calipers y tambores',
+    modelo: 'en fucsia',
+    servicio: 'Pintura de calipers y tambores de freno en fucsia',
+    servicioUrl: '/pintura-de-llantas',
+    categoria: 'scaliper',
+    modalidad: 'taller',
+    comuna: 'Santiago',
+    resumen:
+      'Pintura de calipers delanteros y tambores de freno traseros en fucsia brillante, con la rueda enmascarada y pintura con pistola, en nuestro taller de Santiago.',
+    descripcion: [
+      'Este auto celeste con llantas de 14 pulgadas llegó a nuestro taller en Eduardo Matte 1998, Santiago, para pintar los frenos en fucsia: los calipers delanteros y los tambores de freno traseros.',
+      'Enmascaramos con papel y cinta el contorno de cada rueda delantera para pintar el caliper montado con pistola. Los tambores traseros los desmontamos, les aplicamos fondo blanco y luego el fucsia sobre el mesón de pintura, y los volvimos a instalar. El resultado: un fucsia brillante que se ve entre los rayos de la llanta.',
+    ],
+    detalles: [
+      'Pintura de calipers delanteros en fucsia con pistola',
+      'Enmascarado de la rueda con papel y cinta',
+      'Tambores de freno traseros desmontados, con fondo blanco y fucsia',
+      'Reinstalación de los tambores pintados',
+      'Trabajo realizado en taller · Santiago',
+    ],
+    fotos: [
+      { src: '/imagen/trabajos/pintura-calipers-fucsia-llanta-14-terminado-santiago.webp', alt: 'Caliper pintado en fucsia detrás de la llanta gris de 14 pulgadas, trabajo terminado en Optimus Cars, Santiago' },
+      { src: '/imagen/trabajos/caliper-fucsia-tras-llanta-auto-celeste-santiago.webp', alt: 'Caliper fucsia visible entre los rayos de la llanta de un auto celeste, Santiago' },
+      { src: '/imagen/trabajos/caliper-pintado-fucsia-rueda-delantera-santiago.webp', alt: 'Caliper delantero pintado en fucsia con la rueda montada, Santiago' },
+      { src: '/imagen/trabajos/caliper-fucsia-brillo-llanta-gris-santiago.webp', alt: 'Caliper fucsia con brillo detrás de una llanta gris, Santiago' },
+      { src: '/imagen/trabajos/tambor-freno-pintado-fucsia-montado-santiago.webp', alt: 'Tambor de freno trasero pintado en fucsia y montado en el auto, Santiago' },
+      { src: '/imagen/trabajos/montaje-tambor-freno-fucsia-rueda-trasera-santiago.webp', alt: 'Montaje del tambor de freno fucsia en la rueda trasera, Santiago' },
+      { src: '/imagen/trabajos/pintura-caliper-fucsia-pistola-enmascarado-santiago.webp', alt: 'Pintura del caliper en fucsia con pistola y la rueda enmascarada con papel, Santiago' },
+      { src: '/imagen/trabajos/pintado-caliper-fucsia-con-pistola-santiago.webp', alt: 'Técnico de Optimus Cars pintando el caliper en fucsia con pistola, Santiago' },
+      { src: '/imagen/trabajos/aplicacion-pintura-caliper-fucsia-santiago.webp', alt: 'Aplicación de pintura fucsia en el caliper con la zona enmascarada, Santiago' },
+      { src: '/imagen/trabajos/caliper-fucsia-rueda-enmascarada-papel-santiago.webp', alt: 'Caliper recién pintado en fucsia con el contorno de la rueda protegido con papel, Santiago' },
+      { src: '/imagen/trabajos/pintura-tambores-freno-fucsia-meson-santiago.webp', alt: 'Tambores de freno sobre el mesón: uno con fondo blanco y otro pintado en fucsia, Santiago' },
+      { src: '/imagen/trabajos/tambor-freno-fondo-blanco-y-fucsia-santiago.webp', alt: 'Tambor de freno con fondo blanco junto a otro ya pintado en fucsia, Santiago' },
+      { src: '/imagen/trabajos/dos-tambores-freno-pintados-fucsia-santiago.webp', alt: 'Dos tambores de freno pintados en fucsia brillante sobre el mesón, Santiago' },
+      { src: '/imagen/trabajos/pintado-tambor-freno-fucsia-pistola-santiago.webp', alt: 'Pintado del tambor de freno en fucsia con pistola, Santiago' },
+    ],
+  },
+  {
     slug: 'toyota-fortuner-laminas-seguridad-8-micras-laterales-4-micras-parabrisas-santiago',
     vehiculo: 'Toyota Fortuner',
     marca: 'Toyota',
