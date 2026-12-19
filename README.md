@@ -69,6 +69,38 @@ La estrategia principal de posicionamiento es una **malla local**. La malla es u
 une cada **servicio** con cada **comuna** donde trabajamos, con pruebas reales (fotos de vehículos con
 su comuna) y datos estructurados que le dicen a Google dónde está el taller y a quién atiende.
 
+### 2.0 Los tres pilares: sitio web + En-Santiago.com + Perfil de Google
+
+La malla local no vive solo en el sitio. Se integran **tres fuentes** que se enlazan entre sí y publican
+**la misma información del negocio** (lo que en SEO local se llama consistencia NAP: nombre, dirección y
+teléfono):
+
+```
+              optimuscars.cl (sitio web)
+             ╱  servicios · comunas · trabajos
+            ╱   schema AutoRepair · sameAs
+           ╱                       ╲
+   En-Santiago.com  ─────────────  Perfil de Empresa de Google
+   (directorio comercial)          (Maps, reseñas, publicaciones)
+```
+
+| Pilar | Rol en la malla | Cómo se conecta |
+|---|---|---|
+| **optimuscars.cl** | Página oficial: servicios, 54 comunas, trabajos reales y tienda. | Enlaza el Perfil de Google (home, servicios, schema `sameAs`) y En-Santiago.com (pie de todas las páginas). |
+| **[En-Santiago.com](https://en-santiago.com)** | Directorio comercial de Santiago: cita al negocio desde un sitio externo y local. | El pie de todas las páginas enlaza el directorio, y el clic se mide en GA4 (`click_directorio`). La ficha del taller en el directorio debe llevar los mismos datos y el enlace a optimuscars.cl. |
+| **Perfil de Empresa de Google** | Aparece en Maps y en el paquete local; muestra reseñas (4,9 ★, 102) y publicaciones. | Enlaza a optimuscars.cl. Cada trabajo nuevo tiene su texto listo en `docs/publicaciones-google.md`. Se vincula con Merchant Center (inventario local de la tienda). |
+
+**Datos que deben ser idénticos en las tres:**
+
+- **Nombre:** Optimus Cars SPA.
+- **Dirección:** Eduardo Matte 1998, 8320000 Santiago, Región Metropolitana, Chile.
+- **Teléfono y WhatsApp:** +56 9 4539 8710.
+- **Sitio:** https://optimuscars.cl.
+- **Horarios, categoría (taller automotriz) y área de servicio:** comunas de la Región Metropolitana.
+
+Si cambia alguno de estos datos, se actualiza **en los tres a la vez**. En el sitio, eso se hace en
+`src/data/entidad.ts` y en las variables `PUBLIC_*`.
+
 ### 2.1 Cómo está armada la malla
 
 ```
@@ -118,6 +150,23 @@ su comuna) y datos estructurados que le dicen a Google dónde está el taller y 
 - Los nombres de archivo van en minúsculas, sin tildes, con palabras clave y **la comuna al final**.
 - Las páginas existentes no cambian su `title`, H1 ni meta description sin revisarlo. Las fichas nuevas
   se comparan contra el build anterior.
+
+### 2.3 SEO en cada página
+
+| Elemento | Cómo se hace |
+|---|---|
+| **Title** | Único por página, con servicio + comuna o vehículo (ej. *"Suzuki Celerio: Revisión y recarga de gas del aire acondicionado en Santiago \| Optimus Cars SPA"*). |
+| **Meta description** | Única, de 70 a 160 caracteres, con el beneficio y la comuna. En las fichas sale del campo `resumen`. |
+| **H1 y migas de pan** | Un H1 por página. Migas visibles y `BreadcrumbList` en JSON-LD. |
+| **URL canónica** | Con barra final, igual en canonical, `og:url`, migas y sitemap. |
+| **Schema (JSON-LD)** | `AutoRepair` (negocio, dirección, coordenadas, horarios, calificación, `areaServed`, `sameAs`) en todas las páginas, más `OnlineStore` (tienda), `Service` + `FAQPage` (servicios), `VideoObject` (videos), `CollectionPage` + `ItemList` (listados) y `Blog` + `BlogPosting` (blog). |
+| **Fragmentos enriquecidos** | Estrellas de calificación, preguntas frecuentes, migas de pan y videos en los resultados de Google, a partir del schema. |
+| **Imágenes** | WebP con nombre SEO (servicio-vehículo-comuna), `alt` descriptivo, tamaño fijo y carga diferida; todas declaradas en el sitemap. |
+| **Open Graph** | Imagen 1200×630, título y descripción por página, `locale` es_CL. |
+| **Meta robots** | `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`. |
+| **Sitemap y robots** | `/sitemap.xml` propio con fotos y videos (358 URLs, incluida la tienda). `robots.txt` anuncia ambos sitemaps. |
+| **Search Console y GA4** | Verificación por meta tag; eventos de conversión (WhatsApp, llamada, tienda, cotización, directorio). |
+| **IA** | `llms.txt` con el índice de servicios, comunas y trabajos para buscadores con IA. |
 
 ---
 
@@ -180,6 +229,9 @@ No hay servidores, sistema operativo ni base de datos propia que mantener.
 | Galería y videos | 2 | `/galeria`, `/videos` | `src/data/galeria.ts`, `src/data/videos.ts` |
 | Estáticas | ~12 | `/contacto`, `/quienes-somos`, `/preguntas-frecuentes`, `/servicio-a-domicilio`, `/productos`, `/desabolladura-y-pintura`, `/juego` (juego "Lava el auto")… | `src/pages/*.astro` |
 | Sitemap | 1 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` |
+
+**Total: 181 páginas HTML** (más `/sitemap.xml`). Las cifras exactas por tipo están en
+[`optimus-cars/README.md`](optimus-cars/README.md#páginas-generadas-181-html--sitemap).
 
 **Un solo archivo de datos genera muchas páginas.** Por ejemplo, agregar un vehículo en `trabajos.ts`
 crea su ficha y su tarjeta en `/nuestros-trabajos` y en el home. También suma sus fotos a la galería y a
@@ -324,6 +376,63 @@ npm run build      # genera dist/ (181 páginas)
 - **Sin secretos en el sitio:** solo variables públicas (`PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_PHONE`,
   `PUBLIC_SITE_URL`). Las claves de la tienda (`ADMIN_PASSWORD`, `SESSION_SECRET`) viven en Cloudflare,
   nunca en el código.
+
+---
+
+## 11. Errores corregidos (selección)
+
+Problemas detectados en el camino y cómo quedaron resueltos:
+
+1. **Menú ilegible en modo claro:** al pasar el menú a blanco, las letras blancas y verde claro no se
+   veían. Ahora el menú y la barra superior se ven iguales en modo claro y oscuro (dic. 2026).
+2. **Scroll con lag en celular:** el desenfoque (`backdrop-blur`) de las barras y el fondo fijo del tema
+   claro hacían lento el desplazamiento. Se quitó el desenfoque en celular y el fondo pasó a una capa
+   propia (dic. 2026).
+3. **Botones de Instagram y Google desordenados:** en el home iban en la barra y en el resto de las
+   páginas eran flotantes. Ahora van en la barra superior de todas las páginas, igual en todo el sitio (dic. 2026).
+4. **PageSpeed bajo en móvil:** el mapa de comunas y el catálogo cargaban de entrada. Ahora se cargan al
+   acercarse a la pantalla y las imágenes tienen versiones livianas con `srcset`; accesibilidad 100 (dic. 2026).
+5. **Fotos repetidas en las fichas:** a veces llegaban fotos duplicadas. La skill ahora las detecta por
+   miniatura y publica solo las únicas (nov.–dic. 2026).
+6. **Patentes y datos visibles en fotos:** se difuminan las patentes (también las grabadas en los vidrios
+   y las reflejadas en espejos), permisos, stickers, códigos de barras y números de casa (oct.–dic. 2026).
+7. **Modelo mal identificado:** la ficha "Suzuki" se renombró a Suzuki Celerio, con redirección 301 desde
+   la URL anterior para no perder visitas (dic. 2026).
+8. **Seguridad del sitio:** se escapó la búsqueda de comunas, se validó el hash de la galería, se sacó el
+   `.env` del repositorio y se agregaron headers de seguridad (HSTS, nosniff, anti-clickjacking) y SRI
+   en Leaflet (nov. 2026).
+9. **Tienda antigua con panel y APIs dentro del sitio:** se eliminaron `/admin`, `functions/` y las
+   conexiones a D1/R2 del sitio. La tienda pasó a tienda.optimuscars.cl y `/tienda` redirige con 301 (nov. 2026).
+10. **Canonical inconsistente:** se normalizó la URL canónica con barra final en canonical, `og:url`,
+    migas y sitemap (nov. 2026).
+11. **Mapa de comunas sin fondo:** CARTO dejó de funcionar sin API key; se cambió a OpenStreetMap (oct. 2026).
+12. **Enlaces rotos e imágenes pesadas:** se corrigieron los enlaces rotos de `/auto`, se comprimieron 6
+    imágenes de más de 300 KB y quedó un solo H1 en el inicio (oct.–nov. 2026).
+13. **Sitemap incompleto:** se corrigieron rutas y se agregaron las fotos de servicios, vidrios, AC,
+    marcas, fichas, la tienda y los videos (sep.–dic. 2026).
+14. **Deploy automático fallando:** faltaba `pages_build_output_dir` en `wrangler.toml` para que
+    Cloudflare Pages publicara solo (jul. 2026).
+15. **Contenido duplicado y fuera de lugar:** se eliminó la sección de láminas duplicada del inicio, la
+    galería de aire acondicionado dejó de mostrar fotos de parabrisas y se quitaron los compresores del
+    servicio de AC para enfocarlo en la recarga de gas (jul.–nov. 2026).
+16. **Archivo con espacio en el nombre** que rompía una imagen; se renombró (sep. 2026).
+
+---
+
+## 12. Historial de versiones
+
+Cada cambio se publica con un PR en GitHub (64 fusiones a `main` hasta diciembre de 2026). El detalle de
+cada cambio está en "Últimos cambios" de [`optimus-cars/README.md`](optimus-cars/README.md) y en el
+historial de commits.
+
+| Período | Hitos principales |
+|---|---|
+| **Jul. 2026** | Primera versión (16-07): Astro + Tailwind en Cloudflare Pages, servicios, comunas con buscador y mapa Leaflet, FAQ, láminas de seguridad como servicio principal, deploy automático. |
+| **Ago. 2026** | Servicio a domicilio con galería, vehículos, mapa y modal de agendamiento; sitemap con prioridades (120 páginas). |
+| **Sep. 2026** | Vidrios y parabrisas, aire acondicionado y calefacción, banners, carrusel de marcas, redirección de recargadeaireacondicionado.cl; SEO con metas, fragmentos enriquecidos, manifest y 404. |
+| **Oct. 2026** | Nuestros Trabajos (fichas de vehículos), skill `fichas-vehiculos`, publicaciones para Google, mapa con OpenStreetMap, extracción de humedad, galería de videos. |
+| **Nov. 2026** | Tienda mudada a tienda.optimuscars.cl (D1 `citas` + R2 `optimus`), seguridad, blog de trabajos, SEO + GEO para IA (`entidad.ts`, `llms.txt`), tema claro/oscuro, afiches, landings B2B, canonical con barra final, fichas a domicilio (Maipú, Pudahuel, Puente Alto). |
+| **Dic. 2026** | PageSpeed móvil, barra superior de 60 px, Instagram y Google en la barra, menú legible en modo claro, 9 servicios electromecánicos y Seguridad Automotriz, categoría Instalación de accesorios, 8 fichas nuevas (hasta 29), video del Hyundai i10, juego "Lava el auto" y este README principal. |
 
 ---
 
